@@ -20,7 +20,13 @@ python3 + numpy, ffmpeg, curl, node + playwright (chromium). Mạng phải tới
   `tip` (ô mẹo, HTML), `vo_sit` / `vo_tip` (lời giọng Việt). Câu `w` và `r` được giọng Nhật đọc tự động.
 - `cta.title/sub/button/footer` (chữ màn cuối), `cta.vo1/vo2` (lời đọc màn cuối).
 
+## Danh sách tập
+- Tập 1 – `ep01.json`: 5 câu nói sai ở chỗ làm
+- Tập 2 – `ep02.json`: 5 câu xin phép & nhờ vả
+- Tập 3 (đã hé lộ ở cuối Tập 2): 5 câu nói sai khi nghe điện thoại
+
 ## Mẹo
+- Chữ con dấu (`hook.stamp`) tự thu nhỏ theo độ dài; vẫn nên giữ ngắn (≤ 10 ký tự) cho mạnh.
 - Lời đọc tiếng Việt (`vo_*`) nên tránh chữ Nhật/romaji; nếu cần, viết theo cách đọc tiếng Việt (vd "san" → "xan").
 - Mọi mốc hoạt hình tự khớp theo độ dài giọng đọc (file `work/<slug>/timeline.js`).
 - Đổi logo: thay `template/logo.png` (PNG nền trong suốt). Đổi màu/bố cục: sửa CSS trong `template/index.html`.

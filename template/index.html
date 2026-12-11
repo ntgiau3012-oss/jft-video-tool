@@ -112,7 +112,7 @@ body{font-family:'Be Vietnam Pro',sans-serif;color:#1B2A4A}
 const ITEMS=EP.items;
 (()=>{const h=EP.hook;$=id=>document.getElementById(id);
  $('ep').innerHTML='<span>'+EP.series+' · TẬP '+String(EP.episode).padStart(2,'0')+'</span>';
- $('h1').innerHTML=h.line1;$('h2').innerHTML=h.line2;$('stamp').textContent=h.stamp;$('h3').innerHTML=h.line3;$('hemoji').textContent=h.emoji;
+ $('h1').innerHTML=h.line1;$('h2').innerHTML=h.line2;$('stamp').textContent=h.stamp;$('stamp').style.fontSize=Math.min(150,690/(h.stamp.length*0.68))+'px';$('h3').innerHTML=h.line3;$('hemoji').textContent=h.emoji;
  $('c1').innerHTML=EP.cta.title;$('fbtn').textContent=EP.cta.button;$('c3').textContent=EP.cta.footer;
  $('counter').textContent='1/'+ITEMS.length;})();
 const H=TL.hook, HOOK=H.dur, IT=TL.items, C=TL.cta;
