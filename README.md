@@ -1,0 +1,26 @@
+# Công cụ làm video TikTok học tiếng Nhật (series "Nói đúng ở chỗ làm" – Vinamex HR)
+
+Video dọc 1080×1920, 30fps: hook mở đầu → 5 tình huống "Hay nói ✕ / Nên nói ✓" → màn kêu gọi comment & follow.
+Giọng đọc tiếng Việt + tiếng Nhật (Google TTS), nhạc nền & hiệu ứng âm thanh tự tạo, logo + www.vinamexhr.vn suốt video.
+
+## Cần có
+python3 + numpy, ffmpeg, curl, node + playwright (chromium). Mạng phải tới được
+`translate.googleapis.com` (giọng đọc) và `fonts.googleapis.com` / `fonts.gstatic.com` (font).
+
+## Làm 1 tập mới
+1. Chép `episodes/ep01.json` thành `episodes/epXX.json`, sửa `episode`, `slug` và nội dung.
+2. Xem trước vài khung hình (không render cả video):
+   `PREVIEW=2,9,20 ./make.sh episodes/epXX.json` → ảnh ở `work/<slug>/preview_*.png`
+3. Render: `./make.sh episodes/epXX.json` → `output/<slug>.mp4` (~2 phút).
+
+## Các trường trong file tập
+- `hook.line1/line2/line3` (HTML: `<span>` = chữ đỏ, `<i>` = nền vàng), `hook.stamp` (con dấu đỏ), `hook.emoji`,
+  `hook.vo1` (đọc trước con dấu), `hook.vo2` (đọc sau con dấu).
+- `items[]`: `sit` (tình huống, `<em>` = chữ đỏ), `w`/`wr` câu sai + romaji, `r`/`rr` câu đúng + romaji,
+  `tip` (ô mẹo, HTML), `vo_sit` / `vo_tip` (lời giọng Việt). Câu `w` và `r` được giọng Nhật đọc tự động.
+- `cta.title/sub/button/footer` (chữ màn cuối), `cta.vo1/vo2` (lời đọc màn cuối).
+
+## Mẹo
+- Lời đọc tiếng Việt (`vo_*`) nên tránh chữ Nhật/romaji; nếu cần, viết theo cách đọc tiếng Việt (vd "san" → "xan").
+- Mọi mốc hoạt hình tự khớp theo độ dài giọng đọc (file `work/<slug>/timeline.js`).
+- Đổi logo: thay `template/logo.png` (PNG nền trong suốt). Đổi màu/bố cục: sửa CSS trong `template/index.html`.
