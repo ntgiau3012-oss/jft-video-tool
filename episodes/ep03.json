@@ -1,0 +1,41 @@
+{
+  "series": "NÓI ĐÚNG Ở CHỖ LÀM",
+  "episode": 3,
+  "slug": "ep03_5-cau-nghe-dien-thoai",
+  "hook": {
+    "line1": "Nghe máy <span>công ty</span>",
+    "line2": "mà nói câu này",
+    "stamp": "MẤT KHÁCH!",
+    "line3": "5 câu <i>nghe điện thoại</i>",
+    "emoji": "📞",
+    "vo1": "Nghe máy công ty mà nói câu này là mất khách!",
+    "vo2": "Năm câu nghe điện thoại bạn phải sửa liền."
+  },
+  "vo_wrong": "Đừng nói",
+  "vo_right": "mà hãy nói",
+  "items": [
+    {"sit":"Vừa <em>nhấc máy</em> điện thoại công ty","w":"もしもし","wr":"moshi moshi","r":"はい、ABC商事でございます","rr":"hai, ABC shouji de gozaimasu",
+     "tip":"💡 Nghe máy công ty không mở đầu bằng <b>もしもし</b>. Hãy xưng tên công ty: <b>はい、（社名）でございます</b>.",
+     "vo_sit":"Tình huống một: vừa nhấc máy điện thoại của công ty.","vo_tip":"Nghe máy công ty, hãy nói tên công ty ngay, đừng chỉ mô si mô si."},
+    {"sit":"Muốn hỏi <em>ai đang gọi</em>","w":"誰ですか","wr":"dare desu ka","r":"失礼ですが、どちら様でしょうか","rr":"shitsurei desu ga, dochira sama deshou ka",
+     "tip":"💡 <b>誰ですか</b> nghe như tra hỏi. Lịch sự → <b>失礼ですが、どちら様でしょうか</b>.",
+     "vo_sit":"Tình huống hai: muốn hỏi ai đang gọi đến.","vo_tip":"Hỏi đa rê đét ca nghe như đang tra hỏi khách."},
+    {"sit":"Nhờ khách <em>chờ máy</em> một chút","w":"ちょっと待って","wr":"chotto matte","r":"少々お待ちください","rr":"shoushou omachi kudasai",
+     "tip":"💡 <b>ちょっと待って</b> là nói với bạn bè. Với khách → <b>少々お待ちください</b>.",
+     "vo_sit":"Tình huống ba: nhờ khách chờ máy một chút.","vo_tip":"Chốt tô mát tê chỉ dùng với bạn bè thôi nhé."},
+    {"sit":"Khách tìm sếp, <em>sếp không có ở bàn</em>","w":"課長はいません","wr":"kachou wa imasen","r":"田中は席を外しております","rr":"Tanaka wa seki o hazushite orimasu",
+     "tip":"💡 Với người ngoài, gọi sếp mình bằng tên, <b>không kèm chức danh</b>: <b>田中は席を外しております</b>.",
+     "vo_sit":"Tình huống bốn: khách tìm sếp, nhưng sếp không có ở bàn.","vo_tip":"Nói với người ngoài công ty thì gọi sếp mình bằng tên, không kèm chức danh."},
+    {"sit":"Nhận lời <em>nhắn lại</em> của khách","w":"了解です","wr":"ryoukai desu","r":"かしこまりました","rr":"kashikomarimashita",
+     "tip":"💡 <b>了解です</b> không đủ trang trọng với khách. Hãy nói <b>かしこまりました</b> rồi nhắc lại nội dung.",
+     "vo_sit":"Tình huống năm: nhận lời nhắn lại của khách.","vo_tip":"Với khách, hãy dùng câu trang trọng, rồi nhắc lại nội dung để xác nhận."}
+  ],
+  "cta": {
+    "title": "Bạn đúng<br>mấy câu? 🤔",
+    "sub": "Comment số câu bạn đúng 👇",
+    "button": "＋ Follow học tiếp",
+    "footer": "👉 Tập sau: 5 câu xin lỗi dễ nói sai",
+    "vo1": "Bạn đúng mấy câu? Comment số câu ngay bên dưới nhé!",
+    "vo2": "Follow để xem tập sau: năm câu xin lỗi dễ nói sai!"
+  }
+}

@@ -23,7 +23,8 @@ python3 + numpy, ffmpeg, curl, node + playwright (chromium). Mạng phải tới
 ## Danh sách tập
 - Tập 1 – `ep01.json`: 5 câu nói sai ở chỗ làm
 - Tập 2 – `ep02.json`: 5 câu xin phép & nhờ vả
-- Tập 3 (đã hé lộ ở cuối Tập 2): 5 câu nói sai khi nghe điện thoại
+- Tập 3 – `ep03.json`: 5 câu nói sai khi nghe điện thoại
+- Tập 4 (đã hé lộ ở cuối Tập 3): 5 câu xin lỗi dễ nói sai
 
 ## Mẹo
 - Chữ con dấu (`hook.stamp`) tự thu nhỏ theo độ dài; vẫn nên giữ ngắn (≤ 10 ký tự) cho mạnh.
