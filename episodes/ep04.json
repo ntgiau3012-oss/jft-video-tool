@@ -1,0 +1,41 @@
+{
+  "series": "NÓI ĐÚNG Ở CHỖ LÀM",
+  "episode": 4,
+  "slug": "ep04_5-cau-xin-loi",
+  "hook": {
+    "line1": "Xin lỗi <span>kiểu này</span>",
+    "line2": "sếp càng giận",
+    "stamp": "SAI BÉT!",
+    "line3": "5 câu <i>xin lỗi</i> dễ nói sai",
+    "emoji": "🙇",
+    "vo1": "Xin lỗi kiểu này thì sếp càng giận!",
+    "vo2": "Năm câu xin lỗi dễ nói sai, sửa ngay nhé."
+  },
+  "vo_wrong": "Đừng nói",
+  "vo_right": "mà hãy nói",
+  "items": [
+    {"sit":"Đi làm <em>đến muộn</em>","w":"ごめんなさい","wr":"gomen nasai","r":"遅れて申し訳ありません","rr":"okurete moushiwake arimasen",
+     "tip":"💡 <b>ごめんなさい</b> dùng với bạn bè, gia đình. Ở công ty → <b>申し訳ありません</b>.",
+     "vo_sit":"Tình huống một: đi làm đến muộn.","vo_tip":"Gô men na xai chỉ dùng với bạn bè và gia đình thôi nhé."},
+    {"sit":"Làm sai, <em>bị sếp nhắc</em>","w":"すみません、でも…","wr":"sumimasen, demo…","r":"申し訳ありません。以後気をつけます","rr":"moushiwake arimasen. igo ki o tsukemasu",
+     "tip":"💡 Xin lỗi xong đừng <b>でも…</b> để biện minh. Hãy hứa sửa: <b>以後気をつけます</b>.",
+     "vo_sit":"Tình huống hai: làm sai việc và bị sếp nhắc nhở.","vo_tip":"Xin lỗi xong mà nói đê mô để biện minh là sếp càng giận."},
+    {"sit":"Hỏi việc lúc <em>đồng nghiệp đang bận</em>","w":"ごめん、ちょっと","wr":"gomen, chotto","r":"お忙しいところすみません","rr":"oisogashii tokoro sumimasen",
+     "tip":"💡 <b>ごめん</b> quá suồng sã. Làm phiền ai đó → <b>お忙しいところすみません</b>.",
+     "vo_sit":"Tình huống ba: cần hỏi việc lúc đồng nghiệp đang bận.","vo_tip":"Làm phiền người khác, hãy mở đầu bằng câu xin lỗi vì họ đang bận."},
+    {"sit":"Để <em>khách chờ</em> lâu","w":"待った？","wr":"matta?","r":"お待たせいたしました","rr":"omatase itashimashita",
+     "tip":"💡 <b>待った？</b> là hỏi bạn bè. Với khách → <b>お待たせいたしました</b>.",
+     "vo_sit":"Tình huống bốn: để khách phải chờ lâu.","vo_tip":"Hỏi mát ta chỉ dùng khi gặp bạn bè thôi."},
+    {"sit":"Mắc <em>lỗi lớn với khách</em>","w":"すみませんでした","wr":"sumimasen deshita","r":"大変申し訳ございませんでした","rr":"taihen moushiwake gozaimasen deshita",
+     "tip":"💡 Lỗi lớn với khách, <b>すみません</b> là chưa đủ. Dùng <b>大変</b> + <b>申し訳ございません</b>.",
+     "vo_sit":"Tình huống năm: mắc lỗi lớn với khách hàng.","vo_tip":"Lỗi lớn với khách thì phải dùng câu xin lỗi trang trọng nhất."}
+  ],
+  "cta": {
+    "title": "Bạn đúng<br>mấy câu? 🤔",
+    "sub": "Comment số câu bạn đúng 👇",
+    "button": "＋ Follow học tiếp",
+    "footer": "👉 Tập sau: 5 câu chào hỏi đầu giờ & tan ca",
+    "vo1": "Bạn đúng mấy câu? Comment số câu ngay bên dưới nhé!",
+    "vo2": "Follow để xem tập sau: năm câu chào hỏi đầu giờ và tan ca!"
+  }
+}
