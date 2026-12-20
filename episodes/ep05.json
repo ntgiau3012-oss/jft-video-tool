@@ -1,0 +1,41 @@
+{
+  "series": "NÓI ĐÚNG Ở CHỖ LÀM",
+  "episode": 5,
+  "slug": "ep05_5-cau-chao-hoi-dau-gio-tan-ca",
+  "hook": {
+    "line1": "Chào hỏi <span>thế này</span>",
+    "line2": "là bị chê ngay",
+    "stamp": "VÔ LỄ!",
+    "line3": "5 câu <i>chào đầu giờ & tan ca</i>",
+    "emoji": "👋",
+    "vo1": "Chào hỏi thế này là bị đánh giá vô lễ ngay!",
+    "vo2": "Năm câu chào đầu giờ và tan ca bạn phải sửa liền."
+  },
+  "vo_wrong": "Đừng nói",
+  "vo_right": "mà hãy nói",
+  "items": [
+    {"sit":"Sáng đến công ty, <em>chào sếp</em>","w":"おはよう","wr":"ohayou","r":"おはようございます","rr":"ohayou gozaimasu",
+     "tip":"💡 <b>おはよう</b> chỉ dùng với bạn bè. Với sếp, đồng nghiệp → luôn thêm <b>ございます</b>.",
+     "vo_sit":"Tình huống một: sáng đến công ty, chào sếp.","vo_tip":"Chỉ nói ô ha yô là kiểu bạn bè, với sếp phải thêm gô dai mát."},
+    {"sit":"Gặp đồng nghiệp <em>giữa giờ làm</em>","w":"こんにちは","wr":"konnichiwa","r":"お疲れ様です","rr":"otsukaresama desu",
+     "tip":"💡 Trong công ty ít ai chào <b>こんにちは</b>. Gặp nhau giữa giờ → <b>お疲れ様です</b>.",
+     "vo_sit":"Tình huống hai: gặp đồng nghiệp giữa giờ làm.","vo_tip":"Trong công ty, người Nhật chào nhau bằng ô tsư ka rê xa ma đét."},
+    {"sit":"Vào <em>ca đêm</em> lúc 10 giờ tối","w":"こんばんは","wr":"konbanwa","r":"おはようございます","rr":"ohayou gozaimasu",
+     "tip":"💡 Ở nhiều chỗ làm, <b>vào ca</b> lúc mấy giờ cũng chào <b>おはようございます</b>.",
+     "vo_sit":"Tình huống ba: vào ca đêm lúc mười giờ tối.","vo_tip":"Ở nhiều chỗ làm, bắt đầu ca lúc nào cũng chào ô ha yô gô dai mát."},
+    {"sit":"Về trước khi <em>mọi người còn làm</em>","w":"帰ります","wr":"kaerimasu","r":"お先に失礼します","rr":"osaki ni shitsurei shimasu",
+     "tip":"💡 <b>帰ります</b> nghe cụt lủn. Về trước → <b>お先に失礼します</b>.",
+     "vo_sit":"Tình huống bốn: tan ca, về trước khi mọi người còn làm.","vo_tip":"Chỉ nói ka ê ri mát nghe rất cụt, hãy xin phép về trước."},
+    {"sit":"<em>Sếp ra về</em>, bạn chào sếp","w":"ご苦労様です","wr":"gokurousama desu","r":"お疲れ様でした","rr":"otsukaresama deshita",
+     "tip":"💡 <b>ご苦労様</b> là câu cấp trên nói với cấp dưới. Chào sếp → <b>お疲れ様でした</b>.",
+     "vo_sit":"Tình huống năm: sếp ra về, bạn chào sếp.","vo_tip":"Gô cư rô xa ma là câu sếp nói với nhân viên, đừng nói ngược lại nhé."}
+  ],
+  "cta": {
+    "title": "Bạn đúng<br>mấy câu? 🤔",
+    "sub": "Comment số câu bạn đúng 👇",
+    "button": "＋ Follow học tiếp",
+    "footer": "👉 Tập sau: 5 câu nói sai khi nhận việc từ sếp",
+    "vo1": "Bạn đúng mấy câu? Comment số câu ngay bên dưới nhé!",
+    "vo2": "Follow để xem tập sau: năm câu nói sai khi nhận việc từ sếp!"
+  }
+}
