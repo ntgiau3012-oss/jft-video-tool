@@ -1,0 +1,41 @@
+{
+  "series": "NÓI ĐÚNG Ở CHỖ LÀM",
+  "episode": 6,
+  "slug": "ep06_5-cau-nhan-viec-tu-sep",
+  "hook": {
+    "line1": "Nhận việc <span>kiểu này</span>",
+    "line2": "là sếp phật ý",
+    "stamp": "MẤT ĐIỂM!",
+    "line3": "5 câu <i>nhận việc từ sếp</i>",
+    "emoji": "📋",
+    "vo1": "Nhận việc kiểu này là sếp phật ý ngay!",
+    "vo2": "Năm câu nhận việc từ sếp bạn phải sửa liền."
+  },
+  "vo_wrong": "Đừng nói",
+  "vo_right": "mà hãy nói",
+  "items": [
+    {"sit":"Sếp <em>giao việc</em>, bạn đã hiểu","w":"わかった","wr":"wakatta","r":"かしこまりました","rr":"kashikomarimashita",
+     "tip":"💡 <b>わかった</b> là kiểu nói với bạn bè. Nhận lệnh sếp → <b>かしこまりました</b>.",
+     "vo_sit":"Tình huống một: sếp giao việc, bạn đã hiểu.","vo_tip":"Nói oa cát ta với sếp là quá suồng sã."},
+    {"sit":"<em>Nhắn tin</em> trả lời sếp","w":"了解です","wr":"ryoukai desu","r":"承知しました","rr":"shouchi shimashita",
+     "tip":"💡 <b>了解です</b> hợp với người ngang hàng. Với sếp, khách → <b>承知しました</b>.",
+     "vo_sit":"Tình huống hai: nhắn tin trả lời sếp.","vo_tip":"Ri ô cai đét chỉ nên dùng với người ngang hàng thôi."},
+    {"sit":"<em>Chưa hiểu rõ</em> chỉ thị của sếp","w":"わかりません","wr":"wakarimasen","r":"確認させていただけますか","rr":"kakunin sasete itadakemasu ka",
+     "tip":"💡 Chỉ nói <b>わかりません</b> là bỏ lửng. Hãy xin sếp cho <b>確認</b> (xác nhận) lại.",
+     "vo_sit":"Tình huống ba: chưa hiểu rõ chỉ thị của sếp.","vo_tip":"Chỉ nói oa ka ri ma xen là bỏ lửng, hãy xin sếp cho xác nhận lại."},
+    {"sit":"Việc gấp, <em>không kịp</em> hôm nay","w":"無理です","wr":"muri desu","r":"明日まででもよろしいでしょうか","rr":"ashita made demo yoroshii deshou ka",
+     "tip":"💡 <b>無理です</b> là từ chối thẳng thừng. Hãy đề xuất cách khác: <b>明日まででも…</b>",
+     "vo_sit":"Tình huống bốn: việc gấp, bạn không làm kịp trong hôm nay.","vo_tip":"Mư ri đét là từ chối thẳng, hãy đề xuất một thời hạn khác."},
+    {"sit":"Muốn hỏi <em>hạn chót</em> của việc","w":"いつまで？","wr":"itsu made?","r":"期限はいつまででしょうか","rr":"kigen wa itsu made deshou ka",
+     "tip":"💡 <b>いつまで？</b> cộc lốc như hỏi bạn bè. Hỏi sếp → <b>期限はいつまででしょうか</b>.",
+     "vo_sit":"Tình huống năm: muốn hỏi hạn chót của công việc.","vo_tip":"Hỏi i tsư ma đê trống không nghe rất cộc lốc với sếp."}
+  ],
+  "cta": {
+    "title": "Bạn đúng<br>mấy câu? 🤔",
+    "sub": "Comment số câu bạn đúng 👇",
+    "button": "＋ Follow học tiếp",
+    "footer": "👉 Tập sau: 5 câu mời & từ chối đồng nghiệp",
+    "vo1": "Bạn đúng mấy câu? Comment số câu ngay bên dưới nhé!",
+    "vo2": "Follow để xem tập sau: năm câu mời và từ chối đồng nghiệp!"
+  }
+}
