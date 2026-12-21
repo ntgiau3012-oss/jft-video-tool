@@ -1,0 +1,41 @@
+{
+  "series": "NÓI ĐÚNG Ở CHỖ LÀM",
+  "episode": 7,
+  "slug": "ep07_5-cau-moi-tu-choi-dong-nghiep",
+  "hook": {
+    "line1": "Mời mọc <span>kiểu này</span>",
+    "line2": "là mất lòng ngay",
+    "stamp": "MẤT LÒNG!",
+    "line3": "5 câu <i>mời & từ chối</i>",
+    "emoji": "🍻",
+    "vo1": "Mời mọc và từ chối kiểu này là mất lòng đồng nghiệp ngay!",
+    "vo2": "Năm câu mời và từ chối bạn phải sửa liền."
+  },
+  "vo_wrong": "Đừng nói",
+  "vo_right": "mà hãy nói",
+  "items": [
+    {"sit":"Rủ <em>tiền bối</em> đi ăn trưa","w":"一緒に行こう","wr":"issho ni ikou","r":"ご一緒にいかがですか","rr":"goissho ni ikaga desu ka",
+     "tip":"💡 <b>行こう</b> là thể thân mật. Mời người trên → <b>いかがですか</b>.",
+     "vo_sit":"Tình huống một: rủ tiền bối đi ăn trưa.","vo_tip":"Rủ người trên mà nói i cô thì nghe như ra lệnh, hãy dùng i ca ga đét ka."},
+    {"sit":"Được mời, bạn <em>muốn nhận lời</em>","w":"いいよ","wr":"ii yo","r":"ぜひご一緒させてください","rr":"zehi goissho sasete kudasai",
+     "tip":"💡 <b>いいよ</b> nghe như ban ơn. Nhận lời vui vẻ → <b>ぜひ…させてください</b>.",
+     "vo_sit":"Tình huống hai: được mời và bạn muốn nhận lời.","vo_tip":"Nói i i dô nghe như mình đang ban ơn, hãy nói dê hi để thể hiện sự hào hứng."},
+    {"sit":"<em>Mời</em> tiền bối uống gì đó","w":"飲みたい？","wr":"nomitai?","r":"何かお飲みになりますか","rr":"nanika onomi ni narimasu ka",
+     "tip":"💡 Hỏi người trên <b>〜たい？</b> là thất lễ. Dùng kính ngữ <b>お飲みになりますか</b>.",
+     "vo_sit":"Tình huống ba: mời tiền bối uống gì đó.","vo_tip":"Hỏi người trên muốn hay không muốn là thất lễ, hãy dùng kính ngữ."},
+    {"sit":"<em>Từ chối</em> buổi nhậu sau giờ làm","w":"行きません","wr":"ikimasen","r":"せっかくですが、今日はちょっと…","rr":"sekkaku desu ga, kyou wa chotto…",
+     "tip":"💡 Từ chối thẳng nghe lạnh lùng. Hãy nói lửng <b>今日はちょっと…</b>",
+     "vo_sit":"Tình huống bốn: từ chối buổi nhậu sau giờ làm.","vo_tip":"Nói i ki ma xen nghe rất lạnh lùng, hãy cảm ơn rồi nói lửng cho nhẹ nhàng."},
+    {"sit":"Đồng nghiệp nhờ giúp, bạn <em>đang bận</em>","w":"忙しいです","wr":"isogashii desu","r":"すみません、今手が離せなくて…","rr":"sumimasen, ima te ga hanasenakute…",
+     "tip":"💡 <b>忙しいです</b> như đuổi khéo. Xin lỗi + lý do <b>手が離せなくて</b> (đang dở tay).",
+     "vo_sit":"Tình huống năm: đồng nghiệp nhờ giúp nhưng bạn đang bận.","vo_tip":"Chỉ nói mình bận nghe như đuổi khéo, hãy xin lỗi và nói lý do đang dở tay."}
+  ],
+  "cta": {
+    "title": "Bạn đúng<br>mấy câu? 🤔",
+    "sub": "Comment số câu bạn đúng 👇",
+    "button": "＋ Follow học tiếp",
+    "footer": "👉 Tập sau: 5 câu báo cáo tiến độ với sếp",
+    "vo1": "Bạn đúng mấy câu? Comment số câu ngay bên dưới nhé!",
+    "vo2": "Follow để xem tập sau: năm câu báo cáo tiến độ với sếp!"
+  }
+}
