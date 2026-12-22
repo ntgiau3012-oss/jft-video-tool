@@ -1,0 +1,8 @@
+faster-whisper==1.2.1
+# av 19 bỏ tham số metadata_errors mà faster-whisper 1.2.1 cần
+av==18.1.1
+ctranslate2==4.9.4
+onnxruntime==1.32.0
+tokenizers==0.23.3
+huggingface-hub==2.8.0
+numpy==2.5.5
