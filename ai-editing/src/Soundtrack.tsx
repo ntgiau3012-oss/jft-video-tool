@@ -1,9 +1,10 @@
 import {Html5Audio, Sequence, interpolate, staticFile} from 'remotion';
 import type {Beat, Music, Voice} from './episode';
+import {CROWD, TEMPO} from './sounds.mjs';
 import {storyPlan} from './story.mjs';
 
-/** Độ dài đúng 8 ô nhịp, để nhạc nối vòng không vấp (scripts/sounds.py). */
-const LOOP: Record<Music, number> = {sneaky: (32 * 1800) / 116, bouncy: (32 * 1800) / 132, izakaya: (32 * 1800) / 118};
+/** Độ dài đúng 8 ô nhịp, để nhạc nối vòng không vấp. */
+const loop = (name: Music) => (32 * 1800) / TEMPO[name];
 const OWN = ['bell', 'drop', 'whoosh', 'ding', 'wrong', 'pop', 'stamp'];
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 
@@ -30,8 +31,8 @@ export const Soundtrack = ({slug, plan, voice}: {slug: string; plan: ReturnType<
 
   return (
     <>
-      {music.flatMap((m, i) => Array.from({length: Math.ceil((m.end - m.from) / LOOP[m.name])}, (_, n) => {
-        const at = Math.round(m.from + n * LOOP[m.name]);
+      {music.flatMap((m, i) => Array.from({length: Math.ceil((m.end - m.from) / loop(m.name))}, (_, n) => {
+        const at = Math.round(m.from + n * loop(m.name));
         return play(`m${i}-${n}`, `music-${m.name}`, at, (f) => interpolate(talk(at + f), [0, 1], [0.42, 0.2]) * interpolate(at + f, [m.end - 4, m.end], [1, 0], clamp), m.end - at);
       }))}
       {plan.scenes.flatMap((x, i) => x.beats.flatMap((y, j) => {
@@ -45,7 +46,7 @@ export const Soundtrack = ({slug, plan, voice}: {slug: string; plan: ReturnType<
           beat.stamp && !beat.sounds && play(`${y.id}-mark`, beat.stamp.ok ? 'ding' : 'wrong', y.start + 6),
           ...(beat.sounds ?? []).map((s) => {
             const at = y.start + (s.delay ?? 0);
-            return play(`${y.id}-${s.name}`, s.name, at, (f) => (s.volume ?? 1) * (/crowd|group/.test(s.name) ? interpolate(talk(at + f), [0, 1], [1, 0.4]) : 1));
+            return play(`${y.id}-${s.name}`, s.name, at, (f) => (s.volume ?? 1) * (CROWD.includes(s.name) && s.name !== 'gasp' ? interpolate(talk(at + f), [0, 1], [1, 0.4]) : 1));
           }),
           j === 0 && x.scene.label?.startsWith('⏪') && play(`${y.id}-rewind`, 'whoosh', x.from),
           ...Array.from({length: pops}, (_, n) => play(`${y.id}-pop${n}`, 'pop', y.start + (n + 1) * 5, 0.5)),

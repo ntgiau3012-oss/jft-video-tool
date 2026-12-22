@@ -1,15 +1,18 @@
 // Kiểm nội dung tập trước khi tạo giọng: node scripts/check.mjs episodes/<tên>.json
 import {readFileSync, readdirSync} from 'node:fs';
 import path from 'node:path';
+import {CROWD, CUES, TEMPO, VOICES} from '../src/sounds.mjs';
 import {root} from './lib.mjs';
 
-const PLACES = ['office', 'shop', 'restaurant', 'clinic', 'station', 'home', 'factory', 'canteen', 'izakaya'];
+const PLACES = ['office', 'shop', 'restaurant', 'clinic', 'station', 'home', 'factory', 'canteen', 'izakaya', 'dorm', 'supermarket', 'sightseeing', 'festival'];
 const PARTNERS = ['boss', 'staff', 'doctor', 'neighbor', 'friend'];
 const PROPS = ['cup', 'paper', 'bag', 'natto', 'chopsticks', 'udon', 'sashimi', 'yakitori', 'icecream'];
 const ACTS = ['idle', 'talk', 'offer', 'shout', 'joy', 'freeze', 'shock', 'shy', 'bow', 'nod', 'push', 'point', 'front', 'laugh'];
-const MUSIC = ['sneaky', 'bouncy', 'izakaya'];
-const SOUNDS = ['bell', 'drop', 'whoosh', 'ding', 'wrong', 'fail', 'tada', 'climb', 'huh', 'gasp', 'laugh-crowd', 'laugh-group', 'chuckle-crowd'];
-const LAUGHS = ['laugh-vina', 'giggle-vina', 'laugh-boss', 'laugh-friend'];
+const MUSIC = Object.keys(TEMPO);
+const SOUNDS = [...CROWD, ...CUES];
+const MALE = ['boss', 'doctor', 'friend'];
+const STYLES = ['retry', 'day', 'choice', 'mission', 'mixup'];
+const okProp = (p) => PROPS.includes(p) || /^emoji:\p{Extended_Pictographic}/u.test(p);
 
 export const check = (file) => {
   const e = JSON.parse(readFileSync(file, 'utf8'));
@@ -33,6 +36,7 @@ export const check = (file) => {
   if (e.format === 'story') {
     checkStory(e, {need, len, kana});
     checkRepeat(e, need);
+    checkFresh(e, need);
     return errors;
   }
   need(PLACES.includes(e.place), `place phải là: ${PLACES.join(', ')}`);
@@ -68,6 +72,10 @@ export const check = (file) => {
 
 /** Tập nhiều cảnh. */
 const checkStory = (e, {need, len, kana}) => {
+  need(Number.isInteger(e.no), 'no: số thứ tự tập, xem npm run next');
+  need(STYLES.includes(e.style), `style phải là: ${STYLES.join(', ')}`);
+  len('source.kaiwa', 200);
+  len('source.pattern', 60);
   len('answer.ja', 30);
   len('answer.romaji', 60);
   len('answer.vi', 50);
@@ -90,7 +98,8 @@ const checkStory = (e, {need, len, kana}) => {
       const k = `${at}.beats.${j}`;
       need(!(b.ja && b.say), `${k}: mỗi nhịp chỉ một câu, ja hoặc say`);
       need([b.ja, b.say, b.pause, b.laugh].filter(Boolean).length === 1, `${k}: cần đúng một trong ja, say, pause, laugh`);
-      need(!b.laugh || (LAUGHS.includes(b.laugh.sound) && (b.laugh.who === 'bot' || s.partner)), `${k}.laugh: sound phải là ${LAUGHS.join(', ')}`);
+      const voices = b.laugh && VOICES[b.laugh.who === 'bot' ? 'bot' : MALE.includes(s.partner) ? 'm' : 'f'];
+      need(!b.laugh || (voices.includes(b.laugh.sound) && (b.laugh.who === 'bot' || s.partner)), `${k}.laugh: sound phải là ${voices?.join(', ')}`);
       for (const x of b.sounds ?? []) need(SOUNDS.includes(x.name), `${k}.sounds: ${x.name} không có, chọn ${SOUNDS.join(', ')}`);
       need(!b.who || b.who === 'bot' || s.partner, `${k}: cảnh này không có người đối thoại`);
       if (b.ja) { len(`${k}.ja`, 24); kana(`${k}.ja`); }
@@ -98,7 +107,7 @@ const checkStory = (e, {need, len, kana}) => {
       if (b.say) { len(`${k}.say`, 80); need(!/[ぁ-んァ-ヶ一-龯]/.test(b.say), `${k}.say: lời Việt không viết chữ Nhật`); need(!/[āīūēō]/i.test(b.say), `${k}.say: giọng Việt đọc hụt chữ có gạch ngang, viết theo âm Việt (nattō -> nát-tô)`); }
       need(!b.say || b.card || b.keep || b.stamp, `${k}: lời Việt cần chữ trên màn hình (card, stamp hoặc keep)`);
       for (const who of ['bot', 'partner']) need(b[who] === undefined || ACTS.includes(b[who]), `${k}.${who} phải là: ${ACTS.join(', ')}`);
-      for (const p of [b.botHold, b.partnerHold === 'drop' ? null : b.partnerHold, b.table?.kind]) need(!p || PROPS.includes(p), `${k}: đạo cụ phải là: ${PROPS.join(', ')}`);
+      for (const p of [b.botHold, b.partnerHold === 'drop' ? null : b.partnerHold, b.table?.kind]) need(!p || okProp(p), `${k}: đạo cụ phải là: ${PROPS.join(', ')} hoặc "emoji:🍔"`);
       b.card?.lines?.forEach((_, n) => len(`${k}.card.lines.${n}`, 28));
       if (b.row) { len(`${k}.row.ja`, 14); len(`${k}.row.text`, 34); kana(`${k}.row.ja`); }
     });
@@ -113,6 +122,25 @@ const checkRepeat = (e, need) => {
     const o = JSON.parse(readFileSync(path.join(dir, other), 'utf8'));
     need(plain(o.answer?.ja) !== plain(e.answer?.ja), `answer.ja trùng với tập ${o.slug}`);
   }
+};
+
+/** Tập sau phải khác tập liền trước: kiểu kể, nơi mở đầu, nhạc, tiếng cười, con dấu. */
+const checkFresh = (e, need) => {
+  const dir = path.join(root, 'episodes');
+  const last = readdirSync(dir).filter((f) => f.endsWith('.json')).map((f) => JSON.parse(readFileSync(path.join(dir, f), 'utf8'))).find((o) => o.no === e.no - 1);
+  if (!last || last.format !== 'story') return;
+  const beats = (o) => (o.scenes ?? []).flatMap((s) => s.beats);
+  const common = (pick) => { const old = new Set(pick(last)); return [...new Set(pick(e))].filter((x) => old.has(x)); };
+  const laughs = common((o) => beats(o).flatMap((b) => [b.laugh?.sound, ...(b.sounds ?? []).map((x) => x.name)]).filter((n) => /laugh|giggle|chuckle/.test(n ?? '')));
+  const stamps = common((o) => beats(o).map((b) => b.stamp?.text).filter((x) => x && x !== 'ĐÚNG RỒI!'));
+  const fresh = [...new Set((e.scenes ?? []).map((s) => s.place))].filter((p) => !last.scenes.some((s) => s.place === p));
+  const was = `tập trước (${last.slug})`;
+  need(e.style !== last.style, `style trùng ${was}: ${last.style}`);
+  need(e.scenes?.[0]?.place !== last.scenes[0].place, `cảnh mở đầu cùng nơi với ${was}: ${last.scenes[0].place}`);
+  need(fresh.length >= 2, `cần ít nhất 2 nơi mà ${was} không có`);
+  need(e.scenes?.[0]?.music !== last.scenes[0].music, `nhạc mở đầu trùng ${was}: ${last.scenes[0].music}`);
+  need(laughs.length <= 2, `quá nhiều tiếng cười trùng ${was}: ${laughs.join(', ')}`);
+  need(stamps.length === 0, `con dấu trùng ${was}: ${stamps.join(', ')}`);
 };
 
 if (process.argv[1] && path.resolve(process.argv[1]) === path.join(root, 'scripts', 'check.mjs')) {

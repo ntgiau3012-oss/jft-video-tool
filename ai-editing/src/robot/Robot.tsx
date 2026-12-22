@@ -1,6 +1,6 @@
 import {useMemo} from 'react';
 import type {PartnerLook, PropKind} from '../episode';
-import {Chopsticks, IceCream, Natto, Sashimi, Udon, Yakitori} from './Food';
+import {Emoji, Chopsticks, IceCream, Natto, Sashimi, Udon, Yakitori} from './Food';
 import {continueRender, delayRender, staticFile} from 'remotion';
 import {BufferGeometry, CanvasTexture, Euler, LatheGeometry, PlaneGeometry, SRGBColorSpace, SphereGeometry, Vector2, Vector3} from 'three';
 
@@ -232,7 +232,8 @@ const Bag = () => (
 
 const PROPS = {cup: Cup, paper: Paper, bag: Bag, natto: Natto, chopsticks: Chopsticks, udon: Udon, sashimi: Sashimi, yakitori: Yakitori, icecream: IceCream};
 export const Prop = ({kind, position}: {kind: PropKind; position?: XYZ}) => {
-  const Item = PROPS[kind];
+  if (kind.startsWith('emoji:')) return <group position={position}><Emoji text={kind.slice(6)} /></group>;
+  const Item = PROPS[kind as keyof typeof PROPS];
   return <group position={position}><Item /></group>;
 };
 

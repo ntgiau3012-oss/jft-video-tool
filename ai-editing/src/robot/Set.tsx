@@ -84,6 +84,30 @@ const PLACES: Record<Place, {sign: string; wall: string; band: string; blocks: B
     [[0, 2.0, -2.45], [3.4, 0.06, 0.3], '#5a3f2c'],
     ...[-1.4, -1.1, -0.8, -0.4, 0.1, 0.4, 0.9, 1.2, 1.45].map((x, i): Block => [[x, 2.2, -2.42], [0.13, 0.36, 0.13], ['#4f7a5c', '#d8c9a6', '#7a4636'][i % 3]]),
   ]},
+  dorm: {sign: '寮', wall: '#D3CDC3', band: '#A8B5BE', floor: '#e8d9c0', blocks: [
+    // Giường tầng, cửa sổ, tủ
+    ...[0.55, 1.75].flatMap((y): Block[] => [[[-1.25, y, -2.0], [1.7, 0.12, 0.9], '#8d7458'], [[-1.25, y + 0.13, -2.0], [1.6, 0.16, 0.84], '#7f9bb3'], [[-1.88, y + 0.26, -2.0], [0.34, 0.14, 0.6], '#f3f0e8']]),
+    ...[-2.08, -0.42].map((x): Block => [[x, 1.2, -2.0], [0.08, 2.4, 0.9], '#7a6249']),
+    [[0.75, 2.15, -2.48], [1.2, 1.0, 0.05], '#f1f3f2'], [[0.75, 2.15, -2.45], [1.06, 0.86, 0.04], '#bcd6e4'], [[0.75, 2.15, -2.42], [0.05, 0.86, 0.04], '#f1f3f2'],
+    [[1.75, 0.6, -2.1], [0.9, 1.2, 0.6], '#b59b7c'], [[1.75, 1.32, -2.1], [0.4, 0.26, 0.3], '#5b6272'],
+  ]},
+  supermarket: {sign: 'スーパー', wall: '#CDD2CE', band: '#93B09A', blocks: SHELF,
+    posters: [['特売', '#ffffff', '#c9574c'], ['半額', '#8a5a00', '#F2C443'], ['新鮮', '#ffffff', '#5f9a72']].map(([text, color, background], i) => ({text, color, background, position: [-1.35 + i * 1.35, 2.82, -2.4] as [number, number, number], size: [0.86, 0.42] as [number, number]}))},
+  sightseeing: {sign: '観光地', wall: '#B9CFDB', band: '#8FAF8B', floor: '#eee6d6', blocks: [
+    // Núi xa và cổng torii
+    ...Array.from({length: 9}, (_, i): Block => [[-0.0 + 1.25, 1.55 + i * 0.13, -2.5], [2.6 - i * 0.27, 0.13, 0.05], i > 5 ? '#eef3f5' : '#8fa6b5']),
+    ...[-1.45, -0.35].map((x): Block => [[x, 1.2, -2.0], [0.14, 2.4, 0.14], '#b9574a']),
+    [[-0.9, 2.42, -2.0], [1.75, 0.15, 0.2], '#b9574a'], [[-0.9, 2.53, -2.0], [1.9, 0.07, 0.24], '#4a4240'], [[-0.9, 2.02, -2.0], [1.3, 0.11, 0.12], '#b9574a'],
+    ...[-2.3, 0.35, 2.2].flatMap((x, i): Block[] => [[[x, 0.35, -2.1], [0.6, 0.7 + i * 0.1, 0.4], '#7fa27a']]),
+  ]},
+  festival: {sign: 'お祭り', wall: '#59607F', band: '#454b66', floor: '#b9b4c4', lanterns: [-1.8, -0.9, 0, 0.9, 1.8], blocks: [
+    // Hai sạp hàng mái sọc
+    ...[-1.2, 1.2].flatMap((x): Block[] => [
+      [[x, 0.5, -1.95], [1.7, 1.0, 0.7], '#a9835d'], [[x, 1.03, -1.95], [1.8, 0.07, 0.8], '#7a5a3c'],
+      ...Array.from({length: 6}, (_, i): Block => [[x - 0.8 + i * 0.32, 2.3, -1.95], [0.32, 0.3, 0.8], i % 2 ? '#efe9dc' : '#b85a4e']),
+      ...[-0.86, 0.86].map((d): Block => [[x + d, 1.4, -1.7], [0.06, 1.8, 0.06], '#7a5a3c']),
+    ]),
+  ], posters: [['たこ焼き', -1.2], ['かき氷', 1.2]].map(([text, x]) => ({text: text as string, color: '#1F2330', background: '#fffdf5', position: [x as number, 1.72, -2.3] as [number, number, number], size: [1.1, 0.36] as [number, number]}))},
 };
 
 /** Biển chữ Nhật trên tường, ngang hoặc dọc. */

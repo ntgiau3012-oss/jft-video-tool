@@ -1,5 +1,5 @@
 import {useMemo} from 'react';
-import {CanvasTexture, SRGBColorSpace} from 'three';
+import {CanvasTexture, DoubleSide, SRGBColorSpace} from 'three';
 
 const Mat = ({color, roughness = 0.5}: {color: string; roughness?: number}) => <meshStandardMaterial color={color} roughness={roughness} />;
 
@@ -100,3 +100,33 @@ export const IceCream = () => (
     ))}
   </group>
 );
+
+/** Đồ vật bất kỳ dạng nhãn dán viền trắng, đứng quay mặt về máy quay. */
+export const Emoji = ({text}: {text: string}) => {
+  const map = useMemo(() => {
+    const c = document.createElement('canvas');
+    c.width = c.height = 320;
+    const g = c.getContext('2d')!;
+    g.font = '216px "Noto Color Emoji", "Apple Color Emoji", "Segoe UI Emoji", sans-serif';
+    g.textAlign = 'center';
+    g.textBaseline = 'middle';
+    // Viền trắng: bóng trắng không nhòe, dời quanh hình.
+    g.shadowColor = '#ffffff';
+    for (let i = 0; i < 24; i++) {
+      g.shadowOffsetX = Math.cos((i * Math.PI) / 12) * 13;
+      g.shadowOffsetY = Math.sin((i * Math.PI) / 12) * 13;
+      g.fillText(text, 160, 172);
+    }
+    g.shadowColor = 'transparent';
+    g.fillText(text, 160, 172);
+    const t = new CanvasTexture(c);
+    t.colorSpace = SRGBColorSpace;
+    return t;
+  }, [text]);
+  return (
+    <mesh position={[0, 0.16, 0.04]} castShadow>
+      <planeGeometry args={[0.52, 0.52]} />
+      <meshBasicMaterial map={map} transparent alphaTest={0.3} toneMapped={false} side={DoubleSide} />
+    </mesh>
+  );
+};

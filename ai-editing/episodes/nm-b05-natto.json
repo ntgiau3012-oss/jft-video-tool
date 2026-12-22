@@ -1,10 +1,14 @@
 {
  "slug": "nm-b05-natto",
  "format": "story",
+ "no": 5,
+ "style": "retry",
  "source": {
   "book": "Nhập môn",
   "lesson": 5,
-  "topic": "Từ chối món không thích khi sếp mời"
+  "topic": "Từ chối món không thích khi sếp mời",
+  "kaiwa": "Nói về món mình thích và không thích, được mời ăn uống",
+  "pattern": "N、好きですか？ / Nは、ちょっと…"
  },
  "answer": {
   "ja": "〜は、ちょっと…",
