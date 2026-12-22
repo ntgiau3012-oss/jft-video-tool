@@ -1,5 +1,6 @@
 import {useMemo} from 'react';
 import type {PartnerLook, PropKind} from '../episode';
+import {Chopsticks, IceCream, Natto, Sashimi, Udon, Yakitori} from './Food';
 import {continueRender, delayRender, staticFile} from 'remotion';
 import {BufferGeometry, CanvasTexture, Euler, LatheGeometry, PlaneGeometry, SRGBColorSpace, SphereGeometry, Vector2, Vector3} from 'three';
 
@@ -17,7 +18,7 @@ export type Pose = {
   right?: [number, number];
   mouth?: number;
   blink?: number;
-  mood?: 'happy' | 'neutral' | 'sad' | 'star';
+  mood?: 'happy' | 'neutral' | 'sad' | 'star' | 'shock';
   /** Tay đang cầm vật. */
   hold?: {hand: 'left' | 'right'; kind: PropKind};
 };
@@ -56,7 +57,14 @@ const drawFace = (g: CanvasRenderingContext2D, glow: string, {mouth = 0, blink =
   for (const x of [165, 347]) {
     const open = Math.max(0.06, 1 - blink);
     g.beginPath();
-    if (mood === 'star') {
+    if (mood === 'shock') {
+      // Mắt tròn xoe, con ngươi bé xíu.
+      g.lineWidth = 9;
+      g.arc(x, 130, 46, 0, Math.PI * 2);
+      g.stroke();
+      g.beginPath();
+      g.arc(x, 130, 9, 0, Math.PI * 2);
+    } else if (mood === 'star') {
       for (let i = 0; i < 10; i++) {
         const r = i % 2 ? 22 : 50;
         const a = -Math.PI / 2 + (i * Math.PI) / 5;
@@ -67,7 +75,7 @@ const drawFace = (g: CanvasRenderingContext2D, glow: string, {mouth = 0, blink =
       g.ellipse(x, 130, 29, 48 * open, 0, 0, Math.PI * 2);
     }
     g.fill();
-    if (mood !== 'star' && open > 0.5) {
+    if (mood !== 'star' && mood !== 'shock' && open > 0.5) {
       g.save();
       g.shadowBlur = 0;
       g.fillStyle = '#ffffff';
@@ -90,6 +98,9 @@ const drawFace = (g: CanvasRenderingContext2D, glow: string, {mouth = 0, blink =
   if (mouth > 0.12) {
     g.ellipse(256, 226, 26 + 12 * mouth, 8 + 32 * mouth, 0, 0, Math.PI * 2);
     g.fill();
+  } else if (mood === 'shock') {
+    g.ellipse(256, 236, 15, 20, 0, 0, Math.PI * 2);
+    g.stroke();
   } else if (mood === 'sad') {
     g.arc(256, 262, 34, Math.PI * 1.2, Math.PI * 1.8);
     g.stroke();
@@ -106,6 +117,15 @@ const drawFace = (g: CanvasRenderingContext2D, glow: string, {mouth = 0, blink =
   for (const x of [84, 428]) {
     g.beginPath();
     g.ellipse(x, 214, 34, 18, 0, 0, Math.PI * 2);
+    g.fill();
+  }
+  if (mood === 'shock') {
+    // Giọt mồ hôi
+    g.fillStyle = '#9fd8ff';
+    g.beginPath();
+    g.moveTo(432, 44);
+    g.quadraticCurveTo(466, 96, 432, 104);
+    g.quadraticCurveTo(398, 96, 432, 44);
     g.fill();
   }
 };
@@ -204,7 +224,7 @@ const Bag = () => (
   </group>
 );
 
-const PROPS = {cup: Cup, paper: Paper, bag: Bag};
+const PROPS = {cup: Cup, paper: Paper, bag: Bag, natto: Natto, chopsticks: Chopsticks, udon: Udon, sashimi: Sashimi, yakitori: Yakitori, icecream: IceCream};
 export const Prop = ({kind, position}: {kind: PropKind; position?: XYZ}) => {
   const Item = PROPS[kind];
   return <group position={position}><Item /></group>;
@@ -246,8 +266,8 @@ const Arm = ({side, swing = [0, 0], color, hand, item}: {
 };
 
 /** Cao khoảng 2.1 đơn vị, chân ở y = 0. Có `look` là người đối thoại, không có là robot Vinamex. */
-export const Robot = ({pose, look, position = [0, 0, 0]}: {
-  pose: Pose; look?: PartnerLook; position?: XYZ;
+export const Robot = ({pose, look, helmet = false, position = [0, 0, 0]}: {
+  pose: Pose; look?: PartnerLook; helmet?: boolean; position?: XYZ;
 }) => {
   const partner = look && LOOKS[look];
   const face = useMemo(() => texture(512, 340), []);
@@ -347,6 +367,26 @@ export const Robot = ({pose, look, position = [0, 0, 0]}: {
                   </mesh>
                 </group>
               ))}
+              {helmet && (
+                <group position={[0, 0.23, -0.02]}>
+                  <mesh scale={[0.69, 0.36, 0.6]} castShadow>
+                    <sphereGeometry args={[1, 64, 32, 0, Math.PI * 2, 0, Math.PI / 2]} />
+                    <Gloss color="#F9B233" />
+                  </mesh>
+                  <mesh position={[0, 0.01, 0.06]} scale={[0.73, 1, 0.68]} castShadow>
+                    <cylinderGeometry args={[1, 1, 0.035, 64]} />
+                    <Gloss color="#F9B233" />
+                  </mesh>
+                  <mesh position={[0, 0.17, 0.545]} rotation={[-0.42, 0, 0]}>
+                    <boxGeometry args={[0.2, 0.06, 0.02]} />
+                    <meshStandardMaterial color="#2E9C59" />
+                  </mesh>
+                  <mesh position={[0, 0.17, 0.547]} rotation={[-0.42, 0, 0]}>
+                    <boxGeometry args={[0.06, 0.18, 0.02]} />
+                    <meshStandardMaterial color="#2E9C59" />
+                  </mesh>
+                </group>
+              )}
               {partner?.glasses && (
                 <group position={[0, 0.082, 0.55]}>
                   {[-0.27, 0.27].map((x) => (

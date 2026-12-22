@@ -1,8 +1,10 @@
 import {Composition, staticFile} from 'remotion';
 import {Captioned, type CaptionData} from './Captioned';
-import type {Episode, Voice} from './episode';
+import type {Episode, Story, Voice} from './episode';
 import {RobotEpisode} from './RobotEpisode';
+import {StoryEpisode} from './StoryEpisode';
 import {plan} from './plan.mjs';
+import {storyPlan} from './story.mjs';
 
 const FPS = 30;
 
@@ -41,6 +43,21 @@ export const Root = () => (
       if (!res.ok) throw new Error(`Chưa có giọng đọc - hãy chạy: npm run episode -- ${props.slug}`);
       const {episode, lines}: {episode: Episode; lines: Voice} = await res.json();
       return {durationInFrames: plan(lines).end, props: {...props, episode, voice: lines}};
+    }}
+  />
+  <Composition
+    id="StoryEpisode"
+    component={StoryEpisode}
+    width={1080}
+    height={1920}
+    fps={FPS}
+    durationInFrames={FPS}
+    defaultProps={{slug: 'nm-b05-natto', story: null as Story | null, voice: null as Voice | null}}
+    calculateMetadata={async ({props}) => {
+      const res = await fetch(staticFile(`voice/${props.slug}/voice.json`));
+      if (!res.ok) throw new Error(`Chưa có giọng đọc - hãy chạy: npm run episode -- ${props.slug}`);
+      const {episode, lines}: {episode: Story; lines: Voice} = await res.json();
+      return {durationInFrames: storyPlan(episode, lines).end, props: {...props, story: episode, voice: lines}};
     }}
   />
   </>

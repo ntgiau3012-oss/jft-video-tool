@@ -68,13 +68,13 @@ export const Bubble = ({children, sub, x, bottom, at, color = C.ink, width = 400
   );
 };
 
-export const Stamp = ({text, ok, at, top = 330}: {text: string; ok: boolean; at: number; top?: number}) => {
+export const Stamp = ({text, ok, at, top = 330, x = 540}: {text: string; ok: boolean; at: number; top?: number; x?: number}) => {
   const frame = useCurrentFrame();
   const color = ok ? C.green : C.red;
   const pop = usePop(at);
   return (
     <div style={{
-      ...VI, position: 'absolute', left: '50%', top, translate: '-50% 0', rotate: '-8deg',
+      ...VI, position: 'absolute', left: x, top, translate: '-50% 0', rotate: '-8deg',
       scale: String(1.75 - 0.75 * pop), whiteSpace: 'nowrap',
       opacity: interpolate(frame, [at, at + 4], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}),
       color, border: `9px solid ${color}`, borderRadius: 20, padding: '8px 36px', fontSize: 84,

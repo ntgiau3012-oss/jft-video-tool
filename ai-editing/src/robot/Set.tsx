@@ -4,14 +4,17 @@ import {useLayoutEffect, useMemo} from 'react';
 import {CanvasTexture, PMREMGenerator, RepeatWrapping, SRGBColorSpace} from 'three';
 import {RoomEnvironment} from 'three/examples/jsm/environments/RoomEnvironment.js';
 
-export type Shot = 'wide' | 'close';
+export type Shot = 'wide' | 'close' | 'bot' | 'partner';
+const SHOTS: Record<Shot, [x: number, y: number, z: number, look: number]> = {
+  wide: [0, 1.6, 11.2, 1.18], close: [0, 1.95, 8.9, 1.85], bot: [-0.82, 1.95, 7.4, 1.78], partner: [0.82, 1.95, 7.4, 1.78],
+};
 
-export const Camera = ({shot, lift = 0}: {shot: Shot; lift?: number}) => {
+export const Camera = ({shot, lift = 0, push = 0}: {shot: Shot; lift?: number; push?: number}) => {
   const camera = useThree((s) => s.camera);
-  const [y, z, look] = shot === 'wide' ? [1.6, 11.2, 1.18] : [1.95, 8.9, 1.85];
+  const [x, y, z, look] = SHOTS[shot];
   // Nâng máy quay thì nhân vật lùi xuống, chừa chỗ cho thẻ chữ ở trên.
-  camera.position.set(0, y + lift, z);
-  camera.lookAt(0, look + lift, 0);
+  camera.position.set(x, y + lift, z - push);
+  camera.lookAt(x, look + lift, 0);
   camera.updateMatrixWorld();
   return null;
 };
@@ -40,7 +43,8 @@ const SHELF: Block[] = [0.45, 1.05, 1.65, 2.25].flatMap((y, row): Block[] => [
   ]),
 ]);
 /** Mỗi nơi chỉ vài khối đơn giản, màu trầm, để thẻ chữ và robot nổi lên. */
-const PLACES: Record<Place, {sign: string; wall: string; band: string; blocks: Block[]}> = {
+type Poster = {text: string; color: string; background: string; position: [number, number, number]; size: [number, number]; vertical?: boolean};
+const PLACES: Record<Place, {sign: string; wall: string; band: string; blocks: Block[]; posters?: Poster[]; lanterns?: number[]; floor?: string}> = {
   office: {sign: '事務所', wall: '#C1C5C9', band: '#84ACA2', blocks: [
     ...COUNTER, [[0, 1.42, -2.05], [0.62, 0.7, 0.5], '#2b3142'], [[0, 1.66, -1.76], [0.5, 0.16, 0.1], '#F9B233'],
   ]},
@@ -62,11 +66,66 @@ const PLACES: Record<Place, {sign: string; wall: string; band: string; blocks: B
     [[0, 1.25, -2.45], [1.25, 2.5, 0.08], '#7d6a58'], [[0.45, 1.2, -2.38], [0.07, 0.22, 0.06], '#d8c27a'],
     [[-1.7, 0.35, -2.2], [0.9, 0.7, 0.45], '#a8937b'], [[1.7, 1.9, -2.48], [0.9, 1.1, 0.05], '#dfeaf0'],
   ]},
+  factory: {sign: '工場', wall: '#BFC6CB', band: '#8CA0AC', floor: '#dfe3e4', blocks: [
+    // Băng chuyền và thùng hàng
+    [[0, 0.62, -1.75], [6, 0.1, 0.6], '#3f4757'], [[0, 0.5, -1.45], [6, 0.14, 0.04], '#F9B233'],
+    ...[-1.9, -0.95, 0, 0.95, 1.9].map((x): Block => [[x, 0.28, -1.75], [0.1, 0.56, 0.5], '#8d97a5']),
+    ...[-1.55, -0.1, 1.45].map((x, i): Block => [[x, 0.87, -1.75], [0.46, 0.4, 0.4], ['#c79a63', '#b98a55', '#cda36e'][i]]),
+    // Máy
+    [[-1.75, 1.5, -2.35], [1.0, 1.5, 0.3], '#5f8193'], [[-1.75, 1.85, -2.18], [0.62, 0.36, 0.04], '#1f2b3a'], [[-1.98, 1.4, -2.18], [0.1, 0.1, 0.05], '#D4443D'], [[-1.75, 1.4, -2.18], [0.1, 0.1, 0.05], '#2E9C59'],
+    [[1.85, 1.4, -2.35], [0.9, 1.2, 0.3], '#6f8f9f'],
+  ], posters: [{text: '安全第一', color: '#ffffff', background: '#2E9C59', position: [1.5, 2.75, -2.44], size: [0.34, 1.2], vertical: true}]},
+  canteen: {sign: '社員食堂', wall: '#D8D0C2', band: '#B9A184', blocks: [
+    ...COUNTER, [[0, 1.85, -2.5], [3.0, 1.0, 0.06], '#7f6a55'], [[0, 1.85, -2.46], [2.84, 0.86, 0.04], '#e8dfce'],
+    [[-1.0, 1.17, -1.8], [0.34, 0.2, 0.34], '#b8bec7'], [[1.0, 1.15, -1.8], [0.44, 0.16, 0.34], '#b8bec7'],
+  ], posters: ['うどん', 'カレー', '納豆', '定食'].map((text, i) => ({text, color: '#1F2330', background: '#fffdf5', position: [-1.05 + i * 0.7, 1.9, -2.42] as [number, number, number], size: [0.3, 0.74] as [number, number], vertical: true}))},
+  izakaya: {sign: '居酒屋', wall: '#A88C72', band: '#6d5140', floor: '#c9a17a', lanterns: [-1.5, -0.5, 0.5, 1.5], blocks: [
+    [[0, 0.5, -1.95], [3.4, 1.0, 0.8], '#8a6446'], [[0, 1.03, -1.95], [3.6, 0.08, 0.95], '#5a3f2c'],
+    [[0, 2.0, -2.45], [3.4, 0.06, 0.3], '#5a3f2c'],
+    ...[-1.4, -1.1, -0.8, -0.4, 0.1, 0.4, 0.9, 1.2, 1.45].map((x, i): Block => [[x, 2.2, -2.42], [0.13, 0.36, 0.13], ['#4f7a5c', '#d8c9a6', '#7a4636'][i % 3]]),
+  ]},
 };
+
+/** Biển chữ Nhật trên tường, ngang hoặc dọc. */
+const Board = ({text, color, background, position, size, vertical}: Poster) => {
+  const map = useMemo(() => {
+    const w = Math.round(size[0] * 400);
+    const h = Math.round(size[1] * 400);
+    return paint(w, h, (g) => {
+      g.fillStyle = background;
+      g.fillRect(0, 0, w, h);
+      g.fillStyle = color;
+      g.textAlign = 'center';
+      g.textBaseline = 'middle';
+      const chars = vertical ? [...text] : [text];
+      const px = vertical ? Math.min(w * 0.78, (h * 0.92) / chars.length) : Math.min(h * 0.72, (w * 0.9) / [...text].length);
+      g.font = `700 ${px}px "Zen Kaku Gothic New"`;
+      // Dấu trường âm viết dọc thì đứng thẳng.
+      chars.forEach((c, i) => {
+        g.save();
+        g.translate(w / 2, h / 2 + (i - (chars.length - 1) / 2) * px);
+        if (vertical && c === 'ー') g.rotate(Math.PI / 2);
+        g.fillText(c, 0, px * 0.04);
+        g.restore();
+      });
+    });
+  }, [text, color, background, size, vertical]);
+  return <mesh position={position}><planeGeometry args={size} /><meshBasicMaterial map={map} toneMapped={false} /></mesh>;
+};
+
+/** Bàn tròn nhỏ giữa hai nhân vật, đủ hẹp để không che logo trên bụng. */
+export const TABLE_TOP = 0.6;
+export const Table = () => (
+  <group position={[0, 0, 0.45]}>
+    <mesh position={[0, TABLE_TOP - 0.025, 0]} castShadow receiveShadow><cylinderGeometry args={[0.38, 0.38, 0.05, 48]} /><meshStandardMaterial color="#c49a6c" roughness={0.5} /></mesh>
+    <mesh position={[0, TABLE_TOP / 2, 0]} castShadow><cylinderGeometry args={[0.045, 0.045, TABLE_TOP, 20]} /><meshStandardMaterial color="#5b6272" /></mesh>
+    <mesh position={[0, 0.02, 0]}><cylinderGeometry args={[0.22, 0.24, 0.04, 40]} /><meshStandardMaterial color="#5b6272" /></mesh>
+  </group>
+);
 
 export const Set = ({place, sign: showSign}: {place: Place; sign: boolean}) => {
   const {gl, scene} = useThree();
-  const {sign, wall, band, blocks} = PLACES[place];
+  const {sign, wall, band, blocks, posters = [], lanterns = [], floor = '#ffffff'} = PLACES[place];
   useLayoutEffect(() => {
     const pmrem = new PMREMGenerator(gl);
     scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
@@ -108,13 +167,20 @@ export const Set = ({place, sign: showSign}: {place: Place; sign: boolean}) => {
       />
       <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
         <planeGeometry args={[20, 20]} />
-        <meshStandardMaterial map={tiles} roughness={0.6} />
+        <meshStandardMaterial map={tiles} color={floor} roughness={0.6} />
       </mesh>
       {all.map(([position, size, color], i) => (
         <mesh key={i} position={position} castShadow={i > 2} receiveShadow>
           <boxGeometry args={size} />
           <meshStandardMaterial color={color} roughness={0.7} />
         </mesh>
+      ))}
+      {posters.map((p) => <Board key={p.text} {...p} />)}
+      {lanterns.map((x) => (
+        <group key={x} position={[x, 2.95, -2.1]}>
+          <mesh scale={[0.24, 0.3, 0.24]}><sphereGeometry args={[1, 32, 24]} /><meshStandardMaterial color="#d8432f" emissive="#d8432f" emissiveIntensity={0.55} roughness={0.7} /></mesh>
+          {[-0.28, 0.28].map((y) => <mesh key={y} position={[0, y, 0]}><cylinderGeometry args={[0.12, 0.12, 0.06, 24]} /><meshStandardMaterial color="#2b2320" /></mesh>)}
+        </group>
       ))}
       {/* Cảnh cận thì thẻ hook che mất biển nên bỏ */}
       <mesh position={[0, 4.1, -2.5]} visible={showSign}>

@@ -22,9 +22,11 @@ root = Path(__file__).resolve().parent.parent
 data = json.loads(episode.read_text(encoding="utf-8"))
 out = root / "public" / "voice" / data["slug"]
 out.mkdir(parents=True, exist_ok=True)
-TRIM = "silenceremove=start_periods=1:start_threshold=-45dB"
+# Chừa 0,06 giây: cắt sát quá sẽ mất phụ âm đầu (きらい nghe thành ひらい).
+TRIM = "silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.06"
 
 
+OLD = json.loads((out / "voice.json").read_text(encoding="utf-8"))["lines"] if (out / "voice.json").exists() else {}
 GATE = asyncio.Semaphore(3)
 ROBOT_JA = {"voice": "ja-JP-NanamiNeural", "pitch": "+35Hz", "rate": "+0%"}
 ROBOT_VI = {"voice": "vi-VN-HoaiMyNeural", "pitch": "+35Hz", "rate": "+12%"}
@@ -39,6 +41,16 @@ PARTNER = {
 
 def script(e):
     """Danh sách (mã câu, giọng, lời). Mã câu khớp với hàm plan trong src/RobotEpisode.tsx."""
+    if e.get("format") == "story":
+        found = []
+        for s, scene in enumerate(e["scenes"]):
+            for b, beat in enumerate(scene["beats"]):
+                if beat.get("ja"):
+                    voice = PARTNER[scene["partner"]] if beat.get("who") == "partner" else ROBOT_JA
+                    found.append((f"s{s}b{b}", voice, beat["ja"]))
+                elif beat.get("say"):
+                    found.append((f"s{s}b{b}", ROBOT_VI, beat["say"]))
+        return found
     partner = PARTNER[e["partner"]]
     sit, twist, ex, ans, rep = e["situation"], e["twist"], e["explain"], e["answer"], e["replay"]
     rows = []
@@ -65,6 +77,9 @@ def save(name, x):
 
 async def line(key, v, text):
     text = re.sub(r"\[[^\]]*\]", "", text)  # bỏ furigana, giọng đọc tự đọc kanji
+    source = f"{v['voice']}{v['pitch']}{v['rate']}|{text}"
+    if OLD.get(key, {}).get("source") == source and (out / f"{key}.wav").exists():
+        return key, OLD[key]
     raw = out / f"{key}.raw.mp3"
     # Máy chủ giọng đọc hay ngắt khi bị gọi dồn dập: tối đa 3 câu một lúc, lỗi thì chờ rồi thử lại.
     async with GATE:
@@ -84,7 +99,7 @@ async def line(key, v, text):
     save(f"{key}.wav", x)
     n = SR // FPS
     amp = np.array([np.sqrt(np.mean(x[i:i + n] ** 2)) for i in range(0, len(x), n)])
-    return key, {"frames": len(amp), "mouth": [round(float(a), 2) for a in np.clip(amp / (np.percentile(amp, 92) + 1e-6), 0, 1)]}
+    return key, {"source": source, "frames": len(amp), "mouth": [round(float(a), 2) for a in np.clip(amp / (np.percentile(amp, 92) + 1e-6), 0, 1)]}
 
 
 async def main():
@@ -104,6 +119,15 @@ def sfx():
     save("ding.wav", 0.18 * (np.sin(2 * np.pi * 1047 * a) * np.exp(-a * 7) + (a > 0.1) * np.sin(2 * np.pi * 1568 * a) * np.exp(-(a - 0.1).clip(0) * 6)))
     a = t(0.5)
     save("wrong.wav", 0.16 * (np.sin(2 * np.pi * 247 * a) * (a < 0.18) + np.sin(2 * np.pi * 185 * a) * (a >= 0.18)) * np.exp(-a * 3) * np.minimum(1, (0.5 - a) * 20))
+
+    # Chuông giờ nghỉ, đồ rơi, tua lại
+    a = t(1.5)
+    save("bell.wav", 0.13 * sum((a >= d) * np.sin(2 * np.pi * hz * a) * np.exp(-(a - d).clip(0) * 4) for d, hz in ((0, 659), (0.28, 523), (0.56, 587), (0.84, 392))))
+    a = t(0.6)
+    clack = lambda d, k: (a >= d) * np.exp(-(a - d).clip(0) * 60) * k * (np.sin(2 * np.pi * 1450 * a) + 0.6 * np.sin(2 * np.pi * 2300 * a))
+    save("drop.wav", clack(0.36, 0.3) + clack(0.44, 0.2) + clack(0.5, 0.12))
+    a = t(0.42)
+    save("whoosh.wav", 0.2 * np.sin(2 * np.pi * (300 * a + 1500 * a**2)) * np.sin(np.pi * a / 0.42) * (0.6 + 0.4 * np.sign(np.sin(2 * np.pi * 26 * a))))
 
 
 sfx()

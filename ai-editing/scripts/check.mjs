@@ -3,9 +3,10 @@ import {readFileSync, readdirSync} from 'node:fs';
 import path from 'node:path';
 import {root} from './lib.mjs';
 
-const PLACES = ['office', 'shop', 'restaurant', 'clinic', 'station', 'home'];
+const PLACES = ['office', 'shop', 'restaurant', 'clinic', 'station', 'home', 'factory', 'canteen', 'izakaya'];
 const PARTNERS = ['boss', 'staff', 'doctor', 'neighbor', 'friend'];
-const PROPS = ['cup', 'paper', 'bag'];
+const PROPS = ['cup', 'paper', 'bag', 'natto', 'chopsticks', 'udon', 'sashimi', 'yakitori', 'icecream'];
+const ACTS = ['idle', 'talk', 'offer', 'shout', 'joy', 'freeze', 'shock', 'shy', 'bow', 'nod', 'push', 'point', 'front'];
 
 export const check = (file) => {
   const e = JSON.parse(readFileSync(file, 'utf8'));
@@ -25,10 +26,15 @@ export const check = (file) => {
 
   need(e.slug === path.basename(file, '.json'), 'slug phải trùng tên tệp');
   need(/^[a-z0-9-]+$/.test(e.slug ?? ''), 'slug chỉ gồm a-z, 0-9, dấu -');
+  need(typeof e.source?.book === 'string' && Number.isInteger(e.source?.lesson) && e.source?.topic, 'source: cần book, lesson, topic');
+  if (e.format === 'story') {
+    checkStory(e, {need, len, kana});
+    checkRepeat(e, need);
+    return errors;
+  }
   need(PLACES.includes(e.place), `place phải là: ${PLACES.join(', ')}`);
   need(PARTNERS.includes(e.partner), `partner phải là: ${PARTNERS.join(', ')}`);
   need(e.prop === undefined || PROPS.includes(e.prop), `prop phải là: ${PROPS.join(', ')} hoặc bỏ trống`);
-  need(typeof e.source?.book === 'string' && Number.isInteger(e.source?.lesson) && e.source?.topic, 'source: cần book, lesson, topic');
 
   const cards = e.hook?.card;
   need(Array.isArray(cards) && cards.length >= 1 && cards.length <= 3, 'hook.card: 1-3 dòng');
@@ -53,14 +59,51 @@ export const check = (file) => {
   for (const key of ['hook.ja', 'situation.partner.ja', 'situation.robot.ja', 'twist.partner.ja', 'explain.word', 'answer.ja',
     'replay.partner.ja', 'replay.robot.ja', 'replay.reply.ja', 'outro.ja']) kana(key);
 
-  // Không làm lại điều đã dạy.
+  checkRepeat(e, need);
+  return errors;
+};
+
+/** Tập nhiều cảnh. */
+const checkStory = (e, {need, len, kana}) => {
+  len('answer.ja', 30);
+  len('answer.romaji', 60);
+  len('answer.vi', 50);
+  kana('answer.ja');
+  need(e.scenes?.length >= 4 && e.scenes.length <= 9, 'scenes: 4-9 cảnh');
+  need(new Set(e.scenes?.map((s) => s.place)).size >= 2, 'scenes: cần ít nhất 2 nơi khác nhau');
+  const all = (e.scenes ?? []).flatMap((s) => s.beats);
+  need(all.some((b) => b.card?.answer), 'cần một thẻ câu nên đáp (card.answer)');
+  need(e.scenes?.at(-1)?.beats.some((b) => b.card?.credit), 'cảnh cuối cần thẻ ghi nguồn (card.credit)');
+  (e.scenes ?? []).forEach((s, i) => {
+    const at = `scenes.${i}`;
+    need(PLACES.includes(s.place), `${at}.place phải là: ${PLACES.join(', ')}`);
+    need(s.partner === undefined || PARTNERS.includes(s.partner), `${at}.partner phải là: ${PARTNERS.join(', ')} hoặc bỏ trống`);
+    if (s.label) len(`${at}.label`, 28);
+    s.beats.forEach((b, j) => {
+      const k = `${at}.beats.${j}`;
+      need(!(b.ja && b.say), `${k}: mỗi nhịp chỉ một câu, ja hoặc say`);
+      need(b.ja || b.say || b.pause, `${k}: cần ja, say hoặc pause`);
+      need(!b.who || b.who === 'bot' || s.partner, `${k}: cảnh này không có người đối thoại`);
+      if (b.ja) { len(`${k}.ja`, 24); kana(`${k}.ja`); }
+      if (b.vi) len(`${k}.vi`, 36);
+      if (b.say) { len(`${k}.say`, 80); need(!/[ぁ-んァ-ヶ一-龯]/.test(b.say), `${k}.say: lời Việt không viết chữ Nhật`); }
+      need(!b.say || b.card || b.keep || b.stamp, `${k}: lời Việt cần chữ trên màn hình (card, stamp hoặc keep)`);
+      for (const who of ['bot', 'partner']) need(b[who] === undefined || ACTS.includes(b[who]), `${k}.${who} phải là: ${ACTS.join(', ')}`);
+      for (const p of [b.botHold, b.partnerHold === 'drop' ? null : b.partnerHold, b.table?.kind]) need(!p || PROPS.includes(p), `${k}: đạo cụ phải là: ${PROPS.join(', ')}`);
+      b.card?.lines?.forEach((_, n) => len(`${k}.card.lines.${n}`, 28));
+      if (b.row) { len(`${k}.row.ja`, 14); len(`${k}.row.text`, 34); kana(`${k}.row.ja`); }
+    });
+  });
+};
+
+/** Không làm lại điều đã dạy. */
+const checkRepeat = (e, need) => {
   const plain = (s) => (s ?? '').replace(/\[[^\]]*\]|[。、！？!?…\s]/g, '');
   const dir = path.join(root, 'episodes');
   for (const other of readdirSync(dir).filter((f) => f.endsWith('.json') && f !== `${e.slug}.json`)) {
     const o = JSON.parse(readFileSync(path.join(dir, other), 'utf8'));
     need(plain(o.answer?.ja) !== plain(e.answer?.ja), `answer.ja trùng với tập ${o.slug}`);
   }
-  return errors;
 };
 
 if (process.argv[1] && path.resolve(process.argv[1]) === path.join(root, 'scripts', 'check.mjs')) {

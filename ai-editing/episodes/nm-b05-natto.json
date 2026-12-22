@@ -1,0 +1,339 @@
+{
+ "slug": "nm-b05-natto",
+ "format": "story",
+ "source": {
+  "book": "Nhập môn",
+  "lesson": 5,
+  "topic": "Từ chối món không thích khi sếp mời"
+ },
+ "answer": {
+  "ja": "〜は、ちょっと…",
+  "romaji": "~ wa, chotto…",
+  "vi": "… thì em hơi…"
+ },
+ "scenes": [
+  {
+   "place": "canteen",
+   "beats": [
+    {
+     "who": "bot",
+     "ja": "きらいです！",
+     "bot": "shock",
+     "botHold": "natto",
+     "card": {
+      "tone": "hook",
+      "lines": [
+       "Sếp mời nattō:",
+       "{「きらいです！」} được không??"
+      ]
+     }
+    },
+    {
+     "say": "Sếp mời món mình ghét, nói thẳng luôn được không?",
+     "keep": true,
+     "bot": "front"
+    }
+   ]
+  },
+  {
+   "place": "factory",
+   "partner": "boss",
+   "helmets": true,
+   "label": "Trong xưởng, 12 giờ trưa:",
+   "beats": [
+    {
+     "who": "partner",
+     "ja": "ビナさん、お昼[ひる]、行[い]こう！",
+     "vi": "Vina, đi ăn trưa nào!",
+     "sound": "bell"
+    },
+    {
+     "who": "bot",
+     "ja": "はい！おなかペコペコです！",
+     "vi": "Dạ! Em đói meo rồi ạ!",
+     "bot": "joy",
+     "partner": "nod"
+    }
+   ]
+  },
+  {
+   "place": "canteen",
+   "partner": "boss",
+   "label": "LẦN 1",
+   "beats": [
+    {
+     "who": "partner",
+     "ja": "納豆[なっとう]、好[す]きですか？",
+     "vi": "Em thích nattō không?",
+     "partner": "offer",
+     "partnerHold": "chopsticks",
+     "table": {
+      "kind": "natto"
+     }
+    },
+    {
+     "who": "bot",
+     "ja": "きらいです！",
+     "vi": "Em ghét lắm!",
+     "bot": "shout"
+    },
+    {
+     "pause": 34,
+     "shot": "partner",
+     "partner": "freeze",
+     "partnerHold": "drop",
+     "sound": "drop",
+     "stamp": {
+      "text": "ĐỨNG HÌNH!",
+      "ok": false
+     }
+    },
+    {
+     "say": "Kirai nghe nặng lắm, như chê thẳng vào mặt sếp vậy.",
+     "partner": "freeze",
+     "bot": "shock",
+     "card": {
+      "tone": "bad",
+      "lines": [
+       "{「きらい」} = GHÉT!",
+       "Nghe rất nặng"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "place": "canteen",
+   "partner": "boss",
+   "label": "⏪ LẦN 2: khen đại",
+   "beats": [
+    {
+     "who": "partner",
+     "ja": "納豆[なっとう]、好[す]きですか？",
+     "vi": "Em thích nattō không?",
+     "partner": "offer",
+     "table": {
+      "kind": "natto"
+     }
+    },
+    {
+     "who": "bot",
+     "ja": "好[す]きです！",
+     "vi": "Em thích ạ!",
+     "bot": "shy"
+    },
+    {
+     "who": "partner",
+     "ja": "おお！どうぞ、どうぞ！",
+     "vi": "Ồ! Ăn đi, ăn đi!",
+     "partner": "push",
+     "table": {
+      "kind": "natto",
+      "count": 6
+     }
+    },
+    {
+     "say": "Sáu hộp? Cứu em với!",
+     "shot": "bot",
+     "bot": "shock",
+     "partner": "push",
+     "stamp": {
+      "text": "TOANG!",
+      "ok": false
+     }
+    }
+   ]
+  },
+  {
+   "place": "canteen",
+   "partner": "boss",
+   "label": "⏪ LẦN 3: nói khéo",
+   "beats": [
+    {
+     "who": "partner",
+     "ja": "納豆[なっとう]、好[す]きですか？",
+     "vi": "Em thích nattō không?",
+     "partner": "offer",
+     "table": {
+      "kind": "natto"
+     }
+    },
+    {
+     "who": "bot",
+     "ja": "納豆[なっとう]は、ちょっと…",
+     "vi": "Nattō thì em hơi…",
+     "bot": "shy"
+    },
+    {
+     "who": "partner",
+     "ja": "そうですか。じゃ、うどんは？",
+     "vi": "Vậy à. Thế udon thì sao?",
+     "partner": "nod"
+    },
+    {
+     "who": "bot",
+     "ja": "大好[だいす]きです！",
+     "vi": "Em thích lắm ạ!",
+     "bot": "joy",
+     "partner": "nod",
+     "table": {
+      "kind": "udon"
+     },
+     "stamp": {
+      "text": "ĐÚNG RỒI!",
+      "ok": true
+     }
+    }
+   ]
+  },
+  {
+   "place": "canteen",
+   "beats": [
+    {
+     "say": "Muốn từ chối khéo, chỉ cần nói:",
+     "bot": "point",
+     "card": {
+      "tone": "good",
+      "answer": true
+     }
+    },
+    {
+     "who": "bot",
+     "ja": "納豆[なっとう]は、ちょっと…",
+     "keep": true,
+     "bot": "shy"
+    },
+    {
+     "say": "Bỏ lửng vậy thôi, người Nhật nghe là hiểu liền.",
+     "keep": true,
+     "bot": "point"
+    }
+   ]
+  },
+  {
+   "place": "izakaya",
+   "partner": "friend",
+   "label": "Tối đó, ở quán nhậu:",
+   "beats": [
+    {
+     "who": "partner",
+     "ja": "刺身[さしみ]、食[た]べますか？",
+     "vi": "Ăn sashimi không?",
+     "partner": "offer",
+     "table": {
+      "kind": "sashimi"
+     }
+    },
+    {
+     "who": "bot",
+     "ja": "すみません、刺身[さしみ]は、ちょっと…",
+     "vi": "Xin lỗi, sashimi thì mình hơi…",
+     "bot": "shy"
+    },
+    {
+     "who": "partner",
+     "ja": "じゃ、焼[や]き鳥[とり]は？",
+     "vi": "Vậy gà nướng xiên nhé?",
+     "partner": "nod"
+    },
+    {
+     "who": "bot",
+     "ja": "いいですね！",
+     "vi": "Được đó!",
+     "bot": "joy",
+     "partner": "nod",
+     "table": {
+      "kind": "yakitori"
+     },
+     "sound": "ding"
+    }
+   ]
+  },
+  {
+   "place": "factory",
+   "helmets": true,
+   "beats": [
+    {
+     "say": "Ai rủ gì cũng dùng được, chỉ cần thay từ!",
+     "bot": "point",
+     "card": {
+      "tone": "good",
+      "lines": [
+       "Thay từ là dùng được!"
+      ]
+     }
+    },
+    {
+     "who": "bot",
+     "ja": "ビールは、ちょっと…",
+     "keep": true,
+     "bot": "shy",
+     "row": {
+      "icon": "🍺",
+      "ja": "ビールは、ちょっと…",
+      "text": "Được mời bia"
+     }
+    },
+    {
+     "who": "bot",
+     "ja": "カラオケは、ちょっと…",
+     "keep": true,
+     "bot": "shy",
+     "row": {
+      "icon": "🎤",
+      "ja": "カラオケは、ちょっと…",
+      "text": "Được rủ đi karaoke"
+     }
+    },
+    {
+     "who": "bot",
+     "ja": "日曜日[にちようび]は、ちょっと…",
+     "keep": true,
+     "bot": "shy",
+     "row": {
+      "icon": "📅",
+      "ja": "日曜日[にちようび]は、ちょっと…",
+      "text": "Được nhờ đi làm Chủ nhật"
+     }
+    }
+   ]
+  },
+  {
+   "place": "canteen",
+   "partner": "boss",
+   "label": "Trưa hôm sau…",
+   "beats": [
+    {
+     "who": "partner",
+     "ja": "じゃ、納豆[なっとう]アイスは？",
+     "vi": "Thế kem nattō thì sao?",
+     "partner": "offer",
+     "partnerHold": "icecream"
+    },
+    {
+     "pause": 26,
+     "shot": "bot",
+     "bot": "shock",
+     "partner": "offer",
+     "stamp": {
+      "text": "HẢ??",
+      "ok": false
+     }
+    },
+    {
+     "say": "Kem nattō, bạn có dám thử không?",
+     "shot": "bot",
+     "bot": "front",
+     "partner": "offer",
+     "card": {
+      "tone": "hook",
+      "lines": [
+       "Kem nattō: bạn dám thử?"
+      ],
+      "credit": true
+     }
+    }
+   ]
+  }
+ ]
+}
