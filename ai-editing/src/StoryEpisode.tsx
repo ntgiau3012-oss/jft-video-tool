@@ -1,9 +1,11 @@
 import {ThreeCanvas} from '@remotion/three';
-import {AbsoluteFill, Html5Audio, Img, Sequence, interpolate, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
+import {AbsoluteFill, Img, interpolate, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import type {Beat, PropKind, Story, Voice} from './episode';
 import {act, blend} from './robot/acts';
 import {Camera, Set, TABLE_TOP, Table, type Shot} from './robot/Set';
 import {Prop, Robot, holdPosition, type Pose} from './robot/Robot';
+import {LAUGHS} from './laughs.mjs';
+import {Soundtrack} from './Soundtrack';
 import {storyPlan} from './story.mjs';
 import {C, Card, JA, Label, Mark, Stamp, VI, usePop} from './style';
 import {Ja, Rich, Row, Speech, fit, split} from './text';
@@ -52,7 +54,6 @@ export const StoryEpisode = ({story, voice}: {slug: string; story: Story | null;
   const {beat} = now;
   const solo = !scene.partner;
   const shot: Shot = solo ? 'close' : (beat.shot ?? 'wide');
-  const file = (name: string) => staticFile(`voice/${story.slug}/${name}.wav`);
 
   // Đồ trên tay, trên bàn giữ nguyên tới khi có nhịp đổi.
   const last = <K extends keyof Beat>(key: K) => beats.slice(0, b + 1).findLast((x) => x.beat[key] !== undefined);
@@ -62,12 +63,13 @@ export const StoryEpisode = ({story, voice}: {slug: string; story: Story | null;
 
   const mouth = (who: Beat['who']) => {
     const i = f - now.start;
+    if (beat.laugh) return beat.laugh.who === who ? LAUGHS[beat.laugh.sound][Math.max(0, i)] ?? 0 : 0;
     return (beat.who ?? 'bot') === who && voice[now.id] && i >= 0 && i < voice[now.id].frames ? voice[now.id].mouth[i] : 0;
   };
   const poseOf = (who: 'bot' | 'partner', side: 1 | -1 | 0): Pose => {
     const at = (n: number) => {
       const x = beats[n];
-      const name = x.beat[who] ?? ((x.beat.who ?? 'bot') === who ? 'talk' : 'idle');
+      const name = x.beat[who] ?? (x.beat.laugh ? (x.beat.laugh.who === who ? 'laugh' : 'idle') : (x.beat.who ?? 'bot') === who ? 'talk' : 'idle');
       return {name, start: x.from};
     };
     // Giữ cùng cử chỉ qua nhiều nhịp thì không khởi động lại.
@@ -178,18 +180,7 @@ export const StoryEpisode = ({story, voice}: {slug: string; story: Story | null;
       </div>}
       {scene.label?.startsWith('⏪') && <Rewind at={from} />}
 
-      {plan.scenes.flatMap((x, i) => x.beats.flatMap((y, j) => {
-        const sound = (name: string, at: number, volume = 1) => <Sequence key={`${name}${at}`} from={Math.max(0, at)} layout="none"><Html5Audio src={file(name)} volume={volume} /></Sequence>;
-        return [
-          voice[y.id] && sound(y.id, y.start),
-          (y.beat.ja || y.beat.card || y.beat.row) && !(y.beat.keep && !y.beat.row) && i + j > 0 && sound('pop', y.start - 2, 0.6),
-          y.beat.stamp && sound('stamp', y.start + 3),
-          y.beat.stamp && sound(y.beat.stamp.ok ? 'ding' : 'wrong', y.start + 6),
-          y.beat.sound && sound(y.beat.sound, y.start),
-          j === 0 && x.scene.label?.startsWith('⏪') && sound('whoosh', x.from),
-          ...Array.from({length: (y.beat.table?.count ?? 1) - 1}, (_, n) => sound('pop', y.start + (n + 1) * 5, 0.5)),
-        ];
-      }))}
+      <Soundtrack slug={story.slug} plan={plan} voice={voice} />
     </AbsoluteFill>
   );
 };

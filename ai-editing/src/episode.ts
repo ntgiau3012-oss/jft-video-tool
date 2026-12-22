@@ -21,8 +21,16 @@ export type Episode = {
 export type Voice = Record<string, {frames: number; mouth: number[]}>;
 
 /** Cử chỉ của một nhân vật trong lúc một câu được nói. */
-export type Act = 'idle' | 'talk' | 'offer' | 'shout' | 'joy' | 'freeze' | 'shock' | 'shy' | 'bow' | 'nod' | 'push' | 'point' | 'front';
+export type Act = 'idle' | 'talk' | 'offer' | 'shout' | 'joy' | 'freeze' | 'shock' | 'shy' | 'bow' | 'nod' | 'push' | 'point' | 'front' | 'laugh';
 /** Một nhịp: một câu nói (hoặc một khoảng lặng) kèm cử chỉ, góc máy, đạo cụ. */
+export type Music = 'sneaky' | 'bouncy' | 'izakaya';
+/** Tiếng đi kèm nhịp. Nguồn: scripts/voice.py (bell…) và public/sfx (tiếng người, câu nhạc). */
+export type Sound = {
+  name: 'bell' | 'drop' | 'whoosh' | 'ding' | 'wrong' | 'fail' | 'tada' | 'climb' | 'huh' | 'gasp' | 'laugh-crowd' | 'laugh-group' | 'chuckle-crowd';
+  /** Trễ bao nhiêu khung so với đầu nhịp. */
+  delay?: number;
+  volume?: number;
+};
 export type Beat = {
   who?: 'bot' | 'partner';
   /** Câu tiếng Nhật, hiện trong bong bóng. */
@@ -45,9 +53,14 @@ export type Beat = {
   /** Giữ thẻ hoặc bong bóng của nhịp trước. */
   keep?: boolean;
   stamp?: {text: string; ok: boolean};
-  sound?: 'bell' | 'drop' | 'whoosh' | 'ding' | 'wrong';
+  /** Nhịp cười: nhân vật cười thật, miệng khớp tiếng. Nhịp dài bằng tiếng cười. */
+  laugh?: {who: 'bot' | 'partner'; sound: 'laugh-vina' | 'giggle-vina' | 'laugh-boss' | 'laugh-friend'};
+  /** Có `sounds` thì con dấu không kêu ding/wrong nữa. */
+  sounds?: Sound[];
+  /** Tắt phụt nhạc nền từ đây tới hết cảnh, cho cú hẫng. */
+  hush?: boolean;
 };
-export type Scene = {place: Place; partner?: PartnerLook; label?: string; helmets?: boolean; beats: Beat[]};
+export type Scene = {place: Place; partner?: PartnerLook; label?: string; helmets?: boolean; music?: Music; beats: Beat[]};
 export type Story = {
   slug: string;
   format: 'story';

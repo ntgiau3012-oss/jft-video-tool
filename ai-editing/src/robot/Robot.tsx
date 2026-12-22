@@ -18,7 +18,7 @@ export type Pose = {
   right?: [number, number];
   mouth?: number;
   blink?: number;
-  mood?: 'happy' | 'neutral' | 'sad' | 'star' | 'shock';
+  mood?: 'happy' | 'neutral' | 'sad' | 'star' | 'shock' | 'laugh';
   /** Tay đang cầm vật. */
   hold?: {hand: 'left' | 'right'; kind: PropKind};
 };
@@ -71,11 +71,17 @@ const drawFace = (g: CanvasRenderingContext2D, glow: string, {mouth = 0, blink =
         g.lineTo(x + r * Math.cos(a), 130 + r * Math.sin(a) * open);
       }
       g.closePath();
+    } else if (mood === 'laugh') {
+      // Mắt cười híp lại hình vòng cung.
+      g.lineWidth = 17;
+      g.arc(x, 158, 42, Math.PI * 1.12, Math.PI * 1.88);
+      g.stroke();
+      g.beginPath();
     } else {
       g.ellipse(x, 130, 29, 48 * open, 0, 0, Math.PI * 2);
     }
     g.fill();
-    if (mood !== 'star' && mood !== 'shock' && open > 0.5) {
+    if (mood !== 'star' && mood !== 'shock' && mood !== 'laugh' && open > 0.5) {
       g.save();
       g.shadowBlur = 0;
       g.fillStyle = '#ffffff';

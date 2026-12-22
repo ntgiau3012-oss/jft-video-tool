@@ -6,7 +6,10 @@ import {root} from './lib.mjs';
 const PLACES = ['office', 'shop', 'restaurant', 'clinic', 'station', 'home', 'factory', 'canteen', 'izakaya'];
 const PARTNERS = ['boss', 'staff', 'doctor', 'neighbor', 'friend'];
 const PROPS = ['cup', 'paper', 'bag', 'natto', 'chopsticks', 'udon', 'sashimi', 'yakitori', 'icecream'];
-const ACTS = ['idle', 'talk', 'offer', 'shout', 'joy', 'freeze', 'shock', 'shy', 'bow', 'nod', 'push', 'point', 'front'];
+const ACTS = ['idle', 'talk', 'offer', 'shout', 'joy', 'freeze', 'shock', 'shy', 'bow', 'nod', 'push', 'point', 'front', 'laugh'];
+const MUSIC = ['sneaky', 'bouncy', 'izakaya'];
+const SOUNDS = ['bell', 'drop', 'whoosh', 'ding', 'wrong', 'fail', 'tada', 'climb', 'huh', 'gasp', 'laugh-crowd', 'laugh-group', 'chuckle-crowd'];
+const LAUGHS = ['laugh-vina', 'giggle-vina', 'laugh-boss', 'laugh-friend'];
 
 export const check = (file) => {
   const e = JSON.parse(readFileSync(file, 'utf8'));
@@ -74,15 +77,21 @@ const checkStory = (e, {need, len, kana}) => {
   const all = (e.scenes ?? []).flatMap((s) => s.beats);
   need(all.some((b) => b.card?.answer), 'cần một thẻ câu nên đáp (card.answer)');
   need(e.scenes?.at(-1)?.beats.some((b) => b.card?.credit), 'cảnh cuối cần thẻ ghi nguồn (card.credit)');
+  const laughs = all.flatMap((b) => [b.laugh?.sound, ...(b.sounds ?? []).map((x) => x.name)]).filter((n) => /laugh|giggle|chuckle/.test(n ?? ''));
+  need(new Set(laughs).size === laughs.length, 'mỗi tiếng cười chỉ dùng một lần trong tập, lặp lại nghe giả');
+  need(laughs.length <= 8, 'tối đa 8 tiếng cười, nhiều hơn là gượng');
   (e.scenes ?? []).forEach((s, i) => {
     const at = `scenes.${i}`;
     need(PLACES.includes(s.place), `${at}.place phải là: ${PLACES.join(', ')}`);
     need(s.partner === undefined || PARTNERS.includes(s.partner), `${at}.partner phải là: ${PARTNERS.join(', ')} hoặc bỏ trống`);
+    need(MUSIC.includes(s.music), `${at}.music phải là: ${MUSIC.join(', ')}`);
     if (s.label) len(`${at}.label`, 28);
     s.beats.forEach((b, j) => {
       const k = `${at}.beats.${j}`;
       need(!(b.ja && b.say), `${k}: mỗi nhịp chỉ một câu, ja hoặc say`);
-      need(b.ja || b.say || b.pause, `${k}: cần ja, say hoặc pause`);
+      need([b.ja, b.say, b.pause, b.laugh].filter(Boolean).length === 1, `${k}: cần đúng một trong ja, say, pause, laugh`);
+      need(!b.laugh || (LAUGHS.includes(b.laugh.sound) && (b.laugh.who === 'bot' || s.partner)), `${k}.laugh: sound phải là ${LAUGHS.join(', ')}`);
+      for (const x of b.sounds ?? []) need(SOUNDS.includes(x.name), `${k}.sounds: ${x.name} không có, chọn ${SOUNDS.join(', ')}`);
       need(!b.who || b.who === 'bot' || s.partner, `${k}: cảnh này không có người đối thoại`);
       if (b.ja) { len(`${k}.ja`, 24); kana(`${k}.ja`); }
       if (b.vi) len(`${k}.vi`, 36);

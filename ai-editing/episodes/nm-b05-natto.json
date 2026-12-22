@@ -14,6 +14,7 @@
  "scenes": [
   {
    "place": "canteen",
+   "music": "sneaky",
    "beats": [
     {
      "who": "bot",
@@ -26,7 +27,14 @@
        "Sếp mời nattō:",
        "{「きらいです！」} được không??"
       ]
-     }
+     },
+     "sounds": [
+      {
+       "name": "gasp",
+       "delay": 17,
+       "volume": 0.7
+      }
+     ]
     },
     {
      "say": "Sếp mời món mình ghét, nói thẳng luôn được không?",
@@ -40,12 +48,17 @@
    "partner": "boss",
    "helmets": true,
    "label": "Trong xưởng, 12 giờ trưa:",
+   "music": "bouncy",
    "beats": [
     {
      "who": "partner",
      "ja": "ビナさん、お昼[ひる]、行[い]こう！",
      "vi": "Vina, đi ăn trưa nào!",
-     "sound": "bell"
+     "sounds": [
+      {
+       "name": "bell"
+      }
+     ]
     },
     {
      "who": "bot",
@@ -60,6 +73,7 @@
    "place": "canteen",
    "partner": "boss",
    "label": "LẦN 1",
+   "music": "sneaky",
    "beats": [
     {
      "who": "partner",
@@ -78,15 +92,28 @@
      "bot": "shout"
     },
     {
-     "pause": 34,
+     "pause": 66,
      "shot": "partner",
      "partner": "freeze",
      "partnerHold": "drop",
-     "sound": "drop",
      "stamp": {
       "text": "ĐỨNG HÌNH!",
       "ok": false
-     }
+     },
+     "sounds": [
+      {
+       "name": "gasp"
+      },
+      {
+       "name": "drop",
+       "delay": 4
+      },
+      {
+       "name": "laugh-crowd",
+       "delay": 27
+      }
+     ],
+     "hush": true
     },
     {
      "say": "Kirai nghe nặng lắm, như chê thẳng vào mặt sếp vậy.",
@@ -106,6 +133,7 @@
    "place": "canteen",
    "partner": "boss",
    "label": "⏪ LẦN 2: khen đại",
+   "music": "sneaky",
    "beats": [
     {
      "who": "partner",
@@ -130,7 +158,22 @@
      "table": {
       "kind": "natto",
       "count": 6
-     }
+     },
+     "sounds": [
+      {
+       "name": "climb",
+       "delay": 4,
+       "volume": 0.6
+      }
+     ]
+    },
+    {
+     "laugh": {
+      "who": "partner",
+      "sound": "laugh-boss"
+     },
+     "keep": true,
+     "bot": "shock"
     },
     {
      "say": "Sáu hộp? Cứu em với!",
@@ -140,7 +183,24 @@
      "stamp": {
       "text": "TOANG!",
       "ok": false
-     }
+     },
+     "sounds": [],
+     "hush": true
+    },
+    {
+     "pause": 62,
+     "shot": "bot",
+     "bot": "shock",
+     "partner": "push",
+     "sounds": [
+      {
+       "name": "fail"
+      },
+      {
+       "name": "laugh-group",
+       "delay": 16
+      }
+     ]
     }
    ]
   },
@@ -148,6 +208,7 @@
    "place": "canteen",
    "partner": "boss",
    "label": "⏪ LẦN 3: nói khéo",
+   "music": "sneaky",
    "beats": [
     {
      "who": "partner",
@@ -182,12 +243,28 @@
      "stamp": {
       "text": "ĐÚNG RỒI!",
       "ok": true
-     }
+     },
+     "sounds": []
+    },
+    {
+     "laugh": {
+      "who": "bot",
+      "sound": "giggle-vina"
+     },
+     "keep": true,
+     "partner": "nod",
+     "sounds": [
+      {
+       "name": "tada",
+       "volume": 0.55
+      }
+     ]
     }
    ]
   },
   {
    "place": "canteen",
+   "music": "bouncy",
    "beats": [
     {
      "say": "Muốn từ chối khéo, chỉ cần nói:",
@@ -214,6 +291,7 @@
    "place": "izakaya",
    "partner": "friend",
    "label": "Tối đó, ở quán nhậu:",
+   "music": "izakaya",
    "beats": [
     {
      "who": "partner",
@@ -245,13 +323,26 @@
      "table": {
       "kind": "yakitori"
      },
-     "sound": "ding"
+     "sounds": [
+      {
+       "name": "ding"
+      }
+     ]
+    },
+    {
+     "laugh": {
+      "who": "partner",
+      "sound": "laugh-friend"
+     },
+     "keep": true,
+     "bot": "laugh"
     }
    ]
   },
   {
    "place": "factory",
    "helmets": true,
+   "music": "bouncy",
    "beats": [
     {
      "say": "Ai rủ gì cũng dùng được, chỉ cần thay từ!",
@@ -302,6 +393,7 @@
    "place": "canteen",
    "partner": "boss",
    "label": "Trưa hôm sau…",
+   "music": "sneaky",
    "beats": [
     {
      "who": "partner",
@@ -311,14 +403,20 @@
      "partnerHold": "icecream"
     },
     {
-     "pause": 26,
+     "pause": 44,
      "shot": "bot",
      "bot": "shock",
      "partner": "offer",
      "stamp": {
       "text": "HẢ??",
       "ok": false
-     }
+     },
+     "hush": true,
+     "sounds": [
+      {
+       "name": "huh"
+      }
+     ]
     },
     {
      "say": "Kem nattō, bạn có dám thử không?",
@@ -332,6 +430,22 @@
       ],
       "credit": true
      }
+    },
+    {
+     "laugh": {
+      "who": "bot",
+      "sound": "laugh-vina"
+     },
+     "keep": true,
+     "shot": "bot",
+     "partner": "offer",
+     "sounds": [
+      {
+       "name": "chuckle-crowd",
+       "delay": 6,
+       "volume": 0.8
+      }
+     ]
     }
    ]
   }

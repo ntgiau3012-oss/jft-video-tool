@@ -41,6 +41,11 @@ export const act = (name: Act, i: number, side: 1 | -1 | 0): Pose => {
     case 'push':
       // Dúi đồ liên tục.
       return {turn: face, head: [look, Math.abs(Math.sin(i / 3.5)) * 0.08, 0], mood: 'star', left: [1.15 + Math.sin(i / 3.5) * 0.3, 0.02], right: [1.15 - Math.sin(i / 3.5) * 0.3, 0.02]};
+    case 'laugh': {
+      // Người rung theo tiếng cười, ngả ra sau rồi gập xuống.
+      const shake = Math.abs(Math.sin(i / 1.9));
+      return {turn: face * 0.6, head: [look, -0.16 + shake * 0.12, 0.07 * Math.sin(i / 7)], bow: 0.05 + 0.09 * Math.sin(i / 9), hop: shake * 0.045, mood: 'laugh', ...arms([0.95 + shake * 0.12, 0.05], [0.6 + shake * 0.12, 0.35])};
+    }
     case 'point':
       return {turn: 0.05, head: [0, -0.06, 0.09 + Math.sin(i / 8) * 0.03], mood: 'happy', left: [0.35, 2.15 + beat * 0.14], right: [0.2, 0.35]};
     case 'front':
