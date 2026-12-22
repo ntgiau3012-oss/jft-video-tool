@@ -1,7 +1,6 @@
 import {useMemo} from 'react';
 import {continueRender, delayRender, staticFile} from 'remotion';
-import {CanvasTexture, SRGBColorSpace} from 'three';
-import {RoundedBoxGeometry} from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
+import {BufferGeometry, CanvasTexture, Euler, LatheGeometry, PlaneGeometry, SRGBColorSpace, SphereGeometry, Vector2, Vector3} from 'three';
 
 export type Pose = {
   /** Quay đầu (radian): [ngang, dọc, nghiêng]. */
@@ -18,8 +17,8 @@ export type Pose = {
   mouth?: number;
   blink?: number;
   mood?: 'happy' | 'neutral' | 'sad' | 'star';
-  /** Tay phải cầm cốc cà phê. */
-  cup?: boolean;
+  /** Tay đang cầm cốc cà phê. */
+  cup?: 'left' | 'right';
 };
 
 const loadImage = (file: string) => {
@@ -44,22 +43,27 @@ const texture = (w: number, h: number) => {
 
 const drawFace = (g: CanvasRenderingContext2D, glow: string, {mouth = 0, blink = 0, mood = 'happy'}: Pose) => {
   g.clearRect(0, 0, 512, 340);
+  g.shadowBlur = 0;
+  g.fillStyle = '#0c1222';
+  g.beginPath();
+  g.roundRect(3, 3, 506, 334, 150);
+  g.fill();
   g.strokeStyle = g.fillStyle = glow;
   g.shadowColor = glow;
   g.shadowBlur = 18;
   g.lineCap = 'round';
-  for (const x of [148, 364]) {
+  for (const x of [165, 347]) {
     const open = Math.max(0.06, 1 - blink);
     g.beginPath();
     if (mood === 'star') {
       for (let i = 0; i < 10; i++) {
-        const r = i % 2 ? 24 : 54;
+        const r = i % 2 ? 22 : 50;
         const a = -Math.PI / 2 + (i * Math.PI) / 5;
         g.lineTo(x + r * Math.cos(a), 130 + r * Math.sin(a) * open);
       }
       g.closePath();
     } else {
-      g.ellipse(x, 130, 34, 48 * open, 0, 0, Math.PI * 2);
+      g.ellipse(x, 130, 29, 48 * open, 0, 0, Math.PI * 2);
     }
     g.fill();
     if (mood !== 'star' && open > 0.5) {
@@ -67,7 +71,7 @@ const drawFace = (g: CanvasRenderingContext2D, glow: string, {mouth = 0, blink =
       g.shadowBlur = 0;
       g.fillStyle = '#ffffff';
       g.beginPath();
-      g.arc(x + 11, 110, 11, 0, Math.PI * 2);
+      g.arc(x + 9, 110, 10, 0, Math.PI * 2);
       g.fill();
       g.restore();
     }
@@ -98,24 +102,65 @@ const drawFace = (g: CanvasRenderingContext2D, glow: string, {mouth = 0, blink =
   }
   g.shadowBlur = 0;
   g.fillStyle = 'rgba(255,125,150,.6)';
-  for (const x of [72, 440]) {
+  for (const x of [84, 428]) {
     g.beginPath();
     g.ellipse(x, 214, 34, 18, 0, 0, Math.PI * 2);
     g.fill();
   }
 };
 
-const Box = ({size, r, color, rough = 0.3, gloss = 1, ...rest}: {
-  size: [number, number, number]; r: number; color: string; rough?: number; gloss?: number;
-  position?: [number, number, number]; rotation?: [number, number, number];
-}) => {
-  const geometry = useMemo(() => new RoundedBoxGeometry(...size, 8, r), [...size, r]);
-  return (
-    <mesh geometry={geometry} castShadow receiveShadow {...rest}>
-      <meshPhysicalMaterial color={color} roughness={rough} envMapIntensity={gloss} specularIntensity={gloss} clearcoat={0.6 * gloss} clearcoatRoughness={0.25} />
-    </mesh>
-  );
+type XYZ = [number, number, number];
+
+/** Khối cầu hơi vuông, mềm: dùng cho đầu và mặt kính ôm theo đầu. */
+const HEAD: XYZ = [0.66, 0.48, 0.54];
+const soften = (g: BufferGeometry, grow = 1) => {
+  const pos = g.attributes.position;
+  const v = new Vector3();
+  for (let i = 0; i < pos.count; i++) {
+    v.fromBufferAttribute(pos, i).normalize();
+    const n = 2.5;
+    const k = (Math.abs(v.x) ** n + Math.abs(v.y) ** n + Math.abs(v.z) ** n) ** (-1 / n) * grow;
+    pos.setXYZ(i, v.x * k * HEAD[0], v.y * k * HEAD[1], v.z * k * HEAD[2]);
+  }
+  g.computeVertexNormals();
+  return g;
 };
+
+/** Thân thon: bán kính theo chiều cao, vai rộng, thu dần xuống hông. */
+const BODY_LOW = 0.3;
+const BODY_HIGH = 1.13;
+const DEPTH = 0.82;
+const bodyRadius = (y: number) => {
+  const t = Math.min(1, Math.max(0, (y - BODY_LOW) / (BODY_HIGH - BODY_LOW)));
+  const cap = Math.min(1, (1 - Math.max(0, 1 - t / 0.22) ** 2.4) ** (1 / 2.4)) * Math.min(1, (1 - Math.max(0, (t - 0.6) / 0.4) ** 2.4) ** (1 / 2.4));
+  return (0.31 + 0.12 * Math.sin(Math.min(1, t / 0.62) * (Math.PI / 2))) * cap;
+};
+/** Tấm phẳng uốn ôm sát mặt trước của thân. */
+const onBody = (w: number, h: number, y: number, lift: number) => {
+  const g = new PlaneGeometry(w, h, 40, 40);
+  const pos = g.attributes.position;
+  for (let i = 0; i < pos.count; i++) {
+    const x = pos.getX(i);
+    const py = pos.getY(i) + y;
+    pos.setXYZ(i, x, py, Math.sqrt(Math.max(0, bodyRadius(py) ** 2 - x * x)) * DEPTH + lift);
+  }
+  g.computeVertexNormals();
+  return g;
+};
+
+const Gloss = ({color}: {color: string}) => (
+  <meshPhysicalMaterial color={color} roughness={0.22} clearcoat={1} clearcoatRoughness={0.08} />
+);
+
+const SHOULDER = 0.47;
+const armAngles = (side: 1 | -1, swing: [number, number]): XYZ => [-swing[0], 0, (0.16 + swing[1]) * side];
+/** Vị trí cốc trong cảnh khi nằm trên tay, để đưa cốc từ tay này sang tay kia. */
+export const cupPosition = (position: XYZ, turn: number, side: 1 | -1, swing: [number, number]) =>
+  new Vector3(0, -0.45, 0)
+    .applyEuler(new Euler(...armAngles(side, swing)))
+    .add(new Vector3(SHOULDER * side, 0.94 + 0.19, 0.05))
+    .applyEuler(new Euler(0, turn, 0))
+    .add(new Vector3(...position));
 
 export const Cup = (props: {position?: [number, number, number]; rotation?: [number, number, number]}) => (
   <group {...props}>
@@ -138,39 +183,53 @@ export const Cup = (props: {position?: [number, number, number]; rotation?: [num
   </group>
 );
 
-const Arm = ({side, swing, color, hand, cup}: {
-  side: 1 | -1; swing: [number, number]; color: string; hand: string; cup?: boolean;
-}) => (
-  <group position={[0.5 * side, 0.93, 0]} rotation={[-swing[0], 0, (0.22 + swing[1]) * side]}>
-    <mesh castShadow>
-      <sphereGeometry args={[0.13, 32, 24]} />
-      <meshPhysicalMaterial color={hand} roughness={0.35} clearcoat={0.5} />
-    </mesh>
-    <mesh position={[0, -0.2, 0]} castShadow>
-      <capsuleGeometry args={[0.085, 0.2, 8, 24]} />
-      <meshPhysicalMaterial color={color} roughness={0.3} clearcoat={0.6} />
-    </mesh>
-    <group position={[0, -0.42, 0]}>
-      <mesh castShadow>
-        <sphereGeometry args={[0.13, 32, 24]} />
-        <meshPhysicalMaterial color={hand} roughness={0.35} clearcoat={0.5} />
+const Arm = ({side, swing = [0, 0], color, hand, cup}: {
+  side: 1 | -1; swing?: [number, number]; color: string; hand: string; cup?: boolean;
+}) => {
+  const angles = armAngles(side, swing);
+  return (
+    <group position={[SHOULDER * side, 0.94, 0]} rotation={angles}>
+      <mesh position={[0, -0.17, 0]} castShadow>
+        <capsuleGeometry args={[0.078, 0.28, 12, 32]} />
+        <Gloss color={color} />
+      </mesh>
+      <mesh position={[0, -0.43, 0]} scale={[1, 1.12, 1]} castShadow>
+        <sphereGeometry args={[0.095, 32, 24]} />
+        <Gloss color={hand} />
       </mesh>
       {/* Bù góc tay để cốc luôn đứng thẳng */}
       {cup && (
-        <group rotation={[swing[0], 0, 0]}>
-          <Cup position={[0, 0.2, 0.06]} />
+        <group position={[0, -0.45, 0]} rotation={[0, 0, -angles[2]]}>
+          <group rotation={[-angles[0], 0, 0]}>
+            <Cup position={[0, 0.19, 0.05]} />
+          </group>
         </group>
       )}
     </group>
-  </group>
-);
+  );
+};
 
 /** Cao khoảng 2.1 đơn vị, chân ở y = 0. `boss` là phiên bản sếp: đeo kính, thắt cà vạt. */
 export const Robot = ({pose, boss = false, position = [0, 0, 0]}: {
-  pose: Pose; boss?: boolean; position?: [number, number, number];
+  pose: Pose; boss?: boolean; position?: XYZ;
 }) => {
   const face = useMemo(() => texture(512, 340), []);
   const belly = useMemo(() => texture(1024, 760), []);
+  const geo = useMemo(() => {
+    const profile = Array.from({length: 49}, (_, i) => {
+      const y = BODY_LOW + ((BODY_HIGH - BODY_LOW) * i) / 48;
+      return new Vector2(bodyRadius(y), y);
+    });
+    return {
+      head: soften(new SphereGeometry(1, 96, 64)),
+      // Mặt kính: mảng cầu phía trước, rộng hơn nửa vòng đầu một chút.
+      visor: soften(new SphereGeometry(1, 80, 48, Math.PI / 2 - 1.12, 2.24, Math.PI / 2 - 0.66, 1.32), 1.012),
+      body: new LatheGeometry(profile, 96),
+      logo: onBody(0.6, 0.445, 0.76, 0.004),
+      tie: onBody(0.1, 0.3, 0.83, 0.012),
+      knot: onBody(0.13, 0.07, 1.0, 0.016),
+    };
+  }, []);
   drawFace(face.ctx, boss ? '#ffe3a3' : '#6ff0ff', pose);
   face.map.needsUpdate = true;
   useMemo(() => {
@@ -186,88 +245,86 @@ export const Robot = ({pose, boss = false, position = [0, 0, 0]}: {
 
   const shell = boss ? '#3b4a68' : '#fbfcff';
   const accent = boss ? '#8d99ae' : '#2860A8';
+  const light = boss ? '#F9B233' : '#6ff0ff';
   const [yaw, pitch, tilt] = pose.head ?? [0, 0, 0];
 
   return (
     <group position={[position[0], position[1] + (pose.hop ?? 0), position[2]]} rotation={[0, pose.turn ?? 0, 0]}>
       {[-1, 1].map((s) => (
-        <group key={s} position={[0.2 * s, 0, 0]}>
-          <Box size={[0.17, 0.3, 0.17]} r={0.08} color={accent} position={[0, 0.25, 0]} />
-          <Box size={[0.29, 0.17, 0.4]} r={0.08} color={shell} position={[0, 0.085, 0.05]} />
+        <group key={s} position={[0.155 * s, 0, 0]}>
+          <mesh position={[0, 0.24, 0]} castShadow>
+            <capsuleGeometry args={[0.085, 0.2, 12, 32]} />
+            <Gloss color={shell} />
+          </mesh>
+          <mesh position={[0, 0.075, 0.05]} scale={[0.13, 0.078, 0.19]} castShadow>
+            <sphereGeometry args={[1, 40, 24]} />
+            <Gloss color={accent} />
+          </mesh>
         </group>
       ))}
       <group position={[0, 0.35, 0]} rotation={[pose.bow ?? 0, 0, 0]}>
         <group position={[0, -0.35, 0]}>
-          <Box size={[0.92, 0.78, 0.68]} r={0.27} color={shell} position={[0, 0.72, 0]} />
-          {boss ? (
-            <>
-              <Box size={[0.4, 0.5, 0.05]} r={0.024} color="#ffffff" position={[0, 0.76, 0.335]} />
-              <Box size={[0.12, 0.1, 0.06]} r={0.028} color="#F9B233" position={[0, 0.95, 0.365]} />
-              <mesh position={[0, 0.74, 0.37]} scale={[1, 1, 0.3]} castShadow>
-                <coneGeometry args={[0.1, 0.36, 4]} />
-                <meshStandardMaterial color="#F9B233" roughness={0.5} />
-              </mesh>
-            </>
-          ) : (
-            <>
-              <Box size={[0.75, 0.57, 0.07]} r={0.034} color="#dfe8f5" position={[0, 0.72, 0.325]} />
-              <Box size={[0.7, 0.52, 0.07]} r={0.034} color="#ffffff" position={[0, 0.72, 0.335]} />
-              <mesh position={[0, 0.72, 0.3745]}>
-                <planeGeometry args={[0.62, 0.46]} />
-                <meshBasicMaterial map={belly.map} transparent toneMapped={false} />
-              </mesh>
-            </>
-          )}
-          <Arm side={-1} swing={pose.right ?? [0, 0]} color={shell} hand={accent} cup={pose.cup} />
-          <Arm side={1} swing={pose.left ?? [0, 0]} color={shell} hand={accent} />
-          <mesh position={[0, 1.13, 0]}>
-            <cylinderGeometry args={[0.17, 0.2, 0.12, 32]} />
-            <meshStandardMaterial color={accent} roughness={0.4} />
+          <mesh geometry={geo.body} scale={[1, 1, DEPTH]} castShadow receiveShadow>
+            <Gloss color={shell} />
           </mesh>
-          <group position={[0, 1.15, 0]} rotation={[pitch, yaw, tilt]}>
-            <Box size={[1.24, 0.92, 0.86]} r={0.34} color={shell} position={[0, 0.46, 0]} />
-            <Box size={[1.0, 0.68, 0.12]} r={0.058} color="#141b2e" rough={0.4} gloss={0.12} position={[0, 0.45, 0.4]} />
-            <mesh position={[0, 0.45, 0.463]}>
-              <planeGeometry args={[0.94, 0.624]} />
-              <meshBasicMaterial map={face.map} transparent toneMapped={false} />
+          {boss ? (
+            [geo.tie, geo.knot].map((g, i) => (
+              <mesh key={i} geometry={g}><meshStandardMaterial color="#F9B233" roughness={0.45} /></mesh>
+            ))
+          ) : (
+            <mesh geometry={geo.logo}>
+              <meshBasicMaterial map={belly.map} transparent toneMapped={false} />
             </mesh>
-            {[-1, 1].map((s) => (
-              <group key={s} position={[0.63 * s, 0.46, 0]} rotation={[0, 0, Math.PI / 2]}>
-                <mesh castShadow>
-                  <cylinderGeometry args={[0.19, 0.19, 0.1, 40]} />
-                  <meshPhysicalMaterial color={accent} roughness={0.35} clearcoat={0.5} />
-                </mesh>
-                <mesh>
-                  <cylinderGeometry args={[0.1, 0.1, 0.13, 32]} />
-                  <meshStandardMaterial color="#F9B233" roughness={0.4} />
-                </mesh>
-              </group>
-            ))}
-            {boss ? (
-              <group position={[0, 0.51, 0.485]}>
-                {[-0.2, 0.2].map((x) => (
-                  <mesh key={x} position={[x, 0, 0]} castShadow>
-                    <torusGeometry args={[0.15, 0.018, 12, 40]} />
-                    <meshStandardMaterial color="#F9B233" roughness={0.3} metalness={0.4} />
+          )}
+          <Arm side={-1} swing={pose.right} color={shell} hand={accent} cup={pose.cup === 'right'} />
+          <Arm side={1} swing={pose.left} color={shell} hand={accent} cup={pose.cup === 'left'} />
+          {/* Cổ là một vòng sáng mảnh */}
+          <mesh position={[0, 1.155, 0]}>
+            <cylinderGeometry args={[0.13, 0.13, 0.1, 40]} />
+            <meshStandardMaterial color="#1b2338" roughness={0.4} />
+          </mesh>
+          <mesh position={[0, 1.15, 0]} rotation={[Math.PI / 2, 0, 0]}>
+            <torusGeometry args={[0.135, 0.014, 12, 48]} />
+            <meshBasicMaterial color={light} />
+          </mesh>
+          <group position={[0, 1.17, 0]} rotation={[pitch, yaw, tilt]}>
+            <group position={[0, 0.48, 0]}>
+              <mesh geometry={geo.head} castShadow receiveShadow>
+                <Gloss color={shell} />
+              </mesh>
+              <mesh geometry={geo.visor}>
+                <meshPhysicalMaterial
+                  map={face.map} emissiveMap={face.map} emissive="#ffffff" emissiveIntensity={0.85} transparent
+                  roughness={0.25} envMapIntensity={0.3} specularIntensity={0.35}
+                />
+              </mesh>
+              {[-1, 1].map((s) => (
+                <group key={s} position={[0.655 * s, 0, 0]} rotation={[0, 0, Math.PI / 2]}>
+                  <mesh castShadow>
+                    <cylinderGeometry args={[0.15, 0.15, 0.06, 48]} />
+                    <Gloss color={accent} />
                   </mesh>
-                ))}
-                <mesh rotation={[0, 0, Math.PI / 2]}>
-                  <cylinderGeometry args={[0.016, 0.016, 0.1, 12]} />
-                  <meshStandardMaterial color="#F9B233" roughness={0.3} metalness={0.4} />
-                </mesh>
-              </group>
-            ) : (
-              <>
-                <mesh position={[0, 0.99, 0]} castShadow>
-                  <cylinderGeometry args={[0.022, 0.03, 0.18, 16]} />
-                  <meshStandardMaterial color={accent} roughness={0.4} />
-                </mesh>
-                <mesh position={[0, 1.12, 0]} castShadow>
-                  <sphereGeometry args={[0.085, 32, 24]} />
-                  <meshStandardMaterial color="#F9B233" emissive="#F9B233" emissiveIntensity={0.35} roughness={0.3} />
-                </mesh>
-              </>
-            )}
+                  <mesh position={[0, -0.032 * s, 0]} rotation={[Math.PI / 2, 0, 0]}>
+                    <torusGeometry args={[0.1, 0.012, 12, 48]} />
+                    <meshBasicMaterial color="#F9B233" />
+                  </mesh>
+                </group>
+              ))}
+              {boss && (
+                <group position={[0, 0.082, 0.55]}>
+                  {[-0.27, 0.27].map((x) => (
+                    <mesh key={x} position={[x, 0, 0]} rotation={[0, x * 1.1, 0]}>
+                      <torusGeometry args={[0.155, 0.013, 12, 48]} />
+                      <meshStandardMaterial color="#F9B233" roughness={0.3} />
+                    </mesh>
+                  ))}
+                  <mesh position={[0, 0, 0.045]} rotation={[0, 0, Math.PI / 2]}>
+                    <cylinderGeometry args={[0.011, 0.011, 0.24, 12]} />
+                    <meshStandardMaterial color="#F9B233" roughness={0.3} />
+                  </mesh>
+                </group>
+              )}
+            </group>
           </group>
         </group>
       </group>

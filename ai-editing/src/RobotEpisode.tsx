@@ -2,7 +2,7 @@ import {ThreeCanvas} from '@remotion/three';
 import type {ReactNode} from 'react';
 import {AbsoluteFill, Html5Audio, Img, Sequence, interpolate, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {Camera, Office} from './robot/Office';
-import {Robot, type Pose} from './robot/Robot';
+import {Cup, Robot, cupPosition, type Pose} from './robot/Robot';
 import {Bubble, C, Card, JA, Label, Mark, R, Stamp, VI, usePop} from './style';
 
 export type Voice = Record<string, {frames: number; mouth: number[]}>;
@@ -77,7 +77,9 @@ export const RobotEpisode = ({voice}: {voice: Voice | null}) => {
   const breathe = Math.sin(f / 9) * 0.012;
 
   let bot: Pose = {turn: 0.32, head: [0.12, 0, 0], mood: 'happy'};
-  let boss: Pose = {turn: -0.32, head: [-0.12, 0, 0], mood: 'happy', cup: true, right: [1.15, 0]};
+  let boss: Pose = {turn: -0.32, head: [-0.12, 0, 0], mood: 'happy', cup: 'right', right: [1.15, 0]};
+
+  let cup: [number, number, number] | null = null;
 
   if (close) {
     // Hook và cảnh chốt dùng chung tư thế để khung cuối nối về khung đầu.
@@ -97,7 +99,7 @@ export const RobotEpisode = ({voice}: {voice: Voice | null}) => {
     }
   } else if (f < t.explain) {
     const away = move(t.t1 + 14, 14);
-    boss = {turn: mix(-0.32, 0.75, away), head: [mix(-0.12, 0.1, away), 0.05, 0], mood: 'neutral', cup: true, right: [1.25, 0]};
+    boss = {turn: mix(-0.32, 0.75, away), head: [mix(-0.12, 0.1, away), 0.05, 0], mood: 'neutral', cup: 'right', right: [1.25, 0]};
     const sad = move(t.stamp1, 6);
     bot = {turn: 0.32, head: [0.12, 0.16 * sad, -0.12 * sad], mood: sad > 0.4 ? 'sad' : 'happy', right: [0.9 * sad, 0], left: [0.9 * sad, 0]};
   } else if (f < t.answer) {
@@ -107,15 +109,28 @@ export const RobotEpisode = ({voice}: {voice: Voice | null}) => {
     bot = {head: [0, 0, 0.06], mood: 'happy', left: [0.4, 1.8]};
     boss = {mood: 'happy'};
   } else {
-    const given = f >= t.r3 + 14;
     const bow = move(t.r2, 7) * (1 - move(t.r2 + voice.r2.frames - 4, 8));
     boss.right = [mix(0.3, 1.25, move(t.r1)), 0];
     boss.head = [-0.12, f >= t.r3 ? Math.max(0, Math.sin((f - t.r3) / 4)) * 0.16 : 0, 0];
     bot.bow = 0.42 * bow;
-    if (given) {
-      boss.cup = false;
-      boss.right = [mix(1.25, 0, move(t.r3 + 16)), 0];
-      bot = {turn: 0.15, head: [0, -0.05, 0.1], mood: 'star', cup: true, right: [1.3, 0], left: [2.2, 0.12], hop: Math.abs(Math.sin((f - t.r3) / 5)) * 0.08};
+    // Trao cốc: robot đưa tay ra, cốc đi từ tay sếp sang tay robot, rồi robot nâng lên mừng.
+    const pass = t.r3 + 6;
+    bot.left = [mix(0, 1.25, move(t.r3 - 2)), 0];
+    const k = move(pass, 9);
+    if (k > 0) {
+      const joy = move(pass + 10);
+      const a = cupPosition([0.82, 0, 0], -0.32, -1, [1.25, 0]);
+      const b = cupPosition([-0.82, 0, 0], 0.32, 1, [1.25, 0]);
+      boss.cup = undefined;
+      boss.right = [mix(1.25, 0, move(pass + 10)), 0];
+      if (k < 1) cup = a.lerp(b, k).toArray();
+      else bot.cup = 'left';
+      bot.mood = 'star';
+      bot.turn = mix(0.32, 0.1, joy);
+      bot.head = [0.05, -0.05 * joy, 0.1 * joy];
+      bot.left = [mix(1.25, 1.45, joy), 0];
+      bot.right = [2.2 * joy, 0.12];
+      bot.hop = Math.abs(Math.sin((f - pass - 10) / 5)) * 0.08 * joy;
     }
   }
   bot = {...bot, mouth: botMouth, blink: blinkAt(20), hop: (bot.hop ?? 0) + breathe};
@@ -138,6 +153,7 @@ export const RobotEpisode = ({voice}: {voice: Voice | null}) => {
         <Camera shot={close ? 'close' : 'wide'} />
         <Office />
         {!close && <Robot boss pose={boss} position={[0.82, 0, 0]} />}
+        {cup && <Cup position={cup} />}
         <Robot pose={bot} position={[close ? 0 : -0.82, 0, 0]} />
       </ThreeCanvas>
       {lesson && <AbsoluteFill style={{background: C.cream, opacity: 0.68}} />}
