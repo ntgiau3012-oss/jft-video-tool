@@ -27,6 +27,9 @@ TRIM = "silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.06"
 
 
 OLD = json.loads((out / "voice.json").read_text(encoding="utf-8"))["lines"] if (out / "voice.json").exists() else {}
+# Câu làm xong được ghi riêng, để lần chạy sau khỏi làm lại khi mạng đứt giữa chừng.
+for part in out.glob("*.line.json"):
+    OLD[part.name.removesuffix(".line.json")] = json.loads(part.read_text(encoding="utf-8"))
 GATE = asyncio.Semaphore(3)
 ROBOT_JA = {"voice": "ja-JP-NanamiNeural", "pitch": "+35Hz", "rate": "+0%"}
 ROBOT_VI = {"voice": "vi-VN-HoaiMyNeural", "pitch": "+35Hz", "rate": "+12%"}
@@ -99,12 +102,21 @@ async def line(key, v, text):
     save(f"{key}.wav", x)
     n = SR // FPS
     amp = np.array([np.sqrt(np.mean(x[i:i + n] ** 2)) for i in range(0, len(x), n)])
-    return key, {"source": source, "frames": len(amp), "mouth": [round(float(a), 2) for a in np.clip(amp / (np.percentile(amp, 92) + 1e-6), 0, 1)]}
+    made = {"source": source, "frames": len(amp), "mouth": [round(float(a), 2) for a in np.clip(amp / (np.percentile(amp, 92) + 1e-6), 0, 1)]}
+    (out / f"{key}.line.json").write_text(json.dumps(made), encoding="utf-8")
+    return key, made
 
 
 async def main():
-    lines = dict(await asyncio.gather(*(line(*l) for l in script(data))))
+    todo = script(data)
+    done = await asyncio.gather(*(line(*l) for l in todo), return_exceptions=True)
+    failed = [f"{l[0]}: {l[2]} ({type(d).__name__})" for l, d in zip(todo, done) if isinstance(d, BaseException)]
+    if failed:
+        sys.exit("Chưa tạo được giọng, chạy lại lệnh này để làm tiếp:\n" + "\n".join(failed))
+    lines = dict(done)
     (out / "voice.json").write_text(json.dumps({"episode": data, "lines": lines}, ensure_ascii=False), encoding="utf-8")
+    for part in out.glob("*.line.json"):
+        part.unlink()
     print(f"{len(lines)} câu, {sum(l['frames'] for l in lines.values()) / FPS:.1f}s lời nói -> {out}")
 
 

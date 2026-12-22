@@ -1,83 +1,374 @@
 {
-  "slug": "nm-b04-sundeimasu",
-  "source": {
-    "book": "Nhập môn",
-    "lesson": 4,
-    "topic": "Trả lời khi được hỏi đang sống ở đâu"
-  },
-  "place": "home",
-  "partner": "friend",
-  "hook": {
-    "card": [
-      "Mình sống ở Osaka:",
-      "{「すみます」} à??"
-    ],
-    "ja": "大阪[おおさか]に住[す]みます！",
-    "say": "Sống ở Osaka thì nói vậy, đúng không nhỉ?"
-  },
-  "situation": {
-    "label": "Đến nhà đồng nghiệp chơi:",
-    "partner": {
-      "ja": "どこに住[す]んでいますか？",
-      "vi": "Bạn đang sống ở đâu?"
-    },
-    "robot": {
-      "ja": "大阪[おおさか]に住[す]みます！",
-      "vi": "Mình sống ở Osaka!"
-    },
-    "thought": {
-      "top": "💭 すむ = sống",
-      "bottom": "→ THÊM ます LÀ XONG!",
-      "say": "Sống là sumu, thêm mát vào là xong!"
-    }
-  },
-  "twist": {
-    "partner": {
-      "ja": "え、引[ひ]っ越[こ]すの？",
-      "vi": "Ơ, sắp chuyển nhà à?"
-    },
-    "say": "Ơ, mình ở đó lâu rồi mà?"
-  },
-  "explain": {
-    "word": "住[す]みます",
-    "when": "khi nói về chỗ ở",
-    "meaning": "= SẼ DỌN ĐẾN Ở",
-    "say": "Câu này nghe như sắp tới bạn mới dọn đến đó ở.",
-    "rows": [
+ "slug": "nm-b04-sundeimasu",
+ "format": "story",
+ "no": 4,
+ "style": "mission",
+ "source": {
+  "book": "Nhập môn",
+  "lesson": 4,
+  "topic": "Rủ bạn tới nhà chơi, nói mình đang sống ở đâu",
+  "kaiwa": "Nói về gia đình và nơi mình hay người thân đang sống",
+  "pattern": "Nに住んでいます"
+ },
+ "answer": {
+  "ja": "大阪[おおさか]に住[す]んでいます。",
+  "romaji": "oosaka ni sunde imasu.",
+  "vi": "Mình đang sống ở Osaka."
+ },
+ "scenes": [
+  {
+   "place": "home",
+   "music": "calm",
+   "beats": [
+    {
+     "who": "bot",
+     "ja": "大阪[おおさか]に住[す]みます！",
+     "bot": "joy",
+     "botHold": "emoji:📦",
+     "card": {
+      "tone": "hook",
+      "lines": [
+       "Nói {「すみます」} thôi mà",
+       "nhà bị dọn sạch đồ??"
+      ]
+     },
+     "sounds": [
       {
-        "icon": "📦",
-        "text": "Chưa ở, sau này mới đến",
-        "say": "Tức là bây giờ bạn vẫn chưa ở đó."
+       "name": "suspense",
+       "delay": 44,
+       "volume": 0.6
+      }
+     ]
+    },
+    {
+     "say": "Sai đúng một chữ, bạn bè tới khiêng sạch đồ nhà em!",
+     "keep": true,
+     "bot": "front"
+    }
+   ]
+  },
+  {
+   "place": "office",
+   "partner": "friend",
+   "label": "NHIỆM VỤ: rủ bạn tới nhà",
+   "music": "bouncy",
+   "beats": [
+    {
+     "who": "partner",
+     "ja": "どこに住[す]んでいますか？",
+     "vi": "Bạn đang sống ở đâu?",
+     "partner": "talk"
+    },
+    {
+     "who": "bot",
+     "ja": "大阪[おおさか]に住[す]みます！",
+     "vi": "Mình … ở Osaka!",
+     "bot": "shout"
+    },
+    {
+     "who": "partner",
+     "ja": "引[ひ]っ越[こ]し？手伝[てつだ]います！",
+     "vi": "Chuyển nhà hả? Để mình giúp!",
+     "partner": "joy",
+     "bot": "nod"
+    },
+    {
+     "say": "Nghe không hiểu, chắc bạn ấy hẹn tới chơi!",
+     "bot": "joy",
+     "partner": "nod",
+     "card": {
+      "tone": "thought",
+      "lines": [
+       "💭 Chắc là hẹn tới chơi",
+       "Mua bánh thôi!"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "place": "home",
+   "partner": "friend",
+   "label": "Chủ nhật, ở nhà Vina:",
+   "music": "work",
+   "beats": [
+    {
+     "who": "partner",
+     "ja": "手伝[てつだ]いに来[き]ました！",
+     "vi": "Mình tới giúp đây!",
+     "partner": "offer",
+     "bot": "joy",
+     "botHold": "emoji:🍰",
+     "table": {
+      "kind": "emoji:📦",
+      "count": 2
+     }
+    },
+    {
+     "who": "partner",
+     "ja": "はい、テレビも！",
+     "vi": "Rồi, cả cái TV nữa!",
+     "partner": "push",
+     "partnerHold": "emoji:📺",
+     "bot": "shock",
+     "botHold": null
+    },
+    {
+     "laugh": {
+      "who": "partner",
+      "sound": "laugh-friend-2"
+     },
+     "keep": true,
+     "bot": "shock"
+    },
+    {
+     "pause": 80,
+     "hush": true,
+     "shot": "bot",
+     "bot": "shock",
+     "partner": "push",
+     "stamp": {
+      "text": "ĐỒ CỦA EM MÀ!",
+      "ok": false
+     },
+     "sounds": [
+      {
+       "name": "fail"
       },
       {
-        "icon": "🏠",
-        "text": "Đang ở:",
-        "ja": "住[す]んでいます",
-        "say": "Còn đang ở đó rồi thì phải nói:"
+       "name": "laugh-party",
+       "delay": 26
       }
-    ]
-  },
-  "answer": {
-    "intro": "Được hỏi đang sống ở đâu, hãy đáp:",
-    "ja": "大阪[おおさか]に住[す]んでいます。",
-    "romaji": "oosaka ni sunde imasu.",
-    "vi": "Mình đang sống ở Osaka."
-  },
-  "replay": {
-    "partner": {
-      "ja": "どこに住[す]んでいますか？"
+     ]
     },
-    "robot": {
-      "ja": "大阪[おおさか]に住[す]んでいます！"
-    },
-    "reply": {
-      "ja": "へえ、近[ちか]いですね！",
-      "vi": "Ồ, gần đây nhỉ!"
+    {
+     "say": "Em nói như sắp dọn nhà, nên bạn ấy tới khiêng đồ giúp!",
+     "bot": "shy",
+     "partner": "idle",
+     "card": {
+      "tone": "bad",
+      "lines": [
+       "{「すみます」}",
+       "= SẼ dọn đến ở"
+      ]
+     }
     }
+   ]
   },
-  "outro": {
-    "title": "Đang ở: 〜ています!",
-    "say": "Đang ở đâu thì nhớ nói sunde imasu nhé!",
-    "ja": "住[す]みます…？"
+  {
+   "place": "home",
+   "music": "bouncy",
+   "beats": [
+    {
+     "say": "Đang ở đó rồi thì phải nói thế này:",
+     "bot": "point",
+     "card": {
+      "tone": "good",
+      "answer": true
+     }
+    },
+    {
+     "who": "bot",
+     "ja": "大阪[おおさか]に住[す]んでいます。",
+     "keep": true,
+     "bot": "nod"
+    },
+    {
+     "say": "Bạn ở đâu thì thay tên chỗ đó vào.",
+     "keep": true,
+     "bot": "point"
+    }
+   ]
+  },
+  {
+   "place": "home",
+   "partner": "friend",
+   "label": "Nói lại cho rõ:",
+   "music": "bouncy",
+   "beats": [
+    {
+     "who": "bot",
+     "ja": "わたし、ここに住[す]んでいます！",
+     "vi": "Mình đang ở đây mà!",
+     "bot": "shout",
+     "partner": "idle",
+     "table": {
+      "kind": "emoji:📺"
+     }
+    },
+    {
+     "who": "partner",
+     "ja": "えっ！すみません！",
+     "vi": "Hả! Xin lỗi nha!",
+     "partner": "bow",
+     "bot": "joy",
+     "stamp": {
+      "text": "ĐÚNG RỒI!",
+      "ok": true
+     },
+     "sounds": [
+      {
+       "name": "tada",
+       "delay": 30,
+       "volume": 0.6
+      }
+     ]
+    },
+    {
+     "laugh": {
+      "who": "bot",
+      "sound": "giggle-vina"
+     },
+     "keep": true,
+     "partner": "laugh"
+    }
+   ]
+  },
+  {
+   "place": "supermarket",
+   "partner": "neighbor",
+   "label": "Gặp hàng xóm đi siêu thị:",
+   "music": "travel",
+   "beats": [
+    {
+     "who": "partner",
+     "ja": "お近[ちか]くですか？",
+     "vi": "Em ở gần đây à?",
+     "partner": "talk"
+    },
+    {
+     "who": "bot",
+     "ja": "はい、寮[りょう]に住[す]んでいます。",
+     "vi": "Dạ, em ở ký túc xá ạ.",
+     "bot": "nod",
+     "partner": "nod"
+    },
+    {
+     "who": "partner",
+     "ja": "わたしも近[ちか]くですよ！",
+     "vi": "Cô cũng ở gần đây nè!",
+     "partner": "joy",
+     "bot": "joy"
+    },
+    {
+     "laugh": {
+      "who": "partner",
+      "sound": "laugh-woman"
+     },
+     "keep": true,
+     "bot": "laugh"
+    }
+   ]
+  },
+  {
+   "place": "dorm",
+   "music": "calm",
+   "beats": [
+    {
+     "say": "Đổi một từ là kể được đủ chuyện chỗ ở!",
+     "bot": "point",
+     "card": {
+      "tone": "good",
+      "lines": [
+       "Bạn đang sống ở đâu?"
+      ]
+     }
+    },
+    {
+     "who": "bot",
+     "ja": "東京[とうきょう]に住[す]んでいます",
+     "keep": true,
+     "bot": "offer",
+     "row": {
+      "icon": "🗼",
+      "ja": "東京[とうきょう]に住[す]んでいます",
+      "text": "Mình sống ở Tokyo"
+     }
+    },
+    {
+     "who": "bot",
+     "ja": "寮[りょう]に住[す]んでいます",
+     "keep": true,
+     "bot": "nod",
+     "row": {
+      "icon": "🏢",
+      "ja": "寮[りょう]に住[す]んでいます",
+      "text": "Mình ở ký túc xá"
+     }
+    },
+    {
+     "who": "bot",
+     "ja": "家族[かぞく]と住[す]んでいます",
+     "keep": true,
+     "bot": "joy",
+     "row": {
+      "icon": "👪",
+      "ja": "家族[かぞく]と住[す]んでいます",
+      "text": "Mình ở cùng gia đình"
+     }
+    }
+   ]
+  },
+  {
+   "place": "home",
+   "partner": "friend",
+   "label": "Tối đó, có tiếng gõ cửa:",
+   "music": "calm",
+   "beats": [
+    {
+     "who": "partner",
+     "ja": "きょうから、ここに住[す]みます！",
+     "vi": "Từ nay mình dọn tới đây ở!",
+     "partner": "joy",
+     "partnerHold": "emoji:🧳",
+     "bot": "idle"
+    },
+    {
+     "pause": 44,
+     "hush": true,
+     "shot": "bot",
+     "bot": "shock",
+     "partner": "joy",
+     "stamp": {
+      "text": "KHOAN ĐÃ!!",
+      "ok": false
+     },
+     "sounds": [
+      {
+       "name": "huh"
+      }
+     ]
+    },
+    {
+     "say": "Lần này bạn ấy nói đúng ngữ pháp mới đau! Cho ở không?",
+     "shot": "bot",
+     "bot": "front",
+     "partner": "idle",
+     "card": {
+      "tone": "hook",
+      "lines": [
+       "Cho bạn ấy ở không?"
+      ],
+      "credit": true
+     }
+    },
+    {
+     "laugh": {
+      "who": "bot",
+      "sound": "giggle-vina-2"
+     },
+     "keep": true,
+     "shot": "bot",
+     "partner": "idle",
+     "sounds": [
+      {
+       "name": "chuckle-soft",
+       "delay": 4,
+       "volume": 0.8
+      }
+     ]
+    }
+   ]
   }
+ ]
 }

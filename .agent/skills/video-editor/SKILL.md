@@ -105,7 +105,7 @@ Nguyên tắc: **lời nói rõ nhất, tiếng cười thật và đúng lúc, 
 ## Mã nguồn (trong `ai-editing/`)
 - `src/StoryEpisode.tsx`, `src/story.mjs`, `src/Soundtrack.tsx`: tập truyện · `src/style.tsx`: màu, font, thẻ · `src/robot/`: nhân vật, bối cảnh, đạo cụ
 - `src/episode.ts`: cấu trúc một tập · `episodes/*.json`: nội dung · `curriculum.json`: 54 bài Irodori
-- Kiểu ngắn 30–35 giây của 4 tập đầu (`RobotEpisode`, mẫu `nm-b02-mou-ichido.json`) vẫn dựng được, chỉ dùng khi người dùng yêu cầu.
+- Kiểu ngắn 30–35 giây ban đầu (`RobotEpisode`, mẫu `iidesu.json`) vẫn dựng được, chỉ dùng khi người dùng yêu cầu.
 
 ## Nội dung một tập
 Xem `episodes/nm-b05-natto.json` để hiểu **cấu trúc**, đừng chép cốt truyện. Trường đầu tệp: `slug` (`nm-b06-goi-mon`, trùng tên tệp), `format: "story"`, `no` (từ `npm run next`), `style`, `source`, `answer` (`ja` câu đúng, `romaji`, `vi`), `scenes` (4–9 cảnh).

@@ -1,83 +1,356 @@
 {
-  "slug": "nm-b02-mou-ichido",
-  "source": {
-    "book": "Nhập môn",
-    "lesson": 2,
-    "topic": "Nhờ nói lại khi nghe không rõ"
-  },
-  "place": "office",
-  "partner": "boss",
-  "prop": "paper",
-  "hook": {
-    "card": [
-      "Chưa hiểu mà",
-      "cứ {「はい」} là ổn??"
-    ],
-    "ja": "はい！",
-    "say": "Cứ dạ một tiếng là xong, đúng không?"
-  },
-  "situation": {
-    "label": "Sếp nhờ mang giấy tờ:",
-    "partner": {
-      "ja": "これ、総務[そうむ]にお願[ねが]い。",
-      "vi": "Mang cái này cho tổng vụ."
-    },
-    "robot": {
-      "ja": "はい！"
-    },
-    "thought": {
-      "top": "💭 Không hiểu gì cả…",
-      "bottom": "CỨ はい CHO CHẮC!",
-      "say": "Chẳng hiểu gì, nhưng cứ dạ cho chắc!"
-    }
-  },
-  "twist": {
-    "partner": {
-      "ja": "え、どこに行[い]くの？",
-      "vi": "Ơ, em đi đâu đấy?"
-    },
-    "say": "Chết rồi, em cũng không biết ạ!"
-  },
-  "explain": {
-    "word": "はい",
-    "when": "khi được giao việc",
-    "meaning": "= EM HIỂU RỒI Ạ",
-    "say": "Khi được giao việc, nói hai là sếp tin rằng bạn đã hiểu.",
-    "rows": [
+ "slug": "nm-b02-mou-ichido",
+ "format": "story",
+ "no": 2,
+ "style": "mixup",
+ "source": {
+  "book": "Nhập môn",
+  "lesson": 2,
+  "topic": "Nghe nhầm giờ hẹn, nhờ nói lại",
+  "kaiwa": "Không nghe kịp hoặc không hiểu lời người Nhật nói, nhờ họ nói lại hay nói chậm hơn",
+  "pattern": "もういちど、お願いします / もう少し、ゆっくり言ってください"
+ },
+ "answer": {
+  "ja": "もういちど、お願[ねが]いします。",
+  "romaji": "mou ichido, onegai shimasu.",
+  "vi": "Xin nói lại một lần nữa ạ."
+ },
+ "scenes": [
+  {
+   "place": "station",
+   "music": "travel",
+   "beats": [
+    {
+     "who": "bot",
+     "ja": "しちじ？いちじ？",
+     "bot": "shock",
+     "card": {
+      "tone": "hook",
+      "lines": [
+       "Sếp hẹn {「しちじ」}",
+       "là MẤY GIỜ??"
+      ]
+     },
+     "sounds": [
       {
-        "icon": "🙋",
-        "text": "Chưa rõ thì hỏi lại ngay",
-        "say": "Chưa rõ thì hỏi lại ngay, không ai trách đâu."
+       "name": "suspense",
+       "delay": 30,
+       "volume": 0.6
+      }
+     ]
+    },
+    {
+     "say": "Nghe nhầm một chữ, lỡ luôn chuyến đi chơi!",
+     "keep": true,
+     "bot": "front"
+    }
+   ]
+  },
+  {
+   "place": "office",
+   "partner": "boss",
+   "label": "Chiều thứ Bảy:",
+   "music": "work",
+   "beats": [
+    {
+     "who": "partner",
+     "ja": "あした、しちじに駅[えき]です！",
+     "vi": "Mai, … giờ gặp ở ga nhé!",
+     "partner": "talk"
+    },
+    {
+     "who": "bot",
+     "ja": "はい！",
+     "vi": "Dạ!",
+     "bot": "nod",
+     "partner": "nod"
+    },
+    {
+     "say": "Một giờ trưa mới đi, sướng quá, ngủ nướng thôi!",
+     "bot": "joy",
+     "partner": "idle",
+     "card": {
+      "tone": "thought",
+      "lines": [
+       "💭 Nghe như {「いちじ」}",
+       "1 giờ trưa hả? Khỏe!"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "place": "station",
+   "partner": "boss",
+   "label": "Chủ nhật, 1 giờ trưa:",
+   "music": "travel",
+   "beats": [
+    {
+     "who": "bot",
+     "ja": "お待[ま]たせしました！",
+     "vi": "Em tới rồi đây ạ!",
+     "bot": "joy",
+     "botHold": "emoji:🎒"
+    },
+    {
+     "who": "partner",
+     "ja": "ビナさん…もう、いちじですよ…",
+     "vi": "Vina… 1 giờ trưa rồi đó em…",
+     "partner": "talk",
+     "bot": "idle"
+    },
+    {
+     "pause": 82,
+     "hush": true,
+     "shot": "partner",
+     "partner": "freeze",
+     "bot": "shock",
+     "stamp": {
+      "text": "ĐỢI TỪ 7 GIỜ SÁNG!",
+      "ok": false
+     },
+     "sounds": [
+      {
+       "name": "gasp"
       },
       {
-        "icon": "🙏",
-        "text": "Mở đầu bằng",
-        "ja": "すみません",
-        "say": "Nhớ mở đầu bằng:"
+       "name": "sad",
+       "delay": 10
+      },
+      {
+       "name": "laugh-party",
+       "delay": 36
       }
-    ]
-  },
-  "answer": {
-    "intro": "Nghe chưa rõ, hãy nói:",
-    "ja": "すみません、もう一度[いちど]お願[ねが]いします。",
-    "romaji": "sumimasen, mou ichido onegai shimasu.",
-    "vi": "Xin lỗi, anh nói lại giúp em ạ."
-  },
-  "replay": {
-    "partner": {
-      "ja": "これ、総務[そうむ]にお願[ねが]い。"
+     ]
     },
-    "robot": {
-      "ja": "もう一度[いちど]お願[ねが]いします！"
+    {
+     "who": "bot",
+     "ja": "しちじ。いちじ。",
+     "bot": "shock",
+     "partner": "idle",
+     "card": {
+      "tone": "bad",
+      "lines": [
+       "{しちじ} = 7 giờ",
+       "{いちじ} = 1 giờ"
+      ]
+     }
     },
-    "reply": {
-      "ja": "総務[そうむ]、2階[かい]だよ。",
-      "vi": "Phòng tổng vụ, tầng 2 nhé."
+    {
+     "say": "Bảy giờ với một giờ, nghe lướt qua y như nhau!",
+     "keep": true,
+     "bot": "shy",
+     "partner": "nod"
     }
+   ]
   },
-  "outro": {
-    "title": "Chưa rõ thì hỏi lại!",
-    "say": "Chưa rõ thì cứ hỏi lại nhé!",
-    "ja": "はい…？"
+  {
+   "place": "station",
+   "music": "bouncy",
+   "beats": [
+    {
+     "say": "Nghe chưa chắc thì đừng gật. Nói ngay câu này:",
+     "bot": "point",
+     "card": {
+      "tone": "good",
+      "answer": true
+     }
+    },
+    {
+     "who": "bot",
+     "ja": "すみません。もういちど、お願[ねが]いします。",
+     "keep": true,
+     "bot": "bow"
+    },
+    {
+     "say": "Hỏi lại một câu, còn hơn để sếp đợi sáu tiếng!",
+     "keep": true,
+     "bot": "point"
+    }
+   ]
+  },
+  {
+   "place": "office",
+   "partner": "boss",
+   "label": "Tuần sau, sếp hẹn lại:",
+   "music": "work",
+   "beats": [
+    {
+     "who": "partner",
+     "ja": "あした、しちじです。",
+     "vi": "Mai, … giờ nhé.",
+     "partner": "talk"
+    },
+    {
+     "who": "bot",
+     "ja": "すみません。もういちど、お願[ねが]いします。",
+     "vi": "Xin lỗi, sếp nói lại giúp em ạ.",
+     "bot": "bow"
+    },
+    {
+     "who": "partner",
+     "ja": "ななじです。あさですよ！",
+     "vi": "7 giờ. Buổi sáng đó nha!",
+     "partner": "offer",
+     "partnerHold": "emoji:⏰"
+    },
+    {
+     "who": "bot",
+     "ja": "ななじ！わかりました！",
+     "vi": "7 giờ! Em hiểu rồi ạ!",
+     "bot": "joy",
+     "partner": "nod",
+     "stamp": {
+      "text": "ĐÚNG RỒI!",
+      "ok": true
+     },
+     "sounds": [
+      {
+       "name": "tada",
+       "delay": 44,
+       "volume": 0.6
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "place": "sightseeing",
+   "partner": "boss",
+   "label": "Lần này kịp chuyến:",
+   "music": "travel",
+   "beats": [
+    {
+     "who": "partner",
+     "ja": "はい、チーズ！",
+     "vi": "Cười lên nào!",
+     "partner": "offer",
+     "partnerHold": "emoji:📸"
+    },
+    {
+     "laugh": {
+      "who": "bot",
+      "sound": "laugh-vina"
+     },
+     "keep": true,
+     "partner": "laugh",
+     "sounds": [
+      {
+       "name": "ding"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "place": "clinic",
+   "music": "bouncy",
+   "beats": [
+    {
+     "say": "Đi khám, làm giấy tờ, nghe không kịp thì dùng:",
+     "bot": "point",
+     "card": {
+      "tone": "good",
+      "lines": [
+       "3 câu cứu nguy"
+      ]
+     }
+    },
+    {
+     "who": "bot",
+     "ja": "もういちど、お願[ねが]いします",
+     "keep": true,
+     "bot": "offer",
+     "row": {
+      "icon": "🔁",
+      "ja": "もういちど、お願[ねが]いします",
+      "text": "Xin nói lại lần nữa"
+     }
+    },
+    {
+     "who": "bot",
+     "ja": "ゆっくり、お願[ねが]いします",
+     "keep": true,
+     "bot": "nod",
+     "row": {
+      "icon": "🐢",
+      "ja": "ゆっくり、お願[ねが]いします",
+      "text": "Xin nói chậm lại"
+     }
+    },
+    {
+     "who": "bot",
+     "ja": "よくわかりません",
+     "keep": true,
+     "bot": "shy",
+     "row": {
+      "icon": "🤷",
+      "ja": "よくわかりません",
+      "text": "Nói thật là chưa hiểu"
+     }
+    }
+   ]
+  },
+  {
+   "place": "office",
+   "partner": "boss",
+   "label": "Từ đó, sáng nào cũng vậy:",
+   "music": "sneaky",
+   "beats": [
+    {
+     "who": "partner",
+     "ja": "ビナさん、おはよう！",
+     "vi": "Vina, chào buổi sáng!",
+     "partner": "nod"
+    },
+    {
+     "who": "bot",
+     "ja": "もういちど、お願[ねが]いします！",
+     "vi": "Xin nói lại lần nữa ạ!",
+     "bot": "bow"
+    },
+    {
+     "pause": 56,
+     "hush": true,
+     "shot": "partner",
+     "partner": "freeze",
+     "bot": "bow",
+     "stamp": {
+      "text": "HỎI HƠI LỐ!",
+      "ok": false
+     },
+     "sounds": [
+      {
+       "name": "huh"
+      },
+      {
+       "name": "laugh-crowd",
+       "delay": 24
+      }
+     ]
+    },
+    {
+     "say": "Bạn từng nghe nhầm giờ hẹn chưa?",
+     "shot": "bot",
+     "bot": "front",
+     "partner": "idle",
+     "card": {
+      "tone": "hook",
+      "lines": [
+       "Bạn từng nghe nhầm giờ chưa?"
+      ],
+      "credit": true
+     }
+    },
+    {
+     "laugh": {
+      "who": "partner",
+      "sound": "laugh-boss"
+     },
+     "keep": true,
+     "bot": "laugh"
+    }
+   ]
   }
+ ]
 }

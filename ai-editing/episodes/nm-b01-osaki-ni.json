@@ -1,0 +1,395 @@
+{
+ "slug": "nm-b01-osaki-ni",
+ "format": "story",
+ "no": 1,
+ "style": "day",
+ "source": {
+  "book": "Nhập môn",
+  "lesson": 1,
+  "topic": "Chào khi tan làm về trước",
+  "kaiwa": "Chào hỏi khi gặp và khi chia tay: buổi sáng, lúc tan làm, trước khi ngủ",
+  "pattern": "おはようございます / お先に失礼します / お疲れさまでした"
+ },
+ "answer": {
+  "ja": "お先[さき]に失礼[しつれい]します。",
+  "romaji": "osaki ni shitsurei shimasu.",
+  "vi": "Em xin phép về trước ạ."
+ },
+ "scenes": [
+  {
+   "place": "factory",
+   "music": "work",
+   "helmets": true,
+   "beats": [
+    {
+     "who": "bot",
+     "ja": "さようなら！",
+     "bot": "joy",
+     "card": {
+      "tone": "hook",
+      "lines": [
+       "Tan làm chào sếp:",
+       "{「さようなら！」} à??"
+      ]
+     },
+     "sounds": [
+      {
+       "name": "huh",
+       "delay": 24,
+       "volume": 0.7
+      }
+     ]
+    },
+    {
+     "say": "Tan làm mà chào câu này, sáng mai có chuyện lớn!",
+     "keep": true,
+     "bot": "front"
+    }
+   ]
+  },
+  {
+   "place": "factory",
+   "partner": "boss",
+   "label": "7 giờ sáng, vào ca:",
+   "music": "work",
+   "helmets": true,
+   "beats": [
+    {
+     "who": "partner",
+     "ja": "おはようございます！",
+     "vi": "Chào buổi sáng!",
+     "partner": "nod",
+     "sounds": [
+      {
+       "name": "bell",
+       "volume": 0.7
+      }
+     ]
+    },
+    {
+     "who": "bot",
+     "ja": "おはようございます！",
+     "vi": "Em chào buổi sáng ạ!",
+     "bot": "bow",
+     "partner": "nod",
+     "sounds": [
+      {
+       "name": "ding",
+       "delay": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "place": "factory",
+   "partner": "boss",
+   "label": "5 giờ chiều, tan làm:",
+   "music": "work",
+   "helmets": true,
+   "beats": [
+    {
+     "who": "bot",
+     "ja": "さようなら！",
+     "vi": "Tạm biệt ạ!",
+     "bot": "shout",
+     "partner": "nod"
+    },
+    {
+     "who": "partner",
+     "ja": "え…さようなら？",
+     "vi": "Ơ… tạm biệt luôn?",
+     "partner": "talk",
+     "bot": "joy"
+    },
+    {
+     "pause": 44,
+     "hush": true,
+     "shot": "partner",
+     "partner": "freeze",
+     "bot": "joy",
+     "stamp": {
+      "text": "SẾP HOANG MANG",
+      "ok": false
+     },
+     "sounds": [
+      {
+       "name": "gasp"
+      },
+      {
+       "name": "suspense",
+       "delay": 8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "place": "office",
+   "partner": "boss",
+   "label": "Sáng hôm sau:",
+   "music": "sneaky",
+   "beats": [
+    {
+     "who": "partner",
+     "ja": "ビナさん、お元気[げんき]で…",
+     "vi": "Vina, em đi mạnh giỏi nhé…",
+     "partner": "offer",
+     "partnerHold": "emoji:💐"
+    },
+    {
+     "who": "bot",
+     "ja": "え？わたし、やめません！",
+     "vi": "Ơ? Em đâu có nghỉ việc!",
+     "bot": "shock",
+     "partner": "offer"
+    },
+    {
+     "pause": 78,
+     "hush": true,
+     "shot": "partner",
+     "partner": "freeze",
+     "bot": "shock",
+     "stamp": {
+      "text": "TIỄN NHẦM RỒI!",
+      "ok": false
+     },
+     "sounds": [
+      {
+       "name": "sad",
+       "delay": 2
+      },
+      {
+       "name": "laugh-crowd-2",
+       "delay": 30
+      }
+     ]
+    },
+    {
+     "say": "Ở chỗ làm, câu đó nghe như chia tay luôn!",
+     "bot": "shy",
+     "partner": "idle",
+     "card": {
+      "tone": "bad",
+      "lines": [
+       "{「さようなら」} ở chỗ làm",
+       "= như CHIA XA"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "place": "factory",
+   "music": "bouncy",
+   "helmets": true,
+   "beats": [
+    {
+     "say": "Về trước mọi người, hãy xin phép thế này:",
+     "bot": "point",
+     "card": {
+      "tone": "good",
+      "answer": true
+     }
+    },
+    {
+     "who": "bot",
+     "ja": "お先[さき]に失礼[しつれい]します。",
+     "keep": true,
+     "bot": "bow"
+    },
+    {
+     "say": "Nói xong cúi nhẹ một cái là lịch sự hết ý.",
+     "keep": true,
+     "bot": "point"
+    }
+   ]
+  },
+  {
+   "place": "factory",
+   "partner": "boss",
+   "label": "Chiều nay, thử lại:",
+   "music": "bouncy",
+   "helmets": true,
+   "beats": [
+    {
+     "who": "bot",
+     "ja": "お先[さき]に失礼[しつれい]します！",
+     "vi": "Em xin phép về trước ạ!",
+     "bot": "bow",
+     "partner": "nod"
+    },
+    {
+     "who": "partner",
+     "ja": "お疲[つか]れさまでした！",
+     "vi": "Em vất vả rồi!",
+     "partner": "nod",
+     "bot": "joy",
+     "stamp": {
+      "text": "ĐÚNG RỒI!",
+      "ok": true
+     },
+     "sounds": [
+      {
+       "name": "tada",
+       "delay": 40,
+       "volume": 0.6
+      }
+     ]
+    },
+    {
+     "laugh": {
+      "who": "partner",
+      "sound": "laugh-boss-2"
+     },
+     "keep": true,
+     "bot": "laugh"
+    }
+   ]
+  },
+  {
+   "place": "dorm",
+   "partner": "friend",
+   "label": "10 giờ đêm, ở ký túc xá:",
+   "music": "calm",
+   "beats": [
+    {
+     "who": "partner",
+     "ja": "わたし、もう寝[ね]ますね。",
+     "vi": "Mình ngủ trước nhé.",
+     "partner": "talk"
+    },
+    {
+     "who": "bot",
+     "ja": "おやすみなさい！",
+     "vi": "Chúc ngủ ngon!",
+     "bot": "nod",
+     "partner": "nod",
+     "sounds": [
+      {
+       "name": "sparkle",
+       "delay": 24,
+       "volume": 0.7
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "place": "home",
+   "music": "calm",
+   "beats": [
+    {
+     "say": "Nhớ ba câu này, khỏi lo bị tiễn nhầm!",
+     "bot": "point",
+     "card": {
+      "tone": "good",
+      "lines": [
+       "Chia tay cho đúng kiểu"
+      ]
+     }
+    },
+    {
+     "who": "bot",
+     "ja": "お先[さき]に失礼[しつれい]します",
+     "keep": true,
+     "bot": "offer",
+     "row": {
+      "icon": "🚪",
+      "ja": "お先[さき]に失礼[しつれい]します",
+      "text": "Mình về trước"
+     }
+    },
+    {
+     "who": "bot",
+     "ja": "お疲[つか]れさまでした",
+     "keep": true,
+     "bot": "nod",
+     "row": {
+      "icon": "💪",
+      "ja": "お疲[つか]れさまでした",
+      "text": "Người khác về trước"
+     }
+    },
+    {
+     "who": "bot",
+     "ja": "じゃあ、また",
+     "keep": true,
+     "bot": "joy",
+     "row": {
+      "icon": "👋",
+      "ja": "じゃあ、また",
+      "text": "Chào bạn bè, mai gặp lại"
+     }
+    }
+   ]
+  },
+  {
+   "place": "factory",
+   "partner": "boss",
+   "label": "Sáng hôm sau nữa:",
+   "music": "work",
+   "helmets": true,
+   "beats": [
+    {
+     "who": "partner",
+     "ja": "ビナさん、おはよう！",
+     "vi": "Vina, chào buổi sáng!",
+     "partner": "nod"
+    },
+    {
+     "who": "bot",
+     "ja": "おやすみなさい！",
+     "vi": "Chúc ngủ ngon ạ!",
+     "bot": "joy",
+     "partner": "nod"
+    },
+    {
+     "pause": 56,
+     "hush": true,
+     "shot": "bot",
+     "bot": "shock",
+     "partner": "freeze",
+     "stamp": {
+      "text": "LẠI NHẦM!",
+      "ok": false
+     },
+     "sounds": [
+      {
+       "name": "fail"
+      }
+     ]
+    },
+    {
+     "say": "Còn bạn, từng chào nhầm câu nào chưa?",
+     "shot": "bot",
+     "bot": "front",
+     "partner": "idle",
+     "card": {
+      "tone": "hook",
+      "lines": [
+       "Bạn từng chào nhầm chưa?"
+      ],
+      "credit": true
+     }
+    },
+    {
+     "laugh": {
+      "who": "bot",
+      "sound": "laugh-vina-2"
+     },
+     "keep": true,
+     "shot": "bot",
+     "partner": "idle",
+     "sounds": [
+      {
+       "name": "chuckle-soft",
+       "delay": 8,
+       "volume": 0.8
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

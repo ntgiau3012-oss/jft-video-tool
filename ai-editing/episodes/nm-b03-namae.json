@@ -1,84 +1,388 @@
 {
-  "slug": "nm-b03-namae",
-  "source": {
-    "book": "Nhập môn",
-    "lesson": 3,
-    "topic": "Nói tên khi tự giới thiệu"
-  },
-  "place": "office",
-  "partner": "boss",
-  "hook": {
-    "card": [
-      "Tự giới thiệu:",
-      "{「ビナさんです」} ??"
-    ],
-    "ja": "ビナさんです！",
-    "say": "Thêm san cho lịch sự, đúng không?"
-  },
-  "situation": {
-    "label": "Ngày đầu đi làm:",
-    "partner": {
-      "ja": "お名前[なまえ]は？",
-      "vi": "Em tên là gì?"
-    },
-    "robot": {
-      "ja": "ビナさんです！",
-      "vi": "Em là Vina-san ạ!"
-    },
-    "thought": {
-      "top": "💭 さん = lịch sự",
-      "bottom": "→ THÊM CHO CHẮC!",
-      "say": "San là lịch sự, cứ thêm cho chắc!"
-    }
-  },
-  "twist": {
-    "partner": {
-      "ja": "自分[じぶん]に「さん」？",
-      "vi": "Tự gọi mình là san?"
-    },
-    "say": "Ơ, lịch sự mà cũng sai ạ?"
-  },
-  "explain": {
-    "word": "さん",
-    "when": "đi sau tên người khác",
-    "meaning": "KHÔNG CHO TÊN MÌNH",
-    "say": "San dùng để tôn trọng người khác, không dùng cho tên mình.",
-    "rows": [
+ "slug": "nm-b03-namae",
+ "format": "story",
+ "no": 3,
+ "style": "choice",
+ "source": {
+  "book": "Nhập môn",
+  "lesson": 3,
+  "topic": "Giới thiệu tên ở tiệc chào người mới",
+  "kaiwa": "Người mới tự giới thiệu tên và nước mình với mọi người",
+  "pattern": "はじめまして / Nです / Nから来ました"
+ },
+ "answer": {
+  "ja": "ビナです。ベトナムから来[き]ました。",
+  "romaji": "bina desu. betonamu kara kimashita.",
+  "vi": "Em là Vina. Em đến từ Việt Nam."
+ },
+ "scenes": [
+  {
+   "place": "izakaya",
+   "music": "izakaya",
+   "beats": [
+    {
+     "who": "bot",
+     "ja": "ビナさんです！",
+     "bot": "joy",
+     "card": {
+      "tone": "hook",
+      "lines": [
+       "Giới thiệu tên: A hay B?",
+       "A. {「ビナさんです」}",
+       "B. {「ビナです」}"
+      ]
+     },
+     "sounds": [
       {
-        "icon": "🙂",
-        "text": "Tên người khác:",
-        "ja": "田中[たなか]さん",
-        "say": "Gọi người khác thì thêm vào:"
+       "name": "huh",
+       "delay": 30,
+       "volume": 0.6
+      }
+     ]
+    },
+    {
+     "say": "Có một câu, nói ra là cả bàn tiệc cười ồ!",
+     "keep": true,
+     "bot": "front"
+    }
+   ]
+  },
+  {
+   "place": "izakaya",
+   "partner": "boss",
+   "label": "Tiệc chào người mới:",
+   "music": "izakaya",
+   "beats": [
+    {
+     "who": "partner",
+     "ja": "ビナさん、自己紹介[じこしょうかい]、どうぞ！",
+     "vi": "Vina, em tự giới thiệu đi!",
+     "partner": "offer",
+     "table": {
+      "kind": "emoji:🍻"
+     }
+    },
+    {
+     "who": "bot",
+     "ja": "はい！はじめまして！",
+     "vi": "Dạ! Rất vui được gặp mọi người!",
+     "bot": "bow",
+     "partner": "nod",
+     "sounds": [
+      {
+       "name": "cheer",
+       "delay": 36,
+       "volume": 0.6
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "place": "canteen",
+   "music": "sneaky",
+   "beats": [
+    {
+     "say": "Bạn chọn câu nào? Ba giây thôi nhé!",
+     "bot": "point",
+     "card": {
+      "tone": "thought",
+      "lines": [
+       "A. {ビナさんです}",
+       "B. {ビナです}"
+      ]
+     }
+    },
+    {
+     "pause": 84,
+     "keep": true,
+     "bot": "shy",
+     "sounds": [
+      {
+       "name": "drumroll"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "place": "izakaya",
+   "partner": "boss",
+   "label": "Thử câu A:",
+   "music": "izakaya",
+   "beats": [
+    {
+     "who": "bot",
+     "ja": "ビナさんです！",
+     "vi": "Em là Vina-san ạ!",
+     "bot": "shout",
+     "partner": "nod",
+     "table": {
+      "kind": "emoji:🍻"
+     }
+    },
+    {
+     "who": "partner",
+     "ja": "じゃ、「ビナさんさん」？",
+     "vi": "Vậy phải gọi là Vina-san-san?",
+     "partner": "talk",
+     "bot": "joy"
+    },
+    {
+     "pause": 74,
+     "hush": true,
+     "shot": "bot",
+     "bot": "shock",
+     "partner": "talk",
+     "stamp": {
+      "text": "SAN-SAN??",
+      "ok": false
+     },
+     "sounds": [
+      {
+       "name": "drop",
+       "delay": 2,
+       "volume": 0.5
       },
       {
-        "icon": "🤖",
-        "text": "Tên mình:",
-        "ja": "ビナです",
-        "say": "Còn nói tên mình thì chỉ cần:"
+       "name": "laugh-crowd-2",
+       "delay": 22
       }
-    ]
-  },
-  "answer": {
-    "intro": "Tự giới thiệu, hãy nói:",
-    "ja": "ビナです。よろしくお願[ねが]いします。",
-    "romaji": "bina desu. yoroshiku onegai shimasu.",
-    "vi": "Em là Vina. Mong anh giúp đỡ ạ."
-  },
-  "replay": {
-    "partner": {
-      "ja": "お名前[なまえ]は？"
+     ]
     },
-    "robot": {
-      "ja": "ビナです。よろしくお願[ねが]いします！"
-    },
-    "reply": {
-      "ja": "こちらこそ、よろしく。",
-      "vi": "Anh cũng mong em giúp đỡ."
+    {
+     "say": "San là để tôn trọng người khác, không gắn vào tên mình!",
+     "bot": "shy",
+     "partner": "idle",
+     "card": {
+      "tone": "bad",
+      "lines": [
+       "{さん} chỉ dành cho",
+       "NGƯỜI KHÁC"
+      ]
+     }
     }
+   ]
   },
-  "outro": {
-    "title": "Tên mình, bỏ さん!",
-    "say": "Tên mình thì bỏ san đi nhé!",
-    "ja": "ビナさん…？"
+  {
+   "place": "izakaya",
+   "partner": "boss",
+   "label": "Thử câu B:",
+   "music": "izakaya",
+   "beats": [
+    {
+     "who": "bot",
+     "ja": "はじめまして。ビナです！",
+     "vi": "Chào mọi người, em là Vina!",
+     "bot": "bow",
+     "partner": "nod",
+     "table": {
+      "kind": "emoji:🍻"
+     }
+    },
+    {
+     "who": "partner",
+     "ja": "ビナさん、よろしく！",
+     "vi": "Vina, mong được giúp đỡ nhé!",
+     "partner": "joy",
+     "bot": "joy",
+     "stamp": {
+      "text": "ĐÚNG RỒI!",
+      "ok": true
+     },
+     "sounds": [
+      {
+       "name": "tada",
+       "delay": 34,
+       "volume": 0.6
+      }
+     ]
+    },
+    {
+     "laugh": {
+      "who": "partner",
+      "sound": "laugh-boss-2"
+     },
+     "keep": true,
+     "bot": "laugh"
+    }
+   ]
+  },
+  {
+   "place": "canteen",
+   "music": "bouncy",
+   "beats": [
+    {
+     "say": "Tên mình để trần, rồi khoe mình từ đâu tới:",
+     "bot": "point",
+     "card": {
+      "tone": "good",
+      "answer": true
+     }
+    },
+    {
+     "who": "bot",
+     "ja": "ビナです。ベトナムから来[き]ました。",
+     "keep": true,
+     "bot": "bow"
+    },
+    {
+     "say": "Thay tên bạn vào là dùng được ngay.",
+     "keep": true,
+     "bot": "point"
+    }
+   ]
+  },
+  {
+   "place": "home",
+   "partner": "neighbor",
+   "label": "Gặp cô hàng xóm mới:",
+   "music": "calm",
+   "beats": [
+    {
+     "who": "partner",
+     "ja": "あら、お名前[なまえ]は？",
+     "vi": "Ồ, em tên là gì?",
+     "partner": "talk"
+    },
+    {
+     "who": "bot",
+     "ja": "ビナです。ベトナムから来[き]ました。",
+     "vi": "Em là Vina, đến từ Việt Nam ạ.",
+     "bot": "bow",
+     "partner": "nod"
+    },
+    {
+     "who": "partner",
+     "ja": "まあ、ようこそ！",
+     "vi": "Ôi, chào mừng em!",
+     "partner": "offer",
+     "bot": "joy",
+     "table": {
+      "kind": "emoji:🍉"
+     }
+    },
+    {
+     "laugh": {
+      "who": "partner",
+      "sound": "laugh-woman-2"
+     },
+     "keep": true,
+     "bot": "laugh"
+    }
+   ]
+  },
+  {
+   "place": "shop",
+   "music": "travel",
+   "beats": [
+    {
+     "say": "Có san hay không san? Nhớ nhanh nè:",
+     "bot": "point",
+     "card": {
+      "tone": "good",
+      "lines": [
+       "Có {さん} hay không?"
+      ]
+     }
+    },
+    {
+     "who": "bot",
+     "ja": "田中[たなか]さん",
+     "keep": true,
+     "bot": "offer",
+     "row": {
+      "icon": "🙂",
+      "ja": "田中[たなか]さん",
+      "text": "Gọi người khác: CÓ"
+     }
+    },
+    {
+     "who": "bot",
+     "ja": "ビナです",
+     "keep": true,
+     "bot": "nod",
+     "row": {
+      "icon": "🤖",
+      "ja": "ビナです",
+      "text": "Xưng tên mình: KHÔNG"
+     }
+    },
+    {
+     "who": "bot",
+     "ja": "母[はは]です",
+     "keep": true,
+     "bot": "joy",
+     "row": {
+      "icon": "👩",
+      "ja": "母[はは]です",
+      "text": "Giới thiệu mẹ mình: KHÔNG"
+     }
+    }
+   ]
+  },
+  {
+   "place": "izakaya",
+   "partner": "boss",
+   "label": "Cuối tiệc:",
+   "music": "izakaya",
+   "beats": [
+    {
+     "who": "partner",
+     "ja": "わたしは、社長[しゃちょう]さんです！",
+     "vi": "Còn tôi là ngài giám đốc đây!",
+     "partner": "joy",
+     "bot": "idle",
+     "table": {
+      "kind": "emoji:🍻"
+     }
+    },
+    {
+     "pause": 44,
+     "hush": true,
+     "shot": "bot",
+     "bot": "shock",
+     "partner": "joy",
+     "stamp": {
+      "text": "SẾP CŨNG DÍNH!",
+      "ok": false
+     },
+     "sounds": [
+      {
+       "name": "fail"
+      }
+     ]
+    },
+    {
+     "say": "Sếp say rồi, tha cho sếp nha! Còn bạn tên gì?",
+     "shot": "bot",
+     "bot": "front",
+     "partner": "idle",
+     "card": {
+      "tone": "hook",
+      "lines": [
+       "Còn bạn tên gì nào?"
+      ],
+      "credit": true
+     }
+    },
+    {
+     "laugh": {
+      "who": "bot",
+      "sound": "laugh-vina-2"
+     },
+     "keep": true,
+     "shot": "bot",
+     "partner": "idle",
+     "sounds": [
+      {
+       "name": "chuckle-soft",
+       "delay": 8,
+       "volume": 0.8
+      }
+     ]
+    }
+   ]
   }
+ ]
 }
