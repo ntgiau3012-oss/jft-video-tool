@@ -80,7 +80,7 @@ const checkStory = (e, {need, len, kana}) => {
   len('answer.romaji', 60);
   len('answer.vi', 50);
   kana('answer.ja');
-  need(e.scenes?.length >= 4 && e.scenes.length <= 9, 'scenes: 4-9 cảnh');
+  need(e.scenes?.length >= 4 && e.scenes.length <= 10, 'scenes: 4-10 cảnh');
   need(new Set(e.scenes?.map((s) => s.place)).size >= 2, 'scenes: cần ít nhất 2 nơi khác nhau');
   const all = (e.scenes ?? []).flatMap((s) => s.beats);
   need(all.some((b) => b.card?.answer), 'cần một thẻ câu nên đáp (card.answer)');

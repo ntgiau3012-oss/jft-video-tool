@@ -248,6 +248,56 @@
    ]
   },
   {
+   "place": "station",
+   "partner": "friend",
+   "label": "Ra ga, chào bạn cùng làm:",
+   "music": "sneaky",
+   "beats": [
+    {
+     "who": "partner",
+     "ja": "じゃあ、また！",
+     "vi": "Thôi, mai gặp lại nha!",
+     "partner": "nod"
+    },
+    {
+     "who": "bot",
+     "ja": "じゃあ、また！",
+     "vi": "Mai gặp lại nha!",
+     "bot": "joy",
+     "partner": "nod"
+    },
+    {
+     "who": "partner",
+     "ja": "あ…おなじ電車[でんしゃ]ですね。",
+     "vi": "Ơ… mình đi cùng chuyến tàu à.",
+     "partner": "talk",
+     "bot": "idle"
+    },
+    {
+     "pause": 66,
+     "hush": true,
+     "shot": "bot",
+     "bot": "shy",
+     "partner": "idle",
+     "stamp": {
+      "text": "CHÀO XONG ĐI CHUNG",
+      "ok": false
+     },
+     "sounds": [
+      {
+       "name": "drop",
+       "delay": 2,
+       "volume": 0.5
+      },
+      {
+       "name": "laugh-party",
+       "delay": 18
+      }
+     ]
+    }
+   ]
+  },
+  {
    "place": "dorm",
    "partner": "friend",
    "label": "10 giờ đêm, ở ký túc xá:",

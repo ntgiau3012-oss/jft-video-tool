@@ -330,7 +330,7 @@
      ]
     },
     {
-     "say": "Bạn từng nghe nhầm giờ hẹn chưa?",
+     "say": "Còn bạn, từng nghe nhầm giờ hẹn bao giờ chưa?",
      "shot": "bot",
      "bot": "front",
      "partner": "idle",

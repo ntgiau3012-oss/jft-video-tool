@@ -22,8 +22,8 @@ root = Path(__file__).resolve().parent.parent
 data = json.loads(episode.read_text(encoding="utf-8"))
 out = root / "public" / "voice" / data["slug"]
 out.mkdir(parents=True, exist_ok=True)
-# Chừa 0,06 giây: cắt sát quá sẽ mất phụ âm đầu (きらい nghe thành ひらい).
-TRIM = "silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.06"
+# Chừa 0,15 giây ở đầu câu: cắt sát quá sẽ mất phụ âm đầu (きらい nghe thành ひらい, ビナ nghe thành リナ).
+HEAD, TAIL = (f"silenceremove=start_periods=1:start_threshold=-45dB:start_silence={s}" for s in (0.15, 0.06))
 
 
 OLD = json.loads((out / "voice.json").read_text(encoding="utf-8"))["lines"] if (out / "voice.json").exists() else {}
@@ -80,7 +80,9 @@ def save(name, x):
 
 async def line(key, v, text):
     text = re.sub(r"\[[^\]]*\]", "", text)  # bỏ furigana, giọng đọc tự đọc kanji
-    source = f"{v['voice']}{v['pitch']}{v['rate']}|{text}"
+    if v["voice"] == ROBOT_JA["voice"]:
+        text = text.replace("ビナ", "びな")  # viết katakana thì giọng này đọc nghe như "Mina"
+    source = f"{v['voice']}{v['pitch']}{v['rate']}|{HEAD}|{text}"
     if OLD.get(key, {}).get("source") == source and (out / f"{key}.wav").exists():
         return key, OLD[key]
     raw = out / f"{key}.raw.mp3"
@@ -95,7 +97,7 @@ async def line(key, v, text):
                     raise
                 await asyncio.sleep(3 * 2**attempt)
     pcm = subprocess.run(
-        ["ffmpeg", "-v", "error", "-i", str(raw), "-af", f"{TRIM},areverse,{TRIM},areverse,loudnorm=I=-16:TP=-1.5",
+        ["ffmpeg", "-v", "error", "-i", str(raw), "-af", f"{HEAD},areverse,{TAIL},areverse,loudnorm=I=-16:TP=-1.5",
          "-ar", str(SR), "-ac", "1", "-f", "s16le", "-"], check=True, capture_output=True).stdout
     raw.unlink()
     x = np.frombuffer(pcm, np.int16) / 32768

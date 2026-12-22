@@ -41,7 +41,7 @@
      ]
     },
     {
-     "say": "Có một câu, nói ra là cả bàn tiệc cười ồ!",
+     "say": "Chọn sai một câu, cả bàn tiệc cười ầm lên!",
      "keep": true,
      "bot": "front"
     }
@@ -83,7 +83,7 @@
    "music": "sneaky",
    "beats": [
     {
-     "say": "Bạn chọn câu nào? Ba giây thôi nhé!",
+     "say": "Theo bạn, câu nào mới đúng? Đoán thử nhé!",
      "bot": "point",
      "card": {
       "tone": "thought",
@@ -213,7 +213,7 @@
    "music": "bouncy",
    "beats": [
     {
-     "say": "Tên mình để trần, rồi khoe mình từ đâu tới:",
+     "say": "Tên mình thì không thêm san, rồi nói mình đến từ đâu:",
      "bot": "point",
      "card": {
       "tone": "good",
@@ -227,7 +227,7 @@
      "bot": "bow"
     },
     {
-     "say": "Thay tên bạn vào là dùng được ngay.",
+     "say": "Bạn chỉ cần đổi tên của mình vào là xong.",
      "keep": true,
      "bot": "point"
     }

@@ -108,7 +108,7 @@ Nguyên tắc: **lời nói rõ nhất, tiếng cười thật và đúng lúc, 
 - Kiểu ngắn 30–35 giây ban đầu (`RobotEpisode`, mẫu `iidesu.json`) vẫn dựng được, chỉ dùng khi người dùng yêu cầu.
 
 ## Nội dung một tập
-Xem `episodes/nm-b05-natto.json` để hiểu **cấu trúc**, đừng chép cốt truyện. Trường đầu tệp: `slug` (`nm-b06-goi-mon`, trùng tên tệp), `format: "story"`, `no` (từ `npm run next`), `style`, `source`, `answer` (`ja` câu đúng, `romaji`, `vi`), `scenes` (4–9 cảnh).
+Xem `episodes/nm-b05-natto.json` để hiểu **cấu trúc**, đừng chép cốt truyện. Trường đầu tệp: `slug` (`nm-b06-goi-mon`, trùng tên tệp), `format: "story"`, `no` (từ `npm run next`), `style`, `source`, `answer` (`ja` câu đúng, `romaji`, `vi`), `scenes` (4–10 cảnh).
 
 - `source`: `book`, `lesson`, `topic` (tình huống của tập), `kaiwa` (hội thoại gốc nói về việc gì, tóm bằng lời mình), `pattern` (mẫu câu của bài).
 - **Cảnh**: `place`, `music`, `partner` (bỏ trống nếu robot đứng một mình nói với người xem), `label` (nhãn bối cảnh), `helmets` (đội mũ bảo hộ, chỉ dùng ở xưởng), `beats`.
