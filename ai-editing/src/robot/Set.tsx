@@ -6,11 +6,12 @@ import {RoomEnvironment} from 'three/examples/jsm/environments/RoomEnvironment.j
 
 export type Shot = 'wide' | 'close';
 
-export const Camera = ({shot}: {shot: Shot}) => {
+export const Camera = ({shot, lift = 0}: {shot: Shot; lift?: number}) => {
   const camera = useThree((s) => s.camera);
   const [y, z, look] = shot === 'wide' ? [1.6, 11.2, 1.18] : [1.95, 8.9, 1.85];
-  camera.position.set(0, y, z);
-  camera.lookAt(0, look, 0);
+  // Nâng máy quay thì nhân vật lùi xuống, chừa chỗ cho thẻ chữ ở trên.
+  camera.position.set(0, y + lift, z);
+  camera.lookAt(0, look + lift, 0);
   camera.updateMatrixWorld();
   return null;
 };

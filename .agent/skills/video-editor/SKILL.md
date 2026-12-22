@@ -25,7 +25,6 @@ Mỗi màu mang một nghĩa cố định; không dùng để trang trí.
 | Xám | `#5A5D68` | Bản dịch, romaji, ghi chú |
 | Trắng | `#FFFFFF` | Nền thẻ, bong bóng |
 | Lục nhạt | `#EFF9F1` | Nền thẻ "Câu nên đáp" |
-| Kem | `#E4E4DA` | Lớp phủ cảnh giải thích |
 
 Bối cảnh trầm: tường `#C1C5C9`, dải lục `#84ACA2`. Màu mạnh chỉ nằm ở thẻ, bong bóng, con dấu.
 
@@ -43,7 +42,8 @@ Bối cảnh trầm: tường `#C1C5C9`, dải lục `#84ACA2`. Màu mạnh ch�
 - Nhãn bối cảnh: chữ trắng trên nền mực, phía trên bong bóng. Tên series và số tập: chữ vàng trên nền mực, chỉ ở hook.
 - Con dấu: nghiêng −8°, vùng trên cùng, không che bong bóng.
 - Cảnh hội thoại: khung rộng, hai nhân vật cố định trái/phải. Hook và cảnh chốt: cận một nhân vật.
-- Cảnh giải thích: phủ kem 65–70% lên bối cảnh, thẻ rõ nét phía trên.
+- Cảnh giải thích: không làm mờ nhân vật. Máy quay nâng dần để hai nhân vật đứng rõ dưới thẻ; robot chỉ lên thẻ, đổi tay và nhún theo từng ý, người kia quay sang nghe và gật đầu. Dòng đang đọc nổi vàng `#FFF3C9`, biểu tượng lắc.
+- Câu nên đáp: cận robot dưới thẻ xanh, giơ tay giới thiệu rồi cúi chào khi đọc câu Nhật.
 
 ## Chuyển động
 - Thẻ, bong bóng, dòng danh sách: bật 0 → ~120% → 100%, ổn định sau khoảng 0,45 giây.

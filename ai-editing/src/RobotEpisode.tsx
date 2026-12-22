@@ -28,14 +28,17 @@ const fit = (text: string, max: number, width: number) => Math.min(max, Math.flo
 /** Câu dài thì ngắt sau dấu câu đầu tiên, không để rớt một hai chữ xuống dòng. */
 const split = (text: string) => (units(text) * 52 > 730 ? text.split(/(?<=[、。])(?=.)/) : [text]);
 
-const Row = ({at, icon, children}: {at: number; icon: string; children: ReactNode}) => (
+/** Dòng đang được đọc thì nổi vàng, biểu tượng lắc. */
+const Row = ({at, icon, on, wiggle, children}: {at: number; icon: string; on: number; wiggle: number; children: ReactNode}) => (
   <div style={{
     ...VI, display: 'flex', alignItems: 'center', gap: 24, width: 820, boxSizing: 'border-box', fontSize: 43,
-    background: C.white, border: `6px solid ${C.ink}`, borderBottomWidth: 13, borderRadius: 30, padding: '16px 30px', scale: String(usePop(at)),
+    background: on > 0.5 ? '#FFF3C9' : C.white, border: `6px solid ${C.ink}`, borderBottomWidth: 13, borderRadius: 30, padding: '16px 30px', scale: String(usePop(at) * (1 + 0.05 * on)),
   }}>
-    <span style={{fontSize: 52}}>{icon}</span><span>{children}</span>
+    <span style={{fontSize: 52, rotate: `${wiggle}deg`, scale: String(1 + 0.18 * on)}}>{icon}</span><span>{children}</span>
   </div>
 );
+
+const Pop = ({at, children}: {at: number; children: ReactNode}) => <div style={{scale: String(usePop(at))}}>{children}</div>;
 
 const Speech = ({say, color, ...rest}: {say: Say; x: number; bottom: number; at?: number; color?: string}) => (
   <Bubble {...rest} color={color} sub={say.vi} width={84 + Math.max(units(say.ja) * fit(say.ja, 52, 700), units(say.vi ?? '') * 38)}>
@@ -66,7 +69,9 @@ export const RobotEpisode = ({episode: ep, voice}: {slug: string; episode: Episo
     const p = (f + offset) % 83;
     return p < 6 ? 1 - Math.abs(p - 3) / 3 : 0;
   };
-  const close = f < t.situation || f >= t.outro;
+  const answering = f >= t.answer && f < t.replay;
+  const explaining = f >= t.explain && f < t.answer;
+  const close = f < t.situation || answering || f >= t.outro;
   const bossMouth = talking(['s1', 't1', 'r1', 'r3']);
   const botMouth = talking(Object.keys(voice).filter((id) => !['s1', 't1', 'r1', 'r3'].includes(id)));
   const breathe = Math.sin(f / 9) * 0.012;
@@ -77,9 +82,22 @@ export const RobotEpisode = ({episode: ep, voice}: {slug: string; episode: Episo
   let bot: Pose = {turn: 0.32, head: [0.12, 0, 0], mood: 'happy'};
   let boss: Pose = {turn: -0.32, head: [-0.12, 0, 0], mood: 'happy', hold, right: [holdArm(1.15), 0]};
 
+  // Đoạn giải thích: dòng thứ mấy đang được đọc, và máy quay nhường chỗ cho từng dòng mới.
+  const rows = ep.explain.rows.map((_, i) => t[`x${i}`]);
+  const active = rows.filter((at) => f >= at).length - 1;
+  const lift = explaining ? rows.reduce((sum, at) => sum + 0.47 * move(at - 9, 10), 0.34) : 0;
+
   let flying: [number, number, number] | null = null;
 
-  if (close) {
+  if (answering) {
+    // Robot đọc câu đúng: giơ tay giới thiệu, rồi cúi chào khi đọc câu tiếng Nhật.
+    const say = move(t.c2);
+    bot = {
+      turn: 0.1, head: [0, 0, mix(0.1, Math.sin((f - t.c2) / 7) * 0.08, say)], mood: say > 0.5 ? 'star' : 'happy',
+      left: [mix(0.35, 1.25, say), mix(2.2, 0, say)], right: [mix(0.2, 1.25, say), mix(0.3, 0, say)],
+      bow: 0.2 * Math.max(0, Math.sin(interpolate(f, [t.c2, t.c2 + voice.c2.frames], [0, Math.PI], clamp))),
+    };
+  } else if (close) {
     // Hook và cảnh chốt dùng chung tư thế để khung cuối nối về khung đầu.
     const k = f >= t.outro ? 1 - move(t.end - 14, 12) : f < t.h2 ? 0 : move(t.h2);
     const wave = f >= t.outro ? Math.sin((f - t.outro) / 2.6) * 0.25 * k : 0;
@@ -101,11 +119,23 @@ export const RobotEpisode = ({episode: ep, voice}: {slug: string; episode: Episo
     const sad = move(t.stamp1, 6);
     bot = {turn: 0.32, head: [0.12, 0.16 * sad, -0.12 * sad], mood: sad > 0.4 ? 'sad' : 'happy', right: [0.9 * sad, 0], left: [0.9 * sad, 0]};
   } else if (f < t.answer) {
-    bot = {head: [0.1, 0, 0], mood: 'happy'};
-    boss = {head: [-0.1, 0, 0], mood: 'neutral', left: [1.6, 0.3 + (f > t.x0 ? Math.sin(f / 2.5) * 0.35 : 0)]};
-  } else if (f < t.replay) {
-    bot = {head: [0, 0, 0.06], mood: 'happy', left: [0.4, 1.8]};
-    boss = {mood: 'happy'};
+    // Robot làm cô giáo: mỗi ý đổi tay chỉ lên thẻ, nhún theo; người kia quay sang nghe và gật đầu.
+    const at = active < 0 ? t.e1 : rows[active];
+    const k = move(at - 3, 9);
+    const right = active >= 0 && active % 2 === 0;
+    const point = 2.3 + Math.sin((f - at) / 4) * 0.16;
+    const up: [number, number] = [0.3, mix(0.3, point, k)];
+    const down: [number, number] = [mix(0.3, 0.55, k), mix(active < 0 ? 0.3 : point, 0.25, k)];
+    const jump = interpolate(f, [at, at + 6, at + 12], [0, 1, 0], clamp);
+    bot = {
+      turn: mix(right ? 0.28 : -0.05, right ? -0.05 : 0.28, k), head: [0.04, -0.12, (right ? -1 : 1) * 0.13 * k + Math.sin(f / 8) * 0.03],
+      mood: active === rows.length - 1 ? 'star' : 'happy', hop: 0.13 * jump, left: right ? down : up, right: right ? up : down,
+    };
+    const nod = active < 0 ? 0 : Math.max(0, Math.sin((f - at - 10) / 4.5)) * (f - at > 10 && f - at < 38 ? 0.2 : 0);
+    boss = {
+      turn: -0.5, head: [-0.2, nod - 0.05, active < 0 ? 0.14 * k : 0], mood: active < 0 ? 'neutral' : 'happy', hold,
+      right: [holdArm(1.0), 0], left: [active < 0 ? 0 : 0.5 + 0.5 * nod, active < 0 ? 0 : 0.3],
+    };
   } else {
     const bow = move(t.r2, 7) * (1 - move(t.r2 + voice.r2.frames - 4, 8));
     boss.right = [mix(0.3, holdArm(1.25), move(t.r1)), 0];
@@ -134,27 +164,24 @@ export const RobotEpisode = ({episode: ep, voice}: {slug: string; episode: Episo
   bot = {...bot, mouth: botMouth, blink: blinkAt(20), hop: (bot.hop ?? 0) + breathe};
   boss = {...boss, mouth: bossMouth, blink: blinkAt(60), hop: -breathe};
 
-  const lesson = f >= t.explain && f < t.replay;
   const scene = (from: number, to: number, children: ReactNode) => (
     <Sequence from={from} durationInFrames={to - from} layout="none">{children}</Sequence>
   );
   const sound = (name: string, at: number, volume = 1) => (
     <Sequence key={`${name}${at}`} from={at} layout="none"><Html5Audio src={file(name)} volume={volume} /></Sequence>
   );
-  // Dòng đầu bật cùng lời giải thích thứ hai để không đứng hình quá lâu.
-  const rows = ep.explain.rows.map((_, i) => t[`x${i}`]);
-  const pops = [t.s1, t.s2, t.s3, t.t1, t.explain + 4, ...rows, t.answer + 4, t.r1, t.r2, t.r3, t.outro + 4];
+  const meaning = t.e1 + Math.round(voice.e1.frames * 0.45);
+  const pops = [t.s1, t.s2, t.s3, t.t1, t.explain + 4, meaning, ...rows, t.answer + 4, t.r1, t.r2, t.r3, t.outro + 4];
 
   return (
     <AbsoluteFill style={{background: '#C1C5C9'}}>
       <ThreeCanvas flat width={width} height={height} shadows camera={{fov: 30}} gl={{antialias: true}}>
-        <Camera shot={close ? 'close' : 'wide'} />
-        <Set place={ep.place} sign={!close} />
+        <Camera shot={close ? 'close' : 'wide'} lift={lift} />
+        <Set place={ep.place} sign={!close && !explaining} />
         {!close && <Robot look={ep.partner} pose={boss} position={[0.82, 0, 0]} />}
         {flying && ep.prop && <Prop kind={ep.prop} position={flying} />}
         <Robot pose={bot} position={[close ? 0 : -0.82, 0, 0]} />
       </ThreeCanvas>
-      {lesson && <AbsoluteFill style={{background: C.cream, opacity: 0.68}} />}
 
       {scene(0, t.situation, <>
         <Card>{ep.hook.card.map((line) => (
@@ -182,11 +209,13 @@ export const RobotEpisode = ({episode: ep, voice}: {slug: string; episode: Episo
         <Card at={4}>
           <div style={{...JA, fontSize: fit(`「${ep.explain.word}」`, 80, 730), whiteSpace: 'nowrap', color: C.red, lineHeight: 1.35}}>「<Ja text={ep.explain.word} />」</div>
           <div style={{fontSize: 43}}>{ep.explain.when}</div>
-          <div style={{fontSize: fit(ep.explain.meaning, 74, 730), whiteSpace: 'nowrap', color: C.red}}>{ep.explain.meaning}</div>
+          <Pop at={meaning - t.explain}><div style={{fontSize: fit(ep.explain.meaning, 74, 730), whiteSpace: 'nowrap', color: C.red}}>{ep.explain.meaning}</div></Pop>
         </Card>
         <div style={{position: 'absolute', left: 130, top: 690, display: 'flex', flexDirection: 'column', gap: 18}}>
           {ep.explain.rows.map((row, i) => (
-            <Row key={i} at={rows[i] - t.explain} icon={row.icon}>
+            <Row key={i} at={rows[i] - t.explain} icon={row.icon}
+              on={move(rows[i], 6) * (rows[i + 1] ? 1 - move(rows[i + 1], 6) : 1)}
+              wiggle={i === active ? Math.sin((f - rows[i]) / 2.2) * 14 * (1 - move(rows[i] + 24, 12)) : 0}>
               {row.text}{row.ja && <> <span style={{...JA, fontSize: 44, color: C.green}}><Ja text={row.ja} /></span></>}
             </Row>
           ))}
@@ -221,7 +250,7 @@ export const RobotEpisode = ({episode: ep, voice}: {slug: string; episode: Episo
       </>)}
 
       {/* Cảnh cận đã có logo trên bụng robot nên không cần nhãn */}
-      {!close && <div style={{
+      {!close && !explaining && <div style={{
         ...VI, position: 'absolute', left: '50%', top: 1364, translate: '-50% 0', display: 'flex', alignItems: 'center', gap: 22,
         background: 'rgba(255,255,255,.92)', borderRadius: 18, padding: '12px 26px', fontSize: 32, color: '#2860A8', whiteSpace: 'nowrap',
       }}>

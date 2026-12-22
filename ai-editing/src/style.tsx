@@ -14,7 +14,7 @@ Promise.all(
 
 export const C = {
   red: '#D4443D', green: '#2E9C59', yellow: '#F2C443', ink: '#1F2330',
-  gray: '#5A5D68', white: '#FFFFFF', mint: '#EFF9F1', cream: '#E4E4DA',
+  gray: '#5A5D68', white: '#FFFFFF', mint: '#EFF9F1',
 };
 export const VI: CSSProperties = {fontFamily: `"${vi}", "${ja}"`, fontWeight: 800, color: C.ink};
 export const JA: CSSProperties = {fontFamily: `"${ja}", "${vi}"`, fontWeight: 700, color: C.ink, fontSize: 52};
