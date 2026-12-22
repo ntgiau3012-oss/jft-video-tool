@@ -1,4 +1,5 @@
-import {Composition, staticFile} from 'remotion';
+import {Composition, Still, staticFile} from 'remotion';
+import {Avatar} from './Avatar';
 import {Captioned, type CaptionData} from './Captioned';
 import type {Episode, Story, Voice} from './episode';
 import {RobotEpisode} from './RobotEpisode';
@@ -60,5 +61,6 @@ export const Root = () => (
       return {durationInFrames: storyPlan(episode, lines).end, props: {...props, story: episode, voice: lines}};
     }}
   />
+  <Still id="Avatar" component={Avatar} width={1080} height={1080} defaultProps={{look: 'yellow' as 'yellow' | 'blue' | 'red'}} />
   </>
 );
