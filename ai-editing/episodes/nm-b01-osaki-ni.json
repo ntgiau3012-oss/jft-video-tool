@@ -185,7 +185,7 @@
    "helmets": true,
    "beats": [
     {
-     "say": "Về trước mọi người, hãy xin phép thế này:",
+     "say": "Muốn về trước, bạn nhớ nói câu này:",
      "bot": "point",
      "card": {
       "tone": "good",
@@ -280,7 +280,7 @@
      "bot": "shy",
      "partner": "idle",
      "stamp": {
-      "text": "CHÀO XONG ĐI CHUNG",
+      "text": "NGƯỢNG QUÁ!",
       "ok": false
      },
      "sounds": [

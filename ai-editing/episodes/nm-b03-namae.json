@@ -41,7 +41,7 @@
      ]
     },
     {
-     "say": "Chọn sai một câu, cả bàn tiệc cười ầm lên!",
+     "say": "Chọn sai là mọi người cười ầm lên luôn!",
      "keep": true,
      "bot": "front"
     }
@@ -83,7 +83,7 @@
    "music": "sneaky",
    "beats": [
     {
-     "say": "Theo bạn, câu nào mới đúng? Đoán thử nhé!",
+     "say": "Bạn đoán xem, A đúng hay B đúng?",
      "bot": "point",
      "card": {
       "tone": "thought",

@@ -89,7 +89,7 @@
      "who": "bot",
      "ja": "お待[ま]たせしました！",
      "vi": "Em tới rồi đây ạ!",
-     "bot": "joy",
+     "bot": "offer",
      "botHold": "emoji:🎒"
     },
     {
@@ -101,6 +101,7 @@
     },
     {
      "pause": 82,
+     "botHold": null,
      "hush": true,
      "shot": "partner",
      "partner": "freeze",

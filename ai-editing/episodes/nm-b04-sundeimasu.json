@@ -23,7 +23,7 @@
     {
      "who": "bot",
      "ja": "大阪[おおさか]に住[す]みます！",
-     "bot": "joy",
+     "bot": "offer",
      "botHold": "emoji:📦",
      "card": {
       "tone": "hook",
@@ -97,7 +97,7 @@
      "ja": "手伝[てつだ]いに来[き]ました！",
      "vi": "Mình tới giúp đây!",
      "partner": "offer",
-     "bot": "joy",
+     "bot": "offer",
      "botHold": "emoji:🍰",
      "table": {
       "kind": "emoji:📦",
@@ -109,7 +109,9 @@
      "ja": "はい、テレビも！",
      "vi": "Rồi, cả cái TV nữa!",
      "partner": "push",
-     "partnerHold": "emoji:📺",
+     "table": {
+      "kind": "emoji:📺"
+     },
      "bot": "shock",
      "botHold": null
     },
@@ -238,8 +240,8 @@
     },
     {
      "who": "bot",
-     "ja": "はい、寮[りょう]に住[す]んでいます。",
-     "vi": "Dạ, em ở ký túc xá ạ.",
+     "ja": "はい、アパートに住[す]んでいます。",
+     "vi": "Dạ, em ở căn hộ ạ.",
      "bot": "nod",
      "partner": "nod"
     },
@@ -319,7 +321,7 @@
      "who": "partner",
      "ja": "きょうから、ここに住[す]みます！",
      "vi": "Từ nay mình dọn tới đây ở!",
-     "partner": "joy",
+     "partner": "offer",
      "partnerHold": "emoji:🧳",
      "bot": "idle"
     },
@@ -328,7 +330,7 @@
      "hush": true,
      "shot": "bot",
      "bot": "shock",
-     "partner": "joy",
+     "partner": "offer",
      "stamp": {
       "text": "KHOAN ĐÃ!!",
       "ok": false
