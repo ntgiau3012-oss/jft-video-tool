@@ -94,6 +94,7 @@ Nguyên tắc: **lời nói rõ nhất, tiếng cười thật và đúng lúc, 
 
 ## Thương hiệu
 - Logo Vinamex HR trên bụng robot và nhãn dưới chân nhân vật, kèm `www.vinamexhr.vn`.
+- Kênh TikTok: **Vina Đi Nhật**. Ảnh đại diện nền vàng: composition `Avatar`, `look: "yellow"`. Mô tả mỗi video có hashtag `#vinadinhat`.
 - Không dùng nhân vật, tên series, tài khoản hay hình ảnh của kênh trong video mẫu. Chỉ học phong cách.
 
 ## Nhân vật
