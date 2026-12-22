@@ -1,0 +1,83 @@
+{
+  "slug": "nm-b04-sundeimasu",
+  "source": {
+    "book": "Nhập môn",
+    "lesson": 4,
+    "topic": "Trả lời khi được hỏi đang sống ở đâu"
+  },
+  "place": "home",
+  "partner": "friend",
+  "hook": {
+    "card": [
+      "Mình sống ở Osaka:",
+      "{「すみます」} à??"
+    ],
+    "ja": "大阪[おおさか]に住[す]みます！",
+    "say": "Sống ở Osaka thì nói vậy, đúng không nhỉ?"
+  },
+  "situation": {
+    "label": "Đến nhà đồng nghiệp chơi:",
+    "partner": {
+      "ja": "どこに住[す]んでいますか？",
+      "vi": "Bạn đang sống ở đâu?"
+    },
+    "robot": {
+      "ja": "大阪[おおさか]に住[す]みます！",
+      "vi": "Mình sống ở Osaka!"
+    },
+    "thought": {
+      "top": "💭 すむ = sống",
+      "bottom": "→ THÊM ます LÀ XONG!",
+      "say": "Sống là sumu, thêm mát vào là xong!"
+    }
+  },
+  "twist": {
+    "partner": {
+      "ja": "え、引[ひ]っ越[こ]すの？",
+      "vi": "Ơ, sắp chuyển nhà à?"
+    },
+    "say": "Ơ, mình ở đó lâu rồi mà?"
+  },
+  "explain": {
+    "word": "住[す]みます",
+    "when": "khi nói về chỗ ở",
+    "meaning": "= SẼ DỌN ĐẾN Ở",
+    "say": "Câu này nghe như sắp tới bạn mới dọn đến đó ở.",
+    "rows": [
+      {
+        "icon": "📦",
+        "text": "Chưa ở, sau này mới đến",
+        "say": "Tức là bây giờ bạn vẫn chưa ở đó."
+      },
+      {
+        "icon": "🏠",
+        "text": "Đang ở:",
+        "ja": "住[す]んでいます",
+        "say": "Còn đang ở đó rồi thì phải nói:"
+      }
+    ]
+  },
+  "answer": {
+    "intro": "Được hỏi đang sống ở đâu, hãy đáp:",
+    "ja": "大阪[おおさか]に住[す]んでいます。",
+    "romaji": "oosaka ni sunde imasu.",
+    "vi": "Mình đang sống ở Osaka."
+  },
+  "replay": {
+    "partner": {
+      "ja": "どこに住[す]んでいますか？"
+    },
+    "robot": {
+      "ja": "大阪[おおさか]に住[す]んでいます！"
+    },
+    "reply": {
+      "ja": "へえ、近[ちか]いですね！",
+      "vi": "Ồ, gần đây nhỉ!"
+    }
+  },
+  "outro": {
+    "title": "Đang ở: 〜ています!",
+    "say": "Đang ở đâu thì nhớ nói sunde imasu nhé!",
+    "ja": "住[す]みます…？"
+  }
+}

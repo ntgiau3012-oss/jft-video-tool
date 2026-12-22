@@ -1,9 +1,11 @@
 """Nghe lại các câu tiếng Nhật bằng Whisper để bắt lỗi đọc sai kanji: python scripts/hear.py <slug>"""
 import json
+import os
 import re
 import sys
 from pathlib import Path
 
+os.environ.setdefault("HF_HUB_DISABLE_XET", "1")  # phải đặt trước khi nạp Whisper
 from faster_whisper import WhisperModel
 
 sys.stdout.reconfigure(encoding="utf-8")
