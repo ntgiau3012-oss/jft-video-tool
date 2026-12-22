@@ -1,0 +1,83 @@
+{
+  "slug": "nm-b02-mou-ichido",
+  "source": {
+    "book": "Nhập môn",
+    "lesson": 2,
+    "topic": "Nhờ nói lại khi nghe không rõ"
+  },
+  "place": "office",
+  "partner": "boss",
+  "prop": "paper",
+  "hook": {
+    "card": [
+      "Chưa hiểu mà",
+      "cứ {「はい」} là ổn??"
+    ],
+    "ja": "はい！",
+    "say": "Cứ dạ một tiếng là xong, đúng không?"
+  },
+  "situation": {
+    "label": "Sếp nhờ mang giấy tờ:",
+    "partner": {
+      "ja": "これ、総務[そうむ]にお願[ねが]い。",
+      "vi": "Mang cái này cho tổng vụ."
+    },
+    "robot": {
+      "ja": "はい！"
+    },
+    "thought": {
+      "top": "💭 Không hiểu gì cả…",
+      "bottom": "CỨ はい CHO CHẮC!",
+      "say": "Chẳng hiểu gì, nhưng cứ dạ cho chắc!"
+    }
+  },
+  "twist": {
+    "partner": {
+      "ja": "え、どこに行[い]くの？",
+      "vi": "Ơ, em đi đâu đấy?"
+    },
+    "say": "Chết rồi, em cũng không biết ạ!"
+  },
+  "explain": {
+    "word": "はい",
+    "when": "khi được giao việc",
+    "meaning": "= EM HIỂU RỒI Ạ",
+    "say": "Khi được giao việc, nói hai là sếp tin rằng bạn đã hiểu.",
+    "rows": [
+      {
+        "icon": "🙋",
+        "text": "Chưa rõ thì hỏi lại ngay",
+        "say": "Chưa rõ thì hỏi lại ngay, không ai trách đâu."
+      },
+      {
+        "icon": "🙏",
+        "text": "Mở đầu bằng",
+        "ja": "すみません",
+        "say": "Nhớ mở đầu bằng:"
+      }
+    ]
+  },
+  "answer": {
+    "intro": "Nghe chưa rõ, hãy nói:",
+    "ja": "すみません、もう一度[いちど]お願[ねが]いします。",
+    "romaji": "sumimasen, mou ichido onegai shimasu.",
+    "vi": "Xin lỗi, anh nói lại giúp em ạ."
+  },
+  "replay": {
+    "partner": {
+      "ja": "これ、総務[そうむ]にお願[ねが]い。"
+    },
+    "robot": {
+      "ja": "もう一度[いちど]お願[ねが]いします！"
+    },
+    "reply": {
+      "ja": "総務[そうむ]、2階[かい]だよ。",
+      "vi": "Phòng tổng vụ, tầng 2 nhé."
+    }
+  },
+  "outro": {
+    "title": "Chưa rõ thì hỏi lại!",
+    "say": "Chưa rõ thì cứ hỏi lại nhé!",
+    "ja": "はい…？"
+  }
+}

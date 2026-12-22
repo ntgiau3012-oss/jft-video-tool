@@ -1,26 +1,31 @@
 {
-  "voices": {
-    "robot_ja": {"voice": "ja-JP-NanamiNeural", "pitch": "+35Hz", "rate": "+0%"},
-    "robot_vi": {"voice": "vi-VN-HoaiMyNeural", "pitch": "+35Hz", "rate": "+12%"},
-    "boss_ja": {"voice": "ja-JP-KeitaNeural", "pitch": "-8Hz", "rate": "+0%"}
+  "slug": "iidesu",
+  "source": {"book": "", "lesson": 0, "topic": "Mời cà phê ở công ty"},
+  "place": "office",
+  "partner": "boss",
+  "prop": "cup",
+  "hook": {"card": ["Nghe {「いいです」}", "= ĐỒNG Ý à??"], "ja": "いいです！", "say": "Là đồng ý, đúng không nhỉ?"},
+  "situation": {
+    "label": "Sếp mời cà phê:",
+    "partner": {"ja": "コーヒー、飲[の]む？", "vi": "Uống cà phê không?"},
+    "robot": {"ja": "いいです！"},
+    "thought": {"top": "💭 いい = tốt", "bottom": "→ ĐỒNG Ý!", "say": "Hihi, sắp được uống cà phê rồi!"}
   },
-  "lines": [
-    ["h1", "robot_ja", "いいです！"],
-    ["h2", "robot_vi", "Là đồng ý, đúng không nhỉ?"],
-    ["s1", "boss_ja", "コーヒー、飲む？"],
-    ["s2", "robot_ja", "いいです！"],
-    ["s3", "robot_vi", "Hihi, sắp được uống cà phê rồi!"],
-    ["t1", "boss_ja", "あ、いらないのね。"],
-    ["t2", "robot_vi", "Ơ, sao sếp cất đi rồi?"],
-    ["e1", "robot_vi", "Khi được mời, câu này lại có nghĩa là: thôi, không cần đâu ạ."],
-    ["e2", "robot_vi", "Người Nhật hay vừa nói vừa xua tay."],
-    ["e3", "robot_vi", "Còn muốn khen hay, thì phải nói:"],
-    ["e4", "robot_ja", "いいですね！"],
-    ["c1", "robot_vi", "Muốn nhận lời, hãy nói:"],
-    ["c2", "robot_ja", "はい、いただきます。"],
-    ["r1", "boss_ja", "コーヒー、飲む？"],
-    ["r2", "robot_ja", "はい、いただきます！"],
-    ["r3", "boss_ja", "はい、どうぞ。"],
-    ["z1", "robot_vi", "Nhớ chưa nào?"]
-  ]
+  "twist": {"partner": {"ja": "あ、いらないのね。", "vi": "À, không uống à."}, "say": "Ơ, sao sếp cất đi rồi?"},
+  "explain": {
+    "word": "いいです", "when": "khi được mời", "meaning": "= THÔI, KHỎI Ạ",
+    "say": "Khi được mời, câu này lại có nghĩa là:",
+    "rows": [
+      {"icon": "☕", "text": "Là lời từ chối nhẹ nhàng", "say": "Thôi, không cần đâu ạ."},
+      {"icon": "✋", "text": "Hay kèm xua tay", "say": "Người Nhật hay vừa nói vừa xua tay."},
+      {"icon": "👍", "text": "Khen hay:", "ja": "いいですね！", "say": "Còn muốn khen hay, thì phải nói:"}
+    ]
+  },
+  "answer": {"intro": "Muốn nhận lời, hãy nói:", "ja": "はい、いただきます。", "romaji": "hai, itadakimasu.", "vi": "Dạ, cho em xin ạ."},
+  "replay": {
+    "partner": {"ja": "コーヒー、飲[の]む？"},
+    "robot": {"ja": "はい、いただきます！"},
+    "reply": {"ja": "はい、どうぞ。", "vi": "Đây, mời em."}
+  },
+  "outro": {"title": "Nhớ chưa nào?", "say": "Nhớ chưa nào?", "ja": "いいです…？"}
 }

@@ -4,3 +4,4 @@ models/
 out/
 public/captions.json
 public/input.*
+public/voice/

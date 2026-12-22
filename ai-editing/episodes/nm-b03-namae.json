@@ -1,0 +1,84 @@
+{
+  "slug": "nm-b03-namae",
+  "source": {
+    "book": "Nhập môn",
+    "lesson": 3,
+    "topic": "Nói tên khi tự giới thiệu"
+  },
+  "place": "office",
+  "partner": "boss",
+  "hook": {
+    "card": [
+      "Tự giới thiệu:",
+      "{「ビナさんです」} ??"
+    ],
+    "ja": "ビナさんです！",
+    "say": "Thêm san cho lịch sự, đúng không?"
+  },
+  "situation": {
+    "label": "Ngày đầu đi làm:",
+    "partner": {
+      "ja": "お名前[なまえ]は？",
+      "vi": "Em tên là gì?"
+    },
+    "robot": {
+      "ja": "ビナさんです！",
+      "vi": "Em là Vina-san ạ!"
+    },
+    "thought": {
+      "top": "💭 さん = lịch sự",
+      "bottom": "→ THÊM CHO CHẮC!",
+      "say": "San là lịch sự, cứ thêm cho chắc!"
+    }
+  },
+  "twist": {
+    "partner": {
+      "ja": "自分[じぶん]に「さん」？",
+      "vi": "Tự gọi mình là san?"
+    },
+    "say": "Ơ, lịch sự mà cũng sai ạ?"
+  },
+  "explain": {
+    "word": "さん",
+    "when": "đi sau tên người khác",
+    "meaning": "KHÔNG CHO TÊN MÌNH",
+    "say": "San dùng để tôn trọng người khác, không dùng cho tên mình.",
+    "rows": [
+      {
+        "icon": "🙂",
+        "text": "Tên người khác:",
+        "ja": "田中[たなか]さん",
+        "say": "Gọi người khác thì thêm vào:"
+      },
+      {
+        "icon": "🤖",
+        "text": "Tên mình:",
+        "ja": "ビナです",
+        "say": "Còn nói tên mình thì chỉ cần:"
+      }
+    ]
+  },
+  "answer": {
+    "intro": "Tự giới thiệu, hãy nói:",
+    "ja": "ビナです。よろしくお願[ねが]いします。",
+    "romaji": "bina desu. yoroshiku onegai shimasu.",
+    "vi": "Em là Vina. Mong anh giúp đỡ ạ."
+  },
+  "replay": {
+    "partner": {
+      "ja": "お名前[なまえ]は？"
+    },
+    "robot": {
+      "ja": "ビナです。よろしくお願[ねが]いします！"
+    },
+    "reply": {
+      "ja": "こちらこそ、よろしく。",
+      "vi": "Anh cũng mong em giúp đỡ."
+    }
+  },
+  "outro": {
+    "title": "Tên mình, bỏ さん!",
+    "say": "Tên mình thì bỏ san đi nhé!",
+    "ja": "ビナさん…？"
+  }
+}

@@ -2,6 +2,7 @@
 import asyncio
 import json
 import os
+import re
 import subprocess
 import sys
 import wave
@@ -18,10 +19,42 @@ import edge_tts  # noqa: E402
 FPS, SR = 30, 44100
 episode = Path(sys.argv[1])
 root = Path(__file__).resolve().parent.parent
-out = root / "public" / episode.stem
-out.mkdir(parents=True, exist_ok=True)
 data = json.loads(episode.read_text(encoding="utf-8"))
+out = root / "public" / "voice" / data["slug"]
+out.mkdir(parents=True, exist_ok=True)
 TRIM = "silenceremove=start_periods=1:start_threshold=-45dB"
+
+
+GATE = asyncio.Semaphore(3)
+ROBOT_JA = {"voice": "ja-JP-NanamiNeural", "pitch": "+35Hz", "rate": "+0%"}
+ROBOT_VI = {"voice": "vi-VN-HoaiMyNeural", "pitch": "+35Hz", "rate": "+12%"}
+PARTNER = {
+    "boss": {"voice": "ja-JP-KeitaNeural", "pitch": "-8Hz", "rate": "+0%"},
+    "doctor": {"voice": "ja-JP-KeitaNeural", "pitch": "-14Hz", "rate": "-6%"},
+    "friend": {"voice": "ja-JP-KeitaNeural", "pitch": "+14Hz", "rate": "+4%"},
+    "staff": {"voice": "ja-JP-NanamiNeural", "pitch": "-6Hz", "rate": "+4%"},
+    "neighbor": {"voice": "ja-JP-NanamiNeural", "pitch": "-22Hz", "rate": "-4%"},
+}
+
+
+def script(e):
+    """Danh sách (mã câu, giọng, lời). Mã câu khớp với hàm plan trong src/RobotEpisode.tsx."""
+    partner = PARTNER[e["partner"]]
+    sit, twist, ex, ans, rep = e["situation"], e["twist"], e["explain"], e["answer"], e["replay"]
+    rows = []
+    for i, row in enumerate(ex["rows"]):
+        rows.append((f"x{i}", ROBOT_VI, row["say"]))
+        if row.get("ja"):
+            rows.append((f"x{i}j", ROBOT_JA, row["ja"]))
+    return [
+        ("h1", ROBOT_JA, e["hook"]["ja"]), ("h2", ROBOT_VI, e["hook"]["say"]),
+        ("s1", partner, sit["partner"]["ja"]), ("s2", ROBOT_JA, sit["robot"]["ja"]), ("s3", ROBOT_VI, sit["thought"]["say"]),
+        ("t1", partner, twist["partner"]["ja"]), ("t2", ROBOT_VI, twist["say"]),
+        ("e1", ROBOT_VI, ex["say"]), *rows,
+        ("c1", ROBOT_VI, ans["intro"]), ("c2", ROBOT_JA, ans["ja"]),
+        ("r1", partner, rep["partner"]["ja"]), ("r2", ROBOT_JA, rep["robot"]["ja"]), ("r3", partner, rep["reply"]["ja"]),
+        ("z1", ROBOT_VI, e["outro"]["say"]),
+    ]
 
 
 def save(name, x):
@@ -30,10 +63,19 @@ def save(name, x):
         w.writeframes((np.clip(x, -1, 1) * 32767).astype(np.int16).tobytes())
 
 
-async def line(key, who, text):
-    v = data["voices"][who]
+async def line(key, v, text):
+    text = re.sub(r"\[[^\]]*\]", "", text)  # bỏ furigana, giọng đọc tự đọc kanji
     raw = out / f"{key}.raw.mp3"
-    await edge_tts.Communicate(text, v["voice"], pitch=v["pitch"], rate=v["rate"], proxy=os.environ.get("HTTPS_PROXY")).save(str(raw))
+    # Máy chủ giọng đọc hay ngắt khi bị gọi dồn dập: tối đa 3 câu một lúc, lỗi thì chờ rồi thử lại.
+    async with GATE:
+        for attempt in range(5):
+            try:
+                await edge_tts.Communicate(text, v["voice"], pitch=v["pitch"], rate=v["rate"], proxy=os.environ.get("HTTPS_PROXY")).save(str(raw))
+                break
+            except Exception:
+                if attempt == 4:
+                    raise
+                await asyncio.sleep(3 * 2**attempt)
     pcm = subprocess.run(
         ["ffmpeg", "-v", "error", "-i", str(raw), "-af", f"{TRIM},areverse,{TRIM},areverse,loudnorm=I=-16:TP=-1.5",
          "-ar", str(SR), "-ac", "1", "-f", "s16le", "-"], check=True, capture_output=True).stdout
@@ -46,10 +88,9 @@ async def line(key, who, text):
 
 
 async def main():
-    lines = dict(await asyncio.gather(*(line(*l) for l in data["lines"])))
-    (out / "voice.json").write_text(json.dumps(lines), encoding="utf-8")
-    for k, *_ in data["lines"]:
-        print(k, round(lines[k]["frames"] / FPS, 2), "s")
+    lines = dict(await asyncio.gather(*(line(*l) for l in script(data))))
+    (out / "voice.json").write_text(json.dumps({"episode": data, "lines": lines}, ensure_ascii=False), encoding="utf-8")
+    print(f"{len(lines)} câu, {sum(l['frames'] for l in lines.values()) / FPS:.1f}s lời nói -> {out}")
 
 
 def sfx():

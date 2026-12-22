@@ -42,12 +42,14 @@ export const Card = ({children, color = C.red, background = C.white, at, top = 3
 };
 
 /** `x` là tâm đầu người nói, `bottom` là y của đỉnh đầu. Tự giãn nên chữ không tràn viền. */
-export const Bubble = ({children, sub, x, bottom, at, color = C.ink}: {
-  children: ReactNode; sub?: string; x: number; bottom: number; at?: number; color?: string;
+export const Bubble = ({children, sub, x, bottom, at, color = C.ink, width = 400}: {
+  children: ReactNode; sub?: string; x: number; width?: number; bottom: number; at?: number; color?: string;
 }) => {
   const pop = usePop(at ?? 0);
-  // Tâm bong bóng được kéo vào giữa để không sát mép; đuôi vẫn chỉ đúng người nói.
-  const center = Math.min(Math.max(x, 440), 640);
+  // `width` là bề rộng ước tính: đẩy bong bóng vào trong cho khỏi sát mép, nhưng đuôi luôn nằm dưới bong bóng.
+  const inside = Math.min(Math.max(x, width / 2 + 60), 1020 - width / 2);
+  const reach = Math.max(0, width / 2 - 70);
+  const center = Math.min(Math.max(inside, x - reach), x + reach);
   return (
     <div style={{
       position: 'absolute', left: center, top: bottom - 30, translate: '-50% -100%',

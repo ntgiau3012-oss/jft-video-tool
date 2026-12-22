@@ -1,0 +1,58 @@
+// Làm trọn một tập: npm run episode -- <slug> [--stills]
+//   --stills: chỉ tạo ảnh kiểm tra out/<slug>.png, chưa xuất video.
+import {spawnSync} from 'node:child_process';
+import {existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import path from 'node:path';
+import {plan} from '../src/plan.mjs';
+import {check} from './check.mjs';
+import {probe, python, requirePython, root, run} from './lib.mjs';
+
+const args = process.argv.slice(2);
+const slug = args.find((a) => !a.startsWith('--'));
+const file = path.join(root, 'episodes', `${slug}.json`);
+if (!slug || !existsSync(file)) throw new Error('Cách dùng: npm run episode -- <slug> (cần có episodes/<slug>.json)');
+
+const errors = check(file);
+if (errors.length) {
+  console.error(errors.map((m) => `[LỖI] ${m}`).join('\n'));
+  process.exit(1);
+}
+requirePython();
+const voice = path.join(root, 'public', 'voice', slug, 'voice.json');
+const fresh = existsSync(voice) && JSON.stringify(JSON.parse(readFileSync(voice, 'utf8')).episode) === JSON.stringify(JSON.parse(readFileSync(file, 'utf8')));
+console.log(fresh ? 'Giọng đọc: dùng lại' : run(python, ['scripts/voice.py', file]).trim());
+
+mkdirSync(path.join(root, 'out'), {recursive: true});
+const cli = path.join(root, 'node_modules', '@remotion', 'cli', 'remotion-cli.js');
+const gl = `--gl=${process.env.REMOTION_GL ?? (process.platform === 'linux' ? 'swangle' : 'angle')}`;
+const props = `--props=${JSON.stringify({slug})}`;
+const lines = JSON.parse(readFileSync(voice, 'utf8')).lines;
+
+if (args.includes('--stills')) {
+  const tmp = mkdtempSync(path.join(tmpdir(), 'ep-'));
+  const bundle = path.join(tmp, 'bundle');
+  run(process.execPath, [cli, 'bundle', 'src/index.ts', `--out-dir=${bundle}`]);
+  const t = plan(lines);
+  const last = Object.keys(t).filter((k) => /^x\d$/.test(k)).pop();
+  const at = [0, t.s1 + 16, t.s2 + 12, t.s3 + 16, t.stamp1 + 18, t.x0 + 16, t[last] + 18, t.c2 + 10, t.r2 + 10, t.stamp2 + 24, t.outro + 20, t.end - 1];
+  const pics = at.map((f, i) => {
+    const out = path.join(tmp, `${i}.png`);
+    run(process.execPath, [cli, 'still', bundle, 'RobotEpisode', out, `--frame=${f}`, '--scale=0.5', gl, props]);
+    return out;
+  });
+  run('ffmpeg', ['-v', 'error', '-y', ...pics.flatMap((p) => ['-i', p]), '-filter_complex', `${pics.map((_, i) => `[${i}]scale=360:-1[s${i}]`).join(';')};${pics.map((_, i) => `[s${i}]`).join('')}xstack=inputs=${pics.length}:layout=${pics.map((_, i) => `${(i % 6) * 360}_${Math.floor(i / 6) * 640}`).join('|')}`, `out/${slug}.png`]);
+  rmSync(tmp, {recursive: true, force: true});
+  console.log(`Ảnh kiểm tra: out/${slug}.png`);
+  process.exit(0);
+}
+
+const out = `out/${slug}.mp4`;
+const r = spawnSync(process.execPath, [cli, 'render', 'src/index.ts', 'RobotEpisode', out, gl, props, '--crf=18', '--log=error', ...(process.platform === 'linux' ? ['--concurrency=100%'] : [])], {cwd: root, stdio: 'inherit'});
+if (r.status !== 0) process.exit(r.status ?? 1);
+const {streams, format} = probe(out);
+const v = streams.find((s) => s.codec_type === 'video');
+const seconds = Number(format.duration);
+if (v?.width !== 1080 || v?.height !== 1920 || !streams.some((s) => s.codec_type === 'audio')) throw new Error('Video sai kích thước hoặc thiếu tiếng');
+if (seconds < 24 || seconds > 45) console.warn(`[CHÚ Ý] Video dài ${seconds.toFixed(1)}s, chuẩn là 28-40s`);
+console.log(`[OK]  ${out}: ${seconds.toFixed(1)}s, ${v.width}x${v.height}`);

@@ -1,4 +1,5 @@
 import {useMemo} from 'react';
+import type {PartnerLook, PropKind} from '../episode';
 import {continueRender, delayRender, staticFile} from 'remotion';
 import {BufferGeometry, CanvasTexture, Euler, LatheGeometry, PlaneGeometry, SRGBColorSpace, SphereGeometry, Vector2, Vector3} from 'three';
 
@@ -17,8 +18,8 @@ export type Pose = {
   mouth?: number;
   blink?: number;
   mood?: 'happy' | 'neutral' | 'sad' | 'star';
-  /** Tay đang cầm cốc cà phê. */
-  cup?: 'left' | 'right';
+  /** Tay đang cầm vật. */
+  hold?: {hand: 'left' | 'right'; kind: PropKind};
 };
 
 const loadImage = (file: string) => {
@@ -154,16 +155,16 @@ const Gloss = ({color}: {color: string}) => (
 
 const SHOULDER = 0.47;
 const armAngles = (side: 1 | -1, swing: [number, number]): XYZ => [-swing[0], 0, (0.16 + swing[1]) * side];
-/** Vị trí cốc trong cảnh khi nằm trên tay, để đưa cốc từ tay này sang tay kia. */
-export const cupPosition = (position: XYZ, turn: number, side: 1 | -1, swing: [number, number]) =>
+/** Vị trí vật trong cảnh khi nằm trên tay, để đưa vật từ tay này sang tay kia. */
+export const holdPosition = (position: XYZ, turn: number, side: 1 | -1, swing: [number, number]) =>
   new Vector3(0, -0.45, 0)
     .applyEuler(new Euler(...armAngles(side, swing)))
     .add(new Vector3(SHOULDER * side, 0.94 + 0.19, 0.05))
     .applyEuler(new Euler(0, turn, 0))
     .add(new Vector3(...position));
 
-export const Cup = (props: {position?: [number, number, number]; rotation?: [number, number, number]}) => (
-  <group {...props}>
+const Cup = () => (
+  <group>
     <mesh castShadow>
       <cylinderGeometry args={[0.13, 0.105, 0.24, 32]} />
       <meshStandardMaterial color="#ffffff" roughness={0.35} />
@@ -183,8 +184,43 @@ export const Cup = (props: {position?: [number, number, number]; rotation?: [num
   </group>
 );
 
-const Arm = ({side, swing = [0, 0], color, hand, cup}: {
-  side: 1 | -1; swing?: [number, number]; color: string; hand: string; cup?: boolean;
+const Paper = () => (
+  <group rotation={[-0.25, 0, 0]} position={[0, 0.06, 0]}>
+    <mesh castShadow><boxGeometry args={[0.3, 0.4, 0.012]} /><meshStandardMaterial color="#ffffff" roughness={0.7} /></mesh>
+    {[0.12, 0.05, -0.02, -0.09].map((y, i) => (
+      <mesh key={y} position={[i === 3 ? -0.05 : 0, y, 0.008]}>
+        <boxGeometry args={[i === 3 ? 0.12 : 0.22, 0.022, 0.002]} />
+        <meshStandardMaterial color={i === 0 ? '#2860A8' : '#9aa3b2'} />
+      </mesh>
+    ))}
+  </group>
+);
+
+const Bag = () => (
+  <group position={[0, 0.02, 0]}>
+    <mesh castShadow><boxGeometry args={[0.3, 0.32, 0.18]} /><meshStandardMaterial color="#f4ead6" roughness={0.8} /></mesh>
+    <mesh position={[0, 0, 0.092]}><boxGeometry args={[0.3, 0.07, 0.002]} /><meshStandardMaterial color="#F9B233" /></mesh>
+    <mesh position={[0, 0.17, 0]}><torusGeometry args={[0.07, 0.01, 8, 24, Math.PI]} /><meshStandardMaterial color="#c9b48c" /></mesh>
+  </group>
+);
+
+const PROPS = {cup: Cup, paper: Paper, bag: Bag};
+export const Prop = ({kind, position}: {kind: PropKind; position?: XYZ}) => {
+  const Item = PROPS[kind];
+  return <group position={position}><Item /></group>;
+};
+
+/** Màu trầm cho người đối thoại, để robot Vinamex luôn nổi nhất. */
+const LOOKS: Record<PartnerLook, {shell: string; accent: string; glasses?: boolean; tie?: boolean}> = {
+  boss: {shell: '#3b4a68', accent: '#8d99ae', glasses: true, tie: true},
+  staff: {shell: '#4f8a80', accent: '#dfe9e5'},
+  doctor: {shell: '#c3cfdc', accent: '#5f7f9e', glasses: true},
+  neighbor: {shell: '#8b7391', accent: '#e3d8e6'},
+  friend: {shell: '#7f8f6a', accent: '#e6eadb'},
+};
+
+const Arm = ({side, swing = [0, 0], color, hand, item}: {
+  side: 1 | -1; swing?: [number, number]; color: string; hand: string; item?: PropKind;
 }) => {
   const angles = armAngles(side, swing);
   return (
@@ -197,11 +233,11 @@ const Arm = ({side, swing = [0, 0], color, hand, cup}: {
         <sphereGeometry args={[0.095, 32, 24]} />
         <Gloss color={hand} />
       </mesh>
-      {/* Bù góc tay để cốc luôn đứng thẳng */}
-      {cup && (
+      {/* Bù góc tay để vật luôn đứng thẳng */}
+      {item && (
         <group position={[0, -0.45, 0]} rotation={[0, 0, -angles[2]]}>
           <group rotation={[-angles[0], 0, 0]}>
-            <Cup position={[0, 0.19, 0.05]} />
+            <Prop kind={item} position={[0, 0.19, 0.05]} />
           </group>
         </group>
       )}
@@ -209,10 +245,11 @@ const Arm = ({side, swing = [0, 0], color, hand, cup}: {
   );
 };
 
-/** Cao khoảng 2.1 đơn vị, chân ở y = 0. `boss` là phiên bản sếp: đeo kính, thắt cà vạt. */
-export const Robot = ({pose, boss = false, position = [0, 0, 0]}: {
-  pose: Pose; boss?: boolean; position?: XYZ;
+/** Cao khoảng 2.1 đơn vị, chân ở y = 0. Có `look` là người đối thoại, không có là robot Vinamex. */
+export const Robot = ({pose, look, position = [0, 0, 0]}: {
+  pose: Pose; look?: PartnerLook; position?: XYZ;
 }) => {
+  const partner = look && LOOKS[look];
   const face = useMemo(() => texture(512, 340), []);
   const belly = useMemo(() => texture(1024, 760), []);
   const geo = useMemo(() => {
@@ -230,7 +267,7 @@ export const Robot = ({pose, boss = false, position = [0, 0, 0]}: {
       knot: onBody(0.13, 0.07, 1.0, 0.016),
     };
   }, []);
-  drawFace(face.ctx, boss ? '#ffe3a3' : '#6ff0ff', pose);
+  drawFace(face.ctx, partner ? '#ffe3a3' : '#6ff0ff', pose);
   face.map.needsUpdate = true;
   useMemo(() => {
     const g = belly.ctx;
@@ -243,9 +280,9 @@ export const Robot = ({pose, boss = false, position = [0, 0, 0]}: {
     belly.map.needsUpdate = true;
   }, [belly]);
 
-  const shell = boss ? '#3b4a68' : '#fbfcff';
-  const accent = boss ? '#8d99ae' : '#2860A8';
-  const light = boss ? '#F9B233' : '#6ff0ff';
+  const shell = partner ? partner.shell : '#fbfcff';
+  const accent = partner ? partner.accent : '#2860A8';
+  const light = partner ? '#F9B233' : '#6ff0ff';
   const [yaw, pitch, tilt] = pose.head ?? [0, 0, 0];
 
   return (
@@ -267,8 +304,8 @@ export const Robot = ({pose, boss = false, position = [0, 0, 0]}: {
           <mesh geometry={geo.body} scale={[1, 1, DEPTH]} castShadow receiveShadow>
             <Gloss color={shell} />
           </mesh>
-          {boss ? (
-            [geo.tie, geo.knot].map((g, i) => (
+          {partner ? (
+            partner.tie && [geo.tie, geo.knot].map((g, i) => (
               <mesh key={i} geometry={g}><meshStandardMaterial color="#F9B233" roughness={0.45} /></mesh>
             ))
           ) : (
@@ -276,8 +313,8 @@ export const Robot = ({pose, boss = false, position = [0, 0, 0]}: {
               <meshBasicMaterial map={belly.map} transparent toneMapped={false} />
             </mesh>
           )}
-          <Arm side={-1} swing={pose.right} color={shell} hand={accent} cup={pose.cup === 'right'} />
-          <Arm side={1} swing={pose.left} color={shell} hand={accent} cup={pose.cup === 'left'} />
+          <Arm side={-1} swing={pose.right} color={shell} hand={accent} item={pose.hold?.hand === 'right' ? pose.hold.kind : undefined} />
+          <Arm side={1} swing={pose.left} color={shell} hand={accent} item={pose.hold?.hand === 'left' ? pose.hold.kind : undefined} />
           {/* Cổ là một vòng sáng mảnh */}
           <mesh position={[0, 1.155, 0]}>
             <cylinderGeometry args={[0.13, 0.13, 0.1, 40]} />
@@ -310,7 +347,7 @@ export const Robot = ({pose, boss = false, position = [0, 0, 0]}: {
                   </mesh>
                 </group>
               ))}
-              {boss && (
+              {partner?.glasses && (
                 <group position={[0, 0.082, 0.55]}>
                   {[-0.27, 0.27].map((x) => (
                     <mesh key={x} position={[x, 0, 0]} rotation={[0, x * 1.1, 0]}>

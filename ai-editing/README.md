@@ -24,15 +24,16 @@ Giao diện phụ đề: `src/Captioned.tsx`. Model tải về nằm trong `mode
 `public/sample.flac` là bài diễn văn của John F. Kennedy, lấy từ bộ test của openai/whisper.
 Remotion miễn phí cho cá nhân và công ty nhỏ; công ty lớn hơn cần giấy phép, xem https://remotion.dev/license.
 
-## Tập có nhân vật robot 3D
-Tập mẫu là `RobotEpisode` (「いいです」). Xem trước bằng `npm.cmd run studio`, xuất video bằng:
+## Series robot Vinamex theo giáo trình Irodori
+Mỗi tập là một tệp trong `episodes/`. Quy chuẩn viết nội dung: `.agent/skills/video-editor/SKILL.md` ở gốc repo.
 
 ```powershell
-npx.cmd remotion render RobotEpisode out/robot-iidesu.mp4 --gl=angle
+npm.cmd run next                                   # bài Irodori cần làm tiếp
+npm.cmd run check -- episodes/nm-b02-mou-ichido.json
+npm.cmd run episode -- nm-b02-mou-ichido --stills  # ảnh kiểm tra 12 khung
+npm.cmd run hear -- nm-b02-mou-ichido              # nghe lại giọng Nhật
+npm.cmd run episode -- nm-b02-mou-ichido           # xuất out/nm-b02-mou-ichido.mp4
 ```
 
-- Lời thoại và giọng: `episodes/iidesu.json`. Sửa xong thì tạo lại giọng (cần mạng):
-  `.venv\Scripts\python.exe scripts\voice.py episodes\iidesu.json`. Mốc hình tự khớp theo độ dài giọng.
-- Nhân vật: `src/robot/Robot.tsx` (biểu cảm, tay, cúi chào). Bối cảnh: `src/robot/Office.tsx`.
-- Kịch bản hình, chữ trên thẻ: `src/RobotEpisode.tsx`. Logo trên bụng: `public/robot/`.
-- Máy không có card đồ hoạ thì thay `--gl=angle` bằng `--gl=swangle`; dựng sẽ chậm hơn nhiều.
+Tạo giọng đọc cần mạng. Máy Linux/cloud: chạy `source scripts/cloud.sh` để cài.
+Chủ đề tham khảo giáo trình Irodori của The Japan Foundation; hội thoại tự viết. Video phải phát miễn phí và giữ dòng ghi nguồn.

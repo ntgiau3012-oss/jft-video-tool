@@ -8,7 +8,11 @@
     "typecheck": "tsc --noEmit",
     "transcribe": "node scripts/transcribe.mjs",
     "render": "remotion render Captioned out/video.mp4",
-    "verify": "node scripts/verify.mjs"
+    "verify": "node scripts/verify.mjs",
+    "hear": "node scripts/hear.mjs",
+    "next": "node scripts/next.mjs",
+    "check": "node scripts/check.mjs",
+    "episode": "node scripts/episode.mjs"
   },
   "dependencies": {
     "@react-three/fiber": "9.8.2",

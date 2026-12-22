@@ -1,0 +1,239 @@
+[
+ {
+  "book": "Nhập môn",
+  "pdf": "https://www.irodori.jpf.go.jp/assets/data/starter/pdf/X_L%02d.pdf",
+  "contents": "https://www.irodori.jpf.go.jp/assets/data/starter/pdf/X_contents_jp.pdf",
+  "lessons": [
+   {
+    "title": "おはようございます",
+    "topic": "Chào hỏi, cảm ơn, xin lỗi"
+   },
+   {
+    "title": "すみません、よくわかりません",
+    "topic": "Hỏi lại khi không hiểu"
+   },
+   {
+    "title": "よろしくお願いします",
+    "topic": "Tự giới thiệu"
+   },
+   {
+    "title": "東京に住んでいます",
+    "topic": "Gia đình, nơi ở"
+   },
+   {
+    "title": "うどんが好きです",
+    "topic": "Thích và không thích món ăn, mời uống"
+   },
+   {
+    "title": "チーズバーガーください",
+    "topic": "Gọi món"
+   },
+   {
+    "title": "部屋が４つあります",
+    "topic": "Nhà ở, đồ dùng trong nhà"
+   },
+   {
+    "title": "山田さんはどこにいますか？",
+    "topic": "Tìm người, tìm đồ ở chỗ làm"
+   },
+   {
+    "title": "12時から1時まで昼休みです",
+    "topic": "Giờ giấc, lịch làm việc"
+   },
+   {
+    "title": "ホチキス貸してください",
+    "topic": "Mượn đồ, nhờ việc ở chỗ làm"
+   },
+   {
+    "title": "どんなマンガが好きですか？",
+    "topic": "Sở thích"
+   },
+   {
+    "title": "いっしょに飲みに行きませんか？",
+    "topic": "Rủ rê, nhận lời, từ chối"
+   },
+   {
+    "title": "このバスは空港に行きますか？",
+    "topic": "Đi tàu xe"
+   },
+   {
+    "title": "大きな建物ですね",
+    "topic": "Hỏi chỗ, nói về nơi chốn"
+   },
+   {
+    "title": "電池がほしいんですが…",
+    "topic": "Tìm món hàng cần mua"
+   },
+   {
+    "title": "これ、いくらですか？",
+    "topic": "Hỏi giá, mua hàng"
+   },
+   {
+    "title": "映画を見に行きました",
+    "topic": "Kể chuyện ngày nghỉ"
+   },
+   {
+    "title": "温泉に入りたいです",
+    "topic": "Nói điều muốn làm"
+   }
+  ]
+ },
+ {
+  "book": "Sơ cấp 1",
+  "pdf": "https://www.irodori.jpf.go.jp/assets/data/elementary01/pdf/Y_L%02d.pdf",
+  "contents": "https://www.irodori.jpf.go.jp/assets/data/elementary01/pdf/Y_contents_jp.pdf",
+  "lessons": [
+   {
+    "title": "レストランで働いています",
+    "topic": "Nói về cuộc sống và công việc hiện tại"
+   },
+   {
+    "title": "ゲームをするのが好きです",
+    "topic": "Nói kỹ hơn về sở thích"
+   },
+   {
+    "title": "冬はとても寒くなります",
+    "topic": "Các mùa"
+   },
+   {
+    "title": "昨日はすごい雨でしたね",
+    "topic": "Bắt chuyện về thời tiết"
+   },
+   {
+    "title": "とてもにぎやかで便利です",
+    "topic": "Giới thiệu khu mình sống"
+   },
+   {
+    "title": "郵便局はどう行ったらいいですか？",
+    "topic": "Hỏi đường"
+   },
+   {
+    "title": "道に迷ってちょっと遅れます",
+    "topic": "Hẹn gặp, báo đến trễ"
+   },
+   {
+    "title": "野球、したことありますか？",
+    "topic": "Kể trải nghiệm, bàn việc đi chơi"
+   },
+   {
+    "title": "読み方を教えてもらえませんか？",
+    "topic": "Nhờ giúp học tiếng Nhật"
+   },
+   {
+    "title": "日本語教室に参加したいんですが…",
+    "topic": "Đăng ký lớp học"
+   },
+   {
+    "title": "肉と野菜は私が買って行きます",
+    "topic": "Phân công chuẩn bị đồ ăn"
+   },
+   {
+    "title": "お弁当、おいしそうですね",
+    "topic": "Khen món ăn, nói về cách nấu"
+   },
+   {
+    "title": "あと10分ぐらいで終わりそうです",
+    "topic": "Báo tiến độ công việc"
+   },
+   {
+    "title": "休みを取ってもいいでしょうか？",
+    "topic": "Xin nghỉ, xin phép"
+   },
+   {
+    "title": "熱があってのどが痛いんです",
+    "topic": "Đi khám bệnh"
+   },
+   {
+    "title": "食べすぎないようにしています",
+    "topic": "Giữ gìn sức khỏe"
+   },
+   {
+    "title": "兄がくれたお守りです",
+    "topic": "Quà tặng, đồ vật kỷ niệm"
+   },
+   {
+    "title": "何かプレゼントをあげませんか？",
+    "topic": "Bàn chuyện tặng quà"
+   }
+  ]
+ },
+ {
+  "book": "Sơ cấp 2",
+  "pdf": "https://www.irodori.jpf.go.jp/assets/data/elementary02/pdf/Z_L%02d.pdf",
+  "contents": "https://www.irodori.jpf.go.jp/assets/data/elementary02/pdf/Z_contents_jp.pdf",
+  "lessons": [
+   {
+    "title": "先週、日本に来たばかりです",
+    "topic": "Ngày đầu ở chỗ mới"
+   },
+   {
+    "title": "まじめそうな人ですね",
+    "topic": "Nói về ấn tượng một người"
+   },
+   {
+    "title": "アレルギーがあるので、食べられないんです",
+    "topic": "Dị ứng, yêu cầu khi gọi món, đặt bàn"
+   },
+   {
+    "title": "しょうゆをつけないで食べてください",
+    "topic": "Cách ăn món Nhật"
+   },
+   {
+    "title": "早く予約したほうがいいですよ",
+    "topic": "Lên kế hoạch du lịch"
+   },
+   {
+    "title": "いろいろなところに行けて、よかったです",
+    "topic": "Đi du lịch"
+   },
+   {
+    "title": "雨が降ったら、ホールでやります",
+    "topic": "Thông báo ở khu dân cư"
+   },
+   {
+    "title": "屋台はどこかわかりますか？",
+    "topic": "Tham gia lễ hội địa phương"
+   },
+   {
+    "title": "成人の日は、何をするんですか？",
+    "topic": "Ngày lễ trong năm"
+   },
+   {
+    "title": "どんな服を着て行けばいいですか？",
+    "topic": "Phép lịch sự: đi thăm, dự lễ"
+   },
+   {
+    "title": "ポイントカードを忘れてしまいました",
+    "topic": "Thanh toán, thẻ tích điểm"
+   },
+   {
+    "title": "この掃除機は軽くて動かしやすいですよ",
+    "topic": "So sánh hàng khi mua"
+   },
+   {
+    "title": "いろいろな資料を展示してあります",
+    "topic": "Dùng tiện ích công cộng"
+   },
+   {
+    "title": "前髪は、もう少し短く切ってもらえますか？",
+    "topic": "Dùng dịch vụ: cắt tóc, bưu điện"
+   },
+   {
+    "title": "会議室の電気がついたままでした",
+    "topic": "Tiết kiệm điện nước, đổ rác"
+   },
+   {
+    "title": "地震が来ても、あわてて動かないでください",
+    "topic": "Động đất, sơ tán"
+   },
+   {
+    "title": "日本語が前より話せるようになりました",
+    "topic": "Nhìn lại sự tiến bộ"
+   },
+   {
+    "title": "将来、自分の会社を作ろうと思います",
+    "topic": "Dự định tương lai"
+   }
+  ]
+ }
+]

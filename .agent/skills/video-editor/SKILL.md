@@ -1,11 +1,12 @@
 ---
 name: video-editor
-description: Quy chuẩn dựng video dọc TikTok dạy tiếng Nhật nơi làm việc cho Vinamex HR (màu sắc, font, bố cục, chuyển động, nhịp cắt, âm thanh). Dùng mỗi khi tạo, sửa, dựng hoặc kiểm tra video, thẻ chữ, phụ đề, bong bóng thoại trong dự án này, kể cả khi người dùng chỉ nói "làm tập mới" hay "dựng video".
+description: Quy chuẩn dựng video dọc TikTok dạy tiếng Nhật nơi làm việc cho Vinamex HR (màu sắc, font, bố cục, chuyển động, nhịp cắt, âm thanh). Gồm nhân vật robot Vinamex cố định, series theo giáo trình Irodori và quy trình ra tập mới mỗi ngày. Dùng mỗi khi tạo, sửa, dựng hoặc kiểm tra video, thẻ chữ, phụ đề, bong bóng thoại trong dự án này, kể cả khi người dùng chỉ nói "làm tập mới" hay "dựng video".
 ---
 
 # Quy chuẩn dựng video
 
-Rút từ một video mẫu dài 32 giây, đã được duyệt ngày 2026-12-22. Đây là chuẩn mặc định.
+Phong cách rút từ một video mẫu 32 giây, được duyệt ngày 2026-12-22; nhân vật và quy trình được đóng khung cùng ngày.
+**Chuẩn này đã khóa.** Làm tập mới chỉ thêm tệp `ai-editing/episodes/<slug>.json`; không sửa mã trong `src/`, màu, font hay nhân vật.
 Khi yêu cầu của người dùng khác chuẩn, làm theo người dùng cho video đó; chỉ sửa file này khi họ bảo đổi chuẩn.
 Kích thước tính trên khung 1080×1920 và suy từ bản 576×1024, nên là số gần đúng.
 
@@ -67,130 +68,65 @@ Bối cảnh trầm: tường `#C1C5C9`, dải lục `#84ACA2`. Màu mạnh ch�
 
 - Cắt cảnh khi đổi đoạn, thường 3–7 giây.
 - Cứ 1–2,5 giây có một thay đổi trên hình; không để hình đứng quá 3 giây.
-- Mốc thời gian lấy từ độ dài giọng đọc, không ép giọng theo hình.
+- Các mốc trên do `src/plan.mjs` tự tính. Mốc thời gian lấy từ độ dài giọng đọc, không ép giọng theo hình.
 
 ## Âm thanh
 - Giọng nói là chính, mỗi nhân vật một giọng. Không nhạc nền, trừ khi người dùng yêu cầu.
 - Không để im lặng hoàn toàn quá 1 giây; đoạn danh sách phải có lời đọc hoặc tiếng động nhẹ.
 
 ## Thương hiệu
-- Dùng logo Vinamex HR (`template/logo.png` trong repo jft-video-tool) và `www.vinamexhr.vn`.
+- Logo Vinamex HR trên bụng robot và nhãn dưới chân nhân vật, kèm `www.vinamexhr.vn`.
 - Không dùng nhân vật, tên series, tài khoản hay hình ảnh của kênh trong video mẫu. Chỉ học phong cách.
 
-## Mã Remotion chuẩn
-Dùng nguyên các thành phần dưới đây thay vì viết lại. Lưu thành `src/style.tsx` trong bộ `video-tools`
-(thư mục `ai-editing` của repo) và chép `assets/fonts/` của skill này vào `public/fonts/`. Không cần mạng khi dựng.
+## Nhân vật
+- **Robot Vinamex** (tên trong lời thoại: ビナ / Vina): vai chính, bên trái. Thân trắng thon, mặt kính đen cong, mắt xanh sáng, logo trên bụng (thuyền ở trên, chữ VINAMEX HR ở dưới). Nói cả tiếng Nhật và tiếng Việt, giọng nữ trong trẻo.
+- **Người đối thoại**: cùng kiểu dáng, màu trầm, bên phải, chỉ nói tiếng Nhật. `boss` sếp · `staff` nhân viên cửa hàng, nhà ga · `doctor` bác sĩ · `neighbor` hàng xóm, quản lý nhà · `friend` đồng nghiệp, bạn.
+- Robot mắc lỗi một cách đáng yêu rồi tự sửa. Không chế giễu người học, không lấy quốc tịch hay giọng nói làm trò cười.
 
-```tsx
-import type {CSSProperties, ReactNode} from 'react';
-import {continueRender, delayRender, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
+## Mã nguồn (trong `ai-editing/`)
+- `src/style.tsx`: màu, font, thẻ, bong bóng, con dấu · `src/robot/`: nhân vật, bối cảnh · `src/plan.mjs`: mốc thời gian
+- `src/episode.ts`: cấu trúc một tập · `episodes/*.json`: nội dung từng tập · `curriculum.json`: 54 bài Irodori
 
-const vi = 'Be Vietnam Pro';
-const ja = 'Zen Kaku Gothic New';
-const fontsReady = delayRender('Nạp font');
-Promise.all(
-  [[vi, 'BeVietnamPro-SemiBold', '600'], [vi, 'BeVietnamPro-ExtraBold', '800'], [ja, 'ZenKakuGothicNew-Bold', '700']].map(
-    async ([family, file, weight]) => {
-      document.fonts.add(await new FontFace(family, `url(${staticFile(`fonts/${file}.ttf`)})`, {weight}).load());
-    },
-  ),
-).then(() => continueRender(fontsReady)); // thiếu font thì dừng dựng, không âm thầm dùng font khác
+## Nội dung một tập
+Chép `episodes/nm-b02-mou-ichido.json` làm khuôn. Các trường:
 
-export const C = {
-  red: '#D4443D', green: '#2E9C59', yellow: '#F2C443', ink: '#1F2330',
-  gray: '#5A5D68', white: '#FFFFFF', mint: '#EFF9F1', cream: '#E4E4DA',
-};
-export const VI: CSSProperties = {fontFamily: `"${vi}", "${ja}"`, fontWeight: 800, color: C.ink};
-export const JA: CSSProperties = {fontFamily: `"${ja}", "${vi}"`, fontWeight: 700, color: C.ink, fontSize: 52};
+| Trường | Ý nghĩa |
+|---|---|
+| `slug` | `<mã bài>-<từ khóa>`, vd `nm-b04-kazoku`; trùng tên tệp |
+| `source` | `book` (Nhập môn / Sơ cấp 1 / Sơ cấp 2), `lesson`, `topic` (tình huống cụ thể) |
+| `place` | `office` `shop` `restaurant` `clinic` `station` `home`: đúng ngữ cảnh của bài |
+| `partner`, `prop` | Người đối thoại; vật trao tay `cup` `paper` `bag` hoặc bỏ trống |
+| `hook` | Thẻ 1–3 dòng nêu hiểu lầm, cụm Nhật để trong `{…}`; `ja` câu sai; `say` lời Việt |
+| `situation` | Người kia nói → robot đáp sai → `thought` lý do robot tưởng là đúng |
+| `twist` | Phản ứng của người kia cho thấy câu đó bị hiểu khác đi, rồi robot ngơ ngác |
+| `explain` | `word`, `when`, `meaning`, 2–3 `rows` |
+| `answer` | Câu đúng, romaji, bản dịch |
+| `replay` | Diễn lại đúng; `reply` là kết quả tốt đẹp |
+| `outro` | Câu chốt; `ja` nhắc lại câu sai kèm `…？` để nối về hook |
 
-/** 0 -> ~1.2 -> 1. `at` là khung bắt đầu, tính trong Sequence hiện tại. */
-export const usePop = (at = 0) => {
-  const frame = useCurrentFrame();
-  const {fps} = useVideoConfig();
-  return spring({frame: frame - at, fps, config: {stiffness: 257, damping: 14.6, mass: 1}});
-};
+- Kanji viết kèm cách đọc: `飲[の]む`. Trong `say` tiếng Việt không viết chữ Nhật; cần thì phiên âm.
+- `answer.ja` không trùng tập trước. `scripts/check.mjs` kiểm độ dài, furigana và trùng lặp.
 
-/** Bỏ `at` để thẻ hiện sẵn từ khung 0 (dùng cho hook). */
-export const Card = ({children, color = C.red, background = C.white, at, top = 304}: {
-  children: ReactNode; color?: string; background?: string; at?: number; top?: number;
-}) => {
-  const pop = usePop(at ?? 0);
-  return (
-    <div style={{
-      ...VI, position: 'absolute', left: 130, width: 820, top, boxSizing: 'border-box',
-      background, border: `7px solid ${color}`, borderBottomWidth: 16, borderRadius: 34,
-      padding: '26px 36px', textAlign: 'center', fontSize: 66, lineHeight: 1.2,
-      scale: String(at === undefined ? 1 : pop),
-    }}>{children}</div>
-  );
-};
+## Bám giáo trình Irodori
+1. `npm run next` cho biết bài cần làm. Đọc mục của bài đó trong PDF mục lục (`contents`) và PDF bài (`pdf`) để nắm ngữ cảnh, can-do, mẫu câu của hội thoại (Kaiwa).
+2. Chọn **một** hội thoại và **một** hiểu lầm có thật mà người Việt hay mắc trong tình huống đó. Câu nên đáp phải dùng mẫu câu của bài, cấp độ không vượt bài.
+3. Lỗi phải là lỗi thật: nếu câu "sai" vẫn dùng được trong tình huống đó thì chọn ý khác. Không chắc về sắc thái thì tra thêm, đừng đoán.
 
-/** `x` là tâm đầu người nói, `bottom` là y của đỉnh đầu. Tự giãn nên chữ không tràn viền. */
-export const Bubble = ({children, sub, x, bottom, at, color = C.ink}: {
-  children: ReactNode; sub?: string; x: number; bottom: number; at?: number; color?: string;
-}) => {
-  const pop = usePop(at ?? 0);
-  // Tâm bong bóng được kéo vào giữa để không sát mép; đuôi vẫn chỉ đúng người nói.
-  const center = Math.min(Math.max(x, 440), 640);
-  return (
-    <div style={{
-      position: 'absolute', left: center, top: bottom - 30, translate: '-50% -100%',
-      width: 'max-content', maxWidth: 800, boxSizing: 'border-box',
-      background: C.white, border: `6px solid ${C.ink}`, borderRadius: 30,
-      boxShadow: '0 6px 0 rgba(31,35,48,.35)', padding: '20px 36px', textAlign: 'center',
-      transformOrigin: `calc(50% + ${x - center}px) 100%`, scale: String(at === undefined ? 1 : pop),
-    }}>
-      <div style={{...JA, color, lineHeight: 1.5}}>{children}</div>
-      {sub && <div style={{...VI, fontWeight: 600, fontSize: 38, color: C.gray}}>“{sub}”</div>}
-      <div style={{
-        position: 'absolute', left: `calc(50% + ${x - center}px)`, bottom: -36, translate: '-50% 0',
-        borderLeft: '20px solid transparent', borderRight: '20px solid transparent', borderTop: `32px solid ${C.ink}`,
-      }} />
-    </div>
-  );
-};
-
-export const Stamp = ({text, ok, at, top = 330}: {text: string; ok: boolean; at: number; top?: number}) => {
-  const frame = useCurrentFrame();
-  const color = ok ? C.green : C.red;
-  const pop = usePop(at);
-  return (
-    <div style={{
-      ...VI, position: 'absolute', left: '50%', top, translate: '-50% 0', rotate: '-8deg',
-      scale: String(1.75 - 0.75 * pop), whiteSpace: 'nowrap',
-      opacity: interpolate(frame, [at, at + 4], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}),
-      color, border: `9px solid ${color}`, borderRadius: 20, padding: '8px 36px', fontSize: 84,
-      background: 'rgba(255,255,255,.88)',
-    }}>{text}</div>
-  );
-};
-
-export const Label = ({text, top, color = C.white}: {text: string; top: number; color?: string}) => (
-  <div style={{
-    ...VI, position: 'absolute', left: '50%', top, translate: '-50% 0', whiteSpace: 'nowrap',
-    background: C.ink, color, fontSize: 43, borderRadius: 14, padding: '12px 30px',
-  }}>{text}</div>
-);
-
-/** Furigana: <R k="明日" f="あした" /> */
-export const R = ({k, f}: {k: string; f: string}) => (
-  <ruby>{k}<rt style={{fontSize: 21}}>{f}</rt></ruby>
-);
-
-/** Gạch chân vàng cho cụm đang đọc. */
-export const Mark = ({children, on}: {children: ReactNode; on: boolean}) => (
-  <span style={{background: on ? `linear-gradient(transparent 72%, ${C.yellow} 72% 92%, transparent 92%)` : undefined}}>
-    {children}
-  </span>
-);
-```
+**Bản quyền** (điều khoản tại irodori.jpf.go.jp, đọc ngày 2026-12-22): tài liệu dựa trên Irodori mà công bố thì phải miễn phí và ghi nguồn; cấm dùng cho mục đích thương mại.
+- Tự viết hội thoại mới. Không chép nguyên lời thoại, tranh, âm thanh hay tên nhân vật của giáo trình.
+- Giữ dòng "Chủ đề tham khảo: Irodori …" ở cảnh chốt (tự hiện từ `source`) và ghi nguồn trong phần mô tả. Không viết như thể Japan Foundation hợp tác hay bảo trợ.
+- Không bán video, không đặt sau tường phí.
 
 ## Quy trình
-1. Viết kịch bản theo 7 đoạn, cho người dùng xem lời thoại trước khi dựng.
-2. Tạo giọng đọc, dùng Whisper (`npm run transcribe`) lấy mốc thời gian. Đọc lại phụ đề Việt và Nhật, vì Whisper có thể nghe sai.
-3. Dựng cảnh bằng các thành phần ở trên.
-4. Xuất ảnh tĩnh ở khung 0, giữa mỗi đoạn và khung cuối (`npx remotion still`), xem từng ảnh rồi mới xuất cả video.
-5. Kiểm tra theo danh sách dưới, sửa xong mới giao.
+Chạy trong `ai-editing/`. Trên cloud: `source scripts/cloud.sh` trước (mỗi lần mở shell mới chỉ cần đặt lại các biến `export` ở đầu tệp đó).
+
+1. `npm run next` → đọc bài → viết `episodes/<slug>.json`.
+2. `npm run check -- episodes/<slug>.json` tới khi hợp lệ.
+3. `npm run episode -- <slug> --stills` → xem `out/<slug>.png` (12 khung), sửa nội dung nếu chữ xấu, sai hoặc lạc ngữ cảnh.
+4. `npm run hear -- <slug>` → so câu viết và câu nghe. Khác chữ nhưng cùng âm thì bỏ qua; đọc sai kanji thì viết từ đó bằng kana.
+5. `npm run episode -- <slug>` → `out/<slug>.mp4`. Trên cloud mất 15–20 phút: chạy nền, chờ báo xong.
+6. Kiểm tra theo danh sách dưới, gửi video kèm mô tả TikTok (2–3 câu, nguồn Irodori, 4–6 hashtag).
+7. Commit tệp nội dung. Không commit video hay giọng đọc.
 
 ## Kiểm tra trước khi giao
 - [ ] Khung 0 đã đủ hook, đọc được khi tắt tiếng.
@@ -200,4 +136,6 @@ export const Mark = ({children, on}: {children: ReactNode; on: boolean}) => (
 - [ ] Không đứng hình quá 3 giây, không im lặng hoàn toàn quá 1 giây.
 - [ ] Khung cuối nối mượt về khung đầu.
 - [ ] Có logo và website Vinamex HR; không còn dấu vết của kênh mẫu.
+- [ ] Câu đúng đúng ngữ pháp, đúng mức lịch sự với người đối thoại; bản dịch sát nghĩa.
+- [ ] Cảnh chốt có dòng nguồn Irodori.
 - [ ] `ffprobe`: 1080×1920, 30 hình/giây, có tiếng.
