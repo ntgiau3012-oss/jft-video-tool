@@ -95,7 +95,7 @@ const checkStory = (e, {need, len, kana}) => {
       need(!b.who || b.who === 'bot' || s.partner, `${k}: cảnh này không có người đối thoại`);
       if (b.ja) { len(`${k}.ja`, 24); kana(`${k}.ja`); }
       if (b.vi) len(`${k}.vi`, 36);
-      if (b.say) { len(`${k}.say`, 80); need(!/[ぁ-んァ-ヶ一-龯]/.test(b.say), `${k}.say: lời Việt không viết chữ Nhật`); }
+      if (b.say) { len(`${k}.say`, 80); need(!/[ぁ-んァ-ヶ一-龯]/.test(b.say), `${k}.say: lời Việt không viết chữ Nhật`); need(!/[āīūēō]/i.test(b.say), `${k}.say: giọng Việt đọc hụt chữ có gạch ngang, viết theo âm Việt (nattō -> nát-tô)`); }
       need(!b.say || b.card || b.keep || b.stamp, `${k}: lời Việt cần chữ trên màn hình (card, stamp hoặc keep)`);
       for (const who of ['bot', 'partner']) need(b[who] === undefined || ACTS.includes(b[who]), `${k}.${who} phải là: ${ACTS.join(', ')}`);
       for (const p of [b.botHold, b.partnerHold === 'drop' ? null : b.partnerHold, b.table?.kind]) need(!p || PROPS.includes(p), `${k}: đạo cụ phải là: ${PROPS.join(', ')}`);
