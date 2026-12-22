@@ -1,9 +1,11 @@
 import {Composition, staticFile} from 'remotion';
 import {Captioned, type CaptionData} from './Captioned';
+import {RobotEpisode, plan, type Voice} from './RobotEpisode';
 
 const FPS = 30;
 
 export const Root = () => (
+  <>
   <Composition
     id="Captioned"
     component={Captioned}
@@ -24,4 +26,20 @@ export const Root = () => (
       };
     }}
   />
+  <Composition
+    id="RobotEpisode"
+    component={RobotEpisode}
+    width={1080}
+    height={1920}
+    fps={FPS}
+    durationInFrames={FPS}
+    defaultProps={{voice: null as Voice | null}}
+    calculateMetadata={async () => {
+      const res = await fetch(staticFile('iidesu/voice.json'));
+      if (!res.ok) throw new Error('Chưa có giọng đọc - hãy chạy scripts/voice.py episodes/iidesu.json');
+      const voice: Voice = await res.json();
+      return {durationInFrames: plan(voice).end, props: {voice}};
+    }}
+  />
+  </>
 );

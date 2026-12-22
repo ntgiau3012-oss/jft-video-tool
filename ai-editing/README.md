@@ -23,3 +23,16 @@ Giao diện phụ đề: `src/Captioned.tsx`. Model tải về nằm trong `mode
 
 `public/sample.flac` là bài diễn văn của John F. Kennedy, lấy từ bộ test của openai/whisper.
 Remotion miễn phí cho cá nhân và công ty nhỏ; công ty lớn hơn cần giấy phép, xem https://remotion.dev/license.
+
+## Tập có nhân vật robot 3D
+Tập mẫu là `RobotEpisode` (「いいです」). Xem trước bằng `npm.cmd run studio`, xuất video bằng:
+
+```powershell
+npx.cmd remotion render RobotEpisode out/robot-iidesu.mp4 --gl=angle
+```
+
+- Lời thoại và giọng: `episodes/iidesu.json`. Sửa xong thì tạo lại giọng (cần mạng):
+  `.venv\Scripts\python.exe scripts\voice.py episodes\iidesu.json`. Mốc hình tự khớp theo độ dài giọng.
+- Nhân vật: `src/robot/Robot.tsx` (biểu cảm, tay, cúi chào). Bối cảnh: `src/robot/Office.tsx`.
+- Kịch bản hình, chữ trên thẻ: `src/RobotEpisode.tsx`. Logo trên bụng: `public/robot/`.
+- Máy không có card đồ hoạ thì thay `--gl=angle` bằng `--gl=swangle`; dựng sẽ chậm hơn nhiều.

@@ -1,0 +1,26 @@
+{
+  "voices": {
+    "robot_ja": {"voice": "ja-JP-NanamiNeural", "pitch": "+35Hz", "rate": "+0%"},
+    "robot_vi": {"voice": "vi-VN-HoaiMyNeural", "pitch": "+35Hz", "rate": "+12%"},
+    "boss_ja": {"voice": "ja-JP-KeitaNeural", "pitch": "-8Hz", "rate": "+0%"}
+  },
+  "lines": [
+    ["h1", "robot_ja", "いいです！"],
+    ["h2", "robot_vi", "Là đồng ý, đúng không nhỉ?"],
+    ["s1", "boss_ja", "コーヒー、飲む？"],
+    ["s2", "robot_ja", "いいです！"],
+    ["s3", "robot_vi", "Hihi, sắp được uống cà phê rồi!"],
+    ["t1", "boss_ja", "あ、いらないのね。"],
+    ["t2", "robot_vi", "Ơ, sao sếp cất đi rồi?"],
+    ["e1", "robot_vi", "Khi được mời, câu này lại có nghĩa là: thôi, không cần đâu ạ."],
+    ["e2", "robot_vi", "Người Nhật hay vừa nói vừa xua tay."],
+    ["e3", "robot_vi", "Còn muốn khen hay, thì phải nói:"],
+    ["e4", "robot_ja", "いいですね！"],
+    ["c1", "robot_vi", "Muốn nhận lời, hãy nói:"],
+    ["c2", "robot_ja", "はい、いただきます。"],
+    ["r1", "boss_ja", "コーヒー、飲む？"],
+    ["r2", "robot_ja", "はい、いただきます！"],
+    ["r3", "boss_ja", "はい、どうぞ。"],
+    ["z1", "robot_vi", "Nhớ chưa nào?"]
+  ]
+}
