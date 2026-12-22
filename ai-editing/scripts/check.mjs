@@ -93,6 +93,7 @@ const checkStory = (e, {need, len, kana}) => {
     need(PLACES.includes(s.place), `${at}.place phải là: ${PLACES.join(', ')}`);
     need(s.partner === undefined || PARTNERS.includes(s.partner), `${at}.partner phải là: ${PARTNERS.join(', ')} hoặc bỏ trống`);
     need(MUSIC.includes(s.music), `${at}.music phải là: ${MUSIC.join(', ')}`);
+    need(!s.sign || [...s.sign].length <= 9, `${at}.sign: tối đa 9 chữ`);
     if (s.label) len(`${at}.label`, 28);
     s.beats.forEach((b, j) => {
       const k = `${at}.beats.${j}`;
@@ -108,7 +109,7 @@ const checkStory = (e, {need, len, kana}) => {
       need(!b.say || b.card || b.keep || b.stamp, `${k}: lời Việt cần chữ trên màn hình (card, stamp hoặc keep)`);
       for (const who of ['bot', 'partner']) need(b[who] === undefined || ACTS.includes(b[who]), `${k}.${who} phải là: ${ACTS.join(', ')}`);
       for (const p of [b.botHold, b.partnerHold === 'drop' ? null : b.partnerHold, b.table?.kind]) need(!p || okProp(p), `${k}: đạo cụ phải là: ${PROPS.join(', ')} hoặc "emoji:🍔"`);
-      b.card?.lines?.forEach((_, n) => len(`${k}.card.lines.${n}`, 28));
+      b.card?.lines?.forEach((l, n) => { len(`${k}.card.lines.${n}`, 28); need(!/[一-龯\[]/.test(l), `${k}.card.lines.${n}: thẻ không có furigana, viết tiếng Nhật bằng kana`); });
       if (b.row) { len(`${k}.row.ja`, 14); len(`${k}.row.text`, 34); kana(`${k}.row.ja`); }
     });
   });

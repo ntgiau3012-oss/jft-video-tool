@@ -147,9 +147,10 @@ export const Table = () => (
   </group>
 );
 
-export const Set = ({place, sign: showSign}: {place: Place; sign: boolean}) => {
+export const Set = ({place, name, sign: showSign}: {place: Place; name?: string; sign: boolean}) => {
   const {gl, scene} = useThree();
-  const {sign, wall, band, blocks, posters = [], lanterns = [], floor = '#ffffff'} = PLACES[place];
+  const {sign: usual, wall, band, blocks, posters = [], lanterns = [], floor = '#ffffff'} = PLACES[place];
+  const sign = name ?? usual;
   useLayoutEffect(() => {
     const pmrem = new PMREMGenerator(gl);
     scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
@@ -174,7 +175,7 @@ export const Set = ({place, sign: showSign}: {place: Place; sign: boolean}) => {
     g.roundRect(0, 0, 768, 192, 40);
     g.fill();
     g.fillStyle = '#ffffff';
-    g.font = '700 116px "Zen Kaku Gothic New"';
+    g.font = `700 ${Math.min(116, 690 / [...sign].length)}px "Zen Kaku Gothic New"`;
     g.textAlign = 'center';
     g.textBaseline = 'middle';
     g.fillText(sign, 384, 100);

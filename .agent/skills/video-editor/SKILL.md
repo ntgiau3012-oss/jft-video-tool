@@ -111,13 +111,14 @@ Xem `episodes/nm-b05-natto.json` để hiểu **cấu trúc**, đừng chép c�
 
 - `source`: `book`, `lesson`, `topic` (tình huống của tập), `kaiwa` (hội thoại gốc nói về việc gì, tóm bằng lời mình), `pattern` (mẫu câu của bài).
 - **Cảnh**: `place`, `music`, `partner` (bỏ trống nếu robot đứng một mình nói với người xem), `label` (nhãn bối cảnh), `helmets` (đội mũ bảo hộ, chỉ dùng ở xưởng), `beats`.
+- `sign`: đổi chữ trên biển cho đúng chỗ, vd `restaurant` + `"sign": "バーガー屋"` (tối đa 9 chữ).
 - **Nơi**: `factory` xưởng · `canteen` nhà ăn · `office` · `dorm` ký túc xá · `supermarket` · `shop` · `restaurant` · `izakaya` · `station` · `clinic` · `home` · `sightseeing` điểm du lịch · `festival` lễ hội.
 - **Nhịp** có đúng một trong: `ja` (+`vi`, câu thoại), `say` (lời Việt, cần `card`, `stamp` hoặc `keep`), `pause` (số khung im), `laugh` (`{who, sound}`).
   - Hình: `who` (`bot`/`partner`), cử chỉ `bot` và `partner` (`idle talk offer shout joy freeze shock shy bow nod push point front laugh`), `shot` (`wide`, cận `bot`, cận `partner`).
   - Đạo cụ: `table: {kind, count}`, `botHold`, `partnerHold`: `cup paper bag natto chopsticks udon sashimi yakitori icecream` hoặc **bất kỳ emoji**, vd `"emoji:🍔"`. Giữ nguyên tới khi đổi; `null` là cất; `partnerHold: "drop"` là đánh rơi đũa.
   - Chữ: `card` (`tone`: `hook` đỏ, `bad` đỏ, `thought` vàng, `good` lục; `lines`, `answer: true`, `credit: true`), `row` (dòng thay từ), `stamp` (`text`, `ok`), `keep` (giữ thẻ hoặc bong bóng của nhịp trước).
   - Tiếng: `sounds: [{name, delay, volume}]`, `hush`. Có `sounds` thì con dấu không tự kêu ding/wrong.
-- Kanji viết kèm cách đọc: `飲[の]む`. Trong `say` không viết chữ Nhật.
+- Kanji viết kèm cách đọc: `飲[の]む`; riêng `card.lines` không có furigana nên viết kana. `answer.ja` ngắt tối đa 2 dòng (mỗi `、` hay `。` là một dòng), dài hơn sẽ che đầu robot. Trong `say` không viết chữ Nhật.
 - `answer.ja` không trùng tập trước.
 
 ## Bám giáo trình Irodori

@@ -63,7 +63,7 @@ export type Beat = {
   /** Tắt phụt nhạc nền từ đây tới hết cảnh, cho cú hẫng. */
   hush?: boolean;
 };
-export type Scene = {place: Place; partner?: PartnerLook; label?: string; helmets?: boolean; music?: Music; beats: Beat[]};
+export type Scene = {place: Place; /** Chữ trên biển, thay biển mặc định của nơi đó. */ sign?: string; partner?: PartnerLook; label?: string; helmets?: boolean; music?: Music; beats: Beat[]};
 export type Story = {
   slug: string;
   format: 'story';

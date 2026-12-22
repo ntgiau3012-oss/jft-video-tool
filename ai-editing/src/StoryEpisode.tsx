@@ -22,7 +22,7 @@ const OnTable = ({kind, count = 1, at}: {kind: PropKind; count?: number; at: num
       {Array.from({length: count}, (_, n) => {
         const k = interpolate(f - at - n * 5, [0, 7], [0, 1], clamp);
         return k > 0 && (
-          <group key={n} position={[Math.sin(n * 2.3) * 0.02, n * (HEIGHT[kind] ?? 0.12) + (1 - k) ** 2 * 0.9, 0]} rotation={[0, Math.sin(n * 3.1) * 0.12, 0]}>
+          <group key={n} position={[kind.startsWith('emoji:') ? (n - (count - 1) / 2) * 0.36 : Math.sin(n * 2.3) * 0.02, (kind.startsWith('emoji:') ? 0 : n) * (HEIGHT[kind] ?? 0.12) + (1 - k) ** 2 * 0.9, 0]} rotation={[0, Math.sin(n * 3.1) * 0.12, 0]}>
             <Prop kind={kind} />
           </group>
         );
@@ -126,7 +126,7 @@ export const StoryEpisode = ({story, voice}: {slug: string; story: Story | null;
     <AbsoluteFill style={{background: '#C1C5C9'}}>
       <ThreeCanvas flat width={width} height={height} shadows camera={{fov: 30}} gl={{antialias: true}}>
         <Camera shot={shot} lift={lift} push={solo ? 0 : push} />
-        <Set key={scene.place} place={scene.place} sign={shot === 'wide'} />
+        <Set key={`${scene.place}${scene.sign ?? ''}`} place={scene.place} name={scene.sign} sign={shot === 'wide'} />
         {table?.beat.table && <Table />}
         {table?.beat.table && <OnTable {...table.beat.table} at={table === beats[0] ? from - 60 : table.start} />}
         {partner && <Robot key={scene.partner} look={scene.partner} pose={partner} helmet={scene.helmets} position={[0.82, 0, 0]} />}

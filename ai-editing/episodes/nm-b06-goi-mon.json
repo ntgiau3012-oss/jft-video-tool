@@ -1,0 +1,429 @@
+{
+ "slug": "nm-b06-goi-mon",
+ "format": "story",
+ "no": 6,
+ "style": "mission",
+ "source": {
+  "book": "Nhập môn",
+  "lesson": 6,
+  "topic": "Mua burger mang về cho sếp",
+  "kaiwa": "Khách gọi món ở quán burger, nhân viên xác nhận món rồi hỏi ăn tại quán hay mang về",
+  "pattern": "N、ください / テイクアウトで / ここで"
+ },
+ "answer": {
+  "ja": "〜ください。テイクアウトで。",
+  "romaji": "~ kudasai. Teikuauto de.",
+  "vi": "Cho em… Em mua mang về ạ."
+ },
+ "scenes": [
+  {
+   "place": "restaurant",
+   "sign": "バーガーショップ",
+   "music": "bouncy",
+   "beats": [
+    {
+     "who": "bot",
+     "ja": "チーズバーガー、好[す]きです！",
+     "bot": "joy",
+     "botHold": "emoji:🍔",
+     "card": {
+      "tone": "hook",
+      "lines": [
+       "Đi mua burger mà nói",
+       "{「すきです！」} thì sao??"
+      ]
+     },
+     "sounds": [
+      {
+       "name": "huh",
+       "delay": 38,
+       "volume": 0.7
+      }
+     ]
+    },
+    {
+     "say": "Đi mua đồ ăn mà nói câu này, có được phục vụ không?",
+     "keep": true,
+     "bot": "front"
+    }
+   ]
+  },
+  {
+   "place": "office",
+   "partner": "boss",
+   "label": "NHIỆM VỤ: mua trưa cho sếp",
+   "music": "work",
+   "beats": [
+    {
+     "who": "partner",
+     "ja": "チーズバーガー、お願[ねが]いします！",
+     "vi": "Mua giúp anh cheeseburger nhé!",
+     "partner": "offer",
+     "partnerHold": "emoji:💴"
+    },
+    {
+     "who": "bot",
+     "ja": "はい！まかせてください！",
+     "vi": "Dạ! Cứ để em lo!",
+     "bot": "shout",
+     "partner": "nod",
+     "partnerHold": null,
+     "botHold": "emoji:💴",
+     "sounds": [
+      {
+       "name": "sparkle",
+       "delay": 30,
+       "volume": 0.7
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "place": "restaurant",
+   "sign": "バーガーショップ",
+   "partner": "staff",
+   "label": "Ở quầy gọi món:",
+   "music": "bouncy",
+   "beats": [
+    {
+     "who": "partner",
+     "ja": "いらっしゃいませ！",
+     "vi": "Kính chào quý khách!",
+     "partner": "bow"
+    },
+    {
+     "who": "bot",
+     "ja": "チーズバーガー、好[す]きです！",
+     "vi": "Em thích cheeseburger!",
+     "bot": "joy"
+    },
+    {
+     "who": "partner",
+     "ja": "わたしも好[す]きです！",
+     "vi": "Chị cũng thích lắm!",
+     "partner": "joy",
+     "bot": "nod"
+    },
+    {
+     "pause": 76,
+     "hush": true,
+     "keep": true,
+     "bot": "idle",
+     "partner": "idle",
+     "stamp": {
+      "text": "RỒI SAO?",
+      "ok": false
+     },
+     "sounds": [
+      {
+       "name": "drop",
+       "delay": 14,
+       "volume": 0.5
+      },
+      {
+       "name": "laugh-crowd-2",
+       "delay": 30
+      }
+     ]
+    },
+    {
+     "say": "Nói vậy là khoe sở thích thôi, chứ chưa gọi món!",
+     "bot": "shock",
+     "partner": "idle",
+     "card": {
+      "tone": "bad",
+      "lines": [
+       "{「すきです」} = THÍCH",
+       "Chưa gọi món gì cả"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "place": "restaurant",
+   "sign": "バーガーショップ",
+   "partner": "staff",
+   "label": "Gọi lại cho đúng:",
+   "music": "travel",
+   "beats": [
+    {
+     "who": "bot",
+     "ja": "チーズバーガー、ください！",
+     "vi": "Cho em một cheeseburger!",
+     "bot": "shout",
+     "partner": "nod"
+    },
+    {
+     "who": "partner",
+     "ja": "こちらでおめしあがりですか？",
+     "vi": "???",
+     "bot": "freeze"
+    },
+    {
+     "who": "bot",
+     "ja": "は、はい！",
+     "vi": "D… dạ! (gật bừa)",
+     "bot": "shy",
+     "sounds": [
+      {
+       "name": "ding",
+       "delay": 16
+      }
+     ]
+    },
+    {
+     "who": "partner",
+     "ja": "ごゆっくりどうぞ！",
+     "vi": "Mời em dùng thong thả nhé!",
+     "partner": "offer",
+     "bot": "shock",
+     "table": {
+      "kind": "emoji:🍔"
+     }
+    }
+   ]
+  },
+  {
+   "place": "office",
+   "partner": "boss",
+   "label": "Về tới công ty:",
+   "music": "sneaky",
+   "beats": [
+    {
+     "who": "partner",
+     "ja": "チーズバーガーは？",
+     "vi": "Burger của anh đâu?",
+     "partner": "offer"
+    },
+    {
+     "who": "bot",
+     "ja": "食[た]べました…",
+     "vi": "Em… ăn mất rồi…",
+     "bot": "shy"
+    },
+    {
+     "pause": 80,
+     "hush": true,
+     "shot": "partner",
+     "partner": "freeze",
+     "bot": "shy",
+     "stamp": {
+      "text": "SẾP NHỊN ĐÓI!",
+      "ok": false
+     },
+     "sounds": [
+      {
+       "name": "sad",
+       "delay": 4
+      },
+      {
+       "name": "laugh-party",
+       "delay": 34
+      }
+     ]
+    },
+    {
+     "say": "Lúc nãy chị ấy hỏi: Ăn tại đây ạ? Mà em gật bừa!",
+     "bot": "shock",
+     "partner": "idle",
+     "card": {
+      "tone": "bad",
+      "lines": [
+       "{「おめしあがりですか？」}",
+       "= Ăn tại đây ạ?"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "place": "restaurant",
+   "sign": "バーガーショップ",
+   "music": "bouncy",
+   "beats": [
+    {
+     "say": "Muốn mua mang về, nói gọn hai vế thế này:",
+     "bot": "point",
+     "card": {
+      "tone": "good",
+      "answer": true
+     }
+    },
+    {
+     "who": "bot",
+     "ja": "チーズバーガー、ください。テイクアウトで。",
+     "keep": true,
+     "bot": "offer",
+     "botHold": "bag"
+    },
+    {
+     "say": "Đổi tên món là gọi được hết, quán nào cũng hiểu.",
+     "keep": true,
+     "bot": "point"
+    }
+   ]
+  },
+  {
+   "place": "festival",
+   "partner": "staff",
+   "label": "Cuối tuần, đi lễ hội:",
+   "music": "festival",
+   "beats": [
+    {
+     "who": "partner",
+     "ja": "いらっしゃい！何[なに]にしますか？",
+     "vi": "Mời vào! Em dùng gì nào?"
+    },
+    {
+     "who": "bot",
+     "ja": "かき氷[ごおり]、ふたつください！",
+     "vi": "Cho em hai phần đá bào!",
+     "bot": "shout",
+     "partner": "nod"
+    },
+    {
+     "who": "partner",
+     "ja": "はい、どうぞ！",
+     "vi": "Có ngay đây!",
+     "partner": "offer",
+     "bot": "joy",
+     "table": {
+      "kind": "emoji:🍧",
+      "count": 2
+     },
+     "sounds": [
+      {
+       "name": "ding"
+      }
+     ]
+    },
+    {
+     "laugh": {
+      "who": "partner",
+      "sound": "laugh-woman"
+     },
+     "keep": true,
+     "bot": "laugh"
+    }
+   ]
+  },
+  {
+   "place": "supermarket",
+   "music": "travel",
+   "beats": [
+    {
+     "say": "Bí quá thì học thuộc ba câu bỏ túi này!",
+     "bot": "point",
+     "card": {
+      "tone": "good",
+      "lines": [
+       "3 câu bỏ túi đi mua đồ"
+      ]
+     }
+    },
+    {
+     "who": "bot",
+     "ja": "これ、ください。",
+     "keep": true,
+     "bot": "offer",
+     "row": {
+      "icon": "👉",
+      "ja": "これ、ください。",
+      "text": "Không biết tên món: chỉ tay vào"
+     }
+    },
+    {
+     "who": "bot",
+     "ja": "ここで。",
+     "keep": true,
+     "bot": "nod",
+     "row": {
+      "icon": "🍽️",
+      "ja": "ここで。",
+      "text": "Ăn tại quán"
+     }
+    },
+    {
+     "who": "bot",
+     "ja": "テイクアウトで。",
+     "keep": true,
+     "bot": "joy",
+     "row": {
+      "icon": "🛍️",
+      "ja": "テイクアウトで。",
+      "text": "Mua mang về"
+     }
+    }
+   ]
+  },
+  {
+   "place": "office",
+   "partner": "boss",
+   "label": "Hôm sau, làm lại:",
+   "music": "work",
+   "beats": [
+    {
+     "who": "bot",
+     "ja": "テイクアウト、できました！",
+     "vi": "Em mua mang về được rồi!",
+     "bot": "offer",
+     "botHold": "bag"
+    },
+    {
+     "who": "partner",
+     "ja": "あれ？ポテトは？",
+     "vi": "Ủa? Khoai tây đâu?",
+     "partner": "talk",
+     "bot": "idle"
+    },
+    {
+     "pause": 60,
+     "hush": true,
+     "shot": "bot",
+     "bot": "shock",
+     "partner": "idle",
+     "stamp": {
+      "text": "CÓ AI DẶN ĐÂU!",
+      "ok": false
+     },
+     "sounds": [
+      {
+       "name": "fail"
+      }
+     ]
+    },
+    {
+     "say": "Là bạn thì có đi mua lần ba không?",
+     "shot": "bot",
+     "bot": "front",
+     "partner": "idle",
+     "card": {
+      "tone": "hook",
+      "lines": [
+       "Bạn có đi mua lần 3?"
+      ],
+      "credit": true
+     }
+    },
+    {
+     "laugh": {
+      "who": "bot",
+      "sound": "laugh-vina-2"
+     },
+     "keep": true,
+     "shot": "bot",
+     "partner": "idle",
+     "sounds": [
+      {
+       "name": "chuckle-soft",
+       "delay": 8,
+       "volume": 0.8
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
