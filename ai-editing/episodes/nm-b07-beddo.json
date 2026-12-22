@@ -1,0 +1,353 @@
+{
+ "slug": "nm-b07-beddo",
+ "format": "story",
+ "no": 7,
+ "style": "mixup",
+ "source": {
+  "book": "Nhập môn",
+  "lesson": 7,
+  "topic": "Hỏi phòng ký túc xá có sẵn đồ gì",
+  "kaiwa": "Người sắp vào ở ký túc xá hỏi người phụ trách xem bếp và phòng có những đồ dùng nào",
+  "pattern": "Nは、ありますか？ / あります / ありません"
+ },
+ "answer": {
+  "ja": "〜は、ありますか？",
+  "romaji": "~ wa, arimasu ka?",
+  "vi": "Có … không ạ? (hỏi đồ vật)"
+ },
+ "scenes": [
+  {
+   "place": "dorm",
+   "music": "sneaky",
+   "beats": [
+    {
+     "who": "bot",
+     "ja": "ベッドは、いますか？",
+     "bot": "shock",
+     "botHold": "emoji:🛏️",
+     "card": {
+      "tone": "hook",
+      "lines": [
+       "Hỏi phòng có giường không,",
+       "được dắt ra {CON CHÓ}??"
+      ]
+     },
+     "sounds": [
+      {
+       "name": "suspense",
+       "delay": 30,
+       "volume": 0.6
+      }
+     ]
+    },
+    {
+     "say": "Hỏi có mỗi cái giường, sao lại ra con chó?",
+     "keep": true,
+     "bot": "front"
+    }
+   ]
+  },
+  {
+   "place": "dorm",
+   "partner": "neighbor",
+   "label": "Ngày đầu tới ký túc xá:",
+   "music": "calm",
+   "beats": [
+    {
+     "who": "partner",
+     "ja": "はい、ビナさんの部屋[へや]ですよ！",
+     "vi": "Phòng của Vina đây nhé!",
+     "partner": "offer",
+     "botHold": null
+    },
+    {
+     "who": "bot",
+     "ja": "すごい！ベッドは、いますか？",
+     "vi": "Xịn quá! Có giường không ạ?",
+     "bot": "joy",
+     "partner": "nod"
+    },
+    {
+     "who": "partner",
+     "ja": "いますよ！とても大[おお]きいです！",
+     "vi": "Có chứ! To lắm luôn!",
+     "partner": "joy",
+     "bot": "nod"
+    },
+    {
+     "who": "bot",
+     "ja": "やった！ふわふわですか？",
+     "vi": "Đã quá! Có êm không ạ?",
+     "bot": "joy"
+    },
+    {
+     "who": "partner",
+     "ja": "ふわふわです！つれてきますね！",
+     "vi": "Êm lắm! Để cô dắt tới nhé!",
+     "partner": "shout",
+     "bot": "idle"
+    }
+   ]
+  },
+  {
+   "place": "dorm",
+   "partner": "neighbor",
+   "label": "5 phút sau:",
+   "music": "travel",
+   "beats": [
+    {
+     "who": "partner",
+     "ja": "はい、ポチです！",
+     "vi": "Đây, bé Pochi đây!",
+     "partner": "offer",
+     "table": {
+      "kind": "emoji:🐕"
+     },
+     "bot": "idle"
+    },
+    {
+     "pause": 78,
+     "hush": true,
+     "shot": "bot",
+     "bot": "shock",
+     "partner": "offer",
+     "stamp": {
+      "text": "GIƯỜNG BIẾT SỦA?",
+      "ok": false
+     },
+     "sounds": [
+      {
+       "name": "gasp"
+      },
+      {
+       "name": "laugh-group",
+       "delay": 28
+      }
+     ]
+    },
+    {
+     "say": "Em hỏi như hỏi con vật, nên cô nghe giường thành thú cưng!",
+     "bot": "shy",
+     "partner": "idle",
+     "card": {
+      "tone": "bad",
+      "lines": [
+       "{「います」}: người, con vật",
+       "「ペット」 = thú cưng"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "place": "home",
+   "music": "bouncy",
+   "beats": [
+    {
+     "say": "Muốn hỏi đồ đạc trong phòng thì nói thế này:",
+     "bot": "point",
+     "card": {
+      "tone": "good",
+      "answer": true
+     }
+    },
+    {
+     "who": "bot",
+     "ja": "ベッドは、ありますか？",
+     "keep": true,
+     "bot": "offer"
+    },
+    {
+     "say": "Cần món nào thì thay tên món đó vào đầu câu.",
+     "keep": true,
+     "bot": "point"
+    }
+   ]
+  },
+  {
+   "place": "dorm",
+   "partner": "neighbor",
+   "label": "Hỏi lại cho đúng:",
+   "music": "calm",
+   "beats": [
+    {
+     "who": "bot",
+     "ja": "ベッドは、ありますか？",
+     "vi": "Có giường không ạ?",
+     "bot": "talk",
+     "partner": "idle"
+    },
+    {
+     "who": "partner",
+     "ja": "ああ、ベッド！ありますよ！",
+     "vi": "À, giường hả! Có chứ!",
+     "partner": "joy",
+     "bot": "joy",
+     "table": {
+      "kind": "emoji:🛏️"
+     },
+     "stamp": {
+      "text": "ĐÚNG RỒI!",
+      "ok": true
+     },
+     "sounds": [
+      {
+       "name": "tada",
+       "delay": 30,
+       "volume": 0.5
+      }
+     ]
+    },
+    {
+     "laugh": {
+      "who": "partner",
+      "sound": "laugh-woman-2"
+     },
+     "keep": true,
+     "bot": "laugh"
+    }
+   ]
+  },
+  {
+   "place": "shop",
+   "partner": "staff",
+   "label": "Đi sắm đồ cho phòng mới:",
+   "music": "travel",
+   "beats": [
+    {
+     "who": "bot",
+     "ja": "テレビは、ありますか？",
+     "vi": "Có TV không ạ?",
+     "bot": "talk"
+    },
+    {
+     "who": "partner",
+     "ja": "はい、こちらです！",
+     "vi": "Dạ có, ở đây ạ!",
+     "partner": "offer",
+     "bot": "joy",
+     "table": {
+      "kind": "emoji:📺"
+     },
+     "sounds": [
+      {
+       "name": "ding"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "place": "sightseeing",
+   "music": "bouncy",
+   "beats": [
+    {
+     "say": "Đồ vật một kiểu, con vật một kiểu, nhớ nha!",
+     "bot": "point",
+     "card": {
+      "tone": "good",
+      "lines": [
+       "Đồ vật hay con vật?"
+      ]
+     }
+    },
+    {
+     "who": "bot",
+     "ja": "トイレは、ありますか？",
+     "keep": true,
+     "bot": "talk",
+     "row": {
+      "icon": "🚻",
+      "ja": "トイレは、ありますか？",
+      "text": "Đi chơi, tìm nhà vệ sinh"
+     }
+    },
+    {
+     "who": "bot",
+     "ja": "ワイファイは、ありますか？",
+     "keep": true,
+     "bot": "offer",
+     "row": {
+      "icon": "📶",
+      "ja": "ワイファイは、ありますか？",
+      "text": "Vào quán, hỏi Wi-Fi"
+     }
+    },
+    {
+     "who": "bot",
+     "ja": "ペットは、いますか？",
+     "keep": true,
+     "bot": "joy",
+     "row": {
+      "icon": "🐶",
+      "ja": "ペットは、いますか？",
+      "text": "Con vật thì mới dùng câu này"
+     }
+    }
+   ]
+  },
+  {
+   "place": "dorm",
+   "partner": "neighbor",
+   "label": "Tối đó, vừa định đi ngủ:",
+   "music": "sneaky",
+   "beats": [
+    {
+     "who": "partner",
+     "ja": "ポチも、ここで寝[ね]ますね！",
+     "vi": "Pochi cũng ngủ ở đây nhé!",
+     "partner": "offer",
+     "table": {
+      "kind": "emoji:🐕"
+     },
+     "bot": "idle"
+    },
+    {
+     "pause": 62,
+     "hush": true,
+     "shot": "bot",
+     "bot": "shock",
+     "partner": "offer",
+     "stamp": {
+      "text": "MẤT GIƯỜNG!",
+      "ok": false
+     },
+     "sounds": [
+      {
+       "name": "fail"
+      }
+     ]
+    },
+    {
+     "say": "Còn bạn, phòng mới nhất định phải có món gì?",
+     "shot": "bot",
+     "bot": "front",
+     "partner": "idle",
+     "card": {
+      "tone": "hook",
+      "lines": [
+       "Phòng bạn phải có món gì?"
+      ],
+      "credit": true
+     }
+    },
+    {
+     "laugh": {
+      "who": "bot",
+      "sound": "giggle-vina"
+     },
+     "keep": true,
+     "shot": "bot",
+     "partner": "idle",
+     "sounds": [
+      {
+       "name": "chuckle-crowd",
+       "delay": 8,
+       "volume": 0.8
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
