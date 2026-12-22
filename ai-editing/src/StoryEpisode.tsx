@@ -134,7 +134,7 @@ export const StoryEpisode = ({story, voice}: {slug: string; story: Story | null;
 
       {scene.label && !card && !stamped && <Label text={scene.label} top={300 - raise} />}
       {shown.beat.ja && (!card || card.tone === 'hook') && !shown.beat.row && (
-        <Speech key={shown.id} {...spot} at={cardAt} say={{ja: shown.beat.ja, vi: shown.beat.vi}} color={stamped && !stamped.beat.stamp!.ok ? C.red : undefined} />
+        <Speech key={`b${shown.id}`} {...spot} at={cardAt} say={{ja: shown.beat.ja, vi: shown.beat.vi}} color={stamped && !stamped.beat.stamp!.ok ? C.red : undefined} />
       )}
       {card && (
         <Card key={`c${shown.id}`} color={color} background={background} at={cardAt}>
@@ -160,7 +160,7 @@ export const StoryEpisode = ({story, voice}: {slug: string; story: Story | null;
       {rows.length > 0 && (
         <div style={{position: 'absolute', left: 130, top: 530, display: 'flex', flexDirection: 'column', gap: 18}}>
           {rows.map((x, i) => (
-            <Row key={x.id} at={x.start - 3} icon={x.beat.row!.icon} on={i === rows.length - 1 ? 1 : 0}
+            <Row key={`r${x.id}`} at={x.start - 3} icon={x.beat.row!.icon} on={i === rows.length - 1 ? 1 : 0}
               wiggle={i === rows.length - 1 ? Math.sin((f - x.start) / 2.2) * 14 * Math.exp(-(f - x.start) / 24) : 0}>
               <span style={{...JA, fontSize: 48, color: C.green}}><Ja text={x.beat.row!.ja} /></span>
               <span style={{display: 'block', fontWeight: 600, fontSize: 32, color: C.gray}}>{x.beat.row!.text}</span>
@@ -168,7 +168,7 @@ export const StoryEpisode = ({story, voice}: {slug: string; story: Story | null;
           ))}
         </div>
       )}
-      {stamped && !card && <Stamp key={stamped.id} text={stamped.beat.stamp!.text} ok={stamped.beat.stamp!.ok} at={stamped.start + 2} {...(shown.beat.ja ? {x: spot.x < 540 ? 755 : 325, top: 275} : {top: 290})} />}
+      {stamped && !card && <Stamp key={`t${stamped.id}`} text={stamped.beat.stamp!.text} ok={stamped.beat.stamp!.ok} at={stamped.start + 2} {...(shown.beat.ja ? {x: spot.x < 540 ? 755 : 325, top: 275} : {top: 290})} />}
 
       {shot === 'wide' && <div style={{
         ...VI, position: 'absolute', left: '50%', top: 1364, translate: '-50% 0', display: 'flex', alignItems: 'center', gap: 22,
