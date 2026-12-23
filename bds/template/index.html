@@ -4,8 +4,8 @@
 :root{--b:#3b7dff;--b2:#7fb0ff;--y:#ffb31a;--navy:#0a1428;--red:#e5263b;--disp:'League Gothic','Barlow Condensed',sans-serif;--body:'Montserrat',sans-serif;--script:'Great Vibes',cursive}
 body{width:1080px;height:1920px;overflow:hidden;background:#050b18;position:relative;color:#fff;font-family:var(--body)}
 #gl{position:absolute;inset:0;width:1080px;height:1920px}
-.vg{position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,10,24,.72) 0,rgba(4,10,24,.18) 26%,rgba(4,10,24,0) 45%,rgba(4,10,24,.12) 65%,rgba(4,10,24,.62) 100%)}
-#dim{position:absolute;inset:0;background:#0b1b38;opacity:0}#svg{position:absolute;inset:0;width:1080px;height:1920px}
+.vg{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,30,66,.3) 0,rgba(8,30,66,.06) 24%,rgba(8,30,66,0) 60%,rgba(8,30,66,.22) 100%)}
+#dim{position:absolute;inset:0;background:#2c5f9e;opacity:0}#svg{position:absolute;inset:0;width:1080px;height:1920px}
 #ov>*{position:absolute}.media img,.media .sh{position:absolute;left:0;top:0}.media .bg{width:1080px;height:1920px}.media .sh{width:1080px;height:1920px}.media .m{max-width:none;-webkit-mask-image:linear-gradient(#000 84%,transparent)}
 .title{left:0;width:1080px;text-align:center;font-family:var(--disp);text-transform:uppercase;letter-spacing:.022em;line-height:1.14;text-shadow:0 4px 22px rgba(0,0,0,.65)}
 .title .scr{font-family:var(--script);text-transform:none;letter-spacing:0;font-size:112px;line-height:1.1;margin-bottom:6px}
@@ -35,6 +35,10 @@ body{width:1080px;height:1920px;overflow:hidden;background:#050b18;position:rela
 .contact.big{left:170px;width:740px;flex-direction:column;gap:12px;padding:26px 30px 30px}.contact.big img{width:480px;height:480px;display:block}.contact.big .row{display:flex;align-items:center;gap:18px}.contact.big .row svg{width:62px;height:62px}
 .contact .ph{display:flex;align-items:center;gap:18px;background:#0f8f4d;color:#fff;border-radius:20px;padding:8px 34px;font:800 62px/1.25 var(--body);white-space:nowrap;margin-top:6px}.contact .ph svg{width:52px;height:52px}
 #flash{position:absolute;inset:0;background:#dce9ff;opacity:0}
+.title,.count .n,.count .u{-webkit-text-stroke:12px #0a1f42;paint-order:stroke fill}.title .scr{-webkit-text-stroke:8px #0a1f42}
+#cap{-webkit-text-stroke:11px #0a1f42;paint-order:stroke fill;text-shadow:0 4px 12px rgba(0,0,0,.45)}#cap .on{color:#ffc93c}
+#note,#foot{color:#fff;opacity:1;-webkit-text-stroke:5px #0a1f42;paint-order:stroke fill;text-shadow:none}#brand{opacity:1;-webkit-text-stroke:6px #0a1f42;paint-order:stroke fill;text-shadow:none}
+.media .bg{filter:brightness(1.35) contrast(.62) brightness(1.22) saturate(1.5)}.media .m{filter:brightness(1.12) saturate(1.1)}
 </style>
 <script type="importmap">{"imports":{"three":"./three.module.min.js"}}</script></head><body>
 <canvas id="gl" width="1080" height="1920"></canvas><div id="dim"></div><div class="vg"></div><svg id="svg" viewBox="0 0 1080 1920"></svg><div id="ov"></div>

@@ -42,6 +42,11 @@ Mã nguồn ở `bds/` (trong kho mã, hoặc thư mục `bds/` nằm cạnh t�
 - Nhiều bài Tuổi Trẻ có tệp mp4 trong thuộc tính `data-vid`.
 - Tập không có cảnh 3D: đặt `"light":true` trong tệp geo để bỏ qua nhà, cây, đường; chọn cảnh Sentinel-2 mới nhất ít mây để thấy hiện trạng công trường.
 
+## Tông sáng (bắt buộc)
+- Người xem xem trên điện thoại ngoài trời: mặc định là ban ngày, trời xanh, bản đồ sáng. Không phủ lớp tối lên hình; chữ dễ đọc nhờ viền xanh đậm, không nhờ nền tối.
+- Ưu tiên ảnh chụp ban ngày; tránh ảnh đêm và `dark`. `mapBright` để 1.
+- Sau khi render, đo độ sáng trung bình các khung hình: nên từ 110/255 trở lên.
+
 ## Lô đất (`props` loại `lots`)
 ```json
 "rail": false,

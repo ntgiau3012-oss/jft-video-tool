@@ -18,7 +18,7 @@
    "boom": true,
    "vo": [
     "Đây không phải phối cảnh.",
-    "Đây là Vành đai 3 {TP.HCM,|thành phố Hồ Chí Minh,} chụp giữa tháng {12|mười hai} này."
+    "Đây là Vành đai 3 {TP.HCM,|thành phố Hồ Chí Minh,} chụp cuối năm {2026.|hai nghìn không trăm hai mươi sáu.}"
    ],
    "post": 0.3,
    "cam": [
@@ -39,20 +39,20 @@
      "at": 0,
      "pan": [
       0.35,
-      0.62
+      0.6
      ],
      "zoom": 0.06,
-     "img": "assets/dem1.jpg",
+     "img": "assets/ngay1.jpg",
      "out": "s1+0.55"
     },
     {
      "t": "media",
      "at": "s1+0.45",
      "pan": [
-      0.35,
-      0.6
+      0.1,
+      0.4
      ],
-     "img": "assets/dem2.jpg"
+     "img": "assets/ngay2.jpg"
     },
     {
      "t": "title",
@@ -67,7 +67,7 @@
     },
     {
      "t": "src",
-     "text": "15/12/2026 · Ảnh: Thuận Văn – Đức Phú / Tuổi Trẻ",
+     "text": "11/2026 · Ảnh: Thuận Văn – Đức Phú / Tuổi Trẻ",
      "y": 1180,
      "at": 0.3
     }
@@ -2705,12 +2705,11 @@
      "t": "media",
      "at": 0,
      "pan": [
-      0.4,
-      0.6
+      0.3,
+      0.55
      ],
-     "dark": 0.25,
      "zoom": 0.04,
-     "img": "assets/dem3.jpg"
+     "img": "assets/xa.jpg"
     },
     {
      "t": "title",
