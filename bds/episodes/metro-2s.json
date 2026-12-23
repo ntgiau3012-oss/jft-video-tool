@@ -1192,9 +1192,10 @@
    "boom": true,
    "vo": [
     "Nhà bạn gần An Sương, Củ Chi hay Trảng Bàng?",
-    "Bình luận tên xã, mình chỉ ga gần nhất."
+    "Bình luận tên xã, mình chỉ ga gần nhất.",
+    "Cần tư vấn, tìm Facebook @FB."
    ],
-   "post": 1.0,
+   "post": 1.6,
    "cam": [
     {
      "k": "map",
@@ -1292,6 +1293,11 @@
      "s": "w",
      "dy": 20,
      "dx": 210
+    },
+    {
+     "t": "contact",
+     "at": "s2-0.1",
+     "y": 1580
     }
    ],
    "note": ""

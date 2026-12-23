@@ -28,6 +28,10 @@ Mã nguồn ở `bds/`. Một tập = `bds/episodes/<tên>.json` (kịch bản) 
 - `els[].t`: `title` `count` `label` `pin` `line` `area` `wall` `dots` `ring` `mini` `north` `dim` `doc` (ảnh + `hl` tô vàng + `bx` khoanh đỏ + `pan`) `src` `stat` `clip` (ảnh/video toàn khung: tách khung jpg vào thư mục, đặt `dir`, `n`).
 - `props`: `depot`, `kcn` (km, off: + bên phải / − bên trái hướng đi, w, d). `train`: {from,to} km.
 
+## Liên hệ
+- Tên Facebook đặt trong `bds/contact.json`: `{"facebook":"Tên hiển thị"}` (không đưa lên git). Có tệp này thì mọi video tự hiện tên góc trên bên trái.
+- Thẻ cuối video: phần tử `{"t":"contact"}`; trong lời đọc, `@FB` được thay bằng tên. Không có tệp thì cả hai tự ẩn.
+
 ## Lưu ý
 - Cần mạng tới `speech.platform.bing.com`, `*.amazonaws.com` và các trang báo muốn trích.
 - Cảnh 3D là mô phỏng: giữ dòng ghi chú "minh họa" ở chân hình.

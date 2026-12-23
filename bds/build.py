@@ -4,7 +4,12 @@ import asyncio,json,os,re,subprocess,sys,wave,hashlib,certifi,numpy as np
 CA=os.environ.get('SSL_CERT_FILE') or os.environ.get('CURL_CA_BUNDLE')
 if CA and os.path.exists(CA): certifi.where=lambda:CA
 import edge_tts
-EPF,WD=sys.argv[1:3]; EP=json.load(open(EPF,encoding='utf-8')); SR=44100; os.makedirs(WD+'/vo',exist_ok=True); HERE=os.path.dirname(os.path.abspath(__file__))
+EPF,WD=sys.argv[1:3]; EP=json.load(open(EPF,encoding='utf-8')); SR=44100; CF=os.path.join(os.path.dirname(os.path.abspath(__file__)),'contact.json')
+if os.path.exists(CF): EP['contact']=json.load(open(CF,encoding='utf-8'))
+for sc in EP['scenes']:
+    if 'contact' not in EP: sc['els']=[e for e in sc.get('els',[]) if e['t']!='contact']; sc['vo']=[l for l in sc.get('vo',[]) if '@FB' not in l]
+    else: sc['vo']=[l.replace('@FB',EP['contact']['facebook']) for l in sc.get('vo',[])]
+os.makedirs(WD+'/vo',exist_ok=True); HERE=os.path.dirname(os.path.abspath(__file__))
 def wavread(p,af='anull'):
     b=subprocess.run(['ffmpeg','-v','error','-i',p,'-af',af,'-ac','1','-ar',str(SR),'-f','s16le','-'],capture_output=True,check=True).stdout
     return np.frombuffer(b,np.int16)/32768.
@@ -101,6 +106,7 @@ for i,(sc,g) in enumerate(zip(EP['scenes'],TL['scenes'])):
         elif T=='title': put(boom,a,.38)
         elif T=='doc': put(S['page-turn'],a,.6); [put(S['mouse-click'],a+e.get('hd',1)+k*.38,.3) for k in range(len(e.get('hl',[])))]
         elif T=='clip': put(S['shutter-modern'],a,.35)
+        elif T=='contact': put(S['ding'],a+.2,.3)
         elif T=='stat': put(S['whoosh'],a-.1,.28); put(thud,a+.15,.6)
         elif T in('line','area'): put(riser(min(1.6,e.get('dur',1) or .5)),a,.13)
         elif T=='wall': put(boom,a,.5)
