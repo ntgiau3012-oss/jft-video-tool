@@ -1,6 +1,6 @@
 """Tải dữ liệu mở cho 1 tuyến: python3 fetch_geo.py CONFIG.json GEO_DIR OUT_DIR
 CONFIG: {"bbox":[tây,nam,đông,bắc],"start":[lon,lat],"end":[lon,lat],"roads":["Phan Văn Khải",...],
-         "sat":["48/P/XS/2026/3/S2B_48PXS_20260317_0_L2A", ...]}   (cảnh Sentinel-2 ít mây; cảnh sau đè cảnh trước)
+         "sat":["48/P/XS/2026/3/S2B_48PXS_20260317_0_L2A", ...], "light":true nếu tập chỉ dùng cảnh bản đồ + ảnh/clip thật}   (cảnh Sentinel-2 ít mây; cảnh sau đè cảnh trước)
 Sinh GEO_DIR/*.parquet, route.json, sat.png và OUT_DIR/sat_w.jpg. Sau đó chạy prep_geo.py."""
 import sys,os,json,math,heapq,collections,numpy as np
 from concurrent.futures import ThreadPoolExecutor
@@ -20,6 +20,8 @@ def q(n,th,ty,cols,w=None):
     t=ds.dataset(f'overturemaps-us-west-2/release/{REL}/theme={th}/type={ty}/',filesystem=s3,format='parquet').to_table(columns=cols,filter=f);pq.write_table(t,f'{G}/{n}.parquet');print(n,len(t),flush=True)
 J=[('allroads','transportation','segment',['class','names','geometry'],F('subtype')=='road'),('landuse','base','land_use',['class','names','geometry'],F('class').isin(['industrial','residential','commercial'])),
 ('div','divisions','division_area',['subtype','class','names','geometry']),('bld','buildings','building',['height','num_floors','class','geometry'])]
+if C.get('light'): J=[J[0],J[2]]  # chỉ cần bản đồ, không dựng nhà 3D
+J=[a for a in J if not os.path.exists(f'{G}/{a[0]}.parquet')]
 with ThreadPoolExecutor(4) as ex: list(ex.map(lambda a:q(*a),J))
 # --- dò tim tuyến theo trục đường ---
 my=110.6;mx=111.32*math.cos(math.radians((B[1]+B[3])/2));d=lambda a,b:math.hypot((a[0]-b[0])*mx,(a[1]-b[1])*my);k=lambda p:(round(p[0],6),round(p[1],6));N=collections.defaultdict(list)

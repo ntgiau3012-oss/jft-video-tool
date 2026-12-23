@@ -7,6 +7,7 @@ description: Làm video dọc 1080×1920 về bất động sản và hạ tần
 Mã nguồn ở `bds/` (trong kho mã, hoặc thư mục `bds/` nằm cạnh tệp này nếu cài từ gói zip: chép nó ra thư mục làm việc rồi chạy). Cài: `pip install -r bds/requirements.txt`, cần Node, Playwright + Chromium, ffmpeg. Một tập = `bds/episodes/<tên>.json` (kịch bản) + `<tên>.geo.json` (vùng bản đồ). Mẫu chuẩn:
 - `metro-2s`: giới thiệu một tuyến.
 - `metro-cu-chi`: so sánh nhiều tuyến và nhiều xã trên bản đồ.
+- `vanh-dai-3`: chủ yếu là ảnh và cảnh quay thật, xen bản đồ vệ tinh mới.
 - `lo-dat-mau`: chào bán lô đất, mô phỏng công trình giả định.
 
 ## Phong cách
@@ -32,6 +33,14 @@ Mã nguồn ở `bds/` (trong kho mã, hoặc thư mục `bds/` nằm cạnh t�
 - `props`: `depot`, `kcn` (km, off: + bên phải / − bên trái hướng đi, w, d). `train`: {from,to} km.
 
 - Tuyến khác trên bản đồ: `line` + `pts` [[kinh độ, vĩ độ],...] và màu `c`: b xanh, y vàng, w trắng, r đỏ, g lục, c lơ, p hồng. Hướng tuyến chưa công bố thì vẽ khái quát và ghi "minh họa". `area` nhận `a` (độ đậm viền).
+
+## Ảnh và cảnh quay thật toàn khung
+- Người dùng muốn "chân thật" thì ưu tiên kiểu này thay cho cảnh 3D: `{"t":"media","img":"assets/<slug>/a.jpg","pan":[0.2,0.6]}`; `pan` là vị trí khung nhìn đầu và cuối (0 trái, 1 phải), `zoom`, `dark` (0–1, làm tối khi đặt số liệu lên trên).
+- Clip: tách khung 30 hình/giây vào `assets/<slug>/ten/0001.jpg...`, khai báo `"dir":"assets/<slug>/ten","n":250`. Cắt sẵn 1334×1440.
+- Mỗi ảnh `a.jpg` (hoặc thư mục `ten`) cần thêm `a_b.jpg` (`ten_b.jpg`) 54×96 đã làm nhòe để làm nền.
+- Ảnh nên cao từ 1300 px; ảnh nhỏ (720 px) thì dùng `doc` dạng thẻ. Luôn ghi ngày chụp và tác giả bằng `src`.
+- Nhiều bài Tuổi Trẻ có tệp mp4 trong thuộc tính `data-vid`.
+- Tập không có cảnh 3D: đặt `"light":true` trong tệp geo để bỏ qua nhà, cây, đường; chọn cảnh Sentinel-2 mới nhất ít mây để thấy hiện trạng công trường.
 
 ## Lô đất (`props` loại `lots`)
 ```json

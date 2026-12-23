@@ -34,9 +34,14 @@ async def tts(text):
         json.dump(w,open(f+'.json','w'),ensure_ascii=False)
     return f
 async def allt():
-    s=asyncio.Semaphore(4)
+    s=asyncio.Semaphore(2)
     async def g(x):
-        async with s: return await tts(x)
+        for k in range(4):
+            try:
+                async with s: return await tts(x)
+            except (edge_tts.exceptions.EdgeTTSException,OSError):
+                if k==3: raise
+                await asyncio.sleep(4*(k+1))
     return await asyncio.gather(*[g(' '.join(b for _,b in toks(l))) for sc in EP['scenes'] for l in sc.get('vo',[])])
 F=iter(asyncio.run(allt())); clips=[]; TL={'scenes':[]}; t=0
 for sc in EP['scenes']:
@@ -92,7 +97,7 @@ n=int(2.6*SR);train=lp(rng.standard_normal(n),700)*np.sin(np.linspace(0,np.pi,n)
 def tm(x,g):
     if x is None: return 0
     if isinstance(x,(int,float)): return x
-    m=re.match(r'^(?:s(\d+)(e?)|end)([+-][\d.]+)?$',x); b=g['dur'] if x.startswith('end') else g['segs'][int(m[1])]['end' if m[2] else 'start']-g['start']; return b+float(m[3] or 0)
+    m=re.match(r'^(?:s(\d+)(e?)|end)([+-][\d.]+)?$',x); b=g['dur'] if x.startswith('end') or int(m[1])>=len(g['segs']) else g['segs'][int(m[1])]['end' if m[2] else 'start']-g['start']; return b+float(m[3] or 0)
 for i,(sc,g) in enumerate(zip(EP['scenes'],TL['scenes'])):
     o=g['start']
     if i and sc.get('tr')!='none': put(S['whoosh'],o-.22,.5)
@@ -107,7 +112,7 @@ for i,(sc,g) in enumerate(zip(EP['scenes'],TL['scenes'])):
         elif T=='count': [put(tick,a+.9*(1-(1-k/16)**2),.16) for k in range(16)]; put(S['ding'],a+.95,.2)
         elif T=='title': put(boom,a,.38)
         elif T=='doc': put(S['page-turn'],a,.6); [put(S['mouse-click'],a+e.get('hd',1)+k*.38,.3) for k in range(len(e.get('hl',[])))]
-        elif T=='clip': put(S['shutter-modern'],a,.35)
+        elif T in('clip','media'): put(S['shutter-modern'],a,.35)
         elif T=='contact': put(S['ding'],a+.2,.3)
         elif T=='stat': put(S['whoosh'],a-.1,.28); put(thud,a+.15,.6)
         elif T in('line','area'): put(riser(min(1.6,e.get('dur',1) or .5)),a,.13)
