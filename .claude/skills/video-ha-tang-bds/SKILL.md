@@ -32,6 +32,10 @@ Mã nguồn ở `bds/`. Một tập = `bds/episodes/<tên>.json` (kịch bản) 
 - Tên Facebook đặt trong `bds/contact.json`: `{"facebook":"Tên hiển thị","url":"link trang","phone":"số"}` (không đưa lên git). Có tệp này thì mọi video tự hiện tên góc trên bên trái.
 - Thẻ cuối video: phần tử `{"t":"contact"}`; có `url` thì tự tạo mã QR, có `phone` thì hiện số. Giữ thẻ ít nhất 5 giây và thử giải mã QR từ khung hình trước khi giao; trong lời đọc, `@FB` được thay bằng tên. Không có tệp thì cả hai tự ẩn.
 
+## Ảnh bìa
+- Khai báo `cover` trong tệp tập phim (`t`, `tag`, `lines`, `chips`, `q`), chạy make.sh rồi `cd bds && node cover.js ../work/<slug> ../output/bia.jpg [t]`. Ra bản 9:16 và bản 4:5 cắt giữa.
+- Thử vài mốc `t`, chọn khung có tàu to, không bị chữ đè. Chỉ dùng cảnh 3D, không dùng ảnh báo.
+
 ## Lưu ý
 - Cần mạng tới `speech.platform.bing.com`, `*.amazonaws.com` và các trang báo muốn trích.
 - Cảnh 3D là mô phỏng: giữ dòng ghi chú "minh họa" ở chân hình.

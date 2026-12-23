@@ -1308,5 +1308,24 @@
    ],
    "note": ""
   }
- ]
+ ],
+ "cover": {
+  "t": 0.6,
+  "tag": "DỰ KIẾN · ĐANG THAM VẤN",
+  "lines": [
+   "Metro TP.HCM",
+   "*lên sát Tây Ninh*"
+  ],
+  "chips": [
+   [
+    "34",
+    "KM"
+   ],
+   [
+    "26",
+    "GA"
+   ]
+  ],
+  "q": "Nhà bạn gần ga nào?"
+ }
 }
