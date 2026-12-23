@@ -6,6 +6,8 @@ if CA and os.path.exists(CA): certifi.where=lambda:CA
 import edge_tts
 EPF,WD=sys.argv[1:3]; EP=json.load(open(EPF,encoding='utf-8')); SR=44100; CF=os.path.join(os.path.dirname(os.path.abspath(__file__)),'contact.json')
 if os.path.exists(CF): EP['contact']=json.load(open(CF,encoding='utf-8'))
+if EP.get('contact',{}).get('url'):
+    import segno; EP['contact']['qr']=segno.make(EP['contact']['url'],error='m',micro=False).svg_data_uri(border=4,scale=10,dark='#0b1730',light='#fff')
 for sc in EP['scenes']:
     if 'contact' not in EP: sc['els']=[e for e in sc.get('els',[]) if e['t']!='contact']; sc['vo']=[l for l in sc.get('vo',[]) if '@FB' not in l]
     else: sc['vo']=[l.replace('@FB',EP['contact']['facebook']) for l in sc.get('vo',[])]

@@ -29,8 +29,8 @@ Mã nguồn ở `bds/`. Một tập = `bds/episodes/<tên>.json` (kịch bản) 
 - `props`: `depot`, `kcn` (km, off: + bên phải / − bên trái hướng đi, w, d). `train`: {from,to} km.
 
 ## Liên hệ
-- Tên Facebook đặt trong `bds/contact.json`: `{"facebook":"Tên hiển thị"}` (không đưa lên git). Có tệp này thì mọi video tự hiện tên góc trên bên trái.
-- Thẻ cuối video: phần tử `{"t":"contact"}`; trong lời đọc, `@FB` được thay bằng tên. Không có tệp thì cả hai tự ẩn.
+- Tên Facebook đặt trong `bds/contact.json`: `{"facebook":"Tên hiển thị","url":"link trang","phone":"số"}` (không đưa lên git). Có tệp này thì mọi video tự hiện tên góc trên bên trái.
+- Thẻ cuối video: phần tử `{"t":"contact"}`; có `url` thì tự tạo mã QR, có `phone` thì hiện số. Giữ thẻ ít nhất 5 giây và thử giải mã QR từ khung hình trước khi giao; trong lời đọc, `@FB` được thay bằng tên. Không có tệp thì cả hai tự ẩn.
 
 ## Lưu ý
 - Cần mạng tới `speech.platform.bing.com`, `*.amazonaws.com` và các trang báo muốn trích.

@@ -6,3 +6,4 @@ pyarrow
 rasterio
 shapely
 mapbox-earcut
+segno
