@@ -67,7 +67,7 @@ Mã nguồn ở `bds/` (trong kho mã, hoặc thư mục `bds/` nằm cạnh t�
 - Thẻ cuối video: phần tử `{"t":"contact"}`; có `url` thì tự tạo mã QR, có `phone` thì hiện số. Giữ thẻ ít nhất 5 giây và thử giải mã QR từ khung hình trước khi giao; trong lời đọc, `@FB` được thay bằng tên. Không có tệp thì cả hai tự ẩn.
 
 ## Ảnh bìa
-- Khai báo `cover` trong tệp tập phim (`t`, `tag`, `lines`, `chips`, `q`, `dy` đẩy hình nền xuống), chạy make.sh rồi `cd bds && node cover.js ../work/<slug> ../output/bia.jpg [t]`. Ra bản 9:16 và bản 4:5 cắt giữa.
+- Khai báo `cover` trong tệp tập phim (`t`, `tag`, `lines`, `chips`, `q`, `dy` đẩy hình nền xuống, `img` + `x` dùng ảnh thật làm nền), chạy make.sh rồi `cd bds && node cover.js ../work/<slug> ../output/bia.jpg [t]`. Ra bản 9:16 và bản 4:5 cắt giữa.
 - Thử vài mốc `t`, chọn khung có tàu to, không bị chữ đè. Chỉ dùng cảnh 3D, không dùng ảnh báo.
 
 ## Đóng gói
