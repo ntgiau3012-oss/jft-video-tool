@@ -30,3 +30,9 @@ python3 + numpy, ffmpeg, curl, node + playwright (chromium). Mạng phải tới
 - Lời đọc tiếng Việt (`vo_*`) nên tránh chữ Nhật/romaji; nếu cần, viết theo cách đọc tiếng Việt (vd "san" → "xan").
 - Mọi mốc hoạt hình tự khớp theo độ dài giọng đọc (file `work/<slug>/timeline.js`).
 - Đổi logo: thay `template/logo.png` (PNG nền trong suốt). Đổi màu/bố cục: sửa CSS trong `template/index.html`.
+
+
+# Video hạ tầng – bất động sản (`bds/`)
+
+Bản đồ vệ tinh + cảnh 3D + giọng đọc + trích dẫn báo. Hướng dẫn đầy đủ: `.claude/skills/video-ha-tang-bds/SKILL.md`.
+Cài `pip install -r bds/requirements.txt`, rồi `cd bds && ./make.sh episodes/metro-2s.json`.

@@ -1,0 +1,1300 @@
+{
+ "slug": "metro-2s-tay-ninh",
+ "brand": "",
+ "bpm": 104,
+ "voice": {
+  "name": "vi-VN-NamMinhNeural",
+  "rate": "+16%"
+ },
+ "note": "Mô phỏng minh họa theo sơ đồ tham vấn 11–12/2026 · vị trí ga tương đối",
+ "foot": "Ảnh vệ tinh: Copernicus Sentinel-2 · Bản đồ: Overture Maps, © OpenStreetMap · Mô phỏng 3D minh họa",
+ "stations": [
+  {
+   "id": "S01",
+   "km": 0.5
+  },
+  {
+   "id": "S02",
+   "km": 1.45
+  },
+  {
+   "id": "S03",
+   "km": 2.35
+  },
+  {
+   "id": "S04",
+   "km": 3.7
+  },
+  {
+   "id": "S05",
+   "km": 5.3
+  },
+  {
+   "id": "S06",
+   "km": 7.17
+  },
+  {
+   "id": "S07",
+   "km": 8.1
+  },
+  {
+   "id": "S08",
+   "km": 9.3
+  },
+  {
+   "id": "S09",
+   "km": 10.4
+  },
+  {
+   "id": "S10",
+   "km": 11.7
+  },
+  {
+   "id": "S11",
+   "km": 12.95,
+   "name": "An Hạ"
+  },
+  {
+   "id": "S12",
+   "km": 13.9,
+   "name": "Tân Phú Trung"
+  },
+  {
+   "id": "S13",
+   "km": 14.95,
+   "name": "Hương Lộ 2"
+  },
+  {
+   "id": "S14",
+   "km": 16.93,
+   "name": "Đào Thị Kiểm"
+  },
+  {
+   "id": "S15",
+   "km": 18.17,
+   "name": "Lê Minh Nhựt"
+  },
+  {
+   "id": "S16",
+   "km": 19.4,
+   "name": "Tân Thông Hội"
+  },
+  {
+   "id": "S17",
+   "km": 20.56,
+   "name": "Trần Tử Bình"
+  },
+  {
+   "id": "S18",
+   "km": 21.48,
+   "name": "Huỳnh Văn Cọ"
+  },
+  {
+   "id": "S19",
+   "km": 22.9,
+   "name": "Củ Chi"
+  },
+  {
+   "id": "S20",
+   "km": 24.0,
+   "name": "Bệnh viện Củ Chi"
+  },
+  {
+   "id": "S21",
+   "km": 24.82,
+   "name": "Nguyễn Thị Rành"
+  },
+  {
+   "id": "S22",
+   "km": 26.4,
+   "name": "Tân An Hội"
+  },
+  {
+   "id": "S23",
+   "km": 27.81,
+   "name": "Ba Sa"
+  },
+  {
+   "id": "S24",
+   "km": 29.0,
+   "name": "Phước Hiệp"
+  },
+  {
+   "id": "S25",
+   "km": 30.65,
+   "name": "Tỉnh lộ 7"
+  },
+  {
+   "id": "S26",
+   "km": 32.2,
+   "name": "Thái Mỹ"
+  }
+ ],
+ "props": [
+  {
+   "type": "depot",
+   "km": 30.62,
+   "off": -600,
+   "w": 320,
+   "d": 580,
+   "spur": [
+    29.3,
+    29.85
+   ]
+  },
+  {
+   "type": "kcn",
+   "km": 13.42,
+   "off": -165,
+   "w": 210,
+   "d": 300
+  }
+ ],
+ "scenes": [
+  {
+   "id": "hook",
+   "tr": "none",
+   "boom": true,
+   "note": "",
+   "train": {
+    "from": 12.8,
+    "to": 13.17
+   },
+   "train2": 13.65,
+   "vo": [
+    "Metro từ TP.HCM sẽ chạy thẳng",
+    "tới sát ranh Tây Ninh:",
+    "{34|ba mươi bốn} km, {26|hai mươi sáu} ga, trên cao toàn tuyến."
+   ],
+   "cam": [
+    {
+     "k": "ride",
+     "km": 12.75,
+     "back": 20,
+     "side": 105,
+     "up": 44,
+     "ahead": 60,
+     "ty": 14
+    },
+    {
+     "k": "ride",
+     "km": 12.8,
+     "back": 130,
+     "side": 48,
+     "up": 78,
+     "ahead": 190,
+     "ty": 6,
+     "at": "s2-0.3"
+    },
+    {
+     "k": "ride",
+     "km": 12.95,
+     "back": 170,
+     "side": 8,
+     "up": 105,
+     "ahead": 260,
+     "ty": 0,
+     "at": "end"
+    }
+   ],
+   "els": [
+    {
+     "t": "title",
+     "at": 0,
+     "script": "Mới tham vấn",
+     "lines": [
+      "Metro 2 + 2S",
+      "*lên sát Tây Ninh*"
+     ],
+     "y": 235,
+     "size": 150
+    },
+    {
+     "t": "count",
+     "at": "s2",
+     "out": "s2+1.45",
+     "to": 34,
+     "unit": "KM",
+     "y": 720
+    },
+    {
+     "t": "count",
+     "at": "s2+1.45",
+     "to": 26,
+     "unit": "GA TRÊN CAO",
+     "y": 720
+    }
+   ]
+  },
+  {
+   "id": "hoso",
+   "capY": 1330,
+   "note": "",
+   "vo": [
+    "Hồ sơ môi trường vừa được công khai tham vấn cuối tháng {11|mười một}.",
+    "Sơ đồ cho thấy tuyến chạy từ Tham Lương, qua An Hạ, lên Thái Mỹ."
+   ],
+   "post": 0.35,
+   "cam": [
+    {
+     "k": "map",
+     "c": [
+      106.508,
+      10.91
+     ],
+     "h": 52000,
+     "tilt": 6,
+     "az": -48
+    },
+    {
+     "k": "map",
+     "c": [
+      106.508,
+      10.91
+     ],
+     "h": 47000,
+     "tilt": 6,
+     "az": -48,
+     "at": "end"
+    }
+   ],
+   "els": [
+    {
+     "t": "dim",
+     "a": 0.72
+    },
+    {
+     "t": "doc",
+     "at": 0.05,
+     "out": "s1-0.05",
+     "img": "assets/bao-cafef.png",
+     "x": 60,
+     "y": 255,
+     "w": 960,
+     "rot": -1.6,
+     "fy": 1100,
+     "hl": [
+      [
+       58.5,
+       2.9,
+       39.5,
+       4.8
+      ],
+      [
+       36,
+       27.6,
+       23.2,
+       3.3
+      ]
+     ],
+     "hd": 0.8
+    },
+    {
+     "t": "src",
+     "at": 0.5,
+     "text": "Ảnh chụp bài CafeF, 14/12/2026",
+     "y": 1225,
+     "out": "s1-0.05"
+    },
+    {
+     "t": "doc",
+     "at": "s1-0.02",
+     "img": "assets/dtm-map.png",
+     "x": 40,
+     "y": 330,
+     "w": 1000,
+     "rot": 1.2,
+     "fy": 0,
+     "fx": 1200,
+     "bx": [
+      [
+       66,
+       87.5,
+       20,
+       11
+      ],
+      [
+       45.5,
+       46,
+       12,
+       7
+      ],
+      [
+       0,
+       1,
+       30,
+       14
+      ]
+     ],
+     "bd": 0.9
+    },
+    {
+     "t": "src",
+     "at": "s1+0.2",
+     "text": "Sơ đồ trong hồ sơ ĐTM · Tuổi Trẻ, 27/11/2026",
+     "y": 1165
+    }
+   ]
+  },
+  {
+   "id": "map",
+   "vo": [
+    "Tuyến gồm hai đoạn nối nhau.",
+    "Metro số {2|hai}, từ Tham Lương tới An Hạ.",
+    "Và metro {2S|hai ét}, từ An Hạ qua Củ Chi,",
+    "lên tới xã Thái Mỹ."
+   ],
+   "cam": [
+    {
+     "k": "map",
+     "c": [
+      106.525,
+      10.915
+     ],
+     "h": 30000,
+     "tilt": 2,
+     "az": -48
+    },
+    {
+     "k": "map",
+     "c": [
+      106.508,
+      10.898
+     ],
+     "h": 60000,
+     "tilt": 6,
+     "az": -48,
+     "at": "s2+0.2"
+    },
+    {
+     "k": "map",
+     "c": [
+      106.508,
+      10.898
+     ],
+     "h": 57000,
+     "tilt": 16,
+     "az": -48,
+     "at": "end"
+    }
+   ],
+   "els": [
+    {
+     "t": "north"
+    },
+    {
+     "t": "line",
+     "at": 0.2,
+     "dur": 1.6,
+     "c": "w",
+     "a": 0.55,
+     "w": 0.012
+    },
+    {
+     "t": "line",
+     "at": "s1",
+     "dur": 1.6,
+     "from": 0,
+     "to": 12.6,
+     "c": "b"
+    },
+    {
+     "t": "label",
+     "at": "s1+0.5",
+     "km": 0.1,
+     "text": "Tham Lương",
+     "dy": 30,
+     "dx": 230,
+     "s": "w"
+    },
+    {
+     "t": "label",
+     "at": "s1+1.5",
+     "km": 12.6,
+     "text": "An Hạ",
+     "dy": 0,
+     "dx": 230,
+     "s": "w"
+    },
+    {
+     "t": "label",
+     "at": "s1+0.9",
+     "km": 8.6,
+     "text": "*Metro số 2*",
+     "dy": 0,
+     "dx": -260
+    },
+    {
+     "t": "line",
+     "at": "s2",
+     "dur": 2.4,
+     "from": 12.6,
+     "to": 99,
+     "c": "y"
+    },
+    {
+     "t": "label",
+     "at": "s2+0.4",
+     "km": 18,
+     "text": "Metro 2S",
+     "dy": -20,
+     "dx": -270,
+     "s": "y"
+    },
+    {
+     "t": "label",
+     "at": "s3+0.2",
+     "km": 32.4,
+     "text": "Xã Thái Mỹ",
+     "dy": 30,
+     "dx": 250,
+     "s": "w"
+    }
+   ]
+  },
+  {
+   "id": "thamluong",
+   "vo": [
+    "Điểm đầu nằm gần cầu Tham Lương,",
+    "nối với đoạn {Bến Thành – Tham Lương|Bến Thành Tham Lương} đang làm."
+   ],
+   "train": {
+    "from": 0.42,
+    "to": 0.8
+   },
+   "train2": 1.5,
+   "cam": [
+    {
+     "k": "ride",
+     "km": 0.42,
+     "back": 230,
+     "side": -150,
+     "up": 150,
+     "ahead": 130
+    },
+    {
+     "k": "ride",
+     "km": 0.55,
+     "back": 170,
+     "side": -60,
+     "up": 95,
+     "ahead": 150,
+     "at": "end"
+    }
+   ],
+   "els": [
+    {
+     "t": "mini"
+    },
+    {
+     "t": "doc",
+     "at": 0.25,
+     "out": null,
+     "img": "assets/tl.jpg",
+     "x": 56,
+     "y": 170,
+     "w": 690,
+     "rot": -1.5,
+     "fy": -600,
+     "zoom": 0.006
+    },
+    {
+     "t": "src",
+     "at": 0.6,
+     "text": "Ảnh: Ngọc Khải / Tuổi Trẻ",
+     "y": 566
+    },
+    {
+     "t": "label",
+     "at": "s0+0.3",
+     "km": 0.5,
+     "text": "*S01* · Gần cầu Tham Lương",
+     "y3": 28,
+     "dy": -90
+    }
+   ]
+  },
+  {
+   "id": "ansuong",
+   "vo": [
+    "Tuyến bám đường Trường Chinh, băng qua nút An Sương,",
+    "rồi chạy dọc {Quốc lộ 22|Quốc lộ hai mươi hai}."
+   ],
+   "train": {
+    "from": 2.2,
+    "to": 2.85
+   },
+   "train2": 3.4,
+   "cam": [
+    {
+     "k": "ride",
+     "km": 2.0,
+     "back": 200,
+     "side": 120,
+     "up": 170,
+     "ahead": 300
+    },
+    {
+     "k": "ride",
+     "km": 2.75,
+     "back": 190,
+     "side": 70,
+     "up": 120,
+     "ahead": 260,
+     "at": "end"
+    }
+   ],
+   "els": [
+    {
+     "t": "mini"
+    },
+    {
+     "t": "doc",
+     "at": 0.25,
+     "out": "s1-0.1",
+     "img": "assets/as2.jpg",
+     "x": 56,
+     "y": 170,
+     "w": 690,
+     "rot": -1.5,
+     "fy": -600,
+     "zoom": 0.006
+    },
+    {
+     "t": "src",
+     "at": 0.6,
+     "text": "Ảnh: Ngọc Khải / Tuổi Trẻ",
+     "y": 566,
+     "out": "s1-0.1"
+    },
+    {
+     "t": "label",
+     "at": 0.9,
+     "km": 2.47,
+     "text": "Nút giao An Sương",
+     "s": "w",
+     "dy": -110,
+     "y3": 5
+    },
+    {
+     "t": "title",
+     "at": "s1",
+     "lines": [
+      "Dọc *Quốc lộ 22*"
+     ],
+     "y": 470,
+     "size": 150
+    }
+   ]
+  },
+  {
+   "id": "kcn",
+   "vo": [
+    "Qua cầu An Hạ là vào đoạn {2S|hai ét},",
+    "chạy sát khu công nghiệp Tân Phú Trung."
+   ],
+   "train": {
+    "from": 13.05,
+    "to": 13.42
+   },
+   "train2": 13.95,
+   "cam": [
+    {
+     "k": "ride",
+     "km": 12.95,
+     "back": 260,
+     "side": 90,
+     "up": 150,
+     "ahead": 330,
+     "ts": -60
+    },
+    {
+     "k": "ride",
+     "km": 13.35,
+     "back": 240,
+     "side": 95,
+     "up": 110,
+     "ahead": 60,
+     "ts": -170,
+     "at": "end"
+    }
+   ],
+   "els": [
+    {
+     "t": "mini"
+    },
+    {
+     "t": "doc",
+     "at": 0.2,
+     "out": "s1-0.05",
+     "img": "assets/anha.jpg",
+     "x": 56,
+     "y": 170,
+     "w": 690,
+     "rot": -1.5,
+     "fy": -600,
+     "zoom": 0.006
+    },
+    {
+     "t": "src",
+     "at": 0.5,
+     "text": "Khu vực cầu An Hạ · Ảnh: Ngọc Khải / Tuổi Trẻ",
+     "y": 566,
+     "out": "s1-0.05"
+    },
+    {
+     "t": "label",
+     "at": "s1+0.3",
+     "km": 13.42,
+     "off": -165,
+     "text": "KCN Tân Phú Trung",
+     "sub": "nhà xưởng mô phỏng",
+     "s": "y",
+     "dy": -170,
+     "y3": 20
+    }
+   ]
+  },
+  {
+   "id": "cuchi",
+   "vo": [
+    "Xã Củ Chi dự kiến {7 ga|bảy ga}, Tân An Hội {6 ga|sáu ga},",
+    "có ga Bệnh viện Củ Chi, ga Nguyễn Thị Rành."
+   ],
+   "train": {
+    "from": 22.75,
+    "to": 24.3
+   },
+   "train2": 25.2,
+   "cam": [
+    {
+     "k": "ride",
+     "km": 22.65,
+     "back": 200,
+     "side": -90,
+     "up": 170,
+     "ahead": 320
+    },
+    {
+     "k": "ride",
+     "km": 23.75,
+     "back": 190,
+     "side": -110,
+     "up": 105,
+     "ahead": 220,
+     "at": "s1+0.4"
+    },
+    {
+     "k": "ride",
+     "km": 24.45,
+     "back": 190,
+     "side": 60,
+     "up": 115,
+     "ahead": 260,
+     "at": "end"
+    }
+   ],
+   "els": [
+    {
+     "t": "mini"
+    },
+    {
+     "t": "doc",
+     "at": 0.2,
+     "out": "s1-0.1",
+     "img": "assets/cuchi.jpg",
+     "x": 56,
+     "y": 170,
+     "w": 690,
+     "rot": -1.5,
+     "fy": -600,
+     "zoom": 0.006
+    },
+    {
+     "t": "src",
+     "at": 0.5,
+     "text": "Cầu vượt Củ Chi · Ảnh: Ngọc Khải / Tuổi Trẻ",
+     "y": 566,
+     "out": "s1-0.1"
+    },
+    {
+     "t": "label",
+     "at": "s1",
+     "km": 24.0,
+     "text": "*S20* · Bệnh viện Củ Chi",
+     "y3": 28,
+     "dy": -150
+    },
+    {
+     "t": "label",
+     "at": "s1+1.3",
+     "km": 24.82,
+     "text": "*S21* · Nguyễn Thị Rành",
+     "y3": 28,
+     "dy": -230
+    }
+   ]
+  },
+  {
+   "id": "depot",
+   "vo": [
+    "Đây là bản vẽ {depot Phước Hiệp|đi pô Phước Hiệp} tại buổi tham vấn {2/12|hai tháng mười hai}:",
+    "bãi tàu rộng khoảng {18,6 héc ta|mười tám phẩy sáu héc ta}, phía nam {Quốc lộ 22|Quốc lộ hai mươi hai}."
+   ],
+   "train": {
+    "from": 29.9,
+    "to": 30.35
+   },
+   "train2": 30.9,
+   "cam": [
+    {
+     "k": "ride",
+     "km": 29.95,
+     "back": 250,
+     "side": -60,
+     "up": 360,
+     "ahead": 420,
+     "ts": -420
+    },
+    {
+     "k": "ride",
+     "km": 30.2,
+     "back": 330,
+     "side": -190,
+     "up": 300,
+     "ahead": 330,
+     "ts": -640,
+     "at": "end"
+    }
+   ],
+   "els": [
+    {
+     "t": "dim",
+     "a": 0.7,
+     "out": "s1-0.05"
+    },
+    {
+     "t": "doc",
+     "at": 0.05,
+     "out": "s1-0.05",
+     "img": "assets/depot-hop.jpg",
+     "x": 40,
+     "y": 380,
+     "w": 1000,
+     "h": 622,
+     "rot": -1,
+     "pan": [
+      4,
+      14,
+      1.55
+     ],
+     "pd": 1.3,
+     "bx": [
+      [
+       13,
+       25,
+       23,
+       40
+      ]
+     ],
+     "bd": 1.2
+    },
+    {
+     "t": "src",
+     "at": 0.4,
+     "text": "Ảnh: Ngọc Khải / Tuổi Trẻ, 5/12/2026",
+     "y": 1060,
+     "out": "s1-0.05"
+    },
+    {
+     "t": "mini",
+     "at": "s1"
+    },
+    {
+     "t": "count",
+     "at": "s1+0.7",
+     "to": "18,6",
+     "unit": "HA",
+     "y": 205
+    },
+    {
+     "t": "label",
+     "at": "s1+0.2",
+     "km": 30.62,
+     "off": -600,
+     "text": "Depot *Phước Hiệp*",
+     "sub": "mô phỏng minh họa",
+     "dy": -60,
+     "y3": 16,
+     "dx": -130
+    }
+   ]
+  },
+  {
+   "id": "end",
+   "vo": [
+    "Ga cuối {S26|ét hai mươi sáu} ở {Thái Mỹ|Thái Mỹ}, sát ranh Tây Ninh,",
+    "có dự phòng để kéo dài tiếp."
+   ],
+   "train": {
+    "from": 31.95,
+    "to": 32.3
+   },
+   "train2": 32.8,
+   "vis": 4,
+   "cam": [
+    {
+     "k": "ride",
+     "km": 31.9,
+     "back": 260,
+     "side": 100,
+     "up": 130,
+     "ahead": 350
+    },
+    {
+     "k": "ride",
+     "km": 32.3,
+     "back": 330,
+     "side": 60,
+     "up": 210,
+     "ahead": 420,
+     "at": "end"
+    }
+   ],
+   "els": [
+    {
+     "t": "mini"
+    },
+    {
+     "t": "doc",
+     "at": 0.2,
+     "out": "s0+1.7",
+     "img": "assets/thaimy.jpg",
+     "x": 56,
+     "y": 170,
+     "w": 690,
+     "rot": -1.5,
+     "fy": -600,
+     "zoom": 0.006
+    },
+    {
+     "t": "src",
+     "at": 0.5,
+     "text": "QL22 qua xã Thái Mỹ · Ảnh: Ngọc Khải / Tuổi Trẻ",
+     "y": 566,
+     "out": "s0+1.7"
+    },
+    {
+     "t": "label",
+     "at": 0.4,
+     "km": 32.2,
+     "text": "*S26* · Ga Thái Mỹ",
+     "y3": 28,
+     "dy": -70,
+     "out": "s0+1.8"
+    },
+    {
+     "t": "wall",
+     "at": "s0+1.7",
+     "name": "Tỉnh Tây Ninh",
+     "h": 90
+    },
+    {
+     "t": "label",
+     "at": "s0+1.9",
+     "km": 32.93,
+     "text": "Ranh Tây Ninh",
+     "s": "y",
+     "y3": 80,
+     "dy": -130
+    }
+   ]
+  },
+  {
+   "id": "tayninh",
+   "vo": [
+    "Bên kia ranh là An Tịnh, Trảng Bàng,",
+    "có khu công nghiệp Linh Trung {3|ba},",
+    "Trảng Bàng, Thành Thành Công."
+   ],
+   "cam": [
+    {
+     "k": "map",
+     "c": [
+      106.41,
+      11.01
+     ],
+     "h": 14000,
+     "tilt": 8,
+     "az": -48
+    },
+    {
+     "k": "map",
+     "c": [
+      106.353,
+      11.02
+     ],
+     "h": 34000,
+     "tilt": 14,
+     "az": -30,
+     "at": "end"
+    }
+   ],
+   "els": [
+    {
+     "t": "north"
+    },
+    {
+     "t": "line",
+     "at": 0,
+     "c": "b"
+    },
+    {
+     "t": "area",
+     "at": 0.2,
+     "name": "Phường An Tịnh",
+     "dur": 0.9,
+     "fill": 0.16
+    },
+    {
+     "t": "area",
+     "at": 0.8,
+     "name": "Phường Trảng Bàng",
+     "dur": 0.9,
+     "fill": 0.16
+    },
+    {
+     "t": "area",
+     "at": "s1+0.6",
+     "name": "Khu chế xuất Linh Trung 3",
+     "c": "y",
+     "dur": 0.5,
+     "fill": 0.5
+    },
+    {
+     "t": "area",
+     "at": "s2",
+     "name": "Khu công nghiệp Trảng Bàng",
+     "c": "y",
+     "dur": 0.5,
+     "fill": 0.5
+    },
+    {
+     "t": "area",
+     "at": "s2+0.7",
+     "name": "Khu công nghiệp Thành Thành Công",
+     "c": "y",
+     "dur": 0.5,
+     "fill": 0.5
+    },
+    {
+     "t": "label",
+     "at": 0.5,
+     "geo": [
+      106.392,
+      11.075
+     ],
+     "text": "An Tịnh",
+     "dy": -20
+    },
+    {
+     "t": "label",
+     "at": 1.1,
+     "geo": [
+      106.33,
+      11.012
+     ],
+     "text": "Trảng Bàng",
+     "dy": 150
+    },
+    {
+     "t": "label",
+     "at": "s1+0.6",
+     "geo": [
+      106.394,
+      11.007
+     ],
+     "text": "Linh Trung 3",
+     "s": "y",
+     "dy": 20,
+     "dx": -250
+    },
+    {
+     "t": "label",
+     "at": "s2",
+     "geo": [
+      106.387,
+      11.019
+     ],
+     "text": "KCN Trảng Bàng",
+     "s": "y",
+     "dy": -110,
+     "dx": 70
+    },
+    {
+     "t": "label",
+     "at": "s2+0.7",
+     "geo": [
+      106.304,
+      11.031
+     ],
+     "text": "Thành Thành Công",
+     "s": "y",
+     "dy": -110
+    }
+   ]
+  },
+  {
+   "id": "stats",
+   "capY": 1270,
+   "note": "Số liệu sơ bộ theo phương án tham vấn",
+   "vo": [
+    "Tổng mức đầu tư sơ bộ hơn {101.000|một trăm lẻ một nghìn} tỷ đồng,",
+    "mục tiêu khai thác năm {2030|hai nghìn không trăm ba mươi}."
+   ],
+   "cam": [
+    {
+     "k": "map",
+     "c": [
+      106.508,
+      10.91
+     ],
+     "h": 56000,
+     "tilt": 8,
+     "az": -48
+    },
+    {
+     "k": "map",
+     "c": [
+      106.508,
+      10.91
+     ],
+     "h": 50000,
+     "tilt": 20,
+     "az": -40,
+     "at": "end"
+    }
+   ],
+   "els": [
+    {
+     "t": "dim",
+     "a": 0.62
+    },
+    {
+     "t": "line",
+     "at": 0,
+     "c": "b"
+    },
+    {
+     "t": "stat",
+     "at": 0.1,
+     "y": 360,
+     "i": 0,
+     "v": "34",
+     "u": "km",
+     "k": "đi trên cao<br>toàn tuyến"
+    },
+    {
+     "t": "stat",
+     "at": 0.4,
+     "y": 570,
+     "i": 1,
+     "v": "26",
+     "u": "ga",
+     "k": "qua 10 phường, xã<br>của TP.HCM"
+    },
+    {
+     "t": "stat",
+     "at": 0.9,
+     "y": 780,
+     "i": 2,
+     "v": "~101.151",
+     "u": "tỷ",
+     "k": "tổng mức<br>đầu tư sơ bộ"
+    },
+    {
+     "t": "stat",
+     "at": "s1",
+     "y": 990,
+     "i": 3,
+     "v": "2030",
+     "u": "",
+     "k": "mục tiêu đưa vào<br>khai thác"
+    }
+   ]
+  },
+  {
+   "id": "warn",
+   "vo": [
+    "Thành phố đặt mục tiêu khởi công trong quý {4|bốn} năm nay,",
+    "nhưng đây là phương án đang tham vấn, vị trí ga còn có thể đổi."
+   ],
+   "cam": [
+    {
+     "k": "map",
+     "c": [
+      106.47,
+      10.965
+     ],
+     "h": 15000,
+     "tilt": 20
+    },
+    {
+     "k": "map",
+     "c": [
+      106.5,
+      10.95
+     ],
+     "h": 17000,
+     "tilt": 20,
+     "at": "end"
+    }
+   ],
+   "els": [
+    {
+     "t": "dim",
+     "a": 0.68
+    },
+    {
+     "t": "doc",
+     "at": 0.1,
+     "out": "s1-0.05",
+     "img": "assets/khoan.jpg",
+     "x": 90,
+     "y": 360,
+     "w": 900,
+     "rot": 1.5,
+     "fy": 0,
+     "fx": -1200
+    },
+    {
+     "t": "src",
+     "at": 0.4,
+     "text": "Khoan khảo sát dọc QL22 · Ảnh: Đức Phú / Tuổi Trẻ",
+     "y": 1040,
+     "out": "s1-0.05"
+    },
+    {
+     "t": "title",
+     "at": "s1",
+     "lines": [
+      "Đang *tham vấn*",
+      "chưa phải *bản chốt*"
+     ],
+     "y": 700,
+     "size": 160
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "cta",
+   "boom": true,
+   "vo": [
+    "Nhà bạn gần An Sương, Củ Chi hay Trảng Bàng?",
+    "Bình luận tên xã, mình chỉ ga gần nhất."
+   ],
+   "post": 1.0,
+   "cam": [
+    {
+     "k": "map",
+     "c": [
+      106.468,
+      10.918
+     ],
+     "h": 103000,
+     "tilt": 3,
+     "az": -20
+    },
+    {
+     "k": "map",
+     "c": [
+      106.468,
+      10.918
+     ],
+     "h": 99000,
+     "tilt": 3,
+     "az": -20,
+     "at": "end"
+    }
+   ],
+   "els": [
+    {
+     "t": "dim",
+     "a": 0.45
+    },
+    {
+     "t": "dots",
+     "at": 0.3
+    },
+    {
+     "t": "line",
+     "at": 0,
+     "c": "b"
+    },
+    {
+     "t": "title",
+     "at": 0.1,
+     "lines": [
+      "Nhà bạn gần",
+      "*ga nào nhất?*"
+     ],
+     "y": 170,
+     "size": 150
+    },
+    {
+     "t": "pin",
+     "at": 0.7,
+     "km": 2.47,
+     "n": "1"
+    },
+    {
+     "t": "pin",
+     "at": 1.1,
+     "km": 23.2,
+     "n": "2"
+    },
+    {
+     "t": "pin",
+     "at": 1.5,
+     "geo": [
+      106.36,
+      11.03
+     ],
+     "n": "3"
+    },
+    {
+     "t": "label",
+     "at": 1.0,
+     "km": 2.47,
+     "text": "An Sương",
+     "s": "w",
+     "dy": 20,
+     "dx": 190
+    },
+    {
+     "t": "label",
+     "at": 1.4,
+     "km": 23.2,
+     "text": "Củ Chi",
+     "s": "w",
+     "dy": 20,
+     "dx": 190
+    },
+    {
+     "t": "label",
+     "at": 1.8,
+     "geo": [
+      106.36,
+      11.03
+     ],
+     "text": "Trảng Bàng",
+     "s": "w",
+     "dy": 20,
+     "dx": 210
+    }
+   ],
+   "note": ""
+  }
+ ]
+}

@@ -1,0 +1,8 @@
+numpy
+pillow
+edge-tts
+certifi
+pyarrow
+rasterio
+shapely
+mapbox-earcut
