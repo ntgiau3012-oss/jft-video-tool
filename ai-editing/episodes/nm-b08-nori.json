@@ -1,0 +1,380 @@
+{
+ "slug": "nm-b08-nori",
+ "format": "story",
+ "no": 8,
+ "style": "choice",
+ "source": {
+  "book": "Nhập môn",
+  "lesson": 8,
+  "topic": "Sếp nhờ lấy keo dán ở văn phòng",
+  "kaiwa": "Ở chỗ làm, hỏi đồng nghiệp văn phòng phẩm để ở đâu và nghe chỉ vị trí trên, trong, dưới",
+  "pattern": "Nは、どこにありますか？ / Nの上・中・下です"
+ },
+ "answer": {
+  "ja": "〜は、どこにありますか？",
+  "romaji": "~ wa, doko ni arimasu ka?",
+  "vi": "… để ở đâu ạ?"
+ },
+ "scenes": [
+  {
+   "place": "office",
+   "music": "work",
+   "beats": [
+    {
+     "who": "bot",
+     "ja": "のり？どっち？",
+     "bot": "shock",
+     "card": {
+      "tone": "hook",
+      "lines": [
+       "Sếp sai đi lấy {「のり」}:",
+       "A. Keo dán",
+       "B. Rong biển"
+      ]
+     },
+     "sounds": [
+      {
+       "name": "huh",
+       "delay": 34,
+       "volume": 0.6
+      }
+     ]
+    },
+    {
+     "say": "Một chữ mà hai món. Lấy sai là sếp đứng hình luôn!",
+     "keep": true,
+     "bot": "front"
+    }
+   ]
+  },
+  {
+   "place": "office",
+   "partner": "boss",
+   "label": "Sếp đang dán hồ sơ:",
+   "music": "work",
+   "beats": [
+    {
+     "who": "partner",
+     "ja": "ビナさん、のり、お願[ねが]いします！",
+     "vi": "Vina, lấy giúp anh “nori” nhé!",
+     "partner": "offer",
+     "partnerHold": "paper"
+    },
+    {
+     "who": "bot",
+     "ja": "はい！のりですね！",
+     "vi": "Dạ! “Nori” phải không ạ!",
+     "bot": "shout",
+     "partner": "nod"
+    }
+   ]
+  },
+  {
+   "place": "canteen",
+   "music": "bouncy",
+   "beats": [
+    {
+     "say": "Đố bạn, sếp đang cần món nào?",
+     "bot": "point",
+     "card": {
+      "tone": "thought",
+      "lines": [
+       "A. Keo dán 🧴",
+       "B. Rong biển 🍙"
+      ]
+     }
+    },
+    {
+     "pause": 66,
+     "keep": true,
+     "bot": "front",
+     "sounds": [
+      {
+       "name": "drumroll"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "place": "office",
+   "partner": "boss",
+   "label": "Vina chọn B:",
+   "music": "sneaky",
+   "beats": [
+    {
+     "who": "bot",
+     "ja": "はい、のりです！",
+     "vi": "Dạ, rong biển đây ạ!",
+     "bot": "offer",
+     "partnerHold": "paper",
+     "table": {
+      "kind": "emoji:🍙"
+     }
+    },
+    {
+     "who": "partner",
+     "ja": "え？これ、おにぎり…",
+     "vi": "Hả? Đây là cơm nắm mà…",
+     "partner": "talk",
+     "bot": "joy"
+    },
+    {
+     "pause": 80,
+     "hush": true,
+     "shot": "partner",
+     "partner": "freeze",
+     "bot": "idle",
+     "stamp": {
+      "text": "DÁN BẰNG CƠM À?",
+      "ok": false
+     },
+     "sounds": [
+      {
+       "name": "drop",
+       "delay": 4
+      },
+      {
+       "name": "laugh-crowd",
+       "delay": 28
+      }
+     ]
+    },
+    {
+     "say": "Không hỏi nên lấy nhầm! Sếp dán hồ sơ thì phải cần keo chứ!",
+     "bot": "shy",
+     "partner": "idle",
+     "card": {
+      "tone": "bad",
+      "lines": [
+       "{「のり」} có 2 nghĩa:",
+       "keo dán và rong biển"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "place": "canteen",
+   "music": "bouncy",
+   "beats": [
+    {
+     "say": "Chưa chắc là món nào, cứ hỏi chỗ để đồ:",
+     "bot": "point",
+     "card": {
+      "tone": "good",
+      "answer": true
+     }
+    },
+    {
+     "who": "bot",
+     "ja": "のりは、どこにありますか？",
+     "keep": true,
+     "bot": "offer"
+    },
+    {
+     "say": "Để trên bàn hay trong tủ lạnh, nghe là biết món gì liền!",
+     "keep": true,
+     "bot": "point"
+    }
+   ]
+  },
+  {
+   "place": "office",
+   "partner": "boss",
+   "label": "Làm lại, hỏi trước đã:",
+   "music": "work",
+   "beats": [
+    {
+     "who": "bot",
+     "ja": "のりは、どこにありますか？",
+     "vi": "Keo để ở đâu ạ?",
+     "bot": "talk",
+     "partner": "idle"
+    },
+    {
+     "who": "partner",
+     "ja": "机[つくえ]の上[うえ]です！",
+     "vi": "Ở trên bàn ấy!",
+     "partner": "offer",
+     "bot": "nod"
+    },
+    {
+     "who": "bot",
+     "ja": "あ、ありました！",
+     "vi": "A, thấy rồi ạ!",
+     "bot": "joy",
+     "partner": "nod",
+     "table": {
+      "kind": "emoji:🧴"
+     }
+    },
+    {
+     "who": "partner",
+     "ja": "はい、それです！",
+     "vi": "Đúng, cái đó đó!",
+     "partner": "nod",
+     "bot": "joy",
+     "stamp": {
+      "text": "ĐÚNG RỒI!",
+      "ok": true
+     },
+     "sounds": [
+      {
+       "name": "sparkle",
+       "volume": 0.7
+      }
+     ]
+    },
+    {
+     "laugh": {
+      "who": "partner",
+      "sound": "laugh-boss"
+     },
+     "keep": true,
+     "bot": "laugh"
+    }
+   ]
+  },
+  {
+   "place": "factory",
+   "partner": "friend",
+   "helmets": true,
+   "label": "Chiều, xuống xưởng:",
+   "music": "travel",
+   "beats": [
+    {
+     "who": "bot",
+     "ja": "手袋[てぶくろ]は、どこにありますか？",
+     "vi": "Găng tay để ở đâu vậy?",
+     "bot": "talk"
+    },
+    {
+     "who": "partner",
+     "ja": "あの箱[はこ]の中[なか]です！",
+     "vi": "Trong cái thùng kia kìa!",
+     "partner": "offer",
+     "bot": "joy",
+     "table": {
+      "kind": "emoji:🧤"
+     },
+     "sounds": [
+      {
+       "name": "ding"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "place": "supermarket",
+   "music": "bouncy",
+   "beats": [
+    {
+     "say": "Hỏi được rồi thì phải nghe được câu trả lời nữa!",
+     "bot": "point",
+     "card": {
+      "tone": "good",
+      "lines": [
+       "Trên, trong, dưới"
+      ]
+     }
+    },
+    {
+     "who": "bot",
+     "ja": "机[つくえ]の上[うえ]です！",
+     "keep": true,
+     "bot": "shout",
+     "row": {
+      "icon": "⬆️",
+      "ja": "机[つくえ]の上[うえ]です",
+      "text": "Ở trên bàn"
+     }
+    },
+    {
+     "who": "bot",
+     "ja": "箱[はこ]の中[なか]です！",
+     "keep": true,
+     "bot": "offer",
+     "row": {
+      "icon": "📦",
+      "ja": "箱[はこ]の中[なか]です",
+      "text": "Ở trong thùng"
+     }
+    },
+    {
+     "who": "bot",
+     "ja": "いすの下[した]です！",
+     "keep": true,
+     "bot": "nod",
+     "row": {
+      "icon": "⬇️",
+      "ja": "いすの下[した]です",
+      "text": "Ở dưới ghế"
+     }
+    }
+   ]
+  },
+  {
+   "place": "office",
+   "partner": "boss",
+   "label": "Hôm sau, keo hết sạch:",
+   "music": "sneaky",
+   "beats": [
+    {
+     "who": "partner",
+     "ja": "ビナさん、おにぎり、ありますか？",
+     "vi": "Vina, em có cơm nắm không?",
+     "partner": "offer",
+     "partnerHold": "paper",
+     "bot": "idle"
+    },
+    {
+     "pause": 60,
+     "hush": true,
+     "shot": "bot",
+     "bot": "shock",
+     "partner": "offer",
+     "stamp": {
+      "text": "DÁN THẬT LUÔN!",
+      "ok": false
+     },
+     "sounds": [
+      {
+       "name": "fail"
+      }
+     ]
+    },
+    {
+     "say": "Cơm dính ghê luôn! Hồi nhỏ, bạn có từng dán giấy bằng cơm không?",
+     "shot": "bot",
+     "bot": "front",
+     "partner": "idle",
+     "card": {
+      "tone": "hook",
+      "lines": [
+       "Bạn từng dán bằng cơm chưa?"
+      ],
+      "credit": true
+     }
+    },
+    {
+     "laugh": {
+      "who": "bot",
+      "sound": "laugh-vina"
+     },
+     "keep": true,
+     "shot": "bot",
+     "partner": "idle",
+     "sounds": [
+      {
+       "name": "chuckle-soft",
+       "delay": 8,
+       "volume": 0.8
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
