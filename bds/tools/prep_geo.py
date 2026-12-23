@@ -18,6 +18,12 @@ corr=route.buffer(950); L=route.length; NC=int(L//1000)+1
 def rd(n): 
     t=pq.read_table(f'{G}/{n}.parquet'); g=shapely.from_wkb(np.array(t['geometry'].to_pylist(),object)); return t,g
 def prop(p):
+    if p['type']=='lots':
+        w=max(p.get('w') or 0,sum(l['w'] for l in p['lots'])+90);D=max(l['d'] for l in p['lots'])+p.get('back',34)+p.get('road',8)+40
+        if p.get('geo'):
+            c=tr([p['geo']])[0];a=math.radians(p.get('az',0));f=np.array([math.sin(a),math.cos(a)]);n=np.array([f[1],-f[0]]);W2,D2=w/2+4,D/2+4
+            return shapely.Polygon([c+n*W2+f*D2,c-n*W2+f*D2,c-n*W2-f*D2,c+n*W2-f*D2])
+        p={**p,'w':D,'d':w}
     a=np.array(route.interpolate(p['km']*1000-25).coords[0]);b=np.array(route.interpolate(p['km']*1000+25).coords[0]);d=(b-a)/np.linalg.norm(b-a);n=np.array([d[1],-d[0]]);c=(a+b)/2+n*p['off'];w,h=p['w']/2+8,p['d']/2+8
     return shapely.Polygon([c+n*w+d*h,c-n*w+d*h,c-n*w-d*h,c+n*w-d*h])
 clear=shapely.union_all([prop(p) for p in EPJ.get('props',[])]) if EPJ.get('props') else shapely.Point(1e9,1e9)

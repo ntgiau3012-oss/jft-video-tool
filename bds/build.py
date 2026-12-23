@@ -111,6 +111,8 @@ for i,(sc,g) in enumerate(zip(EP['scenes'],TL['scenes'])):
         elif T=='contact': put(S['ding'],a+.2,.3)
         elif T=='stat': put(S['whoosh'],a-.1,.28); put(thud,a+.15,.6)
         elif T in('line','area'): put(riser(min(1.6,e.get('dur',1) or .5)),a,.13)
+        elif T=='lot': put(riser(.8),a,.13); put(S['ding'],a+1.1,.22)
+        elif T=='build': put(S['whoosh'],a-.1,.3); [put(thud,a+(e.get('dur') or 1.8)*k/5,.22+.06*k) for k in range(1,6) if e.get('dur')!=0]
         elif T=='wall': put(boom,a,.5)
 fx=fx[:N]; k=int(.18*SR); d=np.convolve((np.abs(vo)>.015).astype(float),np.ones(k)/k,'same'); duck=1-.62*np.clip(d*2.5,0,1)
 m=max(np.abs(L).max(),np.abs(Rr).max()); G=EP.get('music_gain',.42)/m

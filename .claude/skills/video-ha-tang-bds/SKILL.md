@@ -1,10 +1,13 @@
 ---
 name: video-ha-tang-bds
-description: Làm video dọc 1080×1920 giới thiệu hạ tầng/bất động sản (metro, cao tốc, vành đai, khu công nghiệp) bằng bản đồ vệ tinh, cảnh 3D, giọng đọc tiếng Việt, phụ đề karaoke và trích dẫn báo/quy hoạch. Dùng khi người dùng muốn làm hoặc sửa video về một tuyến đường, dự án, khu vực.
+description: Làm video dọc 1080×1920 về bất động sản và hạ tầng bằng bản đồ vệ tinh, cảnh 3D, giọng đọc tiếng Việt, phụ đề karaoke. Dùng khi người dùng muốn làm hoặc sửa video giới thiệu tuyến metro, cao tốc, vành đai, khu công nghiệp, khu vực; hoặc video chào bán lô đất, đất nền có mô phỏng xây nhà ở, quán cà phê, khách sạn, phòng trọ, cửa hàng trên lô đất.
 ---
 # Video hạ tầng – bất động sản
 
-Mã nguồn ở `bds/`. Một tập = `bds/episodes/<tên>.json` (kịch bản) + `<tên>.geo.json` (vùng bản đồ). Mẫu chuẩn: `metro-2s`.
+Mã nguồn ở `bds/` (trong kho mã, hoặc thư mục `bds/` nằm cạnh tệp này nếu cài từ gói zip: chép nó ra thư mục làm việc rồi chạy). Cài: `pip install -r bds/requirements.txt`, cần Node, Playwright + Chromium, ffmpeg. Một tập = `bds/episodes/<tên>.json` (kịch bản) + `<tên>.geo.json` (vùng bản đồ). Mẫu chuẩn:
+- `metro-2s`: giới thiệu một tuyến.
+- `metro-cu-chi`: so sánh nhiều tuyến và nhiều xã trên bản đồ.
+- `lo-dat-mau`: chào bán lô đất, mô phỏng công trình giả định.
 
 ## Phong cách
 - Nền vệ tinh tối, trời navy `#0b172b`; xanh tuyến `#3b7dff`; vàng nhấn `#ffb31a`; đỏ khoanh/ghim `#e5263b`.
@@ -13,7 +16,7 @@ Mã nguồn ở `bds/`. Một tập = `bds/episodes/<tên>.json` (kịch bản) 
 - 65–85 giây, 10–13 cảnh. Hook 3D → tư liệu → toàn tuyến → bay dọc tuyến → số liệu → trạng thái pháp lý → câu hỏi bình luận.
 
 ## Quy trình
-1. **Tìm số liệu**: mỗi con số cần một nguồn đọc trực tiếp được. Ghi rõ "đề xuất / tham vấn / đã phê duyệt / đã khởi công". Nguồn vênh nhau thì ưu tiên hồ sơ chính thức và báo cho người dùng.
+1. **Tìm số liệu**: kiểm tra tin trong 2 tuần gần nhất trước khi chốt trạng thái dự án; mỗi con số cần một nguồn đọc trực tiếp được. Ghi rõ "đề xuất / tham vấn / đã phê duyệt / đã khởi công". Nguồn vênh nhau thì ưu tiên hồ sơ chính thức và báo cho người dùng.
 2. **Tư liệu**: tải ảnh gốc, sơ đồ, chụp bài báo vào `bds/assets/<slug>/`. Luôn hiện nguồn trên hình (`src`), không xóa logo báo. Không dựng ảnh giả làm tài liệu thật.
 3. **Bản đồ**: viết `.geo.json`, rồi
    `python3 tools/fetch_geo.py episodes/x.geo.json GEO data/<slug>` → `python3 tools/prep_geo.py GEO data/<slug> episodes/x.json episodes/x.geo.json`.
@@ -28,6 +31,23 @@ Mã nguồn ở `bds/`. Một tập = `bds/episodes/<tên>.json` (kịch bản) 
 - `els[].t`: `title` `count` `label` `pin` `line` `area` `wall` `dots` `ring` `mini` `north` `dim` `doc` (ảnh + `hl` tô vàng + `bx` khoanh đỏ + `pan`) `src` `stat` `clip` (ảnh/video toàn khung: tách khung jpg vào thư mục, đặt `dir`, `n`).
 - `props`: `depot`, `kcn` (km, off: + bên phải / − bên trái hướng đi, w, d). `train`: {from,to} km.
 
+- Tuyến khác trên bản đồ: `line` + `pts` [[kinh độ, vĩ độ],...] và màu `c`: b xanh, y vàng, w trắng, r đỏ, g lục, c lơ, p hồng. Hướng tuyến chưa công bố thì vẽ khái quát và ghi "minh họa". `area` nhận `a` (độ đậm viền).
+
+## Lô đất (`props` loại `lots`)
+```json
+"rail": false,
+"props":[{"type":"lots","km":26.0,"off":300,"road":8,"lots":[{"id":"A0","w":10,"d":25},{"id":"A1","w":12,"d":25}]}]
+```
+- `w` = ngang, `d` = sâu (mét), `road` = bề rộng đường trước đất. Các lô xếp cạnh nhau, dọc mặt đường.
+- Vị trí: `km` + `off` (trong khoảng 900 m quanh trục đường của tệp geo), hoặc `geo:[kinh độ, vĩ độ]` + `az` (hướng mặt tiền: 0 bắc, 90 đông, 180 nam, 270 tây). Muốn vẽ sẵn nhà xung quanh có thật thì chọn `start`/`end`/`roads` trong tệp geo là con đường gần lô đất. `context:false` tắt nhà mẫu hai bên.
+- `rail:false` bỏ cầu cạn metro. Luôn tắt nếu nơi đó chưa có metro, tránh gây hiểu nhầm.
+- Camera: `{"k":"lot","lot":"A1","az":-30,"r":45,"up":26,"ty":5}`; az 0 nhìn thẳng mặt tiền; r khoảng cách, up độ cao, ty độ cao điểm nhìn (số âm đẩy lô đất lên cao trong khung).
+- `{"t":"lot","lot":"A1"}`: viền sáng, kích thước, diện tích. Tắt sớm (`out`: 0.8) khi bắt đầu xây.
+- `{"t":"build","lot":"A1","use":"cafe","at":0.15,"dur":1.9}`: công trình mọc lên. `use`: `biet-thu`, `nha-pho`, `cafe`, `khach-san`, `nha-tro`, `cua-hang`; `floors` đổi số tầng (nha-pho, khach-san, nha-tro). Muốn giữ công trình sang cảnh sau thì khai báo lại với `dur:0`. Mẫu mới: thêm hàm vào `USES` trong `template/lots.js`.
+- Cảnh lô đất đặt `"shadow":75` để bóng đổ sắc nét. Thêm/đổi `lots` thì chạy lại `prep_geo.py` để dọn nhà và cây trên nền đất.
+- Hỏi người dùng trước khi làm: ngang, sâu, vị trí, hướng, bề rộng đường, loại đất và quy hoạch, giá (nếu muốn nêu), ảnh hoặc clip thật.
+- Luôn ghi "công trình giả định". Không nói được phép xây, số tầng, khả năng tăng giá hay khoảng cách tới metro nếu chưa có giấy tờ hoặc số đo. Lô mẫu phải ghi là lô mẫu.
+
 ## Liên hệ
 - Tên Facebook đặt trong `bds/contact.json`: `{"facebook":"Tên hiển thị","url":"link trang","phone":"số"}` (không đưa lên git). Có tệp này thì mọi video tự hiện tên góc trên bên trái.
 - Thẻ cuối video: phần tử `{"t":"contact"}`; có `url` thì tự tạo mã QR, có `phone` thì hiện số. Giữ thẻ ít nhất 5 giây và thử giải mã QR từ khung hình trước khi giao; trong lời đọc, `@FB` được thay bằng tên. Không có tệp thì cả hai tự ẩn.
@@ -35,6 +55,9 @@ Mã nguồn ở `bds/`. Một tập = `bds/episodes/<tên>.json` (kịch bản) 
 ## Ảnh bìa
 - Khai báo `cover` trong tệp tập phim (`t`, `tag`, `lines`, `chips`, `q`), chạy make.sh rồi `cd bds && node cover.js ../work/<slug> ../output/bia.jpg [t]`. Ra bản 9:16 và bản 4:5 cắt giữa.
 - Thử vài mốc `t`, chọn khung có tàu to, không bị chữ đè. Chỉ dùng cảnh 3D, không dùng ảnh báo.
+
+## Đóng gói
+- `cd bds && python3 tools/pack_skill.py` → `output/video-ha-tang-bds.zip` (không chứa thông tin liên hệ và ảnh báo).
 
 ## Lưu ý
 - Cần mạng tới `speech.platform.bing.com`, `*.amazonaws.com` và các trang báo muốn trích.
