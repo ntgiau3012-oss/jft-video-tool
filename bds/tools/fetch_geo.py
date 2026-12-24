@@ -1,6 +1,6 @@
 """Tải dữ liệu mở cho 1 tuyến: python3 fetch_geo.py CONFIG.json GEO_DIR OUT_DIR
 CONFIG: {"bbox":[tây,nam,đông,bắc],"start":[lon,lat],"end":[lon,lat],"roads":["Phan Văn Khải",...],
-         "sat":["48/P/XS/2026/3/S2B_48PXS_20260317_0_L2A", ...], "light":true nếu tập chỉ dùng cảnh bản đồ + ảnh/clip thật}   (cảnh Sentinel-2 ít mây; cảnh sau đè cảnh trước)
+         "sat":["48/P/XS/2026/3/S2B_48PXS_20260317_0_L2A", ...], "sat_wide":[...] và "wide_ov":1 nếu bản đồ rộng cần nhiều cảnh hơn, "light":true nếu tập chỉ dùng cảnh bản đồ + ảnh/clip thật}   (cảnh Sentinel-2 ít mây; cảnh sau đè cảnh trước)
 Sinh GEO_DIR/*.parquet, route.json, sat.png và OUT_DIR/sat_w.jpg. Sau đó chạy prep_geo.py."""
 import sys,os,json,math,heapq,collections,numpy as np
 from concurrent.futures import ThreadPoolExecutor
@@ -44,9 +44,9 @@ L=LineString([(p[0]*mx,p[1]*my) for p in o[::-1]]).simplify(.012);R=np.array([L.
 for _ in range(2): R=np.stack([np.convolve(np.pad(R[:,i],K//2,'edge'),np.ones(K)/K,'valid') for i in(0,1)],1)
 R/=[mx,my];json.dump(R.tolist(),open(G+'/route.json','w'));print('tuyến km',round(L.length,2))
 # --- ảnh vệ tinh Sentinel-2 ---
-def mosaic(bb,W,res,ov):
+def mosaic(bb,W,res,ov,S=None):
     b=transform_bounds(4326,3857,*bb);H=round(W*(b[3]-b[1])/(b[2]-b[0]));T=from_bounds(*b,W,H);o=np.zeros((3,H,W),np.uint8)
-    for s in C['sat']:
+    for s in S or C['sat']:
         a=np.zeros_like(o)
         with rasterio.open(f'https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/{s}/TCI.tif',**({'overview_level':ov} if ov is not None else {})) as r:
             for i in range(3): reproject(rasterio.band(r,i+1),a[i],dst_transform=T,dst_crs=3857,resampling=res)
@@ -54,6 +54,6 @@ def mosaic(bb,W,res,ov):
     z=o.max(0)<8;o[:,z]=np.array([[52],[62],[44]]);return np.moveaxis(o,0,2)
 if CA: os.environ['CURL_CA_BUNDLE']=CA
 Image.fromarray(mosaic(B,5000,Resampling.cubic,None)).save(G+'/sat.png')
-cx,cy=(B[0]+B[2])/2,(B[1]+B[3])/2;wb=C.get('wide') or [cx-.47,cy-.5,cx+.47,cy+.5];Image.fromarray(mosaic(wb,4096,Resampling.average,0)).save(O+'/sat_w.jpg',quality=90)
+cx,cy=(B[0]+B[2])/2,(B[1]+B[3])/2;wb=C.get('wide') or [cx-.47,cy-.5,cx+.47,cy+.5];Image.fromarray(mosaic(wb,4096,Resampling.average,C.get('wide_ov',0),C.get('sat_wide'))).save(O+'/sat_w.jpg',quality=90)
 la,lo=R[len(R)//2][1],R[len(R)//2][0];Re=6378137;kk=math.cos(math.radians(la));Y=lambda t:math.log(math.tan(math.pi/4+math.radians(t)/2))*Re
 json.dump([v for p in((wb[0],wb[1]),(wb[2],wb[3])) for v in((math.radians(p[0])-math.radians(lo))*Re*kk,(Y(p[1])-Y(la))*kk)],open(O+'/sat_w.json','w'))

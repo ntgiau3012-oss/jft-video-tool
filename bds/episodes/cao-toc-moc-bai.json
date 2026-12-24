@@ -1,0 +1,1431 @@
+{
+ "slug": "cao-toc-moc-bai",
+ "brand": "",
+ "bpm": 104,
+ "rail": false,
+ "note": "",
+ "foot": "Ảnh vệ tinh: Copernicus Sentinel-2 (2026) · Bản đồ: Overture Maps, © OpenStreetMap",
+ "stations": [],
+ "props": [],
+ "scenes": [
+  {
+   "id": "hook",
+   "tr": "none",
+   "boom": true,
+   "vo": [
+    "Cửa khẩu Mộc Bài được thiết kế cho {200 xe|hai trăm xe} mỗi ngày.",
+    "Bây giờ là {1.300 xe.|một nghìn ba trăm xe.}",
+    "Và đây là tuyến cao tốc đang được làm để đón dòng xe đó."
+   ],
+   "post": 0.3,
+   "cam": [
+    {
+     "k": "map",
+     "c": [
+      106.41,
+      11.02
+     ],
+     "h": 100000,
+     "tilt": 3,
+     "az": 0
+    }
+   ],
+   "els": [
+    {
+     "t": "media",
+     "at": 0,
+     "img": "assets/xe.jpg",
+     "pan": [
+      0.25,
+      0.45
+     ],
+     "zoom": 0.06,
+     "out": "s1+0.1"
+    },
+    {
+     "t": "media",
+     "at": "s1",
+     "img": "assets/ck.jpg",
+     "pan": [
+      0.3,
+      0.5
+     ],
+     "out": "s2+0.1"
+    },
+    {
+     "t": "media",
+     "at": "s2",
+     "img": "assets/mo.jpg",
+     "pan": [
+      0.05,
+      0.35
+     ]
+    },
+    {
+     "t": "title",
+     "at": 0.05,
+     "lines": [
+      "Cao tốc *Mộc Bài*",
+      "đã tới đâu?"
+     ],
+     "y": 200,
+     "size": 170,
+     "script": "Ảnh thật"
+    },
+    {
+     "t": "src",
+     "text": "Ảnh: Bắc Bình / Thanh Niên",
+     "y": 1180,
+     "at": 0.3,
+     "out": "s1"
+    },
+    {
+     "t": "src",
+     "text": "Ảnh: Sơn Lâm / Tuổi Trẻ · Số liệu: UBND tỉnh, 4/2026",
+     "y": 1180,
+     "at": "s1",
+     "out": "s2"
+    },
+    {
+     "t": "src",
+     "text": "Công trường 10/2026 · Ảnh: Tuổi Trẻ",
+     "y": 1180,
+     "at": "s2"
+    }
+   ]
+  },
+  {
+   "id": "tuyen",
+   "vo": [
+    "Tuyến dài {51 km,|năm mươi mốt ki lô mét,} từ Vành đai 3 ở Củ Chi",
+    "tới {Quốc lộ 22,|Quốc lộ hai mươi hai,} cách cửa khẩu khoảng {5 km.|năm ki lô mét.}",
+    "Vốn gần {23.000 tỷ đồng,|hai mươi ba nghìn tỷ đồng,} trước mắt làm {4 làn xe.|bốn làn xe.}"
+   ],
+   "post": 0.4,
+   "cam": [
+    {
+     "k": "map",
+     "c": [
+      106.41,
+      11.0
+     ],
+     "h": 116000,
+     "tilt": 3,
+     "az": 0
+    },
+    {
+     "k": "map",
+     "c": [
+      106.4,
+      11.0
+     ],
+     "h": 98000,
+     "tilt": 3,
+     "az": 0,
+     "at": "end"
+    }
+   ],
+   "els": [
+    {
+     "t": "north"
+    },
+    {
+     "t": "line",
+     "at": 0.3,
+     "c": "y",
+     "dur": 3
+    },
+    {
+     "t": "count",
+     "at": 0.5,
+     "to": "51",
+     "unit": "KM",
+     "y": 165
+    },
+    {
+     "t": "label",
+     "text": "Vành đai 3",
+     "geo": [
+      106.6017,
+      10.9386
+     ],
+     "at": 0.9,
+     "dx": -40,
+     "dy": 130,
+     "s": "w"
+    },
+    {
+     "t": "label",
+     "text": "Quốc lộ 22",
+     "geo": [
+      106.2238,
+      11.0841
+     ],
+     "at": "s1+0.3",
+     "dx": 110,
+     "dy": 130,
+     "s": "w"
+    },
+    {
+     "t": "label",
+     "text": "Cửa khẩu Mộc Bài",
+     "geo": [
+      106.172,
+      11.0755
+     ],
+     "at": "s1+1.4",
+     "dx": 60,
+     "dy": -130,
+     "s": "y"
+    },
+    {
+     "t": "src",
+     "text": "Nguồn: Ban Giao thông TP.HCM · thiết kế 120 km/h",
+     "y": 440,
+     "at": "s2"
+    }
+   ]
+  },
+  {
+   "id": "thicong",
+   "vo": [
+    "Tuyến chính khởi công ngày {1/7/2026.|một tháng bảy năm hai nghìn không trăm hai mươi sáu.}",
+    "Đầu tháng {12,|mười hai,} công trường có {10 mũi|mười mũi} thi công:",
+    "đúc dầm, khoan cọc nhồi, xử lý đất yếu và đắp nền."
+   ],
+   "post": 0.3,
+   "cam": [
+    {
+     "k": "map",
+     "c": [
+      106.41,
+      11.02
+     ],
+     "h": 100000,
+     "tilt": 3,
+     "az": 0
+    }
+   ],
+   "els": [
+    {
+     "t": "media",
+     "at": 0,
+     "img": "assets/dauVd3.jpg",
+     "pan": [
+      0.25,
+      0.55
+     ],
+     "out": "s1+0.1"
+    },
+    {
+     "t": "media",
+     "at": "s1",
+     "img": "assets/dam.jpg",
+     "pan": [
+      0.65,
+      0.95
+     ],
+     "out": "s2+1.3"
+    },
+    {
+     "t": "media",
+     "at": "s2+1.2",
+     "img": "assets/khoan.jpg",
+     "pan": [
+      0.05,
+      0.35
+     ]
+    },
+    {
+     "t": "title",
+     "at": 0.05,
+     "lines": [
+      "*10 mũi* thi công"
+     ],
+     "y": 190,
+     "size": 145
+    },
+    {
+     "t": "src",
+     "text": "Đoạn Phú Hòa Đông, 10/2026 · Ảnh: Tuổi Trẻ",
+     "y": 1180,
+     "at": 0.3
+    }
+   ]
+  },
+  {
+   "id": "matbang",
+   "vo": [
+    "Mặt bằng phía Tây Ninh đạt {99,5%.|chín mươi chín phẩy năm phần trăm.}",
+    "Phía {TP.HCM,|thành phố Hồ Chí Minh,} {98,6%|chín mươi tám phẩy sáu phần trăm} số hộ đã đồng ý bàn giao."
+   ],
+   "post": 0.3,
+   "cam": [
+    {
+     "k": "map",
+     "c": [
+      106.41,
+      11.02
+     ],
+     "h": 100000,
+     "tilt": 3,
+     "az": 0
+    }
+   ],
+   "els": [
+    {
+     "t": "media",
+     "at": 0,
+     "img": "assets/tl8.jpg",
+     "pan": [
+      0.35,
+      0.62
+     ],
+     "out": "s1+0.1"
+    },
+    {
+     "t": "media",
+     "at": "s1",
+     "img": "assets/tru.jpg",
+     "pan": [
+      0.05,
+      0.4
+     ]
+    },
+    {
+     "t": "title",
+     "at": 0.05,
+     "lines": [
+      "Mặt bằng",
+      "*gần xong*"
+     ],
+     "y": 170,
+     "size": 135
+    },
+    {
+     "t": "stat",
+     "v": "99,5%",
+     "u": "",
+     "k": "Tây Ninh<br>đã giải phóng",
+     "y": 780,
+     "at": 0.3,
+     "i": 0
+    },
+    {
+     "t": "stat",
+     "v": "98,6%",
+     "u": "",
+     "k": "TP.HCM: hộ đồng ý<br>bàn giao",
+     "y": 975,
+     "at": "s1",
+     "i": 1
+    },
+    {
+     "t": "src",
+     "text": "Nút tỉnh lộ 8, 10/2026 · Ảnh: Đ.Xá / Đại Đoàn Kết",
+     "y": 1180,
+     "at": 0.3
+    }
+   ]
+  },
+  {
+   "id": "moc",
+   "capY": 1290,
+   "vo": [
+    "Nói thẳng: mốc hoàn thành đã lùi.",
+    "Từ cuối {2027|hai nghìn không trăm hai mươi bảy} sang {quý 4/2028.|quý bốn năm hai nghìn không trăm hai mươi tám.}",
+    "Ai mua đất vì nghĩ sang năm có đường, là tính sai thời gian."
+   ],
+   "post": 0.4,
+   "cam": [
+    {
+     "k": "map",
+     "c": [
+      106.41,
+      11.02
+     ],
+     "h": 100000,
+     "tilt": 3,
+     "az": 0
+    }
+   ],
+   "els": [
+    {
+     "t": "media",
+     "at": 0,
+     "img": "assets/bai.jpg",
+     "pan": [
+      0.1,
+      0.6
+     ]
+    },
+    {
+     "t": "title",
+     "at": 0.05,
+     "lines": [
+      "Mốc đã *lùi*"
+     ],
+     "y": 190,
+     "size": 160
+    },
+    {
+     "t": "stat",
+     "v": "12/2027",
+     "u": "",
+     "k": "mốc hoàn thành<br>cơ bản trước đây",
+     "y": 640,
+     "at": "s1",
+     "i": 0
+    },
+    {
+     "t": "stat",
+     "v": "Q4/2028",
+     "u": "",
+     "k": "mốc hiện nay của<br>tuyến chính",
+     "y": 850,
+     "at": "s1+1.4",
+     "i": 1
+    },
+    {
+     "t": "src",
+     "text": "Nguồn: Ban Giao thông TP.HCM, 4/12/2026 · Ảnh: VTC News",
+     "y": 1130,
+     "at": "s1+0.3"
+    }
+   ]
+  },
+  {
+   "id": "nut",
+   "vo": [
+    "Toàn tuyến có {5 nút giao|năm nút giao} chính. Vành đai 3, Tỉnh lộ 8,",
+    "{ĐT.787|đường tỉnh bảy tám bảy} ở An Tịnh,",
+    "{Quốc lộ 22B|Quốc lộ hai mươi hai bê} ở Gò Dầu, và {Quốc lộ 22|Quốc lộ hai mươi hai} ở Bến Cầu."
+   ],
+   "post": 0.7,
+   "note": "Vị trí nút giao đối chiếu trên ảnh vệ tinh 3–11/2026",
+   "cam": [
+    {
+     "k": "map",
+     "c": [
+      106.555,
+      10.97
+     ],
+     "h": 52000,
+     "tilt": 8,
+     "az": 0
+    },
+    {
+     "k": "map",
+     "c": [
+      106.53,
+      10.985
+     ],
+     "h": 52000,
+     "tilt": 8,
+     "az": 0,
+     "at": "s1-0.5"
+    },
+    {
+     "k": "map",
+     "c": [
+      106.39,
+      11.05
+     ],
+     "h": 52000,
+     "tilt": 8,
+     "az": 0,
+     "at": "s1+0.9"
+    },
+    {
+     "k": "map",
+     "c": [
+      106.27,
+      11.09
+     ],
+     "h": 52000,
+     "tilt": 8,
+     "az": 0,
+     "at": "s2+0.6"
+    },
+    {
+     "k": "map",
+     "c": [
+      106.4,
+      11.015
+     ],
+     "h": 100000,
+     "tilt": 3,
+     "az": 0,
+     "at": "end-0.3"
+    }
+   ],
+   "els": [
+    {
+     "t": "north"
+    },
+    {
+     "t": "line",
+     "at": 0,
+     "c": "y"
+    },
+    {
+     "t": "line",
+     "at": 0,
+     "c": "b",
+     "pts": [
+      [
+       106.678,
+       10.951
+      ],
+      [
+       106.664,
+       10.938
+      ],
+      [
+       106.645,
+       10.935
+      ],
+      [
+       106.616,
+       10.934
+      ],
+      [
+       106.603,
+       10.932
+      ],
+      [
+       106.589,
+       10.922
+      ],
+      [
+       106.576,
+       10.911
+      ],
+      [
+       106.563,
+       10.903
+      ],
+      [
+       106.541,
+       10.872
+      ],
+      [
+       106.527,
+       10.79
+      ]
+     ],
+     "dur": 0.8
+    },
+    {
+     "t": "title",
+     "at": 0.05,
+     "lines": [
+      "*5 nút giao*"
+     ],
+     "y": 170,
+     "size": 150
+    },
+    {
+     "t": "label",
+     "text": "*1* · Vành đai 3",
+     "geo": [
+      106.6017,
+      10.9386
+     ],
+     "at": 1.4,
+     "dx": -30,
+     "dy": 150,
+     "s": ""
+    },
+    {
+     "t": "label",
+     "text": "*2* · Tỉnh lộ 8",
+     "geo": [
+      106.5462,
+      10.984
+     ],
+     "at": 2.3,
+     "dx": 20,
+     "dy": -150,
+     "s": ""
+    },
+    {
+     "t": "label",
+     "text": "*3* · ĐT.787",
+     "geo": [
+      106.3672,
+      11.0716
+     ],
+     "at": "s1+0.6",
+     "dx": 40,
+     "dy": 150,
+     "s": ""
+    },
+    {
+     "t": "label",
+     "text": "*4* · QL.22B",
+     "geo": [
+      106.257,
+      11.1133
+     ],
+     "at": "s2+0.5",
+     "dx": 70,
+     "dy": -130,
+     "s": ""
+    },
+    {
+     "t": "label",
+     "text": "*5* · QL.22",
+     "geo": [
+      106.2238,
+      11.0841
+     ],
+     "at": "s2+2",
+     "dx": -10,
+     "dy": 150,
+     "s": ""
+    }
+   ]
+  },
+  {
+   "id": "luat",
+   "vo": [
+    "Đất sát cao tốc chưa chắc hưởng lợi.",
+    "Lợi ích nằm ở lối lên xuống. Không có lối đó, đất thường rất khó bán lại."
+   ],
+   "post": 0.4,
+   "cam": [
+    {
+     "k": "map",
+     "c": [
+      106.41,
+      11.02
+     ],
+     "h": 100000,
+     "tilt": 3,
+     "az": 0
+    }
+   ],
+   "els": [
+    {
+     "t": "media",
+     "at": 0,
+     "img": "assets/dt787.jpg",
+     "pan": [
+      0.2,
+      0.75
+     ],
+     "out": "s1+0.1"
+    },
+    {
+     "t": "media",
+     "at": "s1",
+     "img": "assets/nut.jpg",
+     "pan": [
+      0.2,
+      0.6
+     ]
+    },
+    {
+     "t": "title",
+     "at": 0.05,
+     "lines": [
+      "Gần *nút giao*",
+      "khác gần *cao tốc*"
+     ],
+     "y": 180,
+     "size": 130
+    },
+    {
+     "t": "src",
+     "text": "Khu vực dự án, 7/2026 · Ảnh: VTC News · Nhận định: PLO",
+     "y": 1180,
+     "at": 0.3
+    }
+   ]
+  },
+  {
+   "id": "mang",
+   "capY": 1260,
+   "note": "Hướng tuyến Gò Dầu – Xa Mát là minh họa",
+   "vo": [
+    "Tuyến này nối Vành đai 3, cắt Vành đai 4 ở Củ Chi.",
+    "Từ Phước Thạnh rẽ về hướng núi Bà Đen là cao tốc Gò Dầu – Xa Mát,",
+    "dài {28 km,|hai mươi tám ki lô mét,} động thổ ngày {30/10.|ba mươi tháng mười.}"
+   ],
+   "post": 0.5,
+   "cam": [
+    {
+     "k": "map",
+     "c": [
+      106.42,
+      11.02
+     ],
+     "h": 110000,
+     "tilt": 3,
+     "az": 0
+    },
+    {
+     "k": "map",
+     "c": [
+      106.4,
+      11.05
+     ],
+     "h": 122000,
+     "tilt": 3,
+     "az": 0,
+     "at": "end"
+    }
+   ],
+   "els": [
+    {
+     "t": "line",
+     "at": 0,
+     "c": "y"
+    },
+    {
+     "t": "line",
+     "at": "s0",
+     "c": "b",
+     "pts": [
+      [
+       106.678,
+       10.951
+      ],
+      [
+       106.664,
+       10.938
+      ],
+      [
+       106.645,
+       10.935
+      ],
+      [
+       106.616,
+       10.934
+      ],
+      [
+       106.603,
+       10.932
+      ],
+      [
+       106.589,
+       10.922
+      ],
+      [
+       106.576,
+       10.911
+      ],
+      [
+       106.563,
+       10.903
+      ],
+      [
+       106.541,
+       10.872
+      ],
+      [
+       106.527,
+       10.79
+      ]
+     ],
+     "dur": 0.8
+    },
+    {
+     "t": "line",
+     "at": "s0+0.8",
+     "c": "g",
+     "pts": [
+      [
+       106.5835,
+       11.0993
+      ],
+      [
+       106.5235,
+       11.0497
+      ],
+      [
+       106.4719,
+       10.9958
+      ],
+      [
+       106.4573,
+       10.9687
+      ],
+      [
+       106.4291,
+       10.9377
+      ],
+      [
+       106.4105,
+       10.8948
+      ],
+      [
+       106.3741,
+       10.8434
+      ],
+      [
+       106.3567,
+       10.7927
+      ],
+      [
+       106.3743,
+       10.7639
+      ],
+      [
+       106.4099,
+       10.6731
+      ]
+     ],
+     "dur": 1.2
+    },
+    {
+     "t": "line",
+     "at": "s1+0.6",
+     "c": "r",
+     "pts": [
+      [
+       106.29,
+       11.117
+      ],
+      [
+       106.272,
+       11.155
+      ],
+      [
+       106.235,
+       11.21
+      ],
+      [
+       106.2,
+       11.27
+      ],
+      [
+       106.178,
+       11.318
+      ]
+     ],
+     "dur": 1.4
+    },
+    {
+     "t": "title",
+     "at": 0.05,
+     "lines": [
+      "Mạng lưới *kết nối*"
+     ],
+     "y": 170,
+     "size": 135
+    },
+    {
+     "t": "label",
+     "text": "Vành đai 3",
+     "geo": [
+      106.589,
+      10.922
+     ],
+     "at": "s0+0.3",
+     "dx": 10,
+     "dy": -150,
+     "s": "w"
+    },
+    {
+     "t": "label",
+     "text": "Vành đai 4",
+     "geo": [
+      106.5235,
+      11.0497
+     ],
+     "at": "s0+1.6",
+     "dx": 40,
+     "dy": -110,
+     "s": "w"
+    },
+    {
+     "t": "label",
+     "text": "Gò Dầu – *Xa Mát*",
+     "geo": [
+      106.2,
+      11.27
+     ],
+     "at": "s1+1.4",
+     "dx": 150,
+     "dy": -60,
+     "s": ""
+    }
+   ]
+  },
+  {
+   "id": "tinh",
+   "capY": 1290,
+   "vo": [
+    "Riêng tỉnh Tây Ninh có {7 công trình|bảy công trình} trọng điểm, tổng vốn hơn {140.000 tỷ đồng.|một trăm bốn mươi nghìn tỷ đồng.}",
+    "Vành đai 4 qua tỉnh dài {78 km,|bảy mươi tám ki lô mét,} mục tiêu khai thác năm {2029.|hai nghìn không trăm hai mươi chín.}",
+    "Kinh tế tỉnh {9 tháng|chín tháng} ước tăng {10,3%.|mười phẩy ba phần trăm.}"
+   ],
+   "post": 0.4,
+   "cam": [
+    {
+     "k": "map",
+     "c": [
+      106.41,
+      11.02
+     ],
+     "h": 100000,
+     "tilt": 3,
+     "az": 0
+    }
+   ],
+   "els": [
+    {
+     "t": "media",
+     "at": 0,
+     "img": "assets/song.jpg",
+     "pan": [
+      0.3,
+      0.65
+     ]
+    },
+    {
+     "t": "title",
+     "at": 0.05,
+     "lines": [
+      "Tây Ninh",
+      "*đang xây gì?*"
+     ],
+     "y": 170,
+     "size": 135
+    },
+    {
+     "t": "stat",
+     "v": "140.000",
+     "u": "",
+     "k": "tỷ đồng · 7 công trình<br>trọng điểm",
+     "y": 560,
+     "at": "s0+1.4",
+     "i": 0
+    },
+    {
+     "t": "stat",
+     "v": "78 km",
+     "u": "",
+     "k": "Vành đai 4<br>mục tiêu 2029",
+     "y": 750,
+     "at": "s1",
+     "i": 1
+    },
+    {
+     "t": "stat",
+     "v": "+10,3%",
+     "u": "",
+     "k": "GRDP 9 tháng 2026<br>(ước tính)",
+     "y": 940,
+     "at": "s2",
+     "i": 0
+    },
+    {
+     "t": "src",
+     "text": "Sông Vàm Cỏ Đông · Ảnh, số liệu: Thanh Niên, 10–11/2026",
+     "y": 1150,
+     "at": 0.4
+    }
+   ]
+  },
+  {
+   "id": "kh",
+   "capY": 1255,
+   "note": "Hướng tuyến phía Campuchia và đoạn nối là minh họa",
+   "foot": "Ảnh vệ tinh: Copernicus Sentinel-2 (2026) · Bản đồ: Overture Maps, © OpenStreetMap",
+   "vo": [
+    "Bên kia biên giới là cao tốc Phnom Penh – Bavet, {135 km,|một trăm ba mươi lăm ki lô mét,} khởi công năm {2023.|hai nghìn không trăm hai mươi ba.}",
+    "Tháng {6/2026,|sáu năm hai nghìn không trăm hai mươi sáu,} hai Thủ tướng thống nhất thúc đẩy nối hai tuyến.",
+    "Trước mắt nối qua cửa khẩu hiện hữu, về sau nối thẳng ở khu vực cột mốc {170.|một trăm bảy mươi.}"
+   ],
+   "post": 0.5,
+   "cam": [
+    {
+     "k": "map",
+     "c": [
+      105.02,
+      11.45
+     ],
+     "h": 150000,
+     "tilt": 3,
+     "az": 0
+    },
+    {
+     "k": "map",
+     "c": [
+      105.95,
+      11.12
+     ],
+     "h": 170000,
+     "tilt": 3,
+     "az": 0,
+     "at": "s1"
+    },
+    {
+     "k": "map",
+     "c": [
+      106.17,
+      11.08
+     ],
+     "h": 60000,
+     "tilt": 3,
+     "az": 0,
+     "at": "s2+0.6"
+    },
+    {
+     "k": "map",
+     "c": [
+      106.17,
+      11.08
+     ],
+     "h": 52000,
+     "tilt": 3,
+     "az": 0,
+     "at": "end"
+    }
+   ],
+   "els": [
+    {
+     "t": "line",
+     "at": 0.2,
+     "c": "r",
+     "pts": [
+      [
+       104.95,
+       11.5
+      ],
+      [
+       105.05,
+       11.47
+      ],
+      [
+       105.15,
+       11.42
+      ],
+      [
+       105.25,
+       11.31
+      ],
+      [
+       105.35,
+       11.22
+      ],
+      [
+       105.45,
+       11.17
+      ],
+      [
+       105.55,
+       11.155
+      ],
+      [
+       105.65,
+       11.145
+      ],
+      [
+       105.75,
+       11.11
+      ],
+      [
+       105.85,
+       11.085
+      ],
+      [
+       105.95,
+       11.06
+      ],
+      [
+       106.05,
+       11.06
+      ]
+     ],
+     "dur": 5
+    },
+    {
+     "t": "line",
+     "at": 0,
+     "c": "y"
+    },
+    {
+     "t": "line",
+     "at": "s2",
+     "c": "w",
+     "pts": [
+      [
+       106.05,
+       11.06
+      ],
+      [
+       106.11,
+       11.06
+      ],
+      [
+       106.17,
+       11.075
+      ],
+      [
+       106.2238,
+       11.0841
+      ]
+     ],
+     "dur": 1.6
+    },
+    {
+     "t": "title",
+     "at": 0.05,
+     "lines": [
+      "Phnom Penh – *Bavet*"
+     ],
+     "y": 170,
+     "size": 130
+    },
+    {
+     "t": "label",
+     "text": "Phnom Penh",
+     "geo": [
+      104.93,
+      11.56
+     ],
+     "at": 0.3,
+     "dx": 90,
+     "dy": -90,
+     "s": "w"
+    },
+    {
+     "t": "label",
+     "text": "Cao tốc *Mộc Bài*",
+     "geo": [
+      106.41,
+      11.038
+     ],
+     "at": "s1+0.5",
+     "dx": -60,
+     "dy": -150,
+     "s": "",
+     "out": "s2+0.2"
+    },
+    {
+     "t": "label",
+     "text": "Bavet",
+     "geo": [
+      106.13,
+      11.062
+     ],
+     "at": "s2+0.6",
+     "dx": -70,
+     "dy": 150,
+     "s": "w"
+    },
+    {
+     "t": "label",
+     "text": "Cửa khẩu Mộc Bài",
+     "geo": [
+      106.172,
+      11.0755
+     ],
+     "at": "s2+0.9",
+     "dx": 60,
+     "dy": -170,
+     "s": "y"
+    }
+   ]
+  },
+  {
+   "id": "haichieu",
+   "vo": [
+    "Nối thông thì hai bên cùng có lợi.",
+    "Campuchia có thêm đường ra cảng biển phía Nam của Việt Nam.",
+    "Còn Việt Nam có thêm hàng quá cảnh: riêng nửa đầu {2026|hai nghìn không trăm hai mươi sáu} đã hơn {2,26 tỷ USD.|hai phẩy hai sáu tỷ đô la.}"
+   ],
+   "post": 0.4,
+   "cam": [
+    {
+     "k": "map",
+     "c": [
+      106.41,
+      11.02
+     ],
+     "h": 100000,
+     "tilt": 3,
+     "az": 0
+    }
+   ],
+   "els": [
+    {
+     "t": "media",
+     "at": 0,
+     "img": "assets/cont.jpg",
+     "pan": [
+      0.2,
+      0.5
+     ],
+     "out": "s1+0.1"
+    },
+    {
+     "t": "media",
+     "at": "s1",
+     "img": "assets/cang.jpg",
+     "pan": [
+      0.25,
+      0.6
+     ],
+     "out": "s2+0.2"
+    },
+    {
+     "t": "media",
+     "at": "s2+0.1",
+     "img": "assets/xe.jpg",
+     "pan": [
+      0.1,
+      0.4
+     ]
+    },
+    {
+     "t": "title",
+     "at": 0.05,
+     "lines": [
+      "*Hai bên*",
+      "cùng có lợi"
+     ],
+     "y": 170,
+     "size": 140
+    },
+    {
+     "t": "count",
+     "at": "s2+1.6",
+     "to": "2,26",
+     "unit": "TỶ USD",
+     "y": 800
+    },
+    {
+     "t": "src",
+     "text": "Hàng quá cảnh 6 tháng 2026 · Ảnh, số liệu: Thanh Niên",
+     "y": 1180,
+     "at": 0.3
+    }
+   ]
+  },
+  {
+   "id": "kkt",
+   "capY": 1290,
+   "vo": [
+    "Khu kinh tế Mộc Bài rộng hơn {21.000 héc ta,|hai mươi mốt nghìn héc ta,} quy hoạch tới {310.000 dân|ba trăm mười nghìn dân} vào năm {2045.|hai nghìn không trăm bốn mươi lăm.}",
+    "Nhưng tới tháng {4/2026,|tư năm hai nghìn không trăm hai mươi sáu,} mới khoảng {15%|mười lăm phần trăm} đất đăng ký đầu tư được đưa vào sử dụng.",
+    "Dư địa rất lớn, mà rủi ro chậm cũng có thật."
+   ],
+   "post": 0.4,
+   "cam": [
+    {
+     "k": "map",
+     "c": [
+      106.41,
+      11.02
+     ],
+     "h": 100000,
+     "tilt": 3,
+     "az": 0
+    }
+   ],
+   "els": [
+    {
+     "t": "media",
+     "at": 0,
+     "img": "assets/ck.jpg",
+     "pan": [
+      0.3,
+      0.55
+     ]
+    },
+    {
+     "t": "title",
+     "at": 0.05,
+     "lines": [
+      "Khu kinh tế",
+      "*Mộc Bài*"
+     ],
+     "y": 170,
+     "size": 135
+    },
+    {
+     "t": "stat",
+     "v": "310.000",
+     "u": "",
+     "k": "dân theo quy hoạch<br>2045 (mức cao)",
+     "y": 660,
+     "at": "s0+2.2",
+     "i": 0
+    },
+    {
+     "t": "stat",
+     "v": "15%",
+     "u": "",
+     "k": "đất đăng ký đầu tư<br>đã đưa vào sử dụng",
+     "y": 860,
+     "at": "s1+1.6",
+     "i": 1
+    },
+    {
+     "t": "src",
+     "text": "QĐ 1126/QĐ-TTg · Ban Quản lý khu kinh tế tỉnh · Ảnh: Tuổi Trẻ",
+     "y": 1080,
+     "at": "s1+0.3"
+    }
+   ]
+  },
+  {
+   "id": "loc",
+   "capY": 1290,
+   "vo": [
+    "Vậy nên trước khi xuống tiền, hãy hỏi ba câu.",
+    "Một: cách nút giao bao xa? Hai: pháp lý và quy hoạch đã tra ở xã chưa?",
+    "Ba: quanh đó có việc làm, có người thuê thật không?",
+    "Và vốn phải chịu được tới sau {2028.|hai nghìn không trăm hai mươi tám.}"
+   ],
+   "post": 0.4,
+   "cam": [
+    {
+     "k": "map",
+     "c": [
+      106.41,
+      11.02
+     ],
+     "h": 100000,
+     "tilt": 3,
+     "az": 0
+    }
+   ],
+   "els": [
+    {
+     "t": "media",
+     "at": 0,
+     "img": "assets/dat.jpg",
+     "pan": [
+      0.55,
+      0.9
+     ]
+    },
+    {
+     "t": "title",
+     "at": 0.05,
+     "lines": [
+      "Ba câu hỏi",
+      "*trước khi mua*"
+     ],
+     "y": 170,
+     "size": 135
+    },
+    {
+     "mw": 110,
+     "t": "stat",
+     "v": "1",
+     "u": "",
+     "k": "Cách nút giao bao xa?",
+     "y": 500,
+     "at": "s1",
+     "i": 0
+    },
+    {
+     "mw": 110,
+     "t": "stat",
+     "v": "2",
+     "u": "",
+     "k": "Pháp lý, quy hoạch<br>đã tra ở xã chưa?",
+     "y": 680,
+     "at": "s1+2",
+     "i": 0
+    },
+    {
+     "mw": 110,
+     "t": "stat",
+     "v": "3",
+     "u": "",
+     "k": "Có việc làm, có người<br>thuê thật không?",
+     "y": 860,
+     "at": "s2",
+     "i": 0
+    },
+    {
+     "t": "src",
+     "text": "Ảnh khu vực tuyến, 10/2026: Đ.Xá / Đại Đoàn Kết",
+     "y": 1090,
+     "at": 0.3
+    }
+   ]
+  },
+  {
+   "id": "cta",
+   "vo": [
+    "Hạ tầng là thật, và thời gian cũng là thật.",
+    "Bạn đang để ý nút giao nào? Bình luận để mình phân tích tiếp.",
+    "Hoặc nhắn tin cho mình ở trang @FB."
+   ],
+   "post": 1.2,
+   "cam": [
+    {
+     "k": "map",
+     "c": [
+      106.41,
+      11.02
+     ],
+     "h": 100000,
+     "tilt": 3,
+     "az": 0
+    }
+   ],
+   "els": [
+    {
+     "t": "media",
+     "at": 0,
+     "img": "assets/mo.jpg",
+     "pan": [
+      0.35,
+      0.05
+     ]
+    },
+    {
+     "t": "title",
+     "at": 0.05,
+     "lines": [
+      "Bạn để ý",
+      "*nút giao nào?*"
+     ],
+     "y": 190,
+     "size": 155
+    },
+    {
+     "t": "contact",
+     "at": "s2-0.1"
+    },
+    {
+     "t": "src",
+     "text": "Thông tin tham khảo · Ảnh: Tuổi Trẻ, 10/2026",
+     "y": 1180,
+     "at": 0.3
+    }
+   ]
+  }
+ ],
+ "cover": {
+  "t": 2,
+  "img": "assets/mo.jpg",
+  "x": 0.12,
+  "tag": "TIẾN ĐỘ · CẬP NHẬT 12/2026",
+  "lines": [
+   "Cao tốc Mộc Bài",
+   "*đã tới đâu?*"
+  ],
+  "chips": [
+   [
+    "51",
+    "KM"
+   ],
+   [
+    "5",
+    "NÚT GIAO"
+   ]
+  ],
+  "q": "Nút giao, Campuchia và 3 câu hỏi trước khi mua đất"
+ }
+}
