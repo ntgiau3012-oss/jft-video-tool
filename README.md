@@ -34,3 +34,10 @@ python3 + numpy, ffmpeg, curl, node + playwright (chromium). Mạng phải tới
 - Lời đọc tiếng Việt (`vo_*`) nên tránh chữ Nhật/romaji; nếu cần, viết theo cách đọc tiếng Việt (vd "san" → "xan").
 - Mọi mốc hoạt hình tự khớp theo độ dài giọng đọc (file `work/<slug>/timeline.js`).
 - Đổi logo: thay `template/logo.png` (PNG nền trong suốt). Đổi màu/bố cục: sửa CSS trong `template/index.html`.
+
+## Video bản đồ vệ tinh (`mapvideo/`)
+Kiểu video thứ hai: flycam trên bản đồ vệ tinh, giọng nam đọc liền mạch, vịnh/tỉnh phát sáng, số chạy.
+- Render: `cd mapvideo && ./make.sh stories/map01`.
+- Lần đầu tự tải dữ liệu bản đồ vào `mapvideo/cache/`. Cần mạng tới `*.amazonaws.com`, `commons.wikimedia.org`, `raw.githubusercontent.com`, `speech.platform.bing.com`.
+- Công thức và cách làm tập mới: `.claude/skills/map-story-video/SKILL.md`.
+- Map 1 – `stories/map01`: Nơi đông người Việt nhất nước Nhật

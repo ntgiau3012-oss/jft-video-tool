@@ -1,0 +1,37 @@
+---
+name: map-story-video
+description: Dựng video dọc TikTok kiểu "flycam trên bản đồ vệ tinh" (quả địa cầu → bay vào vịnh/tỉnh phát sáng → số chạy → chia khung so sánh → CTA) cho Vinamex HR. Dùng khi người dùng muốn video bản đồ, so sánh vùng/tỉnh ở Nhật, hoặc "giống video Vịnh Gành Rái / map01".
+---
+# Video kể chuyện trên bản đồ vệ tinh
+
+Mã nguồn ở `mapvideo/`. Mẫu hoàn chỉnh: `mapvideo/stories/map01/`. Lệnh: `cd mapvideo && ./make.sh stories/map01` (thêm `PREVIEW=2,9,20` để chỉ chụp khung hình).
+
+## Công thức học từ video mẫu (@vietnambuildandinvest, 2:33)
+1. **Hook 0–6 giây**: câu nói lật kỳ vọng; hình là quả địa cầu lao xuống bản đồ. Không chào hỏi.
+2. **Mở vòng tò mò**: hé "vị trí số 1" nhưng để sau mới trả lời.
+3. **So sánh bằng hình**: chia ngang 3 khung, mỗi khung một vùng vịnh; dùng lại ở gần cuối để khép vòng.
+4. **Mỗi ý một chuyển động camera**: toàn cảnh → nghiêng → áp sát → lùi ra. Camera không bao giờ đứng yên; bay liền mạch thay vì cắt cảnh. Mẫu chỉ bắt đầu cắt cứng khi sang phần ảnh toàn màn hình.
+5. **Chỉ một thứ sáng**: vịnh xanh ngọc viền phát sáng, tỉnh viền vàng, phần còn lại tối đi.
+6. **Chữ rất ít**: không phụ đề nguyên câu; chỉ nhãn kính mờ, bật lên đúng lúc giọng đọc nhắc tới. Số luôn chạy từ 0.
+7. **3 ô biểu tượng + dấu ✓ xanh** cho danh sách 3 ý.
+8. **Cung đường phát sáng có chấm chạy** cho kết nối giữa các nơi, kèm số phút.
+9. **Giọng nam đều, nhanh vừa** (~4 giây/câu), nhạc nền nhẹ, giảm nhạc khi có giọng; độ to khoảng −15 đến −17 LUFS.
+10. **Kết**: quay lại câu hỏi đầu, mời comment một lựa chọn cụ thể.
+
+## Quy trình tập mới
+1. **Số liệu trước, kịch bản sau.** Tìm số mới nhất, đối chiếu ít nhất 2 nguồn, ghi vào `sources` trong story.json và hiện nguồn trên khung hình. Thứ hạng đổi rất nhanh (6/2026 Osaka vượt Aichi) nên luôn tìm lại.
+2. Chép `stories/map01` → `stories/mapXX`, sửa `story.json`. Số trong `vo` viết bằng chữ.
+3. Sửa `scene.js`: mảng `CAM` = `[giây, kinh độ, vĩ độ, khoảng cách (độ), nghiêng, xoay]`. Mốc thời gian lấy từ lời đọc: `s('c1')`, `e('c1')`, `w('c1','cụm từ')`; đổi lời mà thiếu cụm từ thì báo lỗi ngay.
+4. Xem trước khoảng 20 khung hình rải đều, sửa, rồi mới render.
+5. Render xong, tách khung hình của MP4 để soát lại và kiểm độ to.
+
+## Vùng mới
+- Có sẵn: toàn Nhật (L1), Kansai–Kanto (L2), cận cảnh 3 vịnh Tokyo/Osaka/Ise.
+- Thêm cận cảnh: khai báo cùng tên và cùng khung toạ độ ở `geo/fetch.py`, `geo/bake.py`, `engine.js` (LAYERS). Thêm viền tỉnh hoặc vịnh: sửa `P`/`B` trong `geo/bake.py`.
+
+## Lỗi hay gặp
+- Nhãn lọt khung: hai điểm xa nhau cần khoảng cách camera ≥ bề ngang / 0,39.
+- Chừa góc trên phải (logo) và ~330px dưới cùng (giao diện TikTok).
+- Khung có Biển Đông: luôn ghi QĐ. Hoàng Sa, QĐ. Trường Sa.
+- Ghi nguồn ảnh cuối video: ESA WorldCover · Copernicus · NASA.
+- Wikimedia hay chặn tạm (429). Muốn chèn ảnh thật, nên để người dùng gửi ảnh có quyền sử dụng.
