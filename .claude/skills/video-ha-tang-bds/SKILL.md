@@ -9,6 +9,7 @@ Mã nguồn ở `bds/` (trong kho mã, hoặc thư mục `bds/` nằm cạnh t�
 - `metro-cu-chi`: so sánh nhiều tuyến và nhiều xã trên bản đồ.
 - `vanh-dai-3`: chủ yếu là ảnh và cảnh quay thật, xen bản đồ vệ tinh mới.
 - `tam-nhin-100-nam`: đọc một đồ án quy hoạch: trích trang quyết định có tô vàng, bản đồ tô màu theo xã, ảnh và cảnh quay thật.
+- `san-bay-long-thanh`: phân tích một tin lớn, có mô hình 3D cả sân bay (máy bay cất cánh, nhà ga, ranh dự án).
 - `lo-dat-mau`: chào bán lô đất, mô phỏng công trình giả định.
 
 ## Phong cách
@@ -78,3 +79,9 @@ Mã nguồn ở `bds/` (trong kho mã, hoặc thư mục `bds/` nằm cạnh t�
 - Cần mạng tới `speech.platform.bing.com`, `*.amazonaws.com` và các trang báo muốn trích.
 - Cảnh 3D là mô phỏng: giữ dòng ghi chú "minh họa" ở chân hình.
 - Ảnh báo có bản quyền: nhắc người dùng xin phép hoặc thay ảnh tự chụp trước khi chạy quảng cáo.
+
+## Cảnh sân bay 3D
+- Tập có `"airport": true` và tệp `data/<slug>/airport.json` do `tools/prep_airport.py INFRA.parquet BUILDING.parquet OUT.json` tạo (dữ liệu Overture: base/infrastructure, buildings/building). Tệp công cụ đang đặt mốc cho Long Thành; mái nhà ga trong `template/airport.js` cũng dựng riêng cho Long Thành.
+- Camera: `{"k":"air","x":0,"z":-60,"r":720,"up":260,"az":25,"ty":15}`, mét. Gốc ở giữa mặt trước nhà ga; x dọc nhà ga, z âm ra đường băng. az 0 nhìn từ phía đường vào, 180 nhìn từ phía đường băng, 270 nhìn dọc đường băng.
+- Trong cảnh: `"fly":[{"kind":"takeoff|land|taxi|cruise",...}]` máy bay chuyển động; `"border":{"at":1.6,"dur":2.4}` vẽ ranh dự án; `"shadow"`, `"sunAt":[x,z]` chỉnh vùng đổ bóng. Nhãn gắn vào mô hình: `"air":[x,y,z]`.
+- Luôn ghi "Mô phỏng 3D" trên cảnh dựng, và nói rõ phần nào là minh họa.
