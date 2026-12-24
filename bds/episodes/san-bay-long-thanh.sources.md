@@ -16,4 +16,4 @@ Lưu ý:
 - Tới 24/12/2026 chưa tìm thấy quyết định cuối cùng của Chính phủ, nên lời đọc dùng "đề xuất", "báo cáo".
 - "7.000 sân bóng đá" là phép tính: 5.000 ha chia khoảng 0,71 ha/sân.
 - Cảnh tác động xã hội là nhận định của người làm video, không có số liệu nguồn.
-- Mô hình 3D: đường băng, đường lăn, sân đỗ, đường bao nhà ga, vị trí cổng, ranh dự án lấy từ Overture Maps / OpenStreetMap. Vị trí và chiều cao đài không lưu (123 m) cũng theo OpenStreetMap. Hình 5 cánh sen của mái đo từ ảnh chụp thẳng đứng công trình, đối chiếu ảnh flycam và phối cảnh của ACV; độ cao từng cánh là ước lượng quanh đỉnh mái 45,55 m. Máy bay, nhà để xe, đường vào và cây là minh họa.
+- Mô hình 3D: đường băng, đường lăn, sân đỗ, đường bao nhà ga, vị trí cổng, ranh dự án lấy từ Overture Maps / OpenStreetMap. Vị trí và chiều cao đài không lưu (123 m) cũng theo OpenStreetMap. Bề ngang thân đài khoảng 10 m theo báo chí, tỉ lệ các phần đo từ ảnh flycam cận cảnh. Hình 5 cánh sen của mái đo từ ảnh chụp thẳng đứng công trình, đối chiếu ảnh flycam và phối cảnh của ACV; độ cao từng cánh là ước lượng quanh đỉnh mái 45,55 m. Máy bay, nhà để xe, đường vào và cây là minh họa.
