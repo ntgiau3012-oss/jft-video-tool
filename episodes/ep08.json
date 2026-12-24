@@ -1,0 +1,41 @@
+{
+  "series": "NÓI ĐÚNG Ở CHỖ LÀM",
+  "episode": 8,
+  "slug": "ep08_5-cau-bao-cao-tien-do",
+  "hook": {
+    "line1": "Báo cáo <span>kiểu này</span>",
+    "line2": "là sếp lo ngay",
+    "stamp": "MẤT TIN!",
+    "line3": "5 câu <i>báo cáo tiến độ</i>",
+    "emoji": "📊",
+    "vo1": "Báo cáo kiểu này là sếp mất tin tưởng ngay!",
+    "vo2": "Năm câu báo cáo tiến độ bạn phải sửa liền."
+  },
+  "vo_wrong": "Đừng nói",
+  "vo_right": "mà hãy nói",
+  "items": [
+    {"sit":"<em>Mở lời</em> báo cáo với sếp","w":"ちょっといい？","wr":"chotto ii?","r":"ご報告があるのですが、今よろしいでしょうか","rr":"gohoukoku ga aru no desu ga, ima yoroshii deshou ka",
+     "tip":"💡 <b>ちょっといい？</b> là kiểu gọi bạn bè. Nói rõ có <b>ご報告</b> (báo cáo) rồi xin phép.",
+     "vo_sit":"Tình huống một: mở lời báo cáo với sếp.","vo_tip":"Hãy nói rõ là có việc cần báo cáo, rồi hỏi sếp có tiện nghe không."},
+    {"sit":"Sếp hỏi tiến độ, bạn <em>đang làm dở</em>","w":"まだです","wr":"mada desu","r":"今、進めているところです","rr":"ima, susumete iru tokoro desu",
+     "tip":"💡 Chỉ nói <b>まだです</b> nghe như chưa động tay. Đang làm dở → <b>〜ているところです</b>.",
+     "vo_sit":"Tình huống hai: sếp hỏi tiến độ, bạn đang làm dở.","vo_tip":"Chỉ nói là chưa thì sếp tưởng bạn chưa bắt đầu, hãy nói là đang tiến hành."},
+    {"sit":"Việc <em>sắp xong</em>, sếp hỏi bao lâu nữa","w":"もうすぐです","wr":"mou sugu desu","r":"あと30分ほどで終わります","rr":"ato sanjuppun hodo de owarimasu",
+     "tip":"💡 <b>もうすぐ</b> quá mơ hồ. Báo cáo cần con số: <b>あと〜ほどで</b> (khoảng … nữa).",
+     "vo_sit":"Tình huống ba: việc sắp xong, sếp hỏi bao lâu nữa.","vo_tip":"Nói sắp xong thì quá mơ hồ, hãy cho sếp một con số cụ thể."},
+    {"sit":"Công việc <em>bị chậm</em> so với kế hoạch","w":"間に合いません","wr":"ma ni aimasen","r":"申し訳ありません、予定より少し遅れています","rr":"moushiwake arimasen, yotei yori sukoshi okurete imasu",
+     "tip":"💡 Đừng chỉ buông <b>間に合いません</b>. Xin lỗi, báo <b>sớm</b>, rồi nói cần thêm bao lâu.",
+     "vo_sit":"Tình huống bốn: công việc bị chậm so với kế hoạch.","vo_tip":"Đừng chỉ nói là không kịp, hãy xin lỗi, báo sớm và nói cần thêm bao lâu."},
+    {"sit":"<em>Có sự cố</em>, cần báo sếp ngay","w":"どうしよう…","wr":"dou shiyou…","r":"問題が発生しました。ご相談してもよろしいでしょうか","rr":"mondai ga hassei shimashita. gosoudan shite mo yoroshii deshou ka",
+     "tip":"💡 Đừng giấu, đừng tự xử lý. Báo có <b>問題</b> (vấn đề) rồi xin <b>ご相談</b> (trao đổi).",
+     "vo_sit":"Tình huống năm: có sự cố, cần báo sếp ngay.","vo_tip":"Đừng hoảng, cũng đừng giấu, hãy báo có vấn đề rồi xin ý kiến sếp ngay."}
+  ],
+  "cta": {
+    "title": "Bạn đúng<br>mấy câu? 🤔",
+    "sub": "Comment số câu bạn đúng 👇",
+    "button": "＋ Follow học tiếp",
+    "footer": "👉 Tập sau: 5 câu khi ốm, mệt ở chỗ làm",
+    "vo1": "Bạn đúng mấy câu? Comment số câu ngay bên dưới nhé!",
+    "vo2": "Follow để xem tập sau: năm câu cần nói khi ốm, mệt ở chỗ làm!"
+  }
+}
