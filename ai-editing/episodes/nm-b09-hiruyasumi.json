@@ -1,0 +1,381 @@
+{
+ "slug": "nm-b09-hiruyasumi",
+ "format": "story",
+ "no": 9,
+ "style": "day",
+ "source": {
+  "book": "Nhập môn",
+  "lesson": 9,
+  "topic": "Hỏi giờ nghỉ trưa ở xưởng",
+  "kaiwa": "Ở chỗ làm, nghe giải thích lịch một ngày: giờ bắt đầu, giờ nghỉ trưa, giờ tan ca",
+  "pattern": "【giờ】から【giờ】まで、Nです"
+ },
+ "answer": {
+  "ja": "〜は、何時[なんじ]から何時[なんじ]までですか？",
+  "romaji": "~ wa, nanji kara nanji made desu ka?",
+  "vi": "… từ mấy giờ đến mấy giờ ạ?"
+ },
+ "scenes": [
+  {
+   "place": "factory",
+   "helmets": true,
+   "music": "bouncy",
+   "beats": [
+    {
+     "who": "bot",
+     "ja": "おなかすいた…",
+     "bot": "shock",
+     "botHold": "emoji:🍱",
+     "card": {
+      "tone": "hook",
+      "lines": [
+       "Cả xưởng đi ăn trưa,",
+       "mình Vina {NHỊN ĐÓI}??"
+      ]
+     },
+     "sounds": [
+      {
+       "name": "sad",
+       "delay": 34,
+       "volume": 0.6
+      }
+     ]
+    },
+    {
+     "say": "Có hộp cơm trong tay mà không dám ăn, tại nghe nhầm một chữ!",
+     "keep": true,
+     "bot": "front"
+    }
+   ]
+  },
+  {
+   "place": "factory",
+   "partner": "boss",
+   "helmets": true,
+   "label": "8 giờ sáng, sếp dặn:",
+   "music": "work",
+   "beats": [
+    {
+     "who": "partner",
+     "ja": "昼休[ひるやす]みは、いちじまでです！",
+     "vi": "Nghỉ trưa … 1 giờ nhé!",
+     "partner": "offer",
+     "botHold": null
+    },
+    {
+     "who": "bot",
+     "ja": "はい！いちじですね！",
+     "vi": "Dạ! 1 giờ ạ!",
+     "bot": "shout",
+     "partner": "nod"
+    },
+    {
+     "say": "Một giờ mới được nghỉ hả? Vậy ráng làm thêm chút nữa!",
+     "bot": "front",
+     "partner": "idle",
+     "card": {
+      "tone": "thought",
+      "lines": [
+       "💭 1 giờ mới nghỉ trưa?",
+       "Ráng thêm chút nữa!"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "place": "factory",
+   "partner": "friend",
+   "helmets": true,
+   "label": "12 giờ trưa:",
+   "music": "work",
+   "beats": [
+    {
+     "who": "partner",
+     "ja": "ごはん、食[た]べませんか？",
+     "vi": "Đi ăn cơm không?",
+     "partner": "offer",
+     "sounds": [
+      {
+       "name": "bell"
+      }
+     ]
+    },
+    {
+     "who": "bot",
+     "ja": "いえ、まだです！",
+     "vi": "Chưa, chưa tới giờ mà!",
+     "bot": "shy",
+     "partner": "idle"
+    }
+   ]
+  },
+  {
+   "place": "canteen",
+   "partner": "boss",
+   "label": "1 giờ trưa, ở nhà ăn:",
+   "music": "sneaky",
+   "beats": [
+    {
+     "who": "bot",
+     "ja": "やっと、ごはん！",
+     "vi": "Cuối cùng cũng được ăn!",
+     "bot": "joy",
+     "table": {
+      "kind": "emoji:🍱"
+     }
+    },
+    {
+     "who": "partner",
+     "ja": "え？もう仕事[しごと]ですよ！",
+     "vi": "Ủa? Vào làm rồi mà em!",
+     "partner": "talk",
+     "bot": "idle"
+    },
+    {
+     "pause": 80,
+     "hush": true,
+     "shot": "bot",
+     "bot": "shock",
+     "partner": "idle",
+     "stamp": {
+      "text": "CHƯA KỊP GẮP!",
+      "ok": false
+     },
+     "sounds": [
+      {
+       "name": "gasp"
+      },
+      {
+       "name": "laugh-party",
+       "delay": 28
+      }
+     ]
+    },
+    {
+     "say": "Sếp nói nghỉ đến một giờ, mà em tưởng một giờ mới nghỉ!",
+     "bot": "shy",
+     "partner": "idle",
+     "card": {
+      "tone": "bad",
+      "lines": [
+       "{「まで」} = ĐẾN lúc đó",
+       "không phải BẮT ĐẦU"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "place": "home",
+   "music": "bouncy",
+   "beats": [
+    {
+     "say": "Muốn chắc ăn thì hỏi cả giờ đầu lẫn giờ cuối:",
+     "bot": "point",
+     "card": {
+      "tone": "good",
+      "answer": true
+     }
+    },
+    {
+     "who": "bot",
+     "ja": "昼休[ひるやす]みは、何時[なんじ]から何時[なんじ]までですか？",
+     "keep": true,
+     "bot": "offer"
+    },
+    {
+     "say": "Hỏi đủ hai đầu: từ mấy giờ, đến mấy giờ, là hết lo nhịn đói!",
+     "keep": true,
+     "bot": "point"
+    }
+   ]
+  },
+  {
+   "place": "factory",
+   "partner": "boss",
+   "helmets": true,
+   "label": "Hôm sau, hỏi cho chắc:",
+   "music": "work",
+   "beats": [
+    {
+     "who": "bot",
+     "ja": "昼休[ひるやす]みは、何時[なんじ]から何時[なんじ]までですか？",
+     "vi": "Nghỉ trưa từ mấy giờ đến mấy giờ ạ?",
+     "bot": "talk",
+     "partner": "idle"
+    },
+    {
+     "who": "partner",
+     "ja": "じゅうにじから、いちじまで！",
+     "vi": "Từ 12 giờ đến 1 giờ!",
+     "partner": "nod",
+     "bot": "joy",
+     "table": {
+      "kind": "emoji:🍱"
+     },
+     "stamp": {
+      "text": "ĐÚNG RỒI!",
+      "ok": true
+     },
+     "sounds": [
+      {
+       "name": "tada",
+       "delay": 36,
+       "volume": 0.5
+      }
+     ]
+    },
+    {
+     "laugh": {
+      "who": "partner",
+      "sound": "laugh-boss-2"
+     },
+     "keep": true,
+     "bot": "laugh"
+    }
+   ]
+  },
+  {
+   "place": "clinic",
+   "partner": "staff",
+   "label": "Tan ca, ghé phòng khám:",
+   "music": "calm",
+   "beats": [
+    {
+     "who": "bot",
+     "ja": "きょうは、何時[なんじ]までですか？",
+     "vi": "Hôm nay mở đến mấy giờ ạ?",
+     "bot": "talk"
+    },
+    {
+     "who": "partner",
+     "ja": "ろくじまでです！",
+     "vi": "Đến 6 giờ ạ!",
+     "partner": "offer",
+     "bot": "nod",
+     "sounds": [
+      {
+       "name": "ding"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "place": "station",
+   "music": "travel",
+   "beats": [
+    {
+     "say": "Giờ mở cửa, giờ làm, ngày làm, hỏi kiểu này hết!",
+     "bot": "point",
+     "card": {
+      "tone": "good",
+      "lines": [
+       "Từ khi nào? Đến khi nào?"
+      ]
+     }
+    },
+    {
+     "who": "bot",
+     "ja": "くじからです！",
+     "keep": true,
+     "bot": "shout",
+     "row": {
+      "icon": "☀️",
+      "ja": "くじからです",
+      "text": "Từ 9 giờ"
+     }
+    },
+    {
+     "who": "bot",
+     "ja": "ごじまでです！",
+     "keep": true,
+     "bot": "offer",
+     "row": {
+      "icon": "🌙",
+      "ja": "ごじまでです",
+      "text": "Đến 5 giờ"
+     }
+    },
+    {
+     "who": "bot",
+     "ja": "月曜[げつよう]から金曜[きんよう]まで！",
+     "keep": true,
+     "bot": "nod",
+     "row": {
+      "icon": "📅",
+      "ja": "月曜[げつよう]から金曜[きんよう]まで",
+      "text": "Từ thứ Hai đến thứ Sáu"
+     }
+    }
+   ]
+  },
+  {
+   "place": "dorm",
+   "partner": "friend",
+   "label": "Tối đó, ở ký túc xá:",
+   "music": "calm",
+   "beats": [
+    {
+     "who": "partner",
+     "ja": "休[やす]みの日[ひ]、何時[なんじ]まで寝[ね]ますか？",
+     "vi": "Ngày nghỉ, bạn ngủ đến mấy giờ?",
+     "partner": "talk"
+    },
+    {
+     "who": "bot",
+     "ja": "くじから、くじまでです！",
+     "vi": "Từ 9 giờ đến 9 giờ!",
+     "bot": "joy",
+     "partner": "idle"
+    },
+    {
+     "pause": 60,
+     "hush": true,
+     "shot": "partner",
+     "partner": "freeze",
+     "bot": "joy",
+     "stamp": {
+      "text": "NGỦ 12 TIẾNG??",
+      "ok": false
+     },
+     "sounds": [
+      {
+       "name": "fail"
+      }
+     ]
+    },
+    {
+     "say": "Đủ mười hai tiếng, không thiếu phút nào! Còn bạn thì sao?",
+     "shot": "bot",
+     "bot": "front",
+     "partner": "idle",
+     "card": {
+      "tone": "hook",
+      "lines": [
+       "Ngày nghỉ bạn ngủ mấy tiếng?"
+      ],
+      "credit": true
+     }
+    },
+    {
+     "laugh": {
+      "who": "bot",
+      "sound": "laugh-vina-2"
+     },
+     "keep": true,
+     "shot": "bot",
+     "partner": "idle",
+     "sounds": [
+      {
+       "name": "chuckle-crowd",
+       "delay": 8,
+       "volume": 0.8
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
