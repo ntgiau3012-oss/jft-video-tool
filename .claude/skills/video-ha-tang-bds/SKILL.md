@@ -10,6 +10,7 @@ Mã nguồn ở `bds/` (trong kho mã, hoặc thư mục `bds/` nằm cạnh t�
 - `vanh-dai-3`: chủ yếu là ảnh và cảnh quay thật, xen bản đồ vệ tinh mới.
 - `tam-nhin-100-nam`: đọc một đồ án quy hoạch: trích trang quyết định có tô vàng, bản đồ tô màu theo xã, ảnh và cảnh quay thật.
 - `san-bay-long-thanh`: phân tích một tin lớn, có mô hình 3D cả sân bay (máy bay cất cánh, nhà ga, ranh dự án).
+- `vinhomes-hoc-mon`: giới thiệu cả một khu đô thị bằng mô hình 3D (phân khu, công trình điểm nhấn, sân golf, đường, metro), đô thị mọc lên từ ảnh vệ tinh hiện trạng.
 - `lo-dat-mau`: chào bán lô đất, mô phỏng công trình giả định.
 
 ## Phong cách
@@ -85,3 +86,11 @@ Mã nguồn ở `bds/` (trong kho mã, hoặc thư mục `bds/` nằm cạnh t�
 - Camera: `{"k":"air","x":0,"z":-60,"r":720,"up":260,"az":25,"ty":15}`, mét. Gốc ở giữa mặt trước nhà ga; x dọc nhà ga, z âm ra đường băng. az 0 nhìn từ phía đường vào, 180 nhìn từ phía đường băng, 270 nhìn dọc đường băng.
 - Trong cảnh: `"fly":[{"kind":"takeoff|land|taxi|cruise",...}]` máy bay chuyển động; `"border":{"at":1.6,"dur":2.4}` vẽ ranh dự án; `"shadow"`, `"sunAt":[x,z]` chỉnh vùng đổ bóng. Nhãn gắn vào mô hình: `"air":[x,y,z]`.
 - Luôn ghi "Mô phỏng 3D" trên cảnh dựng, và nói rõ phần nào là minh họa.
+
+## Khu đô thị 3D
+- Tập có `"city": true`. Thứ tự chạy: `fetch_geo.py` → `python3 tools/fetch_city.py episodes/x.geo.json GEO` → `prep_geo.py` → `python3 tools/prep_city.py GEO data/<slug>` (prep_geo ghi đè `areas.json` nên prep_city phải chạy sau).
+- `prep_city.py` đang vẽ riêng cho Vinhomes Sài Gòn Park. Dự án khác: vẽ lại ranh, trục đường, phân khu theo ảnh vệ tinh mới và sơ đồ đã công bố, rồi so diện tích và khoảng cách in ra với số báo nêu.
+- Camera `air` như cảnh sân bay; x sang đông, z xuống nam; az 0 nhìn từ phía nam, 90 từ phía đông. `ty` âm đẩy vật thể lên cao trong khung.
+- Trong cảnh: `"grow":{"at":1.1,"dur":4.6}` đô thị mọc dần từ hiện trạng; `"today":true` chỉ hiện trạng; `"metro":true` hiện metro (chỉ bật khi lời đọc nói rõ trạng thái); `"trainAt"` vị trí tàu; `"shadow"` bán kính bóng đổ.
+- `sat` trong tệp geo: đặt cảnh cũ ít mây lên trước để lấp chỗ trống, cảnh mới nhất sau cùng. Xem `sat_w.jpg` để chắc không còn mảng trống.
+- Nói rõ hình dáng công trình là minh họa; không hứa lợi nhuận hay khả năng tăng giá.

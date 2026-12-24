@@ -112,5 +112,5 @@ json.dump(D,open(O+'/areas.json','w'),ensure_ascii=False)
 # --- ảnh vệ tinh ---
 im=ImageEnhance.Contrast(ImageEnhance.Brightness(im).enhance(1.12)).enhance(1.05); im.resize((4096,4096),Image.LANCZOS).save(O+'/sat.jpg',quality=93)
 # ảnh nét hơn cho hành lang tuyến
-bx=route.buffer(3500).bounds; cr=im.crop((int((bx[0]-sb[0])/(sb[2]-sb[0])*Ww),int((sb[3]-bx[3])/(sb[3]-sb[1])*Hh),int((bx[2]-sb[0])/(sb[2]-sb[0])*Ww),int((sb[3]-bx[1])/(sb[3]-sb[1])*Hh)))
+bx=route.buffer(3500).bounds; bx=(max(bx[0],sb[0]),max(bx[1],sb[1]),min(bx[2],sb[2]),min(bx[3],sb[3])); cr=im.crop((int((bx[0]-sb[0])/(sb[2]-sb[0])*Ww),int((sb[3]-bx[3])/(sb[3]-sb[1])*Hh),int((bx[2]-sb[0])/(sb[2]-sb[0])*Ww),int((sb[3]-bx[1])/(sb[3]-sb[1])*Hh)))
 cr.resize((8192,8192),Image.BICUBIC).save(O+'/sat_hi.jpg',quality=90); j=json.load(open(O+'/geo.json')); j['sat_hi']=bx; json.dump(j,open(O+'/geo.json','w'))
