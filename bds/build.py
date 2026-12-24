@@ -24,7 +24,7 @@ def toks(t):
     return out
 # kiểu đọc: rate/pitch cho máy đọc + bộ lọc làm sáng, nén cho chắc tiếng. Tập nào ghi sẵn "rate"/"pitch"/"name" thì giữ theo tập đó
 STYLES={'tin-tuc':{'name':'vi-VN-NamMinhNeural','rate':'+17%','pitch':'+12Hz','gap':.12,'af':'highpass=f=85,equalizer=f=170:t=q:w=0.9:g=-4,equalizer=f=1500:t=q:w=0.9:g=3.5,equalizer=f=3200:t=q:w=0.9:g=5,treble=g=4:f=6500,acompressor=threshold=-21dB:ratio=3.2:attack=6:release=110:makeup=2.2,alimiter=limit=0.95:level=false'}}
-V=EP.get('voice') or {'style':'tin-tuc'}
+V=EP.get('voice') or {'name':'vi-VN-NamMinhNeural','rate':'+16%'}
 if 'style' in V: V={**STYLES[V['style']],**{k:v for k,v in V.items() if k!='style'}}
 AF=V.pop('af','anull') if 'af' in V else 'anull'; GAP=V.pop('gap',.16)
 async def tts(text):
