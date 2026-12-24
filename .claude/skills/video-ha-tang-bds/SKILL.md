@@ -8,6 +8,7 @@ Mã nguồn ở `bds/` (trong kho mã, hoặc thư mục `bds/` nằm cạnh t�
 - `metro-2s`: giới thiệu một tuyến.
 - `metro-cu-chi`: so sánh nhiều tuyến và nhiều xã trên bản đồ.
 - `vanh-dai-3`: chủ yếu là ảnh và cảnh quay thật, xen bản đồ vệ tinh mới.
+- `tam-nhin-100-nam`: đọc một đồ án quy hoạch: trích trang quyết định có tô vàng, bản đồ tô màu theo xã, ảnh và cảnh quay thật.
 - `lo-dat-mau`: chào bán lô đất, mô phỏng công trình giả định.
 
 ## Phong cách

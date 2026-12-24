@@ -1,0 +1,2161 @@
+{
+ "slug": "tam-nhin-100-nam",
+ "brand": "",
+ "bpm": 104,
+ "voice": {
+  "name": "vi-VN-NamMinhNeural",
+  "rate": "+16%"
+ },
+ "rail": false,
+ "note": "",
+ "foot": "Ảnh vệ tinh: Copernicus Sentinel-2 (2026) · Bản đồ: Overture Maps, © OpenStreetMap",
+ "stations": [],
+ "props": [],
+ "scenes": [
+  {
+   "id": "hook",
+   "tr": "none",
+   "boom": true,
+   "vo": [
+    "{TP.HCM|Thành phố Hồ Chí Minh} vừa duyệt quy hoạch tầm nhìn {100 năm.|một trăm năm.}",
+    "Hóc Môn và Củ Chi được định hướng thành gì?"
+   ],
+   "post": 0.35,
+   "cam": [
+    {
+     "k": "map",
+     "c": [
+      106.525,
+      10.965
+     ],
+     "h": 90000,
+     "tilt": 3,
+     "az": 0
+    }
+   ],
+   "els": [
+    {
+     "t": "media",
+     "at": 0,
+     "pan": [
+      0.5,
+      0.5
+     ],
+     "n": 93,
+     "rate": 0.75,
+     "zoom": 0.03,
+     "dir": "assets/dr",
+     "out": "s1-0.02"
+    },
+    {
+     "t": "media",
+     "at": "s1-0.05",
+     "pan": [
+      0.35,
+      0.65
+     ],
+     "img": "assets/bd.jpg"
+    },
+    {
+     "t": "title",
+     "at": 0,
+     "lines": [
+      "Tầm nhìn *100 năm*",
+      "Hóc Môn · Củ Chi"
+     ],
+     "y": 190,
+     "size": 132,
+     "script": "Quy hoạch"
+    },
+    {
+     "t": "src",
+     "text": "Cảnh thật xã Thái Mỹ, Củ Chi · Video: Tuổi Trẻ",
+     "y": 1180,
+     "at": 0.2,
+     "out": "s1-0.05"
+    },
+    {
+     "t": "src",
+     "text": "Đền Bến Dược, địa đạo Củ Chi · Ảnh: Quang Định / Tuổi Trẻ",
+     "y": 1180,
+     "at": "s1"
+    }
+   ]
+  },
+  {
+   "id": "qd",
+   "vo": [
+    "Đây là Quyết định {7308,|bảy ba không tám,} ký ngày {31/10/2026,|ba mươi mốt tháng mười,}",
+    "quy hoạch tới năm {2050,|hai nghìn không trăm năm mươi,} cho thành phố mới rộng hơn {6.772 km².|sáu nghìn bảy trăm bảy mươi hai ki lô mét vuông.}"
+   ],
+   "post": 0.4,
+   "cam": [
+    {
+     "k": "map",
+     "c": [
+      106.525,
+      10.965
+     ],
+     "h": 90000,
+     "tilt": 3,
+     "az": 0
+    }
+   ],
+   "els": [
+    {
+     "t": "media",
+     "at": 0,
+     "pan": [
+      0.35,
+      0.6
+     ],
+     "img": "assets/tt.jpg"
+    },
+    {
+     "t": "doc",
+     "img": "assets/d01.jpg",
+     "x": 150,
+     "y": 150,
+     "w": 780,
+     "at": 0.15,
+     "rot": -1.4,
+     "out": "s1-0.05",
+     "h": 1010
+    },
+    {
+     "t": "src",
+     "text": "Nguồn: Sở Quy hoạch – Kiến trúc TP.HCM",
+     "y": 1190,
+     "at": 0.5,
+     "out": "s1-0.05"
+    },
+    {
+     "t": "media",
+     "at": "s1-0.1",
+     "pan": [
+      0.25,
+      0.5
+     ],
+     "img": "assets/tl.jpg"
+    },
+    {
+     "t": "title",
+     "at": "s1+0.2",
+     "lines": [
+      "*6.772 km²*",
+      "168 xã, phường, đặc khu"
+     ],
+     "y": 190,
+     "size": 130
+    },
+    {
+     "t": "src",
+     "text": "Triển lãm quy hoạch · Ảnh: Ái Nhân / Tuổi Trẻ",
+     "y": 1180,
+     "at": "s1+0.4"
+    }
+   ]
+  },
+  {
+   "id": "moc",
+   "capY": 1290,
+   "vo": [
+    "Dân số dự kiến {18 triệu người|mười tám triệu người} năm {2030,|hai nghìn không trăm ba mươi,}",
+    "tăng lên {27 triệu|hai mươi bảy triệu} vào năm {2050.|hai nghìn không trăm năm mươi.}",
+    "{GRDP|Tổng sản phẩm} mỗi người từ {14.500|mười bốn nghìn năm trăm} lên ít nhất {90.000 USD.|chín mươi nghìn đô la.}",
+    "Còn sau {2050,|hai nghìn không trăm năm mươi,} tới {2075,|hai nghìn không trăm bảy mươi lăm,} mới là định hướng dài hạn."
+   ],
+   "post": 0.5,
+   "cam": [
+    {
+     "k": "map",
+     "c": [
+      106.525,
+      10.965
+     ],
+     "h": 90000,
+     "tilt": 3,
+     "az": 0
+    }
+   ],
+   "els": [
+    {
+     "t": "media",
+     "at": 0,
+     "pan": [
+      0.3,
+      0.7
+     ],
+     "dark": 0.62,
+     "img": "assets/song.jpg"
+    },
+    {
+     "t": "title",
+     "at": 0.05,
+     "lines": [
+      "Con số *toàn thành phố*"
+     ],
+     "y": 180,
+     "size": 110
+    },
+    {
+     "t": "stat",
+     "at": 0.3,
+     "y": 400,
+     "i": 0,
+     "v": "18",
+     "u": "triệu dân",
+     "k": "năm 2030"
+    },
+    {
+     "t": "stat",
+     "at": "s1",
+     "y": 600,
+     "i": 1,
+     "v": "27",
+     "u": "triệu dân",
+     "k": "năm 2050"
+    },
+    {
+     "t": "stat",
+     "at": "s2+0.4",
+     "y": 800,
+     "i": 0,
+     "v": "14.500+",
+     "u": "USD",
+     "k": "GRDP mỗi người<br>năm 2030"
+    },
+    {
+     "t": "stat",
+     "at": "s2+2",
+     "y": 1000,
+     "i": 1,
+     "v": "90.000+",
+     "u": "USD",
+     "k": "GRDP mỗi người<br>năm 2050"
+    },
+    {
+     "t": "src",
+     "text": "Trang 4, 6, 7 · Quyết định 7308/QĐ-UBND, 31/10/2026",
+     "y": 1190,
+     "at": 0.6
+    }
+   ]
+  },
+  {
+   "id": "vetinh",
+   "vo": [
+    "Trong bản quy hoạch này, Hóc Môn, Củ Chi",
+    "là một trong {5|năm} trung tâm vệ tinh của thành phố."
+   ],
+   "post": 0.5,
+   "cam": [
+    {
+     "k": "map",
+     "c": [
+      106.525,
+      10.965
+     ],
+     "h": 96000,
+     "tilt": 3,
+     "az": 0
+    },
+    {
+     "k": "map",
+     "c": [
+      106.525,
+      10.965
+     ],
+     "h": 84000,
+     "tilt": 3,
+     "az": 0,
+     "at": "end"
+    }
+   ],
+   "els": [
+    {
+     "t": "north"
+    },
+    {
+     "t": "area",
+     "name": "Xã Củ Chi",
+     "at": 0.1,
+     "c": "g",
+     "fill": 0.26,
+     "dur": 0.8
+    },
+    {
+     "t": "area",
+     "name": "Xã Tân An Hội",
+     "at": 0.2,
+     "c": "g",
+     "fill": 0.26,
+     "dur": 0.8
+    },
+    {
+     "t": "area",
+     "name": "Xã Thái Mỹ",
+     "at": 0.30000000000000004,
+     "c": "g",
+     "fill": 0.26,
+     "dur": 0.8
+    },
+    {
+     "t": "area",
+     "name": "Xã An Nhơn Tây",
+     "at": 0.4,
+     "c": "g",
+     "fill": 0.26,
+     "dur": 0.8
+    },
+    {
+     "t": "area",
+     "name": "Xã Nhuận Đức",
+     "at": 0.5,
+     "c": "g",
+     "fill": 0.26,
+     "dur": 0.8
+    },
+    {
+     "t": "area",
+     "name": "Xã Phú Hòa Đông",
+     "at": 0.6,
+     "c": "g",
+     "fill": 0.26,
+     "dur": 0.8
+    },
+    {
+     "t": "area",
+     "name": "Xã Bình Mỹ",
+     "at": 0.7000000000000001,
+     "c": "g",
+     "fill": 0.26,
+     "dur": 0.8
+    },
+    {
+     "t": "area",
+     "name": "Xã Hóc Môn",
+     "at": 0.8,
+     "c": "y",
+     "fill": 0.26,
+     "dur": 0.8
+    },
+    {
+     "t": "area",
+     "name": "Xã Đông Thạnh",
+     "at": 0.9,
+     "c": "y",
+     "fill": 0.26,
+     "dur": 0.8
+    },
+    {
+     "t": "area",
+     "name": "Xã Xuân Thới Sơn",
+     "at": 1.0,
+     "c": "y",
+     "fill": 0.26,
+     "dur": 0.8
+    },
+    {
+     "t": "area",
+     "name": "Xã Bà Điểm",
+     "at": 1.1,
+     "c": "y",
+     "fill": 0.26,
+     "dur": 0.8
+    },
+    {
+     "t": "label",
+     "at": 0.6,
+     "text": "Củ Chi",
+     "geo": [
+      106.5,
+      11.02
+     ],
+     "s": "w"
+    },
+    {
+     "t": "label",
+     "at": 1.2,
+     "text": "Hóc Môn",
+     "geo": [
+      106.592,
+      10.878
+     ],
+     "s": "w",
+     "dx": 40,
+     "dy": 30
+    },
+    {
+     "t": "title",
+     "at": "s1",
+     "lines": [
+      "*1 trong 5*",
+      "trung tâm vệ tinh"
+     ],
+     "y": 180,
+     "size": 140
+    },
+    {
+     "t": "src",
+     "text": "Trang 14 · Quyết định 7308/QĐ-UBND, 31/10/2026",
+     "y": 480,
+     "at": "s1+0.4"
+    }
+   ]
+  },
+  {
+   "id": "vaitro",
+   "vo": [
+    "Vai trò được ghi rõ: đô thị sinh thái, dịch vụ cửa ngõ Tây Bắc và công nghệ sinh học,",
+    "kết hợp nông nghiệp, công nghiệp công nghệ cao, và du lịch lịch sử.",
+    "Nhưng kèm một điều kiện: kiểm soát đô thị hóa hợp lý."
+   ],
+   "post": 0.4,
+   "cam": [
+    {
+     "k": "map",
+     "c": [
+      106.525,
+      10.965
+     ],
+     "h": 90000,
+     "tilt": 3,
+     "az": 0
+    }
+   ],
+   "els": [
+    {
+     "t": "media",
+     "at": 0,
+     "pan": [
+      0.35,
+      0.6
+     ],
+     "img": "assets/pha.jpg",
+     "out": "s1-0.02"
+    },
+    {
+     "t": "media",
+     "at": "s1-0.05",
+     "pan": [
+      0.35,
+      0.6
+     ],
+     "img": "assets/cho.jpg"
+    },
+    {
+     "t": "title",
+     "at": 0.05,
+     "lines": [
+      "Vai trò *trong quy hoạch*"
+     ],
+     "y": 180,
+     "size": 110
+    },
+    {
+     "t": "doc",
+     "img": "assets/d14.jpg",
+     "x": 40,
+     "y": 400,
+     "w": 1000,
+     "at": 0.3,
+     "rot": -0.8,
+     "hl": [
+      [
+       33.5,
+       5.4,
+       62.1,
+       16.6
+      ],
+      [
+       3.1,
+       22.8,
+       22.9,
+       16.6
+      ]
+     ],
+     "hd": 1.2,
+     "out": "s2-0.02"
+    },
+    {
+     "t": "doc",
+     "img": "assets/d14.jpg",
+     "x": 40,
+     "y": 400,
+     "w": 1000,
+     "at": "s2-0.05",
+     "rot": -0.8,
+     "hl": [
+      [
+       26.5,
+       57.5,
+       31.3,
+       16.6
+      ]
+     ],
+     "hd": 0.9
+    },
+    {
+     "t": "src",
+     "text": "Trang 14 · Quyết định 7308/QĐ-UBND, 31/10/2026",
+     "y": 850,
+     "at": 0.6
+    },
+    {
+     "t": "src",
+     "text": "Phú Hòa Đông, Củ Chi · Ảnh: Ngọc Khải / Tuổi Trẻ",
+     "y": 1180,
+     "at": 0.8
+    }
+   ]
+  },
+  {
+   "id": "hocmon",
+   "vo": [
+    "Riêng xã Hóc Môn còn thuộc cực đô thị, giáo dục, y tế phía Tây.",
+    "Ở Xuân Thới Sơn, khu đô thị Đại học Quốc tế rộng {880 ha|tám trăm tám mươi héc ta} đã khởi công,",
+    "vốn gần {59.000 tỷ đồng.|năm mươi chín nghìn tỷ đồng.}"
+   ],
+   "post": 0.4,
+   "cam": [
+    {
+     "k": "map",
+     "c": [
+      106.525,
+      10.965
+     ],
+     "h": 90000,
+     "tilt": 3,
+     "az": 0
+    }
+   ],
+   "els": [
+    {
+     "t": "media",
+     "at": 0,
+     "pan": [
+      0.3,
+      0.6
+     ],
+     "img": "assets/hm.jpg",
+     "out": "s1-0.02"
+    },
+    {
+     "t": "title",
+     "at": 0.05,
+     "lines": [
+      "Hóc Môn",
+      "*giáo dục · y tế*"
+     ],
+     "y": 180,
+     "size": 140,
+     "out": "s1-0.05"
+    },
+    {
+     "t": "src",
+     "text": "Xã Hóc Môn · Ảnh: Ngọc Khải / Tuổi Trẻ",
+     "y": 1180,
+     "at": 0.3,
+     "out": "s1-0.05"
+    },
+    {
+     "t": "media",
+     "at": "s1-0.05",
+     "pan": [
+      0.35,
+      0.6
+     ],
+     "img": "assets/kenh.jpg"
+    },
+    {
+     "t": "title",
+     "at": "s1+0.4",
+     "lines": [
+      "*880 ha*",
+      "Khu ĐT Đại học Quốc tế"
+     ],
+     "y": 180,
+     "size": 130
+    },
+    {
+     "t": "src",
+     "text": "Khu vực dự án, xã Xuân Thới Sơn · Ảnh: CafeF",
+     "y": 1180,
+     "at": "s1+0.4"
+    }
+   ]
+  },
+  {
+   "id": "kcnc",
+   "vo": [
+    "Phía Củ Chi, quy hoạch đặt một khu công nghệ cao Tây Bắc:",
+    "robot, tự động hóa, vật liệu mới và công nghệ sinh học."
+   ],
+   "post": 0.5,
+   "cam": [
+    {
+     "k": "map",
+     "c": [
+      106.525,
+      10.965
+     ],
+     "h": 80000,
+     "tilt": 3,
+     "az": 0
+    },
+    {
+     "k": "map",
+     "c": [
+      106.51,
+      10.99
+     ],
+     "h": 62000,
+     "tilt": 3,
+     "az": 0,
+     "at": "end"
+    }
+   ],
+   "els": [
+    {
+     "t": "area",
+     "name": "Xã Củ Chi",
+     "at": 0,
+     "c": "c",
+     "fill": 0.16,
+     "dur": 0.8
+    },
+    {
+     "t": "area",
+     "name": "Xã Tân An Hội",
+     "at": 0,
+     "c": "c",
+     "fill": 0.16,
+     "dur": 0.8
+    },
+    {
+     "t": "area",
+     "name": "Xã Thái Mỹ",
+     "at": 0,
+     "c": "c",
+     "fill": 0.16,
+     "dur": 0.8
+    },
+    {
+     "t": "area",
+     "name": "Xã An Nhơn Tây",
+     "at": 0,
+     "c": "c",
+     "fill": 0.16,
+     "dur": 0.8
+    },
+    {
+     "t": "area",
+     "name": "Xã Nhuận Đức",
+     "at": 0,
+     "c": "c",
+     "fill": 0.16,
+     "dur": 0.8
+    },
+    {
+     "t": "area",
+     "name": "Xã Phú Hòa Đông",
+     "at": 0,
+     "c": "c",
+     "fill": 0.16,
+     "dur": 0.8
+    },
+    {
+     "t": "area",
+     "name": "Xã Bình Mỹ",
+     "at": 0,
+     "c": "c",
+     "fill": 0.16,
+     "dur": 0.8
+    },
+    {
+     "t": "title",
+     "at": 0.05,
+     "lines": [
+      "*Khu công nghệ cao*",
+      "phía Tây Bắc · Củ Chi"
+     ],
+     "y": 180,
+     "size": 125
+    },
+    {
+     "t": "doc",
+     "img": "assets/d43.jpg",
+     "x": 40,
+     "y": 900,
+     "w": 1000,
+     "at": 0.6,
+     "rot": -0.8,
+     "hl": [
+      [
+       84.7,
+       39.4,
+       11.0,
+       28.6
+      ],
+      [
+       3.1,
+       69.5,
+       86.8,
+       28.6
+      ]
+     ],
+     "hd": 1.6
+    },
+    {
+     "t": "src",
+     "text": "Trang 43 · Quyết định 7308/QĐ-UBND, 31/10/2026 · chưa có ranh",
+     "y": 480,
+     "at": 0.6
+    }
+   ]
+  },
+  {
+   "id": "nong",
+   "capY": 1290,
+   "vo": [
+    "Nông nghiệp công nghệ cao có danh mục riêng tới {2030:|hai nghìn không trăm ba mươi:}",
+    "Nhuận Đức {470 ha|bốn trăm bảy mươi héc ta} cùng khu hiện hữu {88 ha,|tám mươi tám héc ta,}",
+    "An Nhơn Tây {470 ha,|bốn trăm bảy mươi héc ta,} xã Củ Chi hơn {23 ha.|hai mươi ba héc ta.}"
+   ],
+   "post": 0.5,
+   "cam": [
+    {
+     "k": "map",
+     "c": [
+      106.525,
+      10.965
+     ],
+     "h": 90000,
+     "tilt": 3,
+     "az": 0
+    }
+   ],
+   "els": [
+    {
+     "t": "media",
+     "at": 0,
+     "pan": [
+      0.3,
+      0.65
+     ],
+     "dark": 0.5,
+     "img": "assets/nn.jpg"
+    },
+    {
+     "t": "title",
+     "at": 0.05,
+     "lines": [
+      "Nông nghiệp *công nghệ cao*"
+     ],
+     "y": 180,
+     "size": 100
+    },
+    {
+     "t": "stat",
+     "at": "s1",
+     "y": 400,
+     "i": 0,
+     "v": "470",
+     "u": "ha",
+     "k": "Nhuận Đức"
+    },
+    {
+     "t": "stat",
+     "at": "s1+1.6",
+     "y": 600,
+     "i": 1,
+     "v": "88",
+     "u": "ha",
+     "k": "Nhuận Đức<br>(hiện hữu)"
+    },
+    {
+     "t": "stat",
+     "at": "s2",
+     "y": 800,
+     "i": 0,
+     "v": "470",
+     "u": "ha",
+     "k": "An Nhơn Tây"
+    },
+    {
+     "t": "stat",
+     "at": "s2+1.6",
+     "y": 1000,
+     "i": 1,
+     "v": "23,3",
+     "u": "ha",
+     "k": "xã Củ Chi"
+    },
+    {
+     "t": "src",
+     "text": "QĐ 4514/QĐ-UBND, 22/7/2026 · Ảnh: Châu Tuấn / Tuổi Trẻ",
+     "y": 1190,
+     "at": 0.6
+    }
+   ]
+  },
+  {
+   "id": "dulich",
+   "vo": [
+    "Du lịch thì đi theo hướng về nguồn và sinh thái,",
+    "nối Củ Chi, Bình Dương, hồ Dầu Tiếng dọc hành lang sông Sài Gòn."
+   ],
+   "post": 0.4,
+   "cam": [
+    {
+     "k": "map",
+     "c": [
+      106.525,
+      10.965
+     ],
+     "h": 90000,
+     "tilt": 3,
+     "az": 0
+    }
+   ],
+   "els": [
+    {
+     "t": "media",
+     "at": 0,
+     "pan": [
+      0.6,
+      0.4
+     ],
+     "img": "assets/bd.jpg",
+     "out": "s1-0.02"
+    },
+    {
+     "t": "src",
+     "text": "Đền Bến Dược · Ảnh: Quang Định / Tuổi Trẻ",
+     "y": 1180,
+     "at": 0.3,
+     "out": "s1-0.05"
+    },
+    {
+     "t": "media",
+     "at": "s1-0.05",
+     "pan": [
+      0.4,
+      0.6
+     ],
+     "img": "assets/ven.jpg",
+     "out": "s1+2"
+    },
+    {
+     "t": "src",
+     "text": "Đường ven sông, xã Phú Hòa Đông · Ảnh: Ngọc Khải / Tuổi Trẻ",
+     "y": 1180,
+     "at": "s1",
+     "out": "s1+1.95"
+    },
+    {
+     "t": "media",
+     "at": "s1+1.95",
+     "pan": [
+      0.3,
+      0.6
+     ],
+     "img": "assets/thuyen.jpg"
+    },
+    {
+     "t": "src",
+     "text": "Rạch ở xã Bình Mỹ · Ảnh: Ngọc Khải / Tuổi Trẻ",
+     "y": 1180,
+     "at": "s1+2"
+    },
+    {
+     "t": "title",
+     "at": 0.05,
+     "lines": [
+      "Về nguồn",
+      "*& sinh thái sông*"
+     ],
+     "y": 180,
+     "size": 140
+    }
+   ]
+  },
+  {
+   "id": "vung",
+   "vo": [
+    "Điểm quan trọng nhất nằm ở đây. Theo sơ đồ {10|mười} vùng của tư vấn,",
+    "An Nhơn Tây, Nhuận Đức và phần lớn Thái Mỹ thuộc vùng sinh thái, dự trữ phát triển.",
+    "Các xã còn lại thuộc vùng Tây, Tây Nam, ưu tiên đô thị sinh thái, dịch vụ."
+   ],
+   "post": 0.5,
+   "cam": [
+    {
+     "k": "map",
+     "c": [
+      106.525,
+      10.965
+     ],
+     "h": 96000,
+     "tilt": 3,
+     "az": 0
+    },
+    {
+     "k": "map",
+     "c": [
+      106.525,
+      10.965
+     ],
+     "h": 88000,
+     "tilt": 3,
+     "az": 0,
+     "at": "end"
+    }
+   ],
+   "els": [
+    {
+     "t": "area",
+     "name": "Xã Củ Chi",
+     "at": 0.2,
+     "c": "w",
+     "fill": 0.08,
+     "dur": 0.8,
+     "a": 0.8
+    },
+    {
+     "t": "area",
+     "name": "Xã Tân An Hội",
+     "at": 0.30000000000000004,
+     "c": "w",
+     "fill": 0.08,
+     "dur": 0.8,
+     "a": 0.8
+    },
+    {
+     "t": "area",
+     "name": "Xã Thái Mỹ",
+     "at": 0.4,
+     "c": "w",
+     "fill": 0.08,
+     "dur": 0.8,
+     "a": 0.8
+    },
+    {
+     "t": "area",
+     "name": "Xã An Nhơn Tây",
+     "at": 0.5,
+     "c": "w",
+     "fill": 0.08,
+     "dur": 0.8,
+     "a": 0.8
+    },
+    {
+     "t": "area",
+     "name": "Xã Nhuận Đức",
+     "at": 0.6000000000000001,
+     "c": "w",
+     "fill": 0.08,
+     "dur": 0.8,
+     "a": 0.8
+    },
+    {
+     "t": "area",
+     "name": "Xã Phú Hòa Đông",
+     "at": 0.7,
+     "c": "w",
+     "fill": 0.08,
+     "dur": 0.8,
+     "a": 0.8
+    },
+    {
+     "t": "area",
+     "name": "Xã Bình Mỹ",
+     "at": 0.8,
+     "c": "w",
+     "fill": 0.08,
+     "dur": 0.8,
+     "a": 0.8
+    },
+    {
+     "t": "area",
+     "name": "Xã Hóc Môn",
+     "at": 0.9000000000000001,
+     "c": "w",
+     "fill": 0.08,
+     "dur": 0.8,
+     "a": 0.8
+    },
+    {
+     "t": "area",
+     "name": "Xã Đông Thạnh",
+     "at": 1.0,
+     "c": "w",
+     "fill": 0.08,
+     "dur": 0.8,
+     "a": 0.8
+    },
+    {
+     "t": "area",
+     "name": "Xã Xuân Thới Sơn",
+     "at": 1.1,
+     "c": "w",
+     "fill": 0.08,
+     "dur": 0.8,
+     "a": 0.8
+    },
+    {
+     "t": "area",
+     "name": "Xã Bà Điểm",
+     "at": 1.2,
+     "c": "w",
+     "fill": 0.08,
+     "dur": 0.8,
+     "a": 0.8
+    },
+    {
+     "t": "area",
+     "name": "Xã An Nhơn Tây",
+     "at": "s1+0.1",
+     "c": "g",
+     "fill": 0.5,
+     "dur": 0.8
+    },
+    {
+     "t": "area",
+     "name": "Xã Nhuận Đức",
+     "at": "s1+0.6",
+     "c": "g",
+     "fill": 0.5,
+     "dur": 0.8
+    },
+    {
+     "t": "area",
+     "name": "Xã Thái Mỹ",
+     "at": "s1+1.1",
+     "c": "g",
+     "fill": 0.5,
+     "dur": 0.8
+    },
+    {
+     "t": "area",
+     "name": "Xã Củ Chi",
+     "at": "s2+0.0",
+     "c": "y",
+     "fill": 0.36,
+     "dur": 0.8
+    },
+    {
+     "t": "area",
+     "name": "Xã Tân An Hội",
+     "at": "s2+0.1",
+     "c": "y",
+     "fill": 0.36,
+     "dur": 0.8
+    },
+    {
+     "t": "area",
+     "name": "Xã Phú Hòa Đông",
+     "at": "s2+0.2",
+     "c": "y",
+     "fill": 0.36,
+     "dur": 0.8
+    },
+    {
+     "t": "area",
+     "name": "Xã Bình Mỹ",
+     "at": "s2+0.4",
+     "c": "y",
+     "fill": 0.36,
+     "dur": 0.8
+    },
+    {
+     "t": "area",
+     "name": "Xã Hóc Môn",
+     "at": "s2+0.5",
+     "c": "y",
+     "fill": 0.36,
+     "dur": 0.8
+    },
+    {
+     "t": "area",
+     "name": "Xã Đông Thạnh",
+     "at": "s2+0.6",
+     "c": "y",
+     "fill": 0.36,
+     "dur": 0.8
+    },
+    {
+     "t": "area",
+     "name": "Xã Xuân Thới Sơn",
+     "at": "s2+0.7",
+     "c": "y",
+     "fill": 0.36,
+     "dur": 0.8
+    },
+    {
+     "t": "area",
+     "name": "Xã Bà Điểm",
+     "at": "s2+0.8",
+     "c": "y",
+     "fill": 0.36,
+     "dur": 0.8
+    },
+    {
+     "t": "doc",
+     "img": "assets/z10.jpg",
+     "x": 90,
+     "y": 150,
+     "w": 900,
+     "at": 0.2,
+     "rot": -1,
+     "out": "s1-0.05",
+     "bx": []
+    },
+    {
+     "t": "src",
+     "text": "Sơ đồ 10 vùng của tư vấn · CafeF",
+     "y": 1040,
+     "at": 0.5,
+     "out": "s1-0.05"
+    },
+    {
+     "t": "label",
+     "at": "s1+0.2",
+     "text": "An Nhơn Tây",
+     "geo": [
+      106.484,
+      11.105
+     ],
+     "s": "w"
+    },
+    {
+     "t": "label",
+     "at": "s1+0.7",
+     "text": "Nhuận Đức",
+     "geo": [
+      106.497,
+      11.036
+     ],
+     "s": "w"
+    },
+    {
+     "t": "label",
+     "at": "s1+1.2",
+     "text": "Thái Mỹ",
+     "geo": [
+      106.4,
+      11.0
+     ],
+     "s": "w"
+    },
+    {
+     "t": "label",
+     "at": "s2+0.4",
+     "text": "Củ Chi",
+     "geo": [
+      106.533,
+      10.965
+     ],
+     "s": "w"
+    },
+    {
+     "t": "label",
+     "at": "s2+0.8",
+     "text": "Hóc Môn",
+     "geo": [
+      106.592,
+      10.888
+     ],
+     "s": "w",
+     "dx": 130,
+     "dy": 20
+    },
+    {
+     "t": "title",
+     "at": "s1+0.3",
+     "lines": [
+      "*Xanh:* sinh thái, dự trữ"
+     ],
+     "y": 180,
+     "size": 110
+    },
+    {
+     "t": "src",
+     "text": "Ranh đối chiếu, để tham khảo",
+     "y": 1180,
+     "at": "s1+0.6"
+    }
+   ]
+  },
+  {
+   "id": "duTru",
+   "vo": [
+    "Ở vùng dự trữ, văn bản ghi: kiểm soát chặt đô thị hóa,",
+    "hạn chế chuyển đổi đất nông nghiệp có giá trị, và hạn chế phân lô.",
+    "Ai định mua đất nông nghiệp chờ lên thổ cư, nhớ đọc kỹ đoạn này."
+   ],
+   "post": 0.4,
+   "cam": [
+    {
+     "k": "map",
+     "c": [
+      106.525,
+      10.965
+     ],
+     "h": 90000,
+     "tilt": 3,
+     "az": 0
+    }
+   ],
+   "els": [
+    {
+     "t": "media",
+     "at": 0,
+     "pan": [
+      0.6,
+      0.35
+     ],
+     "img": "assets/nn.jpg"
+    },
+    {
+     "t": "title",
+     "at": 0.05,
+     "lines": [
+      "*Hạn chế phân lô*"
+     ],
+     "y": 170,
+     "size": 150
+    },
+    {
+     "t": "doc",
+     "img": "assets/d17.jpg",
+     "x": 40,
+     "y": 372,
+     "w": 1000,
+     "at": 0.3,
+     "rot": -0.6,
+     "hl": [
+      [
+       26.3,
+       24.1,
+       41.0,
+       6.9
+      ],
+      [
+       52.0,
+       67.7,
+       18.0,
+       6.9
+      ]
+     ],
+     "hd": 1.4
+    },
+    {
+     "t": "src",
+     "text": "Trang 17 · Quyết định 7308/QĐ-UBND, 31/10/2026",
+     "y": 1190,
+     "at": 0.6
+    }
+   ]
+  },
+  {
+   "id": "ql22",
+   "vo": [
+    "Về giao thông, Quốc lộ {22|hai mươi hai} từ An Sương tới Vành đai {3|ba}",
+    "được đề xuất mở lên {10 làn xe,|mười làn xe,} chừa dải giữa cho metro số {2.|hai.}"
+   ],
+   "post": 0.4,
+   "cam": [
+    {
+     "k": "map",
+     "c": [
+      106.525,
+      10.965
+     ],
+     "h": 90000,
+     "tilt": 3,
+     "az": 0
+    }
+   ],
+   "els": [
+    {
+     "t": "media",
+     "at": 0,
+     "pan": [
+      0.5,
+      0.5
+     ],
+     "n": 141,
+     "dir": "assets/q22",
+     "out": "s1-0.02"
+    },
+    {
+     "t": "src",
+     "text": "Cảnh thật Quốc lộ 22, 8/2026 · Video: Tuổi Trẻ",
+     "y": 1180,
+     "at": 0.3,
+     "out": "s1-0.05"
+    },
+    {
+     "t": "media",
+     "at": "s1-0.05",
+     "pan": [
+      0.3,
+      0.6
+     ],
+     "img": "assets/xts.jpg"
+    },
+    {
+     "t": "title",
+     "at": 0.05,
+     "lines": [
+      "Quốc lộ 22",
+      "*8 km · 10 làn xe*"
+     ],
+     "y": 180,
+     "size": 140
+    },
+    {
+     "t": "src",
+     "text": "QL22 qua Xuân Thới Sơn, Hóc Môn · Ảnh: Ngọc Khải / Tuổi Trẻ",
+     "y": 1180,
+     "at": "s1"
+    }
+   ]
+  },
+  {
+   "id": "mocbai",
+   "vo": [
+    "Cao tốc {TP.HCM,|Thành phố Hồ Chí Minh,} Mộc Bài đi qua {5|năm} xã của Củ Chi.",
+    "Tới đầu tháng {10,|mười,} hơn {98%|chín mươi tám phần trăm} trường hợp đã đồng ý bàn giao mặt bằng.",
+    "Còn đây là phối cảnh khi hoàn thành."
+   ],
+   "post": 0.4,
+   "cam": [
+    {
+     "k": "map",
+     "c": [
+      106.525,
+      10.965
+     ],
+     "h": 90000,
+     "tilt": 3,
+     "az": 0
+    }
+   ],
+   "els": [
+    {
+     "t": "media",
+     "at": 0,
+     "pan": [
+      0.25,
+      0.5
+     ],
+     "img": "assets/mb1.jpg",
+     "out": "s1-0.02"
+    },
+    {
+     "t": "media",
+     "at": "s1-0.05",
+     "pan": [
+      0.5,
+      0.5
+     ],
+     "n": 240,
+     "ss": 1,
+     "dir": "assets/map",
+     "out": "s2-0.02"
+    },
+    {
+     "t": "media",
+     "at": "s2-0.05",
+     "pan": [
+      0.5,
+      0.5
+     ],
+     "n": 271,
+     "dir": "assets/mbx"
+    },
+    {
+     "t": "title",
+     "at": 0.05,
+     "lines": [
+      "Cao tốc *Mộc Bài*"
+     ],
+     "y": 180,
+     "size": 140,
+     "out": "s2-0.05"
+    },
+    {
+     "t": "src",
+     "text": "Đoạn gần tỉnh lộ 15 · Ảnh: Ngọc Khải / Tuổi Trẻ",
+     "y": 1180,
+     "at": 0.3,
+     "out": "s1-0.05"
+    },
+    {
+     "t": "src",
+     "text": "Thực địa 9/10/2026 · Video: Tuổi Trẻ",
+     "y": 1180,
+     "at": "s1",
+     "out": "s2-0.05"
+    },
+    {
+     "t": "title",
+     "at": "s2+0.1",
+     "lines": [
+      "*Phối cảnh*"
+     ],
+     "y": 180,
+     "size": 150
+    },
+    {
+     "t": "src",
+     "text": "Phối cảnh: Ban Giao thông TP.HCM",
+     "y": 1180,
+     "at": "s2+0.2"
+    }
+   ]
+  },
+  {
+   "id": "truc",
+   "vo": [
+    "Bản quy hoạch còn thêm đường dọc sông Sài Gòn, từ Tây Ninh qua Củ Chi về trung tâm,",
+    "và trục vòng cung Củ Chi, Bến Cát, Tân Uyên."
+   ],
+   "post": 0.6,
+   "cam": [
+    {
+     "k": "map",
+     "c": [
+      106.545,
+      10.985
+     ],
+     "h": 92000,
+     "tilt": 3,
+     "az": 0
+    },
+    {
+     "k": "map",
+     "c": [
+      106.55,
+      10.99
+     ],
+     "h": 84000,
+     "tilt": 3,
+     "az": 0,
+     "at": "end"
+    }
+   ],
+   "els": [
+    {
+     "t": "north"
+    },
+    {
+     "t": "line",
+     "at": 0,
+     "c": "b",
+     "dur": 0.8,
+     "pts": [
+      [
+       106.6011,
+       10.8547
+      ],
+      [
+       106.6028,
+       10.8614
+      ],
+      [
+       106.5723,
+       10.9048
+      ],
+      [
+       106.5704,
+       10.9065
+      ],
+      [
+       106.5689,
+       10.9063
+      ],
+      [
+       106.5703,
+       10.9071
+      ],
+      [
+       106.5699,
+       10.9082
+      ],
+      [
+       106.5553,
+       10.9291
+      ],
+      [
+       106.5513,
+       10.9336
+      ],
+      [
+       106.5249,
+       10.9466
+      ],
+      [
+       106.5102,
+       10.9566
+      ],
+      [
+       106.4956,
+       10.9645
+      ],
+      [
+       106.4851,
+       10.9688
+      ],
+      [
+       106.4802,
+       10.9725
+      ],
+      [
+       106.4637,
+       10.9812
+      ],
+      [
+       106.4507,
+       10.9902
+      ]
+     ]
+    },
+    {
+     "t": "line",
+     "at": 0.1,
+     "c": "y",
+     "dur": 0.8,
+     "pts": [
+      [
+       106.5935,
+       10.9425
+      ],
+      [
+       106.5633,
+       10.9709
+      ],
+      [
+       106.548,
+       10.9829
+      ],
+      [
+       106.5108,
+       11.006
+      ],
+      [
+       106.5032,
+       11.0091
+      ],
+      [
+       106.4862,
+       11.0145
+      ],
+      [
+       106.479,
+       11.0156
+      ],
+      [
+       106.4555,
+       11.0153
+      ],
+      [
+       106.4488,
+       11.0189
+      ]
+     ]
+    },
+    {
+     "t": "line",
+     "at": 0.8,
+     "c": "c",
+     "dur": 1.6,
+     "pts": [
+      [
+       106.6514,
+       10.9282
+      ],
+      [
+       106.6509,
+       10.9302
+      ],
+      [
+       106.6505,
+       10.9326
+      ],
+      [
+       106.65,
+       10.9355
+      ],
+      [
+       106.6495,
+       10.9388
+      ],
+      [
+       106.6489,
+       10.9425
+      ],
+      [
+       106.6483,
+       10.9464
+      ],
+      [
+       106.6479,
+       10.9504
+      ],
+      [
+       106.6478,
+       10.9545
+      ],
+      [
+       106.6477,
+       10.9585
+      ],
+      [
+       106.6475,
+       10.9626
+      ],
+      [
+       106.6468,
+       10.9665
+      ],
+      [
+       106.6457,
+       10.9698
+      ],
+      [
+       106.6442,
+       10.9724
+      ],
+      [
+       106.6424,
+       10.9745
+      ],
+      [
+       106.6404,
+       10.9763
+      ],
+      [
+       106.6379,
+       10.9777
+      ],
+      [
+       106.6351,
+       10.9791
+      ],
+      [
+       106.6318,
+       10.9803
+      ],
+      [
+       106.6283,
+       10.9813
+      ],
+      [
+       106.6249,
+       10.9825
+      ],
+      [
+       106.6222,
+       10.9841
+      ],
+      [
+       106.6201,
+       10.9865
+      ],
+      [
+       106.6186,
+       10.9893
+      ],
+      [
+       106.6174,
+       10.9924
+      ],
+      [
+       106.6165,
+       10.9958
+      ],
+      [
+       106.6155,
+       10.9991
+      ],
+      [
+       106.6143,
+       11.002
+      ],
+      [
+       106.6131,
+       11.0047
+      ],
+      [
+       106.6116,
+       11.0072
+      ],
+      [
+       106.6095,
+       11.0094
+      ],
+      [
+       106.607,
+       11.0116
+      ],
+      [
+       106.6041,
+       11.0138
+      ],
+      [
+       106.6013,
+       11.016
+      ],
+      [
+       106.5988,
+       11.0183
+      ],
+      [
+       106.597,
+       11.0208
+      ],
+      [
+       106.596,
+       11.0236
+      ],
+      [
+       106.5957,
+       11.0267
+      ],
+      [
+       106.5955,
+       11.03
+      ],
+      [
+       106.5953,
+       11.0334
+      ],
+      [
+       106.595,
+       11.0362
+      ],
+      [
+       106.5945,
+       11.0382
+      ],
+      [
+       106.594,
+       11.0393
+      ],
+      [
+       106.5929,
+       11.0399
+      ],
+      [
+       106.5911,
+       11.0404
+      ],
+      [
+       106.5888,
+       11.0409
+      ],
+      [
+       106.5863,
+       11.0415
+      ],
+      [
+       106.5838,
+       11.0422
+      ],
+      [
+       106.5813,
+       11.0429
+      ],
+      [
+       106.5789,
+       11.0441
+      ],
+      [
+       106.5764,
+       11.0453
+      ],
+      [
+       106.574,
+       11.0465
+      ],
+      [
+       106.5717,
+       11.0474
+      ],
+      [
+       106.5694,
+       11.0482
+      ],
+      [
+       106.5667,
+       11.0486
+      ],
+      [
+       106.5637,
+       11.0485
+      ],
+      [
+       106.5606,
+       11.048
+      ],
+      [
+       106.5579,
+       11.0471
+      ],
+      [
+       106.5554,
+       11.046
+      ],
+      [
+       106.5533,
+       11.0453
+      ],
+      [
+       106.5512,
+       11.045
+      ]
+     ]
+    },
+    {
+     "t": "line",
+     "at": "s1+0.1",
+     "c": "g",
+     "dur": 1.4,
+     "pts": [
+      [
+       106.533,
+       10.99
+      ],
+      [
+       106.532,
+       11.0045
+      ],
+      [
+       106.532,
+       11.0181
+      ],
+      [
+       106.5332,
+       11.0308
+      ],
+      [
+       106.5354,
+       11.0425
+      ],
+      [
+       106.5386,
+       11.0534
+      ],
+      [
+       106.5427,
+       11.0633
+      ],
+      [
+       106.5477,
+       11.0723
+      ],
+      [
+       106.5535,
+       11.0804
+      ],
+      [
+       106.5601,
+       11.0876
+      ],
+      [
+       106.5674,
+       11.0938
+      ],
+      [
+       106.5755,
+       11.0992
+      ],
+      [
+       106.5841,
+       11.1038
+      ],
+      [
+       106.5934,
+       11.1074
+      ],
+      [
+       106.6032,
+       11.1101
+      ],
+      [
+       106.6135,
+       11.112
+      ],
+      [
+       106.6242,
+       11.113
+      ],
+      [
+       106.6353,
+       11.1131
+      ],
+      [
+       106.6468,
+       11.1123
+      ],
+      [
+       106.6585,
+       11.1107
+      ],
+      [
+       106.6705,
+       11.1083
+      ],
+      [
+       106.6827,
+       11.105
+      ],
+      [
+       106.6951,
+       11.1008
+      ],
+      [
+       106.7075,
+       11.0958
+      ],
+      [
+       106.72,
+       11.09
+      ]
+     ]
+    },
+    {
+     "t": "label",
+     "at": 0.5,
+     "text": "QL *22*",
+     "geo": [
+      106.49,
+      10.955
+     ],
+     "dx": -60,
+     "dy": 60
+    },
+    {
+     "t": "label",
+     "at": 0.8,
+     "text": "CT *Mộc Bài*",
+     "geo": [
+      106.46,
+      11.01
+     ],
+     "dx": -60,
+     "dy": -90
+    },
+    {
+     "t": "label",
+     "at": 1.8,
+     "text": "Đường *ven sông*",
+     "geo": [
+      106.61,
+      11.0
+     ],
+     "dx": 90,
+     "dy": 60
+    },
+    {
+     "t": "label",
+     "at": "s1+1.0",
+     "text": "Vòng cung *Bến Cát – Tân Uyên*",
+     "geo": [
+      106.6,
+      11.1
+     ],
+     "dx": 30,
+     "dy": -80
+    },
+    {
+     "t": "title",
+     "at": 0.05,
+     "lines": [
+      "Trục *mở mới*"
+     ],
+     "y": 170,
+     "size": 140
+    },
+    {
+     "t": "src",
+     "text": "Trang 24, 56 · hướng tuyến vẽ minh họa, chưa có thiết kế",
+     "y": 330,
+     "at": 0.5
+    }
+   ]
+  },
+  {
+   "id": "rac",
+   "vo": [
+    "Cũng phải nói đủ hai mặt: quy hoạch vẫn giữ khu xử lý rác Tây Bắc rộng khoảng {822 ha|tám trăm hai mươi hai héc ta} ở Thái Mỹ, Tân An Hội,",
+    "và nghiên cứu thêm nghĩa trang Đông Thạnh.",
+    "Xem đất gần đó thì nên đo khoảng cách trước."
+   ],
+   "post": 0.4,
+   "cam": [
+    {
+     "k": "map",
+     "c": [
+      106.525,
+      10.965
+     ],
+     "h": 90000,
+     "tilt": 3,
+     "az": 0
+    }
+   ],
+   "els": [
+    {
+     "t": "media",
+     "at": 0,
+     "pan": [
+      0.3,
+      0.65
+     ],
+     "img": "assets/rac.jpg"
+    },
+    {
+     "t": "title",
+     "at": 0.05,
+     "lines": [
+      "Cần *cân nhắc*"
+     ],
+     "y": 180,
+     "size": 150
+    },
+    {
+     "t": "src",
+     "text": "Khu xử lý rác Tây Bắc · Ảnh: Châu Tuấn / Tuổi Trẻ",
+     "y": 1180,
+     "at": 0.3
+    },
+    {
+     "t": "src",
+     "text": "Trang 63, 64, QĐ 7308 · quy mô: Tuổi Trẻ 22/9/2026",
+     "y": 340,
+     "at": 0.6
+    }
+   ]
+  },
+  {
+   "id": "luuy",
+   "vo": [
+    "Và nhớ: đây là quy hoạch tổng thể, chưa phải quy hoạch từng thửa.",
+    "Các quy hoạch đã duyệt trước đó vẫn tiếp tục thực hiện, rồi điều chỉnh dần.",
+    "Muốn chắc, hãy tra quy hoạch phân khu và xin thông tin quy hoạch của đúng thửa đất."
+   ],
+   "post": 0.4,
+   "cam": [
+    {
+     "k": "map",
+     "c": [
+      106.525,
+      10.965
+     ],
+     "h": 90000,
+     "tilt": 3,
+     "az": 0
+    }
+   ],
+   "els": [
+    {
+     "t": "media",
+     "at": 0,
+     "pan": [
+      0.55,
+      0.3
+     ],
+     "img": "assets/tl.jpg"
+    },
+    {
+     "t": "title",
+     "at": 0.05,
+     "lines": [
+      "Chưa phải",
+      "*quy hoạch từng thửa*"
+     ],
+     "y": 180,
+     "size": 125
+    },
+    {
+     "t": "src",
+     "text": "Trang 74, QĐ 7308 · Ảnh: Ái Nhân / Tuổi Trẻ",
+     "y": 1180,
+     "at": 0.3
+    }
+   ]
+  },
+  {
+   "id": "cta",
+   "boom": true,
+   "vo": [
+    "Bạn đang quan tâm xã nào ở Hóc Môn, Củ Chi? Bình luận nhé.",
+    "Cần tư vấn, tìm Facebook @FB."
+   ],
+   "post": 3.2,
+   "cam": [
+    {
+     "k": "map",
+     "c": [
+      106.525,
+      10.965
+     ],
+     "h": 90000,
+     "tilt": 3,
+     "az": 0
+    }
+   ],
+   "els": [
+    {
+     "t": "media",
+     "at": 0,
+     "pan": [
+      0.6,
+      0.35
+     ],
+     "zoom": 0.04,
+     "img": "assets/pha.jpg"
+    },
+    {
+     "t": "title",
+     "at": 0.05,
+     "lines": [
+      "Bạn quan tâm",
+      "*xã nào?*"
+     ],
+     "y": 150,
+     "size": 150
+    },
+    {
+     "t": "contact",
+     "at": "s1-0.1"
+    }
+   ]
+  }
+ ],
+ "cover": {
+  "t": 2,
+  "img": "assets/bd.jpg",
+  "x": 0.5,
+  "tag": "QUY HOẠCH TP.HCM · QĐ 7308",
+  "lines": [
+   "Tầm nhìn *100 năm*",
+   "Hóc Môn · Củ Chi"
+  ],
+  "chips": [
+   [
+    "1/5",
+    "TRUNG TÂM VỆ TINH"
+   ],
+   [
+    "880",
+    "HA ĐÔ THỊ ĐẠI HỌC"
+   ]
+  ],
+  "q": "Xã nào phát triển đô thị, xã nào hạn chế phân lô?"
+ }
+}
