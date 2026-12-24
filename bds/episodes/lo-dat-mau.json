@@ -1,0 +1,534 @@
+{
+ "slug": "lo-dat-mau",
+ "brand": "",
+ "bpm": 104,
+ "rail": false,
+ "voice": {
+  "name": "vi-VN-NamMinhNeural",
+  "rate": "+16%"
+ },
+ "note": "Lô đất mẫu, công trình giả định · không phải sản phẩm đang chào bán",
+ "foot": "Ảnh vệ tinh: Copernicus Sentinel-2 · Bản đồ: Overture Maps, © OpenStreetMap · Mô phỏng 3D minh họa",
+ "stations": [],
+ "props": [
+  {
+   "type": "lots",
+   "km": 26.0,
+   "off": 300,
+   "road": 8,
+   "w": 170,
+   "lots": [
+    {
+     "id": "A0",
+     "w": 10,
+     "d": 25
+    },
+    {
+     "id": "A1",
+     "w": 12,
+     "d": 25
+    },
+    {
+     "id": "A2",
+     "w": 10,
+     "d": 25
+    }
+   ]
+  }
+ ],
+ "scenes": [
+  {
+   "id": "vitri",
+   "tr": "none",
+   "boom": true,
+   "shadow": 110,
+   "vo": [
+    "Một lô đất, xây được những gì?",
+    "Ví dụ lô này ngang {12 mét|mười hai mét}, sâu {25 mét|hai mươi lăm mét}."
+   ],
+   "cam": [
+    {
+     "k": "lot",
+     "lot": "A1",
+     "az": -60,
+     "r": 210,
+     "up": 170,
+     "ty": 4
+    },
+    {
+     "k": "lot",
+     "lot": "A1",
+     "az": -28,
+     "r": 62,
+     "up": 46,
+     "ty": -7,
+     "at": "s1-0.1"
+    },
+    {
+     "k": "lot",
+     "lot": "A1",
+     "az": -12,
+     "r": 50,
+     "up": 42,
+     "ty": -7,
+     "at": "end"
+    }
+   ],
+   "els": [
+    {
+     "t": "title",
+     "at": 0,
+     "lines": [
+      "Một lô đất",
+      "*xây được gì?*"
+     ],
+     "y": 230,
+     "size": 160,
+     "out": "s1-0.1"
+    },
+    {
+     "t": "lot",
+     "lot": "A1",
+     "at": "s1"
+    }
+   ]
+  },
+  {
+   "id": "nha",
+   "vo": [
+    "Xây nhà ở gia đình,",
+    "có sân vườn và chỗ đậu xe."
+   ],
+   "shadow": 75,
+   "cam": [
+    {
+     "k": "lot",
+     "lot": "A1",
+     "az": -34,
+     "r": 50,
+     "up": 32,
+     "ty": 5
+    },
+    {
+     "k": "lot",
+     "lot": "A1",
+     "az": 14,
+     "r": 42,
+     "up": 26,
+     "ty": 5,
+     "at": "end"
+    }
+   ],
+   "els": [
+    {
+     "t": "lot",
+     "lot": "A1",
+     "at": 0,
+     "dims": false,
+     "fill": 0.1,
+     "out": 0.8
+    },
+    {
+     "t": "build",
+     "lot": "A1",
+     "use": "biet-thu",
+     "at": 0.15,
+     "dur": 1.9
+    },
+    {
+     "t": "title",
+     "at": "s1",
+     "lines": [
+      "Nhà ở *sân vườn*"
+     ],
+     "y": 230,
+     "size": 150
+    },
+    {
+     "t": "src",
+     "at": "s1+0.3",
+     "text": "Phương án 1 · 2 tầng",
+     "y": 430
+    }
+   ],
+   "post": 0.75
+  },
+  {
+   "id": "phoi",
+   "vo": [
+    "Hoặc nhà phố bốn tầng,",
+    "vừa ở, vừa làm văn phòng."
+   ],
+   "shadow": 75,
+   "cam": [
+    {
+     "k": "lot",
+     "lot": "A1",
+     "az": -62,
+     "r": 54,
+     "up": 34,
+     "ty": 7
+    },
+    {
+     "k": "lot",
+     "lot": "A1",
+     "az": -14,
+     "r": 46,
+     "up": 24,
+     "ty": 8,
+     "at": "end"
+    }
+   ],
+   "els": [
+    {
+     "t": "lot",
+     "lot": "A1",
+     "at": 0,
+     "dims": false,
+     "fill": 0.1,
+     "out": 0.8
+    },
+    {
+     "t": "build",
+     "lot": "A1",
+     "use": "nha-pho",
+     "at": 0.15,
+     "dur": 1.9
+    },
+    {
+     "t": "title",
+     "at": "s1",
+     "lines": [
+      "Nhà phố *4 tầng*"
+     ],
+     "y": 230,
+     "size": 150
+    },
+    {
+     "t": "src",
+     "at": "s1+0.3",
+     "text": "Phương án 2 · ở kết hợp văn phòng",
+     "y": 430
+    }
+   ],
+   "post": 0.75
+  },
+  {
+   "id": "cf",
+   "vo": [
+    "Mở quán cà phê sân vườn,",
+    "tận dụng khoảng sân phía trước."
+   ],
+   "shadow": 75,
+   "cam": [
+    {
+     "k": "lot",
+     "lot": "A1",
+     "az": -30,
+     "r": 44,
+     "up": 27,
+     "ty": 3
+    },
+    {
+     "k": "lot",
+     "lot": "A1",
+     "az": 18,
+     "r": 36,
+     "up": 21,
+     "ty": 3,
+     "at": "end"
+    }
+   ],
+   "els": [
+    {
+     "t": "lot",
+     "lot": "A1",
+     "at": 0,
+     "dims": false,
+     "fill": 0.1,
+     "out": 0.8
+    },
+    {
+     "t": "build",
+     "lot": "A1",
+     "use": "cafe",
+     "at": 0.15,
+     "dur": 1.9
+    },
+    {
+     "t": "title",
+     "at": "s1",
+     "lines": [
+      "Cà phê *sân vườn*"
+     ],
+     "y": 230,
+     "size": 150
+    },
+    {
+     "t": "src",
+     "at": "s1+0.3",
+     "text": "Phương án 3 · kinh doanh",
+     "y": 430
+    }
+   ],
+   "post": 0.75
+  },
+  {
+   "id": "ks",
+   "vo": [
+    "Khách sạn tám tầng,",
+    "nếu quy hoạch cho phép."
+   ],
+   "shadow": 75,
+   "cam": [
+    {
+     "k": "lot",
+     "lot": "A1",
+     "az": -46,
+     "r": 76,
+     "up": 44,
+     "ty": 14
+    },
+    {
+     "k": "lot",
+     "lot": "A1",
+     "az": 6,
+     "r": 68,
+     "up": 30,
+     "ty": 17,
+     "at": "end"
+    }
+   ],
+   "els": [
+    {
+     "t": "lot",
+     "lot": "A1",
+     "at": 0,
+     "dims": false,
+     "fill": 0.1,
+     "out": 0.8
+    },
+    {
+     "t": "build",
+     "lot": "A1",
+     "use": "khach-san",
+     "at": 0.15,
+     "dur": 1.9
+    },
+    {
+     "t": "title",
+     "at": "s1",
+     "lines": [
+      "Khách sạn *8 tầng*"
+     ],
+     "y": 230,
+     "size": 150
+    },
+    {
+     "t": "src",
+     "at": "s1+0.3",
+     "text": "Phương án 4 · cần đúng quy hoạch, giấy phép",
+     "y": 430
+    }
+   ],
+   "post": 0.75
+  },
+  {
+   "id": "tro",
+   "vo": [
+    "Hay dãy phòng trọ ba tầng,",
+    "cho thuê lâu dài."
+   ],
+   "shadow": 75,
+   "cam": [
+    {
+     "k": "lot",
+     "lot": "A1",
+     "az": 20,
+     "r": 50,
+     "up": 33,
+     "ty": 5
+    },
+    {
+     "k": "lot",
+     "lot": "A1",
+     "az": 68,
+     "r": 42,
+     "up": 27,
+     "ty": 5,
+     "at": "end"
+    }
+   ],
+   "els": [
+    {
+     "t": "lot",
+     "lot": "A1",
+     "at": 0,
+     "dims": false,
+     "fill": 0.1,
+     "out": 0.8
+    },
+    {
+     "t": "build",
+     "lot": "A1",
+     "use": "nha-tro",
+     "at": 0.15,
+     "dur": 1.9
+    },
+    {
+     "t": "title",
+     "at": "s1",
+     "lines": [
+      "Phòng trọ *3 tầng*"
+     ],
+     "y": 230,
+     "size": 150
+    },
+    {
+     "t": "src",
+     "at": "s1+0.3",
+     "text": "Phương án 5 · cho thuê",
+     "y": 430
+    }
+   ],
+   "post": 0.75
+  },
+  {
+   "id": "ch",
+   "vo": [
+    "Hoặc cửa hàng mặt tiền,",
+    "bán lẻ và cho thuê."
+   ],
+   "shadow": 75,
+   "cam": [
+    {
+     "k": "lot",
+     "lot": "A1",
+     "az": -24,
+     "r": 46,
+     "up": 26,
+     "ty": 4
+    },
+    {
+     "k": "lot",
+     "lot": "A1",
+     "az": 24,
+     "r": 38,
+     "up": 20,
+     "ty": 4,
+     "at": "end"
+    }
+   ],
+   "els": [
+    {
+     "t": "lot",
+     "lot": "A1",
+     "at": 0,
+     "dims": false,
+     "fill": 0.1,
+     "out": 0.8
+    },
+    {
+     "t": "build",
+     "lot": "A1",
+     "use": "cua-hang",
+     "at": 0.15,
+     "dur": 1.9
+    },
+    {
+     "t": "title",
+     "at": "s1",
+     "lines": [
+      "Cửa hàng *mặt tiền*"
+     ],
+     "y": 230,
+     "size": 150
+    },
+    {
+     "t": "src",
+     "at": "s1+0.3",
+     "text": "Phương án 6 · thương mại",
+     "y": 430
+    }
+   ],
+   "post": 0.75
+  },
+  {
+   "id": "cta",
+   "boom": true,
+   "note": "",
+   "shadow": 110,
+   "vo": [
+    "Trước khi xây, nhớ kiểm tra quy hoạch và giấy phép.",
+    "Cần tư vấn, tìm Facebook @FB."
+   ],
+   "post": 3,
+   "cam": [
+    {
+     "k": "lot",
+     "lot": "A1",
+     "az": 20,
+     "r": 80,
+     "up": 50,
+     "ty": 4
+    },
+    {
+     "k": "lot",
+     "lot": "A1",
+     "az": 60,
+     "r": 95,
+     "up": 60,
+     "ty": 4,
+     "at": "end"
+    }
+   ],
+   "els": [
+    {
+     "t": "lot",
+     "lot": "A1",
+     "at": 0,
+     "dims": false,
+     "out": "s1-0.1"
+    },
+    {
+     "t": "dim",
+     "a": 0.45,
+     "at": "s1-0.2"
+    },
+    {
+     "t": "title",
+     "at": 0.1,
+     "lines": [
+      "Kiểm tra",
+      "*quy hoạch trước*"
+     ],
+     "y": 150,
+     "size": 135
+    },
+    {
+     "t": "contact",
+     "at": "s1-0.1"
+    }
+   ]
+  }
+ ],
+ "cover": {
+  "t": 16.8,
+  "tag": "MÔ PHỎNG GIẢ ĐỊNH",
+  "lines": [
+   "Một lô đất",
+   "*xây được gì?*"
+  ],
+  "chips": [
+   [
+    "12×25",
+    "M"
+   ],
+   [
+    "300",
+    "M²"
+   ]
+  ],
+  "q": "Bạn sẽ xây gì?"
+ }
+}

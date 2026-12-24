@@ -1,0 +1,9 @@
+work/
+output/
+__pycache__/
+bds/data/
+bds/node_modules
+bds/package-lock.json
+bds/assets/
+bds/sfx/
+bds/contact.json
