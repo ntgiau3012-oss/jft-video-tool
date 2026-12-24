@@ -11,7 +11,7 @@ async function page(){const b=await chromium.launch({args:['--use-gl=angle','--u
  const total=JSON.parse(fs.readFileSync(wd+'/timeline.json')).total,n=Math.round(total*FPS),st=Date.now();let done=0;
  // moi tien trinh 1 doan lien tuc -> noi lai khong ma hoa lai
  const M=N*3,seg=[...Array(M)].map((_,k)=>[Math.round(n*k/M),Math.round(n*(k+1)/M),`${wd}/seg${String(k).padStart(2,'0')}.mp4`]),q=seg.slice();
- await Promise.all([...Array(N)].map(async()=>{const[b,p]=await page();let s;while(s=q.shift()){const[a,z,f]=s;const ff=spawn('ffmpeg',['-y','-v','error','-f','image2pipe','-framerate',''+FPS,'-c:v','mjpeg','-i','-','-c:v','libx264','-preset','medium','-crf','19','-threads','1','-pix_fmt','yuv420p',f],{stdio:['pipe','inherit','inherit']});
+ await Promise.all([...Array(N)].map(async()=>{const[b,p]=await page();let s;while(s=q.shift()){const[a,z,f]=s;const ff=spawn('ffmpeg',['-y','-v','error','-f','image2pipe','-framerate',''+FPS,'-c:v','mjpeg','-i','-','-c:v','libx264','-preset','medium','-crf','23','-threads','1','-pix_fmt','yuv420p',f],{stdio:['pipe','inherit','inherit']});
   for(let i=a;i<z;i++){await p.evaluate(t=>render(t),i/FPS);const u=await p.screenshot({type:'jpeg',quality:94});if(!ff.stdin.write(u))await new Promise(r=>ff.stdin.once('drain',r));if(++done%200===0)console.log(`${done}/${n} ${((Date.now()-st)/1e3).toFixed(0)}s`)}
   ff.stdin.end();await new Promise((r,j)=>ff.on('close',c=>c?j(Error('ffmpeg')):r()))}await b.close()}));
  fs.writeFileSync(wd+'/list.txt',seg.map(s=>`file '${s[2]}'`).join('\n'));

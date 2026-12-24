@@ -29,15 +29,15 @@ const RT=[OS,[135.758,34.985],[136.29,35.315],[136.686,35.316],NG,[137.06,34.969
 const RS=[];for(let i=0;i<RT.length-1;i++){const p=j=>RT[cl(j,0,RT.length-1)],a=p(i-1),b=p(i),c=p(i+1),d=p(i+2);for(let k=0;k<14;k++){const s=k/14;RS.push([0,1].map(q=>.5*(2*b[q]+(c[q]-a[q])*s+(2*a[q]-5*b[q]+4*c[q]-d[q])*s*s+(3*b[q]-a[q]-3*c[q]+d[q])*s*s*s)))}}RS.push(TK);const iNG=4*14;
 // ---------- camera
 const s=id=>L[id].start,e=id=>L[id].end;
-const tB=w('b2','vịnh Tokyo'),tA=w('b2','vịnh Ise'),tO=w('b2','vịnh Osaka'),port=w('d2','cảng Nagoya'),many=w('d2','Nhiều nhà máy'),mz=w('g2','Miyazaki');
+const tB=w('b2','vịnh Tokyo'),tA=w('b2','vịnh I sê'),tO=w('b2','vịnh Osaka'),port=w('d2','cảng Nagoya'),many=w('d2','Nhiều nhà máy'),mz=w('g2','Miyazaki');
 const cut0=s('b1')-.35,split1=[tB-.35,s('c1')-.12],split2=[s('i1')-.1,e('i1')+.1];
 const CAM=camera([
- [cut0-.9,136.2,35.5,15,0,0],[s('b1')+1.2,137.4,36.2,11.5,14,0],[e('b1'),137.6,35.5,9.6,24,6],[tB,137.3,35.1,8.6,28,14],
+ [cut0-.3,136.2,35.5,20.5,0,0],[s('b1')+1.7,137.3,36.1,12,14,0],[e('b1'),137.6,35.5,9.6,24,6],[tB,137.3,35.1,8.6,28,14],
  [s('c1')-.1,139.85,35.25,2.9,24,0],[s('c1')+1.6,139.83,35.42,1.95,40,-14],[w('c2','Nhưng'),139.79,35.47,1.55,52,-30],[e('c2')-.2,139.75,35.52,1.3,56,-42],
  [s('d1')+.9,137.25,35.0,4.2,34,-6],[e('d1'),136.98,34.93,2.75,42,6],[port-1.1,137.02,34.99,1.9,48,12],[port+.8,136.87,35.02,.62,56,24],[many-.1,136.865,35.03,.52,60,44],[many+1.6,137.0,34.98,1.7,50,26],[e('d3'),137.0,34.96,1.9,46,14],
  [s('e1')+1.1,135.4,34.66,2.7,38,4],[e('e1'),135.32,34.6,1.75,50,20],[s('e2')+1.2,136.15,34.75,4.1,52,28],[e('e2'),136.2,34.8,3.8,56,32],[s('e3')+1.1,135.36,34.6,1.9,50,22],[e('e3'),135.36,34.6,1.65,54,30],
- [s('f1')+1.3,137.5,35.0,6.6,40,36],[w('f1','năm mươi phút'),136.5,34.95,4.1,50,40],[w('f1','đi Tokyo')+.8,138.0,35.05,8.0,44,40],[e('f1'),138.1,35.05,7.6,46,42],
- [s('g1')+1,138.6,35.3,3.0,62,20],[e('g1'),138.65,35.3,2.6,64,10],[mz+.4,135.6,32.9,20.5,4,6],[e('g2'),135.6,33.0,19.6,8,8],
+ [s('f1')+1.3,137.6,34.9,9,36,34],[w('f1','năm mươi phút'),136.6,34.95,4.8,48,38],[w('f1','đi Tokyo')+.8,138.0,35.05,8.0,44,40],[e('f1'),138.1,35.05,7.6,46,42],
+ [s('g1')+1,138.6,35.3,3.0,62,20],[e('g1'),138.65,35.3,2.6,64,10],[mz+.4,135.5,32.8,22.5,0,4],[e('g2'),135.6,33.0,19,12,9],
  [s('g3')+1.2,139.7,35.55,2.2,48,-10],[e('g3'),139.72,35.6,1.6,54,-22],
  [s('h1')+1.4,138.73,35.28,1.25,70,-4],[e('h1'),138.73,35.3,1.05,71,24],
  [split2[1],138.2,35.6,6,30,10],[s('i2')+1.6,137.6,36.2,11,16,2],[TL.total,137.6,36.4,12.2,10,0]]);
@@ -72,6 +72,7 @@ function frame(t){
   const P=G.map(CAM(t),{bay,pref,pref1:p1,dim,pulse});
   // b1
   pop('n0','chip num',`<small>NGƯỜI VIỆT Ở NHẬT · 6/2026</small><b>${count(t,w('b1','gần bảy trăm'),693750,1.1)}</b><i>người</i>`,540,1420,t,w('b1','gần bảy trăm')-.1,tB-.4);
+  pop('t4','title','Người Việt ở Nhật<br><em>đông nhất ở đâu?</em>',540,480,t,s('b1')+.15,tB-.45);
   if(t<tB)SR='Nguồn: Cục Quản lý Xuất nhập cảnh Nhật Bản';
   // chu tren mat vinh
   const bayName=(id,h,lo,la,r,a,b)=>{const v=win(t,a,b,.4);if(v>0){const p=P(lo,la);put(el(id,'bay',h),p.x,p.y,v,{r})}};
@@ -86,12 +87,12 @@ function frame(t){
   }
   // ===== AICHI
   if(t>=s('d1')-.2&&t<s('e1')+.3){
-   pin(P,...NG,'pn',flag+'TỈNH AICHI','gold',t,w('d1','tỉnh Aichi')-.1,s('d2')+.1,170);
-   bayName('bi','VỊNH ISE',136.72,34.75,0,w('d1','vịnh Ise')-.1,s('d2')+.5);
+   pin(P,...NG,'pn',flag+'TỈNH AICHI','gold',t,w('d1','tỉnh Ai chi')-.1,s('d2')+.1,170);
+   bayName('bi','VỊNH ISE',136.72,34.75,0,w('d1','vịnh I sê')-.1,s('d2')+.5);
    pop('n4','chip num',`<small>AICHI · NGƯỜI VIỆT</small><b>${count(t,w('d1','gần bảy mươi'),72875,.8)}</b><i>người</i>`,540,1400,t,w('d1','gần bảy mươi')-.15,s('d2')+.15);
    pin(P,...TY,'py','TP. TOYOTA','',t,w('d2','quê hương')-.1,port-.1,190,1.1,-70);
    pin(P,136.86,35.045,'pp','CẢNG NAGOYA','',t,port,many+.3,170,1.15);
-   pop('n5','chip num',`<small>LƯỢNG HÀNG HOÁ</small><b>SỐ 1</b><i>Nhật Bản</i>`,540,1400,t,w('d2','lớn nhất')-.1,many-.1);
+   pop('n5','chip num',`<small>LƯỢNG HÀNG HOÁ</small><b style="line-height:1.3">SỐ 1</b><i>Nhật Bản</i>`,540,1400,t,w('d2','lớn nhất')-.1,many-.1);
    pop('n6','head','NHIỀU NHÀ MÁY → NHIỀU VIỆC',540,1400,t,many,s('d3')-.03,{s:.82});
    pop('n7','chip num',`<small>AICHI · LƯƠNG TỐI THIỂU</small><b>${count(t,w('d3','một nghìn'),1195,.7)}</b><i>yên/giờ</i>`,540,1400,t,s('d3')+.1,e('d3')+.15);
    SR=t<s('d2')?'Nguồn: Cục Quản lý XNC Nhật Bản, 6/2026':t>s('d3')?'Nguồn: Bộ Lao động Nhật Bản, từ 10/2026':t>port?'Nguồn: Cảng vụ Nagoya, số liệu 2025':'';
@@ -115,7 +116,7 @@ function frame(t){
    const t5=w('f1','đi Osaka'),t9=w('f1','đi Tokyo');
    if(t>t5){const u=ss((t-t5)/1.5);glow(q.slice(Math.round(iNG*(1-u)),iNG+1),'#ff5fd0',11,v);dot(q[Math.round(iNG*(1-u))],15,'#ff5fd0',v)}
    if(t>t9){const u=ss((t-t9)/1.7),k=Math.round(iNG+(q.length-1-iNG)*u);glow(q.slice(iNG,k+1),'#ffd34d',11,v);dot(q[k],15,'#ffd34d',v)}
-   pin(P,...OS,'fo','OSAKA','gold',t,s('f1')+.4,t9,90,1);pin(P,...NG,'fn','NAGOYA','gold',t,s('f1')+.9,e('f1')+.1,110,1);pin(P,...TK,'ft','TOKYO','gold',t,s('f1')+1.8,e('f1')+.1,90,1);
+   pin(P,...OS,'fo','OSAKA','gold',t,s('f1')+1.9,t9,90,1);pin(P,...NG,'fn','NAGOYA','gold',t,s('f1')+.9,e('f1')+.1,110,1);pin(P,...TK,'ft','TOKYO','gold',t,s('f1')+1.8,e('f1')+.1,90,1);
    pop('n11','chip num',`<small>NAGOYA → OSAKA</small><b>~50</b><i>phút</i>`,540,1420,t,w('f1','năm mươi')-.2,t9-.05);
    pop('n12','chip num',`<small>NAGOYA → TOKYO</small><b>~1,5</b><i>tiếng</i>`,540,1420,t,t9,e('f1')+.1);
   }
@@ -125,7 +126,7 @@ function frame(t){
    const a=mz-.1,b=e('g2')+.05,x=w('g2','cao hơn'),c=w('g2','Làm'),d=w('g2','chênh');
    pin(P,...MZ,'pm','MIYAZAKI <b>1.085</b>','',t,a,b,150,1.05,120);pin(P,...TK,'pk','TOKYO <b>1.280</b>','gold',t,x-.6,b,120,1.05,-250);
    pop('n13','chip num',`<small>CHÊNH MỖI GIỜ</small><b>+${count(t,x+.3,195,.6)}</b><i>yên</i>`,540,1390,t,x,c-.02);
-   if(t>c)pop('n14','chip num gold',`<small>195 YÊN × 160 GIỜ</small><b>${count(t,d,31200,.9)}</b><i>yên/tháng</i>`,540,1390,t,c,b);
+   if(t>c)pop('n14','chip num gold',`<small>195 YÊN × 160 GIỜ</small><b>${count(t,c+.35,31200,Math.max(1,d-c+.3))}</b><i>yên/tháng</i>`,540,1390,t,c,b);
    SR='Nguồn: Bộ Lao động Nhật Bản, 10/2026 · lương trước thuế';
   }
   if(t>=s('g3')-.1&&t<s('h1')+.3){const a=w('g3','tiền nhà')-.05,b=e('g3')+.1;

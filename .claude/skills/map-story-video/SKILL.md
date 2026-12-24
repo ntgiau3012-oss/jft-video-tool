@@ -35,3 +35,5 @@ Mã nguồn ở `mapvideo/`. Mẫu hoàn chỉnh: `mapvideo/stories/map01/`. L�
 - Khung có Biển Đông: luôn ghi QĐ. Hoàng Sa, QĐ. Trường Sa.
 - Ghi nguồn ảnh cuối video: ESA WorldCover · Copernicus · NASA.
 - Wikimedia hay chặn tạm (429). Muốn chèn ảnh thật, nên để người dùng gửi ảnh có quyền sử dụng.
+- Tên Nhật dễ bị giọng Việt đọc kiểu tiếng Anh: viết theo âm trong `vo` ("I sê", "Ai chi"), chữ trên hình giữ nguyên. Sau khi tạo giọng nên chép lại lời bằng Whisper để soát.
+- Render đủ ~93 giây mất khoảng 12 phút trên máy 4 nhân, nên gom hết lỗi qua ảnh xem trước rồi mới render.
