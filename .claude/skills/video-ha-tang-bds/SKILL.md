@@ -15,7 +15,7 @@ Mã nguồn ở `bds/` (trong kho mã, hoặc thư mục `bds/` nằm cạnh t�
 ## Phong cách
 - Nền vệ tinh tối, trời navy `#0b172b`; xanh tuyến `#3b7dff`; vàng nhấn `#ffb31a`; đỏ khoanh/ghim `#e5263b`.
 - Tiêu đề: League Gothic in hoa; chữ viết tay: Great Vibes; phụ đề và ghi chú: Montserrat. Cả ba có đủ dấu tiếng Việt.
-- Giọng `vi-VN-NamMinhNeural` +16% (nữ: `vi-VN-HoaiMyNeural`); nhạc tự tạo 104 BPM, tự nhỏ khi có giọng; −14 LUFS.
+- Giọng mặc định: kiểu `tin-tuc` (nam, nhanh, sáng, dứt khoát như bản tin), tự áp dụng khi tệp tập không ghi `voice`. Thông số nằm ở `STYLES` trong `bds/build.py`. Đổi giọng: `"voice":{"style":"tin-tuc","name":"en-US-AndrewMultilingualNeural","rate":"+18%","pitch":"+0Hz"}`; nghe thử: `python3 tools/voice_test.py OUTDIR "câu đọc"`. Giọng nữ: `vi-VN-HoaiMyNeural`. Tập mới đừng chép khối `voice` từ các tập cũ (kiểu đọc cũ +16%). Không sao chép (clone) giọng người khác từ video có sẵn; chỉ dùng giọng thu của chính người dùng hoặc người đã đồng ý. Kèm theo nhạc tự tạo 104 BPM, tự nhỏ khi có giọng; −14 LUFS.
 - 65–85 giây, 10–13 cảnh. Hook 3D → tư liệu → toàn tuyến → bay dọc tuyến → số liệu → trạng thái pháp lý → câu hỏi bình luận.
 
 ## Quy trình

@@ -22,7 +22,11 @@ def toks(t):
         if m[4]: out.append((m[4],m[4]))
         else: out.append((m[1]+(m[3] or ''),m[2]+(m[3] or '')))
     return out
-V=EP.get('voice',{})
+# kiểu đọc: rate/pitch cho máy đọc + bộ lọc làm sáng, nén cho chắc tiếng. Tập nào ghi sẵn "rate"/"pitch"/"name" thì giữ theo tập đó
+STYLES={'tin-tuc':{'name':'vi-VN-NamMinhNeural','rate':'+17%','pitch':'+12Hz','gap':.12,'af':'highpass=f=85,equalizer=f=170:t=q:w=0.9:g=-4,equalizer=f=1500:t=q:w=0.9:g=3.5,equalizer=f=3200:t=q:w=0.9:g=5,treble=g=4:f=6500,acompressor=threshold=-21dB:ratio=3.2:attack=6:release=110:makeup=2.2,alimiter=limit=0.95:level=false'}}
+V=EP.get('voice') or {'style':'tin-tuc'}
+if 'style' in V: V={**STYLES[V['style']],**{k:v for k,v in V.items() if k!='style'}}
+AF=V.pop('af','anull') if 'af' in V else 'anull'; GAP=V.pop('gap',.16)
 async def tts(text):
     k=hashlib.md5((text+json.dumps(V)).encode()).hexdigest()[:12]; f=f'{WD}/vo/{k}'
     if not os.path.exists(f+'.json'):
@@ -47,13 +51,13 @@ F=iter(asyncio.run(allt())); clips=[]; TL={'scenes':[]}; t=0
 for sc in EP['scenes']:
     st=t; t+=sc.get('pre',.15); segs=[]
     for l in sc.get('vo',[]):
-        f=next(F); a=wavread(f+'.mp3'); W=json.load(open(f+'.json')); s0=W[0][1]; e0=W[-1][2]; a=a[int(max(0,s0-.04)*SR):int((e0+.09)*SR)]; b=t-max(0,s0-.04); clips.append((t,a))
+        f=next(F); a=wavread(f+'.mp3',AF); W=json.load(open(f+'.json')); s0=W[0][1]; e0=W[-1][2]; a=a[int(max(0,s0-.04)*SR):int((e0+.09)*SR)]; b=t-max(0,s0-.04); clips.append((t,a))
         T=toks(l); pos=[];n=0
         for x,y,z in W: pos.append((n,y)); n+=len(norm(x))
         ws=[];n=0
         for d,sp in T:
             y=[q for p,q in pos if p<=n] or [s0]; ws.append([d,round(b+y[-1],3)]); n+=len(norm(sp))
-        segs.append({'start':round(t,3),'end':round(b+e0,3),'words':ws}); t=b+e0+sc.get('gap',.16)
+        segs.append({'start':round(t,3),'end':round(b+e0,3),'words':ws}); t=b+e0+sc.get('gap',GAP)
     t=max(t+sc.get('post',.12),st+sc.get('min',0)); TL['scenes'].append({'start':round(st,3),'dur':round(t-st,3),'segs':segs})
 TL['total']=round(t,3); N=int(t*SR); vo=np.zeros(N+SR*3)
 for x,a in clips: i=int(x*SR); vo[i:i+len(a)]+=a
