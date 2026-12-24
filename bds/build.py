@@ -38,14 +38,14 @@ async def tts(text):
         json.dump(w,open(f+'.json','w'),ensure_ascii=False)
     return f
 async def allt():
-    s=asyncio.Semaphore(2)
+    s=asyncio.Semaphore(4)
     async def g(x):
-        for k in range(4):
+        for k in range(6):
             try:
-                async with s: return await tts(x)
-            except (edge_tts.exceptions.EdgeTTSException,OSError):
-                if k==3: raise
-                await asyncio.sleep(4*(k+1))
+                async with s: return await asyncio.wait_for(tts(x),9)  # máy đọc đôi khi treo kết nối
+            except (edge_tts.exceptions.EdgeTTSException,OSError,asyncio.TimeoutError):
+                if k==5: raise
+                await asyncio.sleep(1+k)
     return await asyncio.gather(*[g(' '.join(b for _,b in toks(l))) for sc in EP['scenes'] for l in sc.get('vo',[])])
 F=iter(asyncio.run(allt())); clips=[]; TL={'scenes':[]}; t=0
 for sc in EP['scenes']:
@@ -80,7 +80,7 @@ for b in range(bars):
     c=CH[b%4]; T0=b*4*bt
     if b%4 not in cache: cache[b%4]=pad(c)
     add(cache[b%4],T0,.55); n=int(bt*.95*SR); uu=np.arange(n)/SR
-    for k in range(4): add(np.tanh(1.6*np.sin(2*np.pi*hz(c[0]-12)*uu))*np.exp(-uu*3.2)*np.minimum(uu/.006,1),T0+k*bt,.42); add(kick,T0+k*bt,.75 if b else .5)
+    for k in range(6): add(np.tanh(1.6*np.sin(2*np.pi*hz(c[0]-12)*uu))*np.exp(-uu*3.2)*np.minimum(uu/.006,1),T0+k*bt,.42); add(kick,T0+k*bt,.75 if b else .5)
     for k in range(16):
         if b: add(pl(c[1+[0,2,1,3,2,1,3,2][k%8]]+12+(12 if k%8==5 else 0)),T0+k*bt/4,.13,(-.5,.5)[k%2])
         if b>1: add(hat,T0+k*bt/4,.05 if k%4!=2 else .13,.2)
