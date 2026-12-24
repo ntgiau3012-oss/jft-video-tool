@@ -109,7 +109,8 @@
       0.35,
       0.6
      ],
-     "img": "assets/tt.jpg"
+     "img": "assets/tt.jpg",
+     "out": "s1-0.02"
     },
     {
      "t": "doc",
