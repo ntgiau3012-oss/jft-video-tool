@@ -28,7 +28,8 @@ python3 + numpy, ffmpeg, curl, node + playwright (chromium). Mạng phải tới
 - Tập 5 – `ep05.json`: 5 câu chào hỏi đầu giờ & tan ca
 - Tập 6 – `ep06.json`: 5 câu nói sai khi nhận việc từ sếp
 - Tập 7 – `ep07.json`: 5 câu mời & từ chối đồng nghiệp
-- Tập 8 (đã hé lộ ở cuối Tập 7): 5 câu báo cáo tiến độ với sếp
+- Tập 8 – `ep08.json`: 5 câu báo cáo tiến độ với sếp
+- Tập 9 (đã hé lộ ở cuối Tập 8): 5 câu khi ốm, mệt ở chỗ làm
 
 ## Mẹo
 - Chữ con dấu (`hook.stamp`) tự thu nhỏ theo độ dài; vẫn nên giữ ngắn (≤ 10 ký tự) cho mạnh.
