@@ -15,4 +15,9 @@ Hoạt hình vẽ hoàn toàn bằng mã (Canvas 2D), giọng đọc tiếng Vi�
 | `template/scenes.js` | 10 cảnh trong khung vuông |
 | `template/main.js` | khung ngoài, 9 kiểu chuyển cảnh, phụ đề |
 
-Tiền lương và khoản trừ trong tập là số minh họa; nhân vật hư cấu.
+## Phong cách "vui" (`"style":"vui"`)
+Tập `hoi-that-dap-that`: tông sáng, cắt cảnh theo nhịp 126 BPM, kiểu hỏi nhanh đáp thật.
+- `template/vui.js`: nhân vật nhãn dán, cảnh, khung ngoài, 5 kiểu chuyển cảnh; `template/places.js`: 13 bối cảnh Nhật; `sound_vui.py`: nhạc và tiếng động.
+- Dùng ảnh thật: đặt `street.jpg`, `train.jpg`, `room.jpg`, `factory.jpg`, `market.jpg`... vào `assets/hoi-that-dap-that/`, kèm `credits.json` dạng `{"street":"tên tác giả"}`. Ảnh thật tự thay hình vẽ cùng tên.
+
+Trong tập `tin-nhan-da-xoa`, tiền lương và khoản trừ là số minh họa; nhân vật hư cấu.
