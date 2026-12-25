@@ -22,6 +22,9 @@ Các quy tắc cố định dưới đây áp dụng cho cả ba kiểu.
 4. **Chỉ ghi điều anh Giàu đã cho.** Không tự thêm lương, phí, quyền lợi, hạn nộp, tên xí nghiệp. Lương tối thiểu của tỉnh không phải lương của đơn, đừng để người xem nhầm.
 5. Ảnh AI phải có chữ "Ảnh minh hoạ" (mẫu tự gắn). Không dùng ảnh AI giả làm địa danh thật hoặc xí nghiệp thật.
 
+6. **Không để TikTok cắt hoặc che chữ.** Trên điện thoại, app phóng video cho đầy màn hình (mất ~54 px mỗi bên), ô tìm kiếm che phần trên, cột nút che mép phải, mô tả che phần dưới. Mọi chữ, ảnh, liên hệ phải nằm trong: x 95–985, y 250–1505; từ y 900 trở xuống thì x tối đa 890. `donhang/ui.js` (`SAFE`) tự ép vào vùng này cho mẫu bản đồ và đơn hàng.
+   **Luôn chạy `python3 tiktok.py ../work/<slug>`** (hoặc đưa file MP4) để xem ảnh giả lập giao diện TikTok trước khi giao video.
+
 ## Cần hỏi gì
 Bắt buộc: số người, nam/nữ, công việc, tỉnh ở Nhật. Thiếu một trong bốn mục này mới hỏi, gom vào một lần. Độ tuổi, lương, quyền lợi, ngày phỏng vấn, ảnh xưởng thật: có thì dùng, không có thì bỏ dòng đó và nhắc trong câu trả lời.
 
@@ -30,7 +33,7 @@ Chạy trong `mapvideo/`.
 1. Chép `stories/dh01_hiroshima-linh-kien` thành `stories/dhXX_<tinh>-<viec>`, sửa `donhang.json`.
 2. Kiểm lời đọc: `LOI=1 ./donhang.sh stories/dhXX_...`
 3. Kiếm ảnh (mục Ảnh).
-4. Chụp thử: `PREVIEW=1.5,4,6,8,11,14,17,20,24,28,33 ./donhang.sh stories/dhXX_...`, ghép `../work/<slug>/pv_*.jpg` lại rồi xem. Tỉnh mới tự tải ảnh vệ tinh, mất chừng 20 giây.
+4. Chụp thử: `PREVIEW=1.5,4,6,8,11,14,17,20,24,28,33 ./donhang.sh stories/dhXX_...`, rồi `python3 tiktok.py ../work/<slug>` và xem `tiktok.jpg`. Tỉnh mới tự tải ảnh vệ tinh, mất chừng 20 giây.
 5. Dựng thật: `./donhang.sh stories/dhXX_...`, chạy nền, khoảng 5 phút cho 35 giây video. Ra `../output/<slug>.mp4`.
 6. Kiểm bản cuối: tách khung hình xem lại, độ to khoảng −15 LUFS, không khung đen. Chép ngược lời bằng Whisper để soát tên công ty, số điện thoại, tên tỉnh; máy hay chép sai tên công ty nên nhờ anh Giàu nghe lại.
 7. Commit, push, gửi video. Trả lời nêu: đã có gì, ảnh nào là minh hoạ, thông tin nào còn thiếu.
@@ -68,8 +71,7 @@ Thứ tự ưu tiên: ảnh thật anh Giàu gửi → thư viện `stories/map0
 - TikTok, Facebook có thể hạn chế tin tuyển dụng ghi giới tính hoặc độ tuổi, nhất là khi chạy quảng cáo. Nhắc anh Giàu một câu.
 - Số liệu về Nhật (lương tối thiểu, số người Việt) đổi hằng năm: tìm lại số mới nhất, đối chiếu 2 nguồn, hiện nguồn trên hình.
 - Khung hình có Biển Đông luôn ghi QĐ. Hoàng Sa, QĐ. Trường Sa (mẫu đã có).
-- Chừa góc trên (liên hệ, logo) và khoảng 330 px dưới cùng cho giao diện TikTok.
 - Mạng cần tới: `*.amazonaws.com`, `raw.githubusercontent.com`, `speech.platform.bing.com`, `huggingface.co`, `commons.wikimedia.org` (lần đầu), `export-download.canva.com` (nếu dùng Canva).
 
 ## Cấu trúc
-`mapvideo/donhang.sh` (chạy tất cả) · `donhang/kichban.py` (phiếu → lời đọc) · `donhang/scene.js`, `ui.js`, `index.html` (hình) · `donhang/congty.json` (công ty, liên hệ, giọng) · `geo/spot.py` (cận cảnh và viền tỉnh) · `anh.py` (ảnh).
+`mapvideo/donhang.sh` (chạy tất cả) · `donhang/kichban.py` (phiếu → lời đọc) · `donhang/scene.js`, `ui.js`, `index.html` (hình) · `donhang/congty.json` (công ty, liên hệ, giọng) · `geo/spot.py` (cận cảnh và viền tỉnh) · `anh.py` (ảnh) · `tiktok.py` (giả lập TikTok).

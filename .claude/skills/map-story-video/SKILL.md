@@ -40,7 +40,7 @@ Mã nguồn ở `mapvideo/`. Mẫu hoàn chỉnh: `mapvideo/stories/map01/`. L�
 
 ## Lỗi hay gặp
 - Nhãn lọt khung: hai điểm xa nhau cần khoảng cách camera ≥ bề ngang / 0,39.
-- Chừa góc trên phải (logo) và ~330px dưới cùng (giao diện TikTok).
+- Vùng an toàn TikTok: x 95–985, y 250–1505, từ y 900 trở xuống x tối đa 890. `donhang/ui.js` tự ép chữ và ảnh vào vùng này; soát bằng `python3 tiktok.py <WORK hoặc file mp4>`.
 - Khung có Biển Đông: luôn ghi QĐ. Hoàng Sa, QĐ. Trường Sa.
 - Ghi nguồn ảnh cuối video: ESA WorldCover · Copernicus · NASA.
 - Wikimedia hay chặn tạm (429): xem mục Ảnh để lấy nguồn khác.

@@ -16,7 +16,7 @@ function frame(t){
  if(t<cut){
   const c=GC(t),P=G.globe({lon:c.lon,lat:c.lat,r:c.dist},t*.0022,1-ss((t-cut+1.6)/1.4));
   [[105.85,21.03,'#ffd34d',.3],[106.7,10.8,'#7ff0ff',.6]].forEach(([lo,la,col,d])=>{const g=ss((t-d)/1.7);if(g<=0)return;const pts=[];for(let i=0;i<=60*g;i++){const u=i/60,p=P(lo+(X-lo)*u,la+(Y-la)*u+4*Math.sin(Math.PI*u),1+.17*Math.sin(Math.PI*u));if(p.vis)pts.push(p)}glow(pts,col,6,.9*(1-ss((t-cut+.7)/.6)));if(pts.length&&g<1)dot(pts[pts.length-1],11,col)});
-  [['QĐ. Hoàng Sa',112,16.5],['QĐ. Trường Sa',113.8,9.6]].forEach(([n,lo,la],i)=>{const p=P(lo,la);if(p.vis&&t<2)put(el('is'+i,'isl',n),p.x,p.y,1-ss((t-1.35)/.3))});
+  [['QĐ. Hoàng Sa',112,16.5],['QĐ. Trường Sa',113.8,9.6]].forEach(([n,lo,la],i)=>{const p=P(lo,la);if(p.vis&&t<2)put(el('is'+i,'isl',n),p.x,p.y,1-ss((t-1.35)/.3),{raw:true})});
   pop('t1','title',(D.hook&&D.hook.chu)||`Tuyển <em>${D.so_nguoi}</em><br>đi Nhật làm việc`,540,470,t,-.5,cut-.1);
   pop('t2','head',D.cong_viec.toUpperCase(),540,1330,t,Math.min(1.1,cut*.4),cut-.1,{s:.86});
  }else{
@@ -36,7 +36,7 @@ function frame(t){
   pop('z2','tel',`<img src="logo.png"><small>Gọi tư vấn & đăng ký: ${C.nguoi}</small><b>${D.sdt_hien}</b><i>${C.web}</i>`,540,860,t,y0+.3,999,{z:4});
   pop('z3','job',D.tom_tat,540,1200,t,y0+.7,999,{s:.8,z:4});
   pop('z4','head','＋ Theo dõi '+C.ten,540,1350,t,z0,999,{s:.85,z:4});
-  pop('z5','chip',CRED,540,1520,t,z0+.3,999,{s:.62,z:4});
+  pop('z5','chip',CRED,540,1520,t,z0+.3,999,{s:.74,z:4});
  }
  src.textContent=SR;src.style.opacity=SR?.95:0;
  const f=1-Math.abs(t-cut)/.16;if(f>0){cx.save();cx.globalAlpha=f*.5;cx.fillStyle='#cfeaff';cx.fillRect(0,0,1080,1920);cx.restore()}
