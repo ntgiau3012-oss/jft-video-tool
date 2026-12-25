@@ -41,3 +41,9 @@ Kiểu video thứ hai: flycam trên bản đồ vệ tinh, giọng nam đọc l
 - Lần đầu tự tải dữ liệu bản đồ vào `mapvideo/cache/`. Cần mạng tới `*.amazonaws.com`, `commons.wikimedia.org`, `raw.githubusercontent.com`, `speech.platform.bing.com`.
 - Công thức và cách làm tập mới: `.claude/skills/map-story-video/SKILL.md`.
 - Map 1 – `stories/map01`: Nơi đông người Việt nhất nước Nhật. Có ảnh địa điểm, liên hệ anh Giàu suốt video và phần tuyển dụng Hiroshima. Nguồn ảnh: `stories/map01/photos.json`.
+
+## Video đơn hàng (skill "Đơn hàng")
+Điền phiếu `mapvideo/stories/dhXX/donhang.json`, máy tự viết lời đọc và dựng video tuyển dụng 30–45 giây: bay từ Việt Nam tới tỉnh ở Nhật, ảnh địa điểm, thông tin đơn, liên hệ anh Giàu.
+- Render: `cd mapvideo && ./donhang.sh stories/dh01_hiroshima-linh-kien` (thêm `LOI=1` để chỉ xem lời đọc, `PREVIEW=2,9,20` để chỉ chụp khung hình).
+- Hướng dẫn đầy đủ: `.claude/skills/don-hang/SKILL.md`. Đổi số điện thoại, giọng đọc: `mapvideo/donhang/congty.json`.
+- Đơn 1 – `stories/dh01_hiroshima-linh-kien`: 10 nữ, 18–28 tuổi, lắp ráp linh kiện điện tử, Hiroshima

@@ -4,7 +4,8 @@ export const LAYERS={asia:[97,5,146,46],L1:[128.5,30.5,146,45.6],L2:[134.3,33.4,
 const K=Math.cos(36*Math.PI/180), D=Math.PI/180, EX=1.9;
 export const W=1080,H=1920;
 export const world=(lo,la,km=0)=>new THREE.Vector3((lo-137)*K,la-35,km/111*EX);
-export async function createEngine(canvas){
+export async function createEngine(canvas,LAYERS_=LAYERS){ // LAYERS_: doi bo lop anh, vd {asia,L1,L2,spot_x:[...]}
+  const LAYERS=LAYERS_;
   const R=new THREE.WebGLRenderer({canvas,antialias:false,preserveDrawingBuffer:true});
   R.setSize(W,H,false);R.autoClear=false;R.outputColorSpace=THREE.LinearSRGBColorSpace;
   const TL=new THREE.TextureLoader();

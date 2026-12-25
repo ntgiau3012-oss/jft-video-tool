@@ -4,6 +4,8 @@ description: Dựng video dọc TikTok kiểu "flycam trên bản đồ vệ tin
 ---
 # Video kể chuyện trên bản đồ vệ tinh
 
+Video tuyển người cho một đơn hàng cụ thể: dùng skill `don-hang`.
+
 Mã nguồn ở `mapvideo/`. Mẫu hoàn chỉnh: `mapvideo/stories/map01/`. Lệnh: `cd mapvideo && ./make.sh stories/map01` (thêm `PREVIEW=2,9,20` để chỉ chụp khung hình).
 
 ## Công thức học từ video mẫu (@vietnambuildandinvest, 2:33)

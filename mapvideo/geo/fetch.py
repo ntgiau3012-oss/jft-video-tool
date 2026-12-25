@@ -56,4 +56,4 @@ def run(name):
     mx=((lo+180)/360*n-tx0)*256-.5; my=(((1-np.arcsinh(np.tan(np.radians(la)))/np.pi)/2*n)-ty0)*256-.5
     el=cv2.remap(big,np.tile(mx.astype(np.float32),(H,1)),np.tile(my.astype(np.float32)[:,None],(1,W)),cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE)
     np.savez(f"geo/{name}.npz",rgb=rgb,wc=wc,el=el); print(name,rgb.shape,"valid",(rgb[...,0]>0).mean().round(3),"el",el.min(),el.max(),"miss",miss[:4],len(miss),flush=True)
-run(sys.argv[1])
+if __name__=="__main__": run(sys.argv[1])
