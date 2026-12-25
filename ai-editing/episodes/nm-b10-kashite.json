@@ -1,0 +1,370 @@
+{
+ "slug": "nm-b10-kashite",
+ "format": "story",
+ "no": 10,
+ "style": "retry",
+ "source": {
+  "book": "Nhập môn",
+  "lesson": 10,
+  "topic": "Mượn bút ở văn phòng",
+  "kaiwa": "Ở chỗ làm, hỏi mượn đồng nghiệp văn phòng phẩm và đồ dùng nhỏ, người kia đưa cho",
+  "pattern": "N、貸してください / N、借りてもいいですか？"
+ },
+ "answer": {
+  "ja": "ペン、貸[か]してください。",
+  "romaji": "pen, kashite kudasai.",
+  "vi": "Cho em mượn cây bút ạ."
+ },
+ "scenes": [
+  {
+   "place": "office",
+   "music": "sneaky",
+   "beats": [
+    {
+     "who": "bot",
+     "ja": "ペン、借[か]りてください！",
+     "bot": "shock",
+     "botHold": "emoji:🖊️",
+     "card": {
+      "tone": "hook",
+      "lines": [
+       "Hỏi mượn cây bút,",
+       "ai dè {MẤT BÚT} luôn??"
+      ]
+     },
+     "sounds": [
+      {
+       "name": "huh",
+       "delay": 44,
+       "volume": 0.6
+      }
+     ]
+    },
+    {
+     "say": "Sai đúng một chữ, đi mượn mà lại thành cho mượn!",
+     "keep": true,
+     "bot": "front"
+    }
+   ]
+  },
+  {
+   "place": "office",
+   "partner": "friend",
+   "label": "LẦN 1: bút hết mực",
+   "music": "work",
+   "beats": [
+    {
+     "who": "bot",
+     "ja": "ペン、借[か]りてください！",
+     "vi": "Bút nè, … mượn đi!",
+     "bot": "offer",
+     "botHold": "emoji:🖊️"
+    },
+    {
+     "who": "partner",
+     "ja": "いいの？ありがとう！",
+     "vi": "Được hả? Cảm ơn nha!",
+     "partner": "joy",
+     "bot": "idle",
+     "botHold": null,
+     "partnerHold": "emoji:🖊️"
+    },
+    {
+     "pause": 80,
+     "hush": true,
+     "shot": "bot",
+     "bot": "shock",
+     "partner": "joy",
+     "stamp": {
+      "text": "BÚT EM ĐÂU RỒI?",
+      "ok": false
+     },
+     "sounds": [
+      {
+       "name": "drop"
+      },
+      {
+       "name": "laugh-crowd-2",
+       "delay": 26
+      }
+     ]
+    },
+    {
+     "say": "Nói kiểu đó là đang mời người ta mượn đồ của mình!",
+     "bot": "shy",
+     "partner": "idle",
+     "card": {
+      "tone": "bad",
+      "lines": [
+       "{「かりてください」}",
+       "= Hãy mượn của tôi đi"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "place": "office",
+   "partner": "boss",
+   "label": "⏪ LẦN 2: nói gọn lại",
+   "music": "sneaky",
+   "beats": [
+    {
+     "who": "bot",
+     "ja": "すみません、ペン、ください！",
+     "vi": "Cho em cây bút đi!",
+     "bot": "shout",
+     "partnerHold": "emoji:🖊️"
+    },
+    {
+     "who": "partner",
+     "ja": "え？これ、わたしの…",
+     "vi": "Hả? Bút này của anh mà…",
+     "partner": "shy",
+     "bot": "idle"
+    },
+    {
+     "pause": 62,
+     "hush": true,
+     "shot": "partner",
+     "partner": "freeze",
+     "bot": "idle",
+     "stamp": {
+      "text": "XIN LUÔN HẢ?",
+      "ok": false
+     },
+     "sounds": [
+      {
+       "name": "fail"
+      }
+     ]
+    },
+    {
+     "say": "Nói vậy là xin luôn rồi, có phải mượn đâu!",
+     "bot": "shock",
+     "partner": "idle",
+     "card": {
+      "tone": "bad",
+      "lines": [
+       "{「ください」} = XIN LUÔN",
+       "không hẹn ngày trả"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "place": "supermarket",
+   "music": "bouncy",
+   "beats": [
+    {
+     "say": "Muốn mượn đồ của người ta, phải nói thế này:",
+     "bot": "point",
+     "card": {
+      "tone": "good",
+      "answer": true
+     }
+    },
+    {
+     "who": "bot",
+     "ja": "ペン、貸[か]してください。",
+     "keep": true,
+     "bot": "offer"
+    },
+    {
+     "say": "Cần mượn món nào thì thay tên món đó vào.",
+     "keep": true,
+     "bot": "point"
+    }
+   ]
+  },
+  {
+   "place": "office",
+   "partner": "boss",
+   "label": "⏪ LẦN 3: nói cho đúng",
+   "music": "work",
+   "beats": [
+    {
+     "who": "bot",
+     "ja": "すみません、ペン、貸[か]してください！",
+     "vi": "Xin lỗi, cho em mượn bút ạ!",
+     "bot": "talk",
+     "partner": "idle"
+    },
+    {
+     "who": "partner",
+     "ja": "はい、どうぞ！",
+     "vi": "Đây, em cứ dùng đi!",
+     "partner": "offer",
+     "bot": "joy",
+     "table": {
+      "kind": "emoji:🖊️"
+     },
+     "stamp": {
+      "text": "ĐÚNG RỒI!",
+      "ok": true
+     },
+     "sounds": [
+      {
+       "name": "tada",
+       "delay": 20,
+       "volume": 0.5
+      }
+     ]
+    },
+    {
+     "laugh": {
+      "who": "partner",
+      "sound": "laugh-boss"
+     },
+     "keep": true,
+     "bot": "laugh"
+    }
+   ]
+  },
+  {
+   "place": "sightseeing",
+   "partner": "neighbor",
+   "label": "Đi chơi thì gặp mưa:",
+   "music": "travel",
+   "beats": [
+    {
+     "who": "bot",
+     "ja": "すみません、傘[かさ]、貸[か]してください！",
+     "vi": "Cho em mượn cây dù với ạ!",
+     "bot": "shy"
+    },
+    {
+     "who": "partner",
+     "ja": "いいですよ！どうぞ！",
+     "vi": "Được chứ! Em cầm đi!",
+     "partner": "offer",
+     "bot": "joy",
+     "table": {
+      "kind": "emoji:☂️"
+     },
+     "sounds": [
+      {
+       "name": "ding"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "place": "shop",
+   "music": "bouncy",
+   "beats": [
+    {
+     "say": "Dùng xong nhớ đem trả, rồi cảm ơn một câu nha!",
+     "bot": "point",
+     "card": {
+      "tone": "good",
+      "lines": [
+       "Có mượn, có trả"
+      ]
+     }
+    },
+    {
+     "who": "bot",
+     "ja": "充電器[じゅうでんき]、貸[か]してください！",
+     "keep": true,
+     "bot": "offer",
+     "row": {
+      "icon": "🔌",
+      "ja": "充電器[じゅうでんき]、貸[か]してください",
+      "text": "Mượn cục sạc"
+     }
+    },
+    {
+     "who": "bot",
+     "ja": "ホチキス、貸[か]してください！",
+     "keep": true,
+     "bot": "talk",
+     "row": {
+      "icon": "📎",
+      "ja": "ホチキス、貸[か]してください",
+      "text": "Mượn đồ bấm giấy"
+     }
+    },
+    {
+     "who": "bot",
+     "ja": "ありがとうございました！",
+     "keep": true,
+     "bot": "bow",
+     "row": {
+      "icon": "🙇",
+      "ja": "ありがとうございました",
+      "text": "Nói khi đem trả"
+     }
+    }
+   ]
+  },
+  {
+   "place": "izakaya",
+   "partner": "boss",
+   "label": "Tối đó, ở quán nhậu:",
+   "music": "izakaya",
+   "beats": [
+    {
+     "who": "partner",
+     "ja": "お金[かね]、貸[か]してください！",
+     "vi": "Cho anh mượn tiền nha!",
+     "partner": "offer",
+     "bot": "idle",
+     "table": {
+      "kind": "emoji:🍻"
+     }
+    },
+    {
+     "pause": 60,
+     "hush": true,
+     "shot": "bot",
+     "bot": "shock",
+     "partner": "offer",
+     "sounds": [
+      {
+       "name": "gasp"
+      }
+     ]
+    },
+    {
+     "who": "bot",
+     "ja": "お金[かね]は、ちょっと…",
+     "vi": "Tiền thì em hơi…",
+     "bot": "shy",
+     "partner": "idle"
+    },
+    {
+     "say": "Còn bạn, có ai mượn đồ mà tới giờ chưa trả không?",
+     "shot": "bot",
+     "bot": "front",
+     "partner": "idle",
+     "card": {
+      "tone": "hook",
+      "lines": [
+       "Ai mượn bạn mà chưa trả?"
+      ],
+      "credit": true
+     }
+    },
+    {
+     "laugh": {
+      "who": "bot",
+      "sound": "giggle-vina"
+     },
+     "keep": true,
+     "shot": "bot",
+     "partner": "idle",
+     "sounds": [
+      {
+       "name": "chuckle-soft",
+       "delay": 8,
+       "volume": 0.8
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
