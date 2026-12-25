@@ -11,7 +11,7 @@ from rasterio.enums import Resampling as R
 ctx=ssl.create_default_context(cafile=CA)
 S2="/vsicurl/https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/rgbnir/2021/N%02d/ESA_WorldCover_10m_2021_v200_N%02dE%03d_S2RGBNIR.tif"
 WC="/vsicurl/https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N%02dE%03d_Map.tif"
-L={"asia":(97,5,146,46,60,6),"L1":(128.5,30.5,146.0,45.6,220,8),"L2":(134.3,33.4,141.1,36.4,1200,10),
+L={"hiro":(131.9,33.9,133.5,35.1,2000,10),"asia":(97,5,146,46,60,6),"L1":(128.5,30.5,146.0,45.6,220,8),"L2":(134.3,33.4,141.1,36.4,1200,10),
 "tokyo":(139.5,35.1,140.3,35.9,4000,11),"osaka":(134.9,34.25,135.7,34.95,4000,11),"ise":(136.4,34.5,137.4,35.4,4000,11)}
 def run(name):
     x0,y0,x1,y1,p,z=L[name]; W=round((x1-x0)*p);H=round((y1-y0)*p)

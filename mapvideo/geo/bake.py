@@ -1,7 +1,7 @@
 """geo/*.npz -> tex/*.jpg (mau dat/bien), *_h.png (do cao), mat na vinh + vien tinh. Them vinh/tinh moi: sua B va P."""
 import numpy as np,cv2,json,sys
 from concurrent.futures import ThreadPoolExecutor as TP
-L={"asia":(97,5,146,46,60),"L1":(128.5,30.5,146.0,45.6,220),"L2":(134.3,33.4,141.1,36.4,1200),"tokyo":(139.5,35.1,140.3,35.9,4000),"osaka":(134.9,34.25,135.7,34.95,4000),"ise":(136.4,34.5,137.4,35.4,4000)}
+L={"hiro":(131.9,33.9,133.5,35.1,2000),"asia":(97,5,146,46,60),"L1":(128.5,30.5,146.0,45.6,220),"L2":(134.3,33.4,141.1,36.4,1200),"tokyo":(139.5,35.1,140.3,35.9,4000),"osaka":(134.9,34.25,135.7,34.95,4000),"ise":(136.4,34.5,137.4,35.4,4000)}
 def color(n):
     x0,y0,x1,y1,p=L[n]; d=np.load(f"geo/{n}.npz"); a=d["rgb"].astype(np.float32); wc=d["wc"]; el=d["el"]
     valid=a[...,0]>0
@@ -43,7 +43,7 @@ if __name__=="__main__":
     P=[poly("東京都","L2",s,35.4),poly("大阪府","L2",s),poly("愛知県","L2",s)]
     glow=lambda l,w:np.clip(np.maximum(l,cv2.GaussianBlur(l.astype(np.float32),(0,0),w)*3.0),0,255).astype(np.uint8)
     cv2.imwrite("tex/pfill.png",np.dstack([P[2][0],P[1][0],P[0][0]])); cv2.imwrite("tex/pline.png",np.dstack([glow(P[i][1],5) for i in(2,1,0)]))
-    A=[poly("宮崎県","L1",1),poly("愛知県","L1",1),poly("東京都","L1",1,35.4)]
+    A=[poly("宮崎県","L1",1.5),poly("広島県","L1",1.5),poly("東京都","L1",1.5,35.4)]
     cv2.imwrite("tex/p1fill.png",np.dstack([a[0] for a in A[::-1]]));cv2.imwrite("tex/p1line.png",np.dstack([glow(a[1],2.5) for a in A[::-1]]))
     x0,y0,x1,y1,p=L["L2"]; w=W["L2"].astype(np.uint8)
     w=cv2.morphologyEx(w,cv2.MORPH_OPEN,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(9,9)))

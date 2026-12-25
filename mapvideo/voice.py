@@ -8,13 +8,14 @@ import edge_tts
 S=json.load(open(sys.argv[1],encoding="utf-8")); W=sys.argv[2]; os.makedirs(W+"/vo",exist_ok=True)
 sem=asyncio.Semaphore(3)
 async def one(l):
-    key=hashlib.md5((l["vo"]+S["voice"]+S["rate"]).encode()).hexdigest()[:10]; b=f"{W}/vo/{l['id']}_{key}"
+    rate=l.get("rate",S["rate"])   # toc do rieng tung cau, vd cau co ten cong ty doc cham lai
+    key=hashlib.md5((l["vo"]+S["voice"]+rate).encode()).hexdigest()[:10]; b=f"{W}/vo/{l['id']}_{key}"
     if not os.path.exists(b+".wav"):
         async with sem:
             for k in range(6):
                 try:
                     a=b"";w=[]
-                    async for c in edge_tts.Communicate(l["vo"],S["voice"],rate=S["rate"],boundary="WordBoundary").stream():
+                    async for c in edge_tts.Communicate(l["vo"],S["voice"],rate=rate,boundary="WordBoundary").stream():
                         if c["type"]=="audio": a+=c["data"]
                         elif c["type"]=="WordBoundary": w.append([c["offset"]/1e7,c["duration"]/1e7,c["text"]])
                     assert a and w; break
@@ -30,6 +31,6 @@ for l,b in zip(S["lines"],B):
     w=json.load(open(b+".json")); n=wave.open(b+".wav").getnframes()/48000
     s0=max(0,w[0][0]-.04); s1=min(n,w[-1][0]+w[-1][1]+.12)   # cat khoang lang dau/cuoi
     t+=l["gap"]; out.append(dict(id=l["id"],start=t,end=t+s1-s0,wav=os.path.basename(b)+".wav",cut=[s0,s1],words=[[round(t+o-s0,3),x] for o,_,x in w])); t+=s1-s0
-json.dump(dict(slug=S["slug"],lines=out,total=round(t+1.6,3)),open(W+"/timeline.json","w"),ensure_ascii=False)
+json.dump(dict(slug=S["slug"],lines=out,total=round(t+S.get("tail",1.6),3)),open(W+"/timeline.json","w"),ensure_ascii=False)
 for o in out: print(f"{o['start']:6.2f}-{o['end']:6.2f} {o['id']}")
-print("total",t+1.6)
+print("total",t+S.get("tail",1.6))

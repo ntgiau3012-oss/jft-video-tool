@@ -1,6 +1,6 @@
 // Dong co ban do 3D: 1 luoi dia hinh bam theo camera + nhieu lop anh ve tinh (tho -> net) tron trong shader.
 import * as THREE from './three.module.js';
-export const LAYERS={asia:[97,5,146,46],L1:[128.5,30.5,146,45.6],L2:[134.3,33.4,141.1,36.4],tokyo:[139.5,35.1,140.3,35.9],osaka:[134.9,34.25,135.7,34.95],ise:[136.4,34.5,137.4,35.4]};
+export const LAYERS={asia:[97,5,146,46],L1:[128.5,30.5,146,45.6],L2:[134.3,33.4,141.1,36.4],tokyo:[139.5,35.1,140.3,35.9],osaka:[134.9,34.25,135.7,34.95],ise:[136.4,34.5,137.4,35.4],hiro:[131.9,33.9,133.5,35.1]};
 const K=Math.cos(36*Math.PI/180), D=Math.PI/180, EX=1.9;
 export const W=1080,H=1920;
 export const world=(lo,la,km=0)=>new THREE.Vector3((lo-137)*K,la-35,km/111*EX);
@@ -39,7 +39,7 @@ export async function createEngine(canvas){
      float focus=clamp(dot(bf,bay)+dot(pf,pref)+dot(p1f,pref1),0.,1.);
      c*=1.-dim*(1.-focus);
      c=mix(c,vec3(.03,.53,.62),dot(bf,bay)*.62);
-     float gb=pow(clamp(dot(bg,bay),0.,1.),1.+1.6*(1.-smoothstep(.5,2.2,dist)))*(.85+.15*pulse);float gp=clamp(dot(pl,pref)+dot(p1l,pref1),0.,1.)*(1.-smoothstep(.0,.35,gb));
+     float gb=pow(clamp(dot(bg,bay),0.,1.),1.+1.6*(1.-smoothstep(.5,2.2,dist)))*(.85+.15*pulse);float gp=clamp(dot(pl,pref)+pow(clamp(dot(p1l,pref1),0.,1.),1.+3.*(1.-smoothstep(1.,5.,dist))),0.,1.)*(1.-smoothstep(.0,.35,gb));
      c=mix(c,vec3(.35,.98,1.),gb*.92);
      float pfv=dot(pf,pref)+dot(p1f,pref1);c=mix(c,c*1.25+vec3(.10,.09,.02),pfv*.55);
      c=mix(c,vec3(1.,.86,.36),gp*.95);

@@ -25,8 +25,15 @@ Mã nguồn ở `mapvideo/`. Mẫu hoàn chỉnh: `mapvideo/stories/map01/`. L�
 4. Xem trước khoảng 20 khung hình rải đều, sửa, rồi mới render.
 5. Render xong, tách khung hình của MP4 để soát lại và kiểm độ to.
 
+## Ảnh, liên hệ, tuyển dụng (yêu cầu cố định của anh Giàu)
+- **Tới địa điểm nào hoặc nêu số liệu nào cũng phải có ảnh.** Đặt ảnh ở `stories/mapXX/ph/<tên>.jpg`, khai báo tác giả trong `photos.json` (`by`, `lic`, `src`), gọi `card(id,'tên','nhãn',t,bắt đầu,kết thúc)` hoặc `full(...)` cho ảnh toàn màn hình. Dòng ghi nguồn cuối video tự lấy từ `photos.json`.
+- Nguồn ảnh dùng được: YFCC100M (siêu dữ liệu trên huggingface `dalle-mini/YFCC100M_OpenAI_subset`, ảnh ở `multimedia-commons.s3-us-west-2.amazonaws.com/data/images/<3 ký tự đầu của key>/<3 ký tự sau>/<key>.jpg`). Chỉ lấy CC BY; bỏ NC, ND. Cảnh chung chung (xưởng, nhà thuê) có thể tạo bằng Canva và **phải ghi "Ảnh minh hoạ"**; không dùng ảnh AI giả làm địa danh thật.
+- Ô đỏ `#call` (Anh Giàu 0935 100 583) hiện suốt video; cảnh cuối là thẻ liên hệ lớn.
+- Tên công ty phải đọc đủ "Công ty Vinamex HR": viết `Vi na méc Hát rờ` trong `vo` và đặt `"rate": "-2%"` cho câu đó để đọc chậm, rõ.
+- Đơn hàng: chỉ ghi thông tin anh Giàu đã cho, không tự thêm lương hay quyền lợi.
+
 ## Vùng mới
-- Có sẵn: toàn Nhật (L1), Kansai–Kanto (L2), cận cảnh 3 vịnh Tokyo/Osaka/Ise.
+- Có sẵn: toàn Nhật (L1), Kansai–Kanto (L2), cận cảnh 3 vịnh Tokyo/Osaka/Ise và Hiroshima.
 - Thêm cận cảnh: khai báo cùng tên và cùng khung toạ độ ở `geo/fetch.py`, `geo/bake.py`, `engine.js` (LAYERS). Thêm viền tỉnh hoặc vịnh: sửa `P`/`B` trong `geo/bake.py`.
 
 ## Lỗi hay gặp
@@ -34,6 +41,6 @@ Mã nguồn ở `mapvideo/`. Mẫu hoàn chỉnh: `mapvideo/stories/map01/`. L�
 - Chừa góc trên phải (logo) và ~330px dưới cùng (giao diện TikTok).
 - Khung có Biển Đông: luôn ghi QĐ. Hoàng Sa, QĐ. Trường Sa.
 - Ghi nguồn ảnh cuối video: ESA WorldCover · Copernicus · NASA.
-- Wikimedia hay chặn tạm (429). Muốn chèn ảnh thật, nên để người dùng gửi ảnh có quyền sử dụng.
+- Wikimedia hay chặn tạm (429): xem mục Ảnh để lấy nguồn khác.
 - Tên Nhật dễ bị giọng Việt đọc kiểu tiếng Anh: viết theo âm trong `vo` ("I sê", "Ai chi"), chữ trên hình giữ nguyên. Sau khi tạo giọng nên chép lại lời bằng Whisper để soát.
-- Render đủ ~93 giây mất khoảng 12 phút trên máy 4 nhân, nên gom hết lỗi qua ảnh xem trước rồi mới render.
+- Render 116 giây mất khoảng 15 phút trên máy 4 nhân, nên gom hết lỗi qua ảnh xem trước rồi mới render.

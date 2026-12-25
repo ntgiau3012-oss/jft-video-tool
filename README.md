@@ -40,4 +40,4 @@ Kiểu video thứ hai: flycam trên bản đồ vệ tinh, giọng nam đọc l
 - Render: `cd mapvideo && ./make.sh stories/map01`.
 - Lần đầu tự tải dữ liệu bản đồ vào `mapvideo/cache/`. Cần mạng tới `*.amazonaws.com`, `commons.wikimedia.org`, `raw.githubusercontent.com`, `speech.platform.bing.com`.
 - Công thức và cách làm tập mới: `.claude/skills/map-story-video/SKILL.md`.
-- Map 1 – `stories/map01`: Nơi đông người Việt nhất nước Nhật
+- Map 1 – `stories/map01`: Nơi đông người Việt nhất nước Nhật. Có ảnh địa điểm, liên hệ anh Giàu suốt video và phần tuyển dụng Hiroshima. Nguồn ảnh: `stories/map01/photos.json`.

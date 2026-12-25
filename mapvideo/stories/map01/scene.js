@@ -21,8 +21,13 @@ function glow(pts,col,wd,a=1){if(pts.length<2)return;cx.save();cx.globalAlpha=a;
 function dot(p,r,col='#fff',a=1){cx.save();cx.globalAlpha=a;cx.shadowColor=col;cx.shadowBlur=30;cx.fillStyle='#fff';cx.beginPath();cx.arc(p.x,p.y,r,0,7);cx.fill();cx.fill();cx.restore()}
 function pin(P,lo,la,id,html,cls,t,a,b,lift=130,sc=1,dx=0){const v=win(t,a,b,.25);if(v<=0)return;const p=P(lo,la);if(!p.ok)return;const h=lift*out((t-a)/.5);cx.save();cx.globalAlpha=v;cx.strokeStyle='#fff';cx.lineWidth=3;cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(p.x+dx,p.y-h);cx.stroke();cx.restore();dot(p,9,'#8fe9ff',v);put(el(id,'chip '+cls,html),p.x+dx,p.y-h,v,{ay:1,s:sc})}
 function beam(P,lo,la,km,col,id,html,t,a,b){const v=win(t,a,b,.25);if(v<=0)return;const g=out((t-a)/1.1),p=P(lo,la),q=P(lo,la,km*g),W=30;cx.save();cx.globalAlpha=v;const gr=cx.createLinearGradient(p.x,p.y,q.x,q.y);gr.addColorStop(0,col+'66');gr.addColorStop(1,col+'ff');cx.shadowColor=col;cx.shadowBlur=34;cx.fillStyle=gr;cx.beginPath();cx.ellipse(p.x,p.y,W,W*.45,0,0,Math.PI);cx.lineTo(q.x-W,q.y);cx.ellipse(q.x,q.y,W,W*.45,0,Math.PI,0,true);cx.closePath();cx.fill();cx.shadowBlur=0;cx.fillStyle='#ffffffcc';cx.beginPath();cx.ellipse(q.x,q.y,W,W*.45,0,0,7);cx.fill();cx.restore();put(el(id,'chip',html),q.x,q.y-26,v,{ay:1})}
+// anh: pop len kem nhan, ben trong zoom cham
+function card(id,img,label,t,a,b,o={}){const v=win(t,a,b,.2,.25);if(v<=0)return;const{x=234,y=1310,w:cw=360,h=430,z=2}=o,d=el(id,'card',`<img src="ph/${img}.jpg">`+(label?`<span>${label}</span>`:''));d.style.width=cw+'px';d.style.height=h+'px';d.firstChild.style.transform=`scale(${1.03+.035*(t-a)})`;put(d,x,y+(1-out((t-a)/.5))*70,v,{z,r:(1-out((t-a)/.5))*-5,s:.85+.15*back((t-a)/.5)})}
+function full(id,img,t,a,b){const v=win(t,a,b,.4,.35);if(v<=0)return;const d=el(id,'full',`<img src="ph/${img}.jpg">`);d.firstChild.style.transform=`scale(${1.02+.018*(t-a)})`;put(d,0,0,v,{ax:0,ay:0})}
+const num=(id,html,t,a,b,g='')=>pop(id,'chip num '+g,html,452,1430,t,a,b,{ax:0,z:3});
 const I={yen:'<svg viewBox="0 0 24 24"><path d="M5 3l7 9 7-9M12 12v9M7 13h10M7 17h10"/></svg>',home:'<svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v11h14V10M10 21v-6h4v6"/></svg>',clock:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>',train:'<svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="14" rx="4"/><path d="M5 11h14M9 14h.01M15 14h.01M8 21l2-4M16 21l-2-4"/></svg>'};
 const flag='<svg width="42" height="28" style="vertical-align:-3px;margin-right:12px"><rect width="42" height="28" rx="4" fill="#fff"/><circle cx="21" cy="14" r="8.5" fill="#d4122e"/></svg>';
+const PH=await (await fetch('photos.json')).json(),IMGS=Object.keys(PH),BY=[...new Set(Object.values(PH).map(p=>p.by).filter(Boolean))],CRED='Ảnh (CC BY 2.0): '+BY.map((n,i)=>n+(i==BY.length-1?'':i%4==3?'<br>':' · ')).join('')+'<br>Ảnh minh hoạ: Canva AI';
 // ---------- toa do
 const TK=[139.767,35.681],NG=[136.882,35.171],OS=[135.500,34.70],TY=[137.156,35.083],MZ=[131.42,31.91];
 const RT=[OS,[135.758,34.985],[136.29,35.315],[136.686,35.316],NG,[137.06,34.969],[137.382,34.763],[137.735,34.704],[138.015,34.769],[138.389,34.972],[138.663,35.142],[138.911,35.127],[139.078,35.104],[139.155,35.256],[139.617,35.507],[139.739,35.628],TK];
@@ -30,7 +35,7 @@ const RS=[];for(let i=0;i<RT.length-1;i++){const p=j=>RT[cl(j,0,RT.length-1)],a=
 // ---------- camera
 const s=id=>L[id].start,e=id=>L[id].end;
 const tB=w('b2','vịnh Tokyo'),tA=w('b2','vịnh I sê'),tO=w('b2','vịnh Osaka'),port=w('d2','cảng Nagoya'),many=w('d2','Nhiều nhà máy'),mz=w('g2','Miyazaki');
-const cut0=s('b1')-.35,split1=[tB-.35,s('c1')-.12],split2=[s('i1')-.1,e('i1')+.1];
+const cut0=s('b1')-.35,split1=[tB-.35,s('c1')-.12],split2=[s('i1')-.1,e('i2')+.1];
 const CAM=camera([
  [cut0-.3,136.2,35.5,20.5,0,0],[s('b1')+1.7,137.3,36.1,12,14,0],[e('b1'),137.6,35.5,9.6,24,6],[tB,137.3,35.1,8.6,28,14],
  [s('c1')-.1,139.85,35.25,2.9,24,0],[s('c1')+1.6,139.83,35.42,1.95,40,-14],[w('c2','Nhưng'),139.79,35.47,1.55,52,-30],[e('c2')-.2,139.75,35.52,1.3,56,-42],
@@ -40,12 +45,12 @@ const CAM=camera([
  [s('g1')+1,138.6,35.3,3.0,62,20],[e('g1'),138.65,35.3,2.6,64,10],[mz+.4,135.5,32.8,22.5,0,4],[e('g2'),135.6,33.0,19,12,9],
  [s('g3')+1.2,139.7,35.55,2.2,48,-10],[e('g3'),139.72,35.6,1.6,54,-22],
  [s('h1')+1.4,138.73,35.28,1.25,70,-4],[e('h1'),138.73,35.3,1.05,71,24],
- [split2[1],138.2,35.6,6,30,10],[s('i2')+1.6,137.6,36.2,11,16,2],[TL.total,137.6,36.4,12.2,10,0]]);
+ [split2[1],135.6,34.9,6,30,10],[s('j1')+1.5,132.8,34.35,3.0,38,4],[e('j1'),132.47,34.33,1.6,50,-8],[s('j3'),132.45,34.33,1.25,54,-26],[TL.total,132.46,34.33,1.9,46,-50]]);
 const GC=camera([[0,108,10,4.3,0],[s('a1')+1.5,111,16,3.0,0],[s('a2')+.6,130,32,1.95,0],[e('a2')-.4,136.2,35.6,1.55,0],[cut0+.6,136.2,35.5,1.262,0]]);
 const sub={tokyo:t=>({lon:139.87,lat:35.40,dist:1.75-.05*t,pitch:38+t*1.6,bearing:-12-3*t}),ise:t=>({lon:136.78,lat:34.83,dist:2.1-.05*t,pitch:36+t*1.6,bearing:4+3*t}),osaka:t=>({lon:135.24,lat:34.52,dist:1.75-.05*t,pitch:38+t*1.6,bearing:8+3*t})};
 function split(t,t0,t1,ap,names){const v=win(t,t0,t1,.01,.01);if(v<=0)return false;G.clear();const hh=640;[['tokyo',[1,0,0]],['ise',[0,0,1]],['osaka',[0,1,0]]].forEach(([k,b],i)=>{
   const g=out((t-ap[i])/.45);G.map(sub[k](t-t0),{bay:b.map(q=>q*g),pulse:Math.sin(t*5),dim:.45*(1-g)},[0,i*hh,1080,hh]);
-  if(g>0)put(el('sp'+i,'chip num',names[i]),540,i*hh+hh-46,g,{ay:1,s:.8+.2*g})});
+  if(g>0)[['tokyo','aichi','osaka'][i]].forEach(m=>card('st'+i,m,'',t,ap[i],t1,{x:170,y:i*hh+(i?330:425),w:232,h:290}));put(el('sp'+i,'chip num',names[i]),620,i*hh+hh-46,g,{ay:1,s:.8+.2*g})});
  cx.fillStyle='#fff';[1,2].forEach(i=>cx.fillRect(0,i*hh-4,1080,8));return true}
 // ---------- ve 1 khung hinh
 function frame(t){
@@ -68,11 +73,12 @@ function frame(t){
   const b3=on(w('b2','ba vùng vịnh'),tB+.2);
   bay=[Math.max(kC,b3,kF*.7),Math.max(kE,b3,kF*.7),Math.max(kD,b3,kF*.7)];
   pref=[0,Math.max(on(s('e1')+.4,e('e1')+.3),kE2)*.9,Math.max(on(s('d1')+.4,port-.9),kE2)*.9];dim=.28*Math.max(kC,kD,kE,b3,kF);
-  const kG=on(s('g2')+.2,e('g2'));p1=[kG,0,kG];dim=Math.max(dim,.35*kG);
+  const kG=on(s('g2')+.2,e('g2'));p1=[kG,on(s('j1')+.9,999),kG];dim=Math.max(dim,.35*kG);
   const P=G.map(CAM(t),{bay,pref,pref1:p1,dim,pulse});
   // b1
-  pop('n0','chip num',`<small>NGƯỜI VIỆT Ở NHẬT · 6/2026</small><b>${count(t,w('b1','gần bảy trăm'),693750,1.1)}</b><i>người</i>`,540,1420,t,w('b1','gần bảy trăm')-.1,tB-.4);
+  num('n0',`<small>NGƯỜI VIỆT Ở NHẬT</small><b>${count(t,w('b1','gần bảy trăm'),693750,1.1)}</b><i>người</i>`,t,w('b1','gần bảy trăm')-.1,tB-.4);
   pop('t4','title','Người Việt ở Nhật<br><em>đông nhất ở đâu?</em>',540,480,t,s('b1')+.15,tB-.45);
+  card('k0','commute','Ga tàu ở Nhật',t,w('b1','gần bảy trăm')-.2,tB-.4);
   if(t<tB)SR='Nguồn: Cục Quản lý Xuất nhập cảnh Nhật Bản';
   // chu tren mat vinh
   const bayName=(id,h,lo,la,r,a,b)=>{const v=win(t,a,b,.4);if(v>0){const p=P(lo,la);put(el(id,'bay',h),p.x,p.y,v,{r})}};
@@ -80,33 +86,36 @@ function frame(t){
   if(t>=s('c1')-.2&&t<s('d1')+.3){
    bayName('bt','VỊNH TOKYO',139.86,35.42,-32,s('c1')+.5,w('c2','Lương')+.6);
    pin(P,...TK,'pt',flag+'TOKYO','gold',t,s('c1')+.4,e('c2')+.1,150);
-   pop('n1','chip num',`<small>TOKYO · NGƯỜI VIỆT</small><b>${count(t,w('c1','gần năm mươi'),58809)}</b><i>người</i>`,540,1390,t,w('c1','gần năm mươi')-.1,s('c2')-.02);
-   pop('n2','chip num',`<small>LƯƠNG TỐI THIỂU · CAO NHẤT NƯỚC</small><b>${count(t,w('c2','một nghìn'),1280)}</b><i>yên/giờ</i>`,540,1390,t,w('c2','cao nhất')-.1,w('c2','Nhưng')-.05);
-   pop('n3','chip icon',I.home+'NHÀ ĐẮT',540,1380,t,w('c2','tiền thuê')-.1,e('c2')+.05,{s:1.15});
+   num('n1',`<small>TOKYO · NGƯỜI VIỆT</small><b>${count(t,w('c1','gần năm mươi'),58809)}</b><i>người</i>`,t,w('c1','gần năm mươi')-.1,s('c2')-.02);
+   num('n2',`<small>LƯƠNG CAO NHẤT NƯỚC</small><b>${count(t,w('c2','một nghìn'),1280)}</b><i>yên/giờ</i>`,t,w('c2','cao nhất')-.1,w('c2','Nhưng')-.05);
+   card('k1','tokyo','Tokyo',t,s('c1')+.5,s('c2')+.05);card('k2','yen','Lương tính theo giờ',t,s('c2')+.2,w('c2','Nhưng')-.05);card('k3','danchi','Nhà thuê (minh hoạ)',t,w('c2','Nhưng')+.1,e('c2')+.05);
+   pop('n3','chip icon',I.home+'NHÀ ĐẮT',620,1410,t,w('c2','tiền thuê')-.1,e('c2')+.05,{s:1.15});
    SR=t<s('c2')?'Nguồn: Cục Quản lý XNC Nhật Bản, 6/2026':'Nguồn: Bộ Lao động Nhật Bản, từ 10/2026';
   }
   // ===== AICHI
   if(t>=s('d1')-.2&&t<s('e1')+.3){
    pin(P,...NG,'pn',flag+'TỈNH AICHI','gold',t,w('d1','tỉnh Ai chi')-.1,s('d2')+.1,170);
-   bayName('bi','VỊNH ISE',136.72,34.75,0,w('d1','vịnh I sê')-.1,s('d2')+.5);
-   pop('n4','chip num',`<small>AICHI · NGƯỜI VIỆT</small><b>${count(t,w('d1','gần bảy mươi'),72875,.8)}</b><i>người</i>`,540,1400,t,w('d1','gần bảy mươi')-.15,s('d2')+.15);
+   bayName('bi','VỊNH ISE',136.74,34.87,0,w('d1','vịnh I sê')-.1,s('d2')+.5);
+   num('n4',`<small>AICHI · NGƯỜI VIỆT</small><b>${count(t,w('d1','gần bảy mươi'),72875,.8)}</b><i>người</i>`,t,w('d1','gần bảy mươi')-.15,s('d2')+.15);
    pin(P,...TY,'py','TP. TOYOTA','',t,w('d2','quê hương')-.1,port-.1,190,1.1,-70);
    pin(P,136.86,35.045,'pp','CẢNG NAGOYA','',t,port,many+.3,170,1.15);
-   pop('n5','chip num',`<small>LƯỢNG HÀNG HOÁ</small><b style="line-height:1.3">SỐ 1</b><i>Nhật Bản</i>`,540,1400,t,w('d2','lớn nhất')-.1,many-.1);
-   pop('n6','head','NHIỀU NHÀ MÁY → NHIỀU VIỆC',540,1400,t,many,s('d3')-.03,{s:.82});
-   pop('n7','chip num',`<small>AICHI · LƯƠNG TỐI THIỂU</small><b>${count(t,w('d3','một nghìn'),1195,.7)}</b><i>yên/giờ</i>`,540,1400,t,s('d3')+.1,e('d3')+.15);
+   num('n5',`<small>LƯỢNG HÀNG HOÁ</small><b style="line-height:1.3">SỐ 1</b><i>Nhật Bản</i>`,t,w('d2','lớn nhất')-.1,many-.1);
+   pop('n6','head','NHIỀU NHÀ MÁY<br>→ NHIỀU VIỆC',700,1430,t,many,s('d3')-.03,{s:.76});
+   num('n7',`<small>AICHI · LƯƠNG TỐI THIỂU</small><b>${count(t,w('d3','một nghìn'),1195,.7)}</b><i>yên/giờ</i>`,t,s('d3')+.1,e('d3')+.15);
+   card('k4','aichi','Nagoya, tỉnh Aichi',t,w('d1','tỉnh Ai chi'),s('d2')+.05);card('k5','toyota','Bảo tàng ô tô Toyota',t,w('d2','quê hương'),port-.15);card('k6','port','Cảng Nagoya',t,port+.05,many-.1);card('k7','plant','Ảnh minh hoạ',t,many+.05,s('d3')-.03);card('k8','yen','Lương tính theo giờ',t,s('d3')+.1,e('d3')+.15);
    SR=t<s('d2')?'Nguồn: Cục Quản lý XNC Nhật Bản, 6/2026':t>s('d3')?'Nguồn: Bộ Lao động Nhật Bản, từ 10/2026':t>port?'Nguồn: Cảng vụ Nagoya, số liệu 2025':'';
   }
   // ===== OSAKA
   if(t>=s('e1')-.2&&t<s('f1')+.3){
    pin(P,...OS,'po',flag+'OSAKA','gold',t,w('e1','Osaka')-.1,s('e2')+.2,170);
-   bayName('bo','VỊNH OSAKA',135.22,34.50,-20,w('e1','Osaka')+.2,s('e2')+.2);
+   bayName('bo','VỊNH OSAKA',135.2,34.58,-20,w('e1','Osaka')+.2,s('e2')+.2);
    pop('h1','head','👑 VỊ TRÍ SỐ 1',540,480,t,s('e1')+.1,e('e1')+.1);
-   pop('n8','chip num',`<small>OSAKA · NGƯỜI VIỆT</small><b>${count(t,w('e1','với hơn'),73072,.9)}</b><i>người</i>`,540,1400,t,w('e1','với hơn')-.1,s('e2')+.1);
+   num('n8',`<small>OSAKA · NGƯỜI VIỆT</small><b>${count(t,w('e1','với hơn'),73072,.9)}</b><i>người</i>`,t,w('e1','với hơn')-.1,s('e2')+.1);
    beam(P,...OS,73072/2200,'#ffd34d','bm1','OSAKA <b>73.072</b>',t,s('e2')+.35,e('e2'));
    beam(P,...NG,72875/2200,'#53e6ff','bm2','AICHI <b>72.875</b>',t,s('e2')+.5,e('e2'));
    pop('n9','chip num gold',`<small>CHỈ HƠN</small><b>${count(t,w('e2','một trăm'),197,.6)}</b><i>người</i>`,540,1420,t,w('e2','chỉ hơn')-.05,e('e2')+.05);
-   pop('n10','chip num',`<small>OSAKA · LƯƠNG TỐI THIỂU</small><b>${count(t,w('e3','một nghìn'),1231,.7)}</b><i>yên/giờ</i>`,540,1400,t,s('e3')+.2,e('e3')+.15);
+   num('n10',`<small>OSAKA · LƯƠNG TỐI THIỂU</small><b>${count(t,w('e3','một nghìn'),1231,.7)}</b><i>yên/giờ</i>`,t,s('e3')+.2,e('e3')+.15);
+   card('k9','osaka','Khu Dotonbori, Osaka',t,w('e1','Osaka'),s('e2')+.05);card('k10','castle','Từ lâu đài Osaka',t,s('e3')+.15,e('e3')+.15);
    SR=t<s('e3')?'Nguồn: Cục Quản lý XNC Nhật Bản, 6/2026':'Nguồn: Bộ Lao động Nhật Bản, từ 10/2026';
   }
   // ===== SHINKANSEN
@@ -117,35 +126,50 @@ function frame(t){
    if(t>t5){const u=ss((t-t5)/1.5);glow(q.slice(Math.round(iNG*(1-u)),iNG+1),'#ff5fd0',11,v);dot(q[Math.round(iNG*(1-u))],15,'#ff5fd0',v)}
    if(t>t9){const u=ss((t-t9)/1.7),k=Math.round(iNG+(q.length-1-iNG)*u);glow(q.slice(iNG,k+1),'#ffd34d',11,v);dot(q[k],15,'#ffd34d',v)}
    pin(P,...OS,'fo','OSAKA','gold',t,s('f1')+1.9,t9,90,1);pin(P,...NG,'fn','NAGOYA','gold',t,s('f1')+.9,e('f1')+.1,110,1);pin(P,...TK,'ft','TOKYO','gold',t,s('f1')+1.8,e('f1')+.1,90,1);
-   pop('n11','chip num',`<small>NAGOYA → OSAKA</small><b>~50</b><i>phút</i>`,540,1420,t,w('f1','năm mươi')-.2,t9-.05);
-   pop('n12','chip num',`<small>NAGOYA → TOKYO</small><b>~1,5</b><i>tiếng</i>`,540,1420,t,t9,e('f1')+.1);
+   card('k11','train','Tàu siêu tốc Shinkansen',t,w('f1','tàu siêu tốc')-.1,e('f1')+.1,{x:870,y:1160,w:340,h:390});
+   pop('n11','chip num',`<small>NAGOYA → OSAKA</small><b>~50</b><i>phút</i>`,540,1475,t,w('f1','năm mươi')-.2,t9-.05);
+   pop('n12','chip num',`<small>NAGOYA → TOKYO</small><b>~1,5</b><i>tiếng</i>`,540,1475,t,t9,e('f1')+.1);
   }
   // ===== CHENH LUONG
   pop('w1','title','Đừng chọn chỉ vì<br><em>lương giờ!</em>',540,520,t,w('g1','đừng'),e('g1')+.1);
   if(t>=s('g2')-.1&&t<s('g3')+.2){
    const a=mz-.1,b=e('g2')+.05,x=w('g2','cao hơn'),c=w('g2','Làm'),d=w('g2','chênh');
    pin(P,...MZ,'pm','MIYAZAKI <b>1.085</b>','',t,a,b,150,1.05,120);pin(P,...TK,'pk','TOKYO <b>1.280</b>','gold',t,x-.6,b,120,1.05,-250);
-   pop('n13','chip num',`<small>CHÊNH MỖI GIỜ</small><b>+${count(t,x+.3,195,.6)}</b><i>yên</i>`,540,1390,t,x,c-.02);
-   if(t>c)pop('n14','chip num gold',`<small>195 YÊN × 160 GIỜ</small><b>${count(t,c+.35,31200,Math.max(1,d-c+.3))}</b><i>yên/tháng</i>`,540,1390,t,c,b);
+   pop('n13','chip num',`<small>CHÊNH MỖI GIỜ</small><b>+${count(t,x+.3,195,.6)}</b><i>yên</i>`,540,1475,t,x,c-.02);
+   if(t>c)pop('n14','chip num gold',`<small>195 YÊN × 160 GIỜ</small><b>${count(t,c+.35,31200,Math.max(1,d-c+.3))}</b><i>yên/tháng</i>`,540,1475,t,c,b);
+   card('k12','miyazaki','Đền Udo, Miyazaki',t,mz,b,{x:770,y:1170,w:380,h:400});
    SR='Nguồn: Bộ Lao động Nhật Bản, 10/2026 · lương trước thuế';
   }
   if(t>=s('g3')-.1&&t<s('h1')+.3){const a=w('g3','tiền nhà')-.05,b=e('g3')+.1;
    pop('m1','title','Nhưng <em>vơi rất nhanh</em>',540,480,t,w('g3','có thể'),b);
-   pop('i1','chip icon',I.home+'TIỀN NHÀ',380,1390,t,a,b,{s:1.1});pop('i2','chip icon',I.train+'ĐI LẠI',700,1390,t,w('g3','đi lại')-.05,b,{s:1.1})}
+   card('i1','danchi','TIỀN NHÀ',t,a,b,{x:345,y:1320,w:360,h:440});card('i2','commute','ĐI LẠI',t,w('g3','đi lại')-.05,b,{x:735,y:1320,w:360,h:440})}
   // ===== 3 CAU HOI
-  if(t>=s('h1')-.1&&t<s('i1')){const b=split2[0],q=[['THỰC NHẬN?',I.yen,w('h1','Thực nhận')],['TIỀN NHÀ?',I.home,w('h1','Tiền nhà')],['TĂNG CA?',I.clock,w('h1','tăng ca')]];
+  if(t>=s('h1')-.1&&t<s('i1')){const b=split2[0],q=[['THỰC NHẬN?','yen',w('h1','Thực nhận')],['TIỀN NHÀ?','danchi',w('h1','Tiền nhà')],['TĂNG CA?','plant',w('h1','tăng ca')]];
    pop('h3','title','Trước khi ký,<br>hỏi đủ <em>3 câu</em>',540,520,t,s('h1')+.15,b);
-   q.forEach(([n,i,a],k)=>{const x=210+k*330;pop('k'+k,'chip icon',i+n,x,1360,t,a-.1,b,{s:1.08});const z=a+1.1;pop('o'+k,'ok','✓',x+135,1262,t,z,b,{z:3})})}
-  // ===== CTA
-  if(t>=s('i2')-.1){pop('c1','title','Comment<br><em>vịnh bạn chọn</em> 👇',540,560,t,s('i2'),99);pop('c2','head','＋ Follow Vinamex HR',540,1400,t,w('i2','follow')-.05,99);
-   pop('c3','chip','Ảnh vệ tinh: ESA WorldCover · Copernicus · NASA',540,1530,t,w('i2','follow')+.3,99,{s:.72})}
+   q.forEach(([n,i,a],k)=>{const x=210+k*330;card('q'+k,i,n,t,a-.1,b,{x,y:1330,w:300,h:380});const z=a+1.1;pop('o'+k,'ok','✓',x+140,1150,t,z,b,{z:3})})}
+  // ===== TUYEN DUNG HIROSHIMA + LIEN HE
+  if(t>=s('j1')-.2){const a=s('j1'),b=s('j2')+.1,q=s('j3')-.05;
+   if(t<b+.4){pin(P,132.459,34.392,'ph',flag+'HIROSHIMA','gold',t,w('j1','Hi rô si ma')-.5,b,170,1.2);pop('j0','title','Bạn đang<br><em>tìm việc ở Nhật?</em>',540,500,t,a+.1,b);
+    card('h1','hiroshima','Lâu đài Hiroshima',t,w('j1','Hi rô si ma')-.3,b,{x:320,y:1310,w:400,h:440});card('h2','miyajima','Đảo Miyajima',t,w('j1','Hi rô si ma')+.05,b,{x:750,y:1310,w:400,h:440})}
+   full('fe','elec',t,s('j2')-.1,q+.1);
+   pop('r0','head','VINAMEX HR TUYỂN DỤNG',540,440,t,s('j2')+.1,q,{s:.9,z:4});
+   pop('r1','job y','10 NỮ',540,1010,t,w('j2','mười bạn')-.05,q,{z:4});
+   pop('r2','job','18 – 28 TUỔI',540,1160,t,w('j2','từ mười tám')-.05,q,{z:4});
+   pop('r3','job','LẮP RÁP LINH KIỆN ĐIỆN TỬ',540,1290,t,w('j2','lắp ráp')-.05,q,{z:4});
+   pop('r4','job','📍 HIROSHIMA, NHẬT BẢN',540,1420,t,w('j2','tại Hi')-.05,q,{z:4});
+   if(t>s('j2')&&t<q)SR='Ảnh minh hoạ';
+   pop('z1','title','Đăng ký<br><em>đơn hàng Hiroshima</em>',540,460,t,q+.15,999,{z:4});
+   pop('z2','tel','<img src="logo.png"><small>Gọi tư vấn & đăng ký: Anh Giàu</small><b>0935 100 583</b><i>www.vinamexhr.vn</i>',540,860,t,q+.3,999,{z:4});
+   pop('z3','job','10 Nữ · 18–28 tuổi · Lắp ráp điện tử',540,1200,t,q+.7,999,{s:.8,z:4});
+   pop('z4','head','＋ Theo dõi Vinamex HR',540,1350,t,s('k1'),999,{s:.85,z:4});
+   pop('c3','chip','Ảnh vệ tinh: ESA WorldCover · Copernicus · NASA<br>'+CRED,540,1530,t,s('k1')+.3,999,{s:.62,z:4})}
  }
  if(SR){src.textContent=SR;src.style.opacity=.95}
  // chuyen canh dia cau -> ban do: loe sang nhe
  const fl=Math.max(...[cut0,split1[0],split1[1],split2[0],split2[1]].map(c=>1-Math.abs(t-c)/.16));if(fl>0){cx.save();cx.globalAlpha=fl*.5;cx.fillStyle='#cfeaff';cx.fillRect(0,0,1080,1920);cx.restore()}
  for(const k in E)if(!E[k]._s)E[k].style.opacity=0;
 }
-await document.fonts.ready;
+await Promise.all(IMGS.map(k=>{const i=new Image();i.src=`ph/${k}.jpg`;return i.decode()}));await document.fonts.ready;
 window.TOTAL=TL.total;window.render=frame;
-window.SFX={whoosh:[cut0,split1[0],split1[1],s('d1'),port-.4,s('e1'),s('f1'),s('g1'),split2[0],split2[1],s('h1')],impact:[0.02,w('a1','không phải'),s('e1')+.1,w('g1','đừng')],pop:[tA-.3,tO-.3,w('c1','gần năm mươi'),w('c2','cao nhất'),w('c2','tiền thuê'),w('d1','gần bảy mươi'),w('d2','quê hương'),many,s('d3')+.1,s('e3')+.2,w('f1','năm mươi'),w('f1','đi Tokyo'),w('g3','tiền nhà'),w('g3','đi lại'),w('h1','Thực nhận'),w('h1','Tiền nhà'),w('h1','tăng ca')],ding:[w('e1','với hơn'),w('e2','một trăm'),w('g2','chênh'),w('h1','Thực nhận')+1.1,w('h1','Tiền nhà')+1.1,w('h1','tăng ca')+1.1,w('i2','follow')]};
+window.SFX={whoosh:[cut0,split1[0],split1[1],s('d1'),port-.4,s('e1'),s('f1'),s('g1'),split2[0],split2[1],s('h1'),s('j1'),s('j2')-.1],impact:[0.02,w('a1','không phải'),s('e1')+.1,w('g1','đừng')],pop:[tA-.3,tO-.3,w('c1','gần năm mươi'),w('c2','cao nhất'),w('c2','tiền thuê'),w('d1','gần bảy mươi'),w('d2','quê hương'),many,s('d3')+.1,s('e3')+.2,w('f1','năm mươi'),w('f1','đi Tokyo'),w('g3','tiền nhà'),w('g3','đi lại'),w('h1','Thực nhận'),w('h1','Tiền nhà'),w('h1','tăng ca')],ding:[w('e1','với hơn'),w('e2','một trăm'),w('g2','chênh'),w('h1','Thực nhận')+1.1,w('h1','Tiền nhà')+1.1,w('h1','tăng ca')+1.1,w('j2','mười bạn'),w('j2','từ mười tám'),w('j2','lắp ráp'),w('j2','tại Hi'),s('j3')+.2,s('k1')]};
 window.READY=1;
