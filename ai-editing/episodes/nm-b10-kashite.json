@@ -325,6 +325,10 @@
      "sounds": [
       {
        "name": "gasp"
+      },
+      {
+       "name": "laugh-group",
+       "delay": 22
       }
      ]
     },
