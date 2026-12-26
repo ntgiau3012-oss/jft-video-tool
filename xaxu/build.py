@@ -61,6 +61,6 @@ for sc in EP['scenes']:
     t+=sc.get('post',.1)
     if EP.get('style')=='vui': t=max(1,np.ceil((t-.12)/BT))*BT  # cắt cảnh đúng phách
     out.append({'id':sc['id'],'title':sc.get('title',''),'jp':sc.get('jp',''),'vn':sc.get('vn',''),'ask':sc.get('ask',0),'tr':sc.get('tr'),'start':round(st,3),'end':round(t,3),'segs':segs,'msg':ms})
-TL={'total':round(t,3),'series':EP['series'],'note':EP['note'],'scenes':out}; open(WD+'/timeline.js','w').write('window.TL='+json.dumps(TL,ensure_ascii=False)+';'); print('tổng',TL['total']); [print(s['id'],s['start'],round(s['end']-s['start'],2)) for s in out]
+TL={'total':round(t,3),'series':EP['series'],'note':EP['note'],'contact':EP.get('contact'),'scenes':out}; open(WD+'/timeline.js','w').write('window.TL='+json.dumps(TL,ensure_ascii=False)+';'); print('tổng',TL['total']); [print(s['id'],s['start'],round(s['end']-s['start'],2)) for s in out]
 if os.environ.get('NOAUDIO'): sys.exit()
 import importlib; sound=importlib.import_module('sound_vui' if EP.get('style')=='vui' else 'sound'); sound.make(TL,clips,WD,SR)

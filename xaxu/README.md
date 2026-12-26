@@ -18,6 +18,7 @@ Hoạt hình vẽ hoàn toàn bằng mã (Canvas 2D), giọng đọc tiếng Vi�
 ## Phong cách "vui" (`"style":"vui"`)
 Tập `hoi-that-dap-that`: tông sáng, cắt cảnh theo nhịp 126 BPM, kiểu hỏi nhanh đáp thật.
 - `template/vui.js`: nhân vật nhãn dán, cảnh, khung ngoài, 5 kiểu chuyển cảnh; `template/places.js`: 13 bối cảnh Nhật; `sound_vui.py`: nhạc và tiếng động.
+- Logo và liên hệ: `"logo"` và `"contact"` trong tệp tập phim; logo hiện góc trên suốt phim, cảnh `contact` là lời mời đăng ký.
 - Dùng ảnh thật: đặt `street.jpg`, `train.jpg`, `room.jpg`, `factory.jpg`, `market.jpg`... vào `assets/hoi-that-dap-that/`, kèm `credits.json` dạng `{"street":"tên tác giả"}`. Ảnh thật tự thay hình vẽ cùng tên.
 
 Trong tập `tin-nhan-da-xoa`, tiền lương và khoản trừ là số minh họa; nhân vật hư cấu.

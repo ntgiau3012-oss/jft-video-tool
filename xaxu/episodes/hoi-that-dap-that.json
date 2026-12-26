@@ -1,4 +1,4 @@
-{"slug":"hoi-that-dap-that","style":"vui","series":"ĐI NHẬT: HỎI THẬT – ĐÁP THẬT","note":"Nhân vật hư cấu. Trải nghiệm mỗi người mỗi khác.",
+{"slug":"hoi-that-dap-that","style":"vui","logo":"brand/vinamex-hr.png","contact":{"name":"anh Giàu","phone":"0935 100 583"},"series":"ĐI NHẬT: HỎI THẬT – ĐÁP THẬT","note":"Nhân vật hư cấu. Trải nghiệm mỗi người mỗi khác.",
 "voices":{"mai":{"name":"vi-VN-HoaiMyNeural","rate":"+20%","pitch":"+8Hz"},"huy":{"name":"vi-VN-NamMinhNeural","rate":"+20%","pitch":"+14Hz"}},
 "scenes":[
 {"id":"hook","pre":0.12,"vo":[{"v":"huy","t":"Đi Nhật có *cực* không?"},{"v":"mai","t":"Có chứ! Nhưng mà *vui lắm*!"},{"v":"mai","t":"Đi theo Mai *một ngày* là biết!"}],"post":0.15},
@@ -10,5 +10,6 @@
 {"id":"fun","title":"BỐN MÙA","ask":1,"vo":[{"v":"huy","t":"Có *nhớ nhà* không?"},{"v":"mai","t":"Nhớ chứ! Nhưng mà…"},{"v":"mai","t":"Xuân ngắm *hoa*, hè xem *pháo hoa*, thu đi *lá đỏ*, đông ra *nghịch tuyết*!"}]},
 {"id":"grow","title":"MANG GÌ VỀ?","vo":[{"v":"mai","t":"Mang về đâu chỉ có *tiền*."},{"v":"mai","t":"Còn có *tiếng Nhật*, có *tay nghề*, và một mình *tự tin hơn*."}]},
 {"id":"start","title":"BẮT ĐẦU TỪ ĐÂU?","ask":1,"vo":[{"v":"huy","t":"Mình cũng muốn đi! *Bắt đầu* từ đâu?"},{"v":"mai","t":"Một, học *tiếng Nhật* từ hôm nay."},{"v":"mai","t":"Hai, chọn công ty *có giấy phép*."},{"v":"mai","t":"Ba, *đọc kỹ* hợp đồng, hỏi rõ mọi khoản phí."}]},
-{"id":"end","title":"","vo":[{"v":"mai","t":"Nửa đầu năm {2026|hai nghìn không trăm hai mươi sáu}, hơn *{28.000|hai mươi tám nghìn}* người Việt đã sang Nhật làm việc."},{"v":"mai","t":"Còn bạn, *sẵn sàng* chưa?"},{"v":"mai","t":"Hỏi thật ở bình luận, Mai *đáp thật*!"}],"post":1.5}
+{"id":"end","title":"","vo":[{"v":"mai","t":"Nửa đầu năm {2026|hai nghìn không trăm hai mươi sáu}, hơn *{28.000|hai mươi tám nghìn}* người Việt đã sang Nhật làm việc."},{"v":"mai","t":"Còn bạn, *sẵn sàng* chưa?"}],"post":0.3},
+{"id":"contact","title":"ĐĂNG KÝ","vo":[{"v":"mai","t":"Muốn đi Nhật? *Đăng ký ngay* với *{Vinamex|Vi na mếch}* *{HR|hát rờ}*!"},{"v":"mai","t":"Gọi *anh Giàu*: *{0935|không chín ba năm,}* *{100|một không không,}* *{583|năm tám ba}*."},{"v":"huy","t":"Mình gọi *liền* đây!"}],"post":2.2}
 ]}
