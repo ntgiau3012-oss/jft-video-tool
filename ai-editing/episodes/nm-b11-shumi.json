@@ -1,0 +1,349 @@
+{
+ "slug": "nm-b11-shumi",
+ "format": "story",
+ "no": 11,
+ "style": "mixup",
+ "source": {
+  "book": "Nhập môn",
+  "lesson": 11,
+  "topic": "Hỏi sở thích của sếp để làm quen",
+  "kaiwa": "Hai người mới quen hỏi nhau sở thích là gì, trả lời bằng một hoạt động mình thích",
+  "pattern": "趣味は、何ですか？ / Nが好きです"
+ },
+ "answer": {
+  "ja": "趣味[しゅみ]は、何[なん]ですか？",
+  "romaji": "shumi wa, nan desu ka?",
+  "vi": "Sở thích của anh/chị là gì ạ?"
+ },
+ "scenes": [
+  {
+   "place": "canteen",
+   "music": "bouncy",
+   "beats": [
+    {
+     "who": "bot",
+     "ja": "しみは、何[なん]ですか？",
+     "bot": "shock",
+     "botHold": "emoji:👔",
+     "card": {
+      "tone": "hook",
+      "lines": [
+       "Hỏi sở thích của sếp,",
+       "sếp chạy đi {GIẶT ÁO}??"
+      ]
+     },
+     "sounds": [
+      {
+       "name": "huh",
+       "delay": 44,
+       "volume": 0.6
+      }
+     ]
+    },
+    {
+     "say": "Đọc thiếu một âm thôi, mà sếp hết hồn nhìn xuống áo!",
+     "keep": true,
+     "bot": "front"
+    }
+   ]
+  },
+  {
+   "place": "canteen",
+   "partner": "boss",
+   "label": "Giờ nghỉ, làm quen sếp mới:",
+   "music": "calm",
+   "beats": [
+    {
+     "who": "bot",
+     "ja": "しみは、何[なん]ですか？",
+     "vi": "… của sếp là gì ạ?",
+     "bot": "talk",
+     "botHold": null
+    },
+    {
+     "who": "partner",
+     "ja": "え！しみ？どこ？",
+     "vi": "Hả! Vết bẩn? Ở đâu?",
+     "partner": "shock",
+     "bot": "idle"
+    },
+    {
+     "who": "bot",
+     "ja": "わたしは、カラオケです！",
+     "vi": "Của em là karaoke ạ!",
+     "bot": "joy",
+     "partner": "idle"
+    },
+    {
+     "who": "partner",
+     "ja": "カラオケで、しみ？",
+     "vi": "Đi karaoke mà dính bẩn á?",
+     "partner": "talk",
+     "bot": "nod"
+    },
+    {
+     "pause": 80,
+     "hush": true,
+     "shot": "partner",
+     "partner": "freeze",
+     "bot": "idle",
+     "stamp": {
+      "text": "SẾP ĐI GIẶT ÁO!",
+      "ok": false
+     },
+     "sounds": [
+      {
+       "name": "drop",
+       "delay": 4
+      },
+      {
+       "name": "laugh-party",
+       "delay": 26
+      }
+     ]
+    },
+    {
+     "say": "Em đọc thiếu một âm, sở thích biến thành vết bẩn luôn!",
+     "bot": "shy",
+     "partner": "idle",
+     "card": {
+      "tone": "bad",
+      "lines": [
+       "{「しみ」} = VẾT BẨN",
+       "「しゅみ」 = SỞ THÍCH"
+      ]
+     }
+    },
+    {
+     "who": "bot",
+     "ja": "染[し]み。趣味[しゅみ]。",
+     "keep": true,
+     "bot": "point",
+     "partner": "idle"
+    }
+   ]
+  },
+  {
+   "place": "home",
+   "music": "bouncy",
+   "beats": [
+    {
+     "say": "Muốn hỏi sở thích, nhớ chu môi ở chữ đầu tiên:",
+     "bot": "point",
+     "card": {
+      "tone": "good",
+      "answer": true
+     }
+    },
+    {
+     "who": "bot",
+     "ja": "趣味[しゅみ]は、何[なん]ですか？",
+     "keep": true,
+     "bot": "offer"
+    },
+    {
+     "say": "Người mới quen, hỏi câu này là có chuyện để nói liền.",
+     "keep": true,
+     "bot": "point"
+    }
+   ]
+  },
+  {
+   "place": "canteen",
+   "partner": "boss",
+   "label": "Chu môi, hỏi lại:",
+   "music": "calm",
+   "beats": [
+    {
+     "who": "bot",
+     "ja": "趣味[しゅみ]は、何[なん]ですか？",
+     "vi": "Sở thích của sếp là gì ạ?",
+     "bot": "talk",
+     "partner": "idle"
+    },
+    {
+     "who": "partner",
+     "ja": "ああ、趣味[しゅみ]は、釣[つ]りです！",
+     "vi": "À, sở thích hả! Câu cá!",
+     "partner": "joy",
+     "bot": "joy",
+     "table": {
+      "kind": "emoji:🎣"
+     },
+     "stamp": {
+      "text": "ĐÚNG RỒI!",
+      "ok": true
+     },
+     "sounds": [
+      {
+       "name": "sparkle",
+       "delay": 40,
+       "volume": 0.7
+      }
+     ]
+    },
+    {
+     "laugh": {
+      "who": "partner",
+      "sound": "laugh-boss-2"
+     },
+     "keep": true,
+     "bot": "laugh"
+    }
+   ]
+  },
+  {
+   "place": "dorm",
+   "partner": "friend",
+   "label": "Tối về, hỏi bạn cùng phòng:",
+   "music": "calm",
+   "beats": [
+    {
+     "who": "bot",
+     "ja": "趣味[しゅみ]は、何[なん]ですか？",
+     "vi": "Sở thích của bạn là gì?",
+     "bot": "talk"
+    },
+    {
+     "who": "partner",
+     "ja": "うちで、ごろごろです！",
+     "vi": "Nằm lăn ở nhà thôi!",
+     "partner": "joy",
+     "bot": "nod",
+     "table": {
+      "kind": "emoji:🛋️"
+     },
+     "sounds": [
+      {
+       "name": "ding"
+      }
+     ]
+    },
+    {
+     "laugh": {
+      "who": "partner",
+      "sound": "laugh-friend"
+     },
+     "keep": true,
+     "bot": "laugh"
+    }
+   ]
+  },
+  {
+   "place": "festival",
+   "music": "festival",
+   "beats": [
+    {
+     "say": "Có ai hỏi lại thì bạn cứ trả lời kiểu này:",
+     "bot": "point",
+     "card": {
+      "tone": "good",
+      "lines": [
+       "Mình thích…"
+      ]
+     }
+    },
+    {
+     "who": "bot",
+     "ja": "カラオケが好[す]きです！",
+     "keep": true,
+     "bot": "shout",
+     "row": {
+      "icon": "🎤",
+      "ja": "カラオケが好[す]きです",
+      "text": "Mình thích karaoke"
+     }
+    },
+    {
+     "who": "bot",
+     "ja": "サッカーが好[す]きです！",
+     "keep": true,
+     "bot": "joy",
+     "row": {
+      "icon": "⚽",
+      "ja": "サッカーが好[す]きです",
+      "text": "Mình thích đá banh"
+     }
+    },
+    {
+     "who": "bot",
+     "ja": "寝[ね]るのが好[す]きです！",
+     "keep": true,
+     "bot": "shy",
+     "row": {
+      "icon": "😴",
+      "ja": "寝[ね]るのが好[す]きです",
+      "text": "Mình thích… ngủ"
+     }
+    }
+   ]
+  },
+  {
+   "place": "sightseeing",
+   "partner": "boss",
+   "label": "Chủ nhật, đi câu với sếp:",
+   "music": "travel",
+   "beats": [
+    {
+     "who": "bot",
+     "ja": "あ！しみです！しみ！",
+     "vi": "A! Áo sếp dính bẩn kìa!",
+     "bot": "shout",
+     "partnerHold": "emoji:🎣"
+    },
+    {
+     "who": "partner",
+     "ja": "はい、趣味[しゅみ]は、釣[つ]りです！",
+     "vi": "Ừ, sở thích anh là câu cá mà!",
+     "partner": "joy",
+     "bot": "idle"
+    },
+    {
+     "pause": 60,
+     "hush": true,
+     "shot": "bot",
+     "bot": "shock",
+     "partner": "joy",
+     "stamp": {
+      "text": "BẨN THẬT MÀ!",
+      "ok": false
+     },
+     "sounds": [
+      {
+       "name": "fail"
+      }
+     ]
+    },
+    {
+     "say": "Lần này bẩn thật mà sếp không tin! Còn bạn thích gì?",
+     "shot": "bot",
+     "bot": "front",
+     "partner": "idle",
+     "card": {
+      "tone": "hook",
+      "lines": [
+       "Sở thích của bạn là gì?"
+      ],
+      "credit": true
+     }
+    },
+    {
+     "laugh": {
+      "who": "bot",
+      "sound": "laugh-vina"
+     },
+     "keep": true,
+     "shot": "bot",
+     "partner": "idle",
+     "sounds": [
+      {
+       "name": "chuckle-crowd",
+       "delay": 8,
+       "volume": 0.8
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
