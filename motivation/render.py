@@ -262,7 +262,9 @@ def quote(t):
             hl(o,x0,y-88,x1-x0,116,ink[hi[0]][0],ss(ws[hi[0]][0]-.05,ws[hi[-1]][1]+.05,t),50+r)
         for j,q in enumerate(w):put(o,q,f,sz,pos[j],y,ss(ws[a+j][0]-.1,ws[a+j][0]+.1,t))
     put(o,'“',f,170,52,225,ss(0,.3,t-SEG[-1]['start']));put(o,'”',f,150,B-74,790,ss(0,.3,t-ws[-1][1]))
-    return o
+    u=t-SEG[-1]['start'];z=1.0+.055*u/(TOTAL-SEG[-1]['start']) # đẩy máy chậm + vệt nắng lướt qua trang giấy
+    o=cv2.warpAffine(o,np.float32([[z,0,(1-z)*B/2],[0,z,(1-z)*B/2]]),(B,B),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REFLECT)
+    q=GX+GY*.45-(-.3+u*.19);return o*(.93+.10*np.exp(-(q/.22)**2))[...,None]*np.array([1,.99,.965],np.float32)
 # ---------- nền tĩnh ----------
 def rrect(w,h,r):
     m=Image.new('L',(w*2,h*2),0);ImageDraw.Draw(m).rounded_rectangle((0,0,w*2-1,h*2-1),r*2,fill=255);return np.asarray(m.resize((w,h),Image.LANCZOS),np.float32)[...,None]/255
@@ -278,7 +280,7 @@ BASE=None
 def heading(img,t):
     a=1-ss(5.3,5.6,t);b=ss(5.5,5.9,t)
     if a>0:
-        hl(img,62,250,548,92,YEL,1,77);put(img,'Nhìn lại một năm…','PatrickHand',78,86,322,a) if a==1 else None
+        z=img[235:360].copy();hl(img,62,250,548,92,YEL,1,77);put(img,'Nhìn lại một năm…','PatrickHand',78,86,322);img[235:360]=z*(1-a)+img[235:360]*a
     if b>0:
         for r,(pre,key,post,col) in enumerate([('MỘT NĂM BẮT ĐẦU BẰNG NHỮNG ĐIỀU TA ','MONG MUỐN',',',GRN),('NHƯNG KẾT THÚC BẰNG NHỮNG ĐIỀU TA ','ĐÃ HỌC ĐƯỢC','.',PNK)]):
             f,sz='BeVietnamPro',33;p,k,q=ww(pre,f,sz),ww(key,f,sz),ww(post,f,sz);x=W/2-(p+k+q)/2;y=284+r*53
@@ -347,6 +349,8 @@ if __name__=='__main__':
         with Pool(4) as p:print(p.map(pv,sys.argv[3].split(','),1))
     else:
         n=int(TOTAL*FPS);K=16;c=[n*i//K for i in range(K+1)]
-        with Pool(4) as p:ps=p.map(part,[(i,c[i],c[i+1]) for i in range(K)],1)
+        only=set(map(int,os.environ['PARTS'].split(','))) if os.environ.get('PARTS') else set(range(K)) # PARTS=14,15: chỉ dựng lại các đoạn này
+        with Pool(4) as p:p.map(part,[(i,c[i],c[i+1]) for i in range(K) if i in only],1)
+        ps=[f'{WD}/part{i}.mkv' for i in range(K)]
         open(WD+'/l.txt','w').write(''.join(f"file '{os.path.abspath(x)}'\n" for x in ps))
         subprocess.run(['ffmpeg','-v','error','-y','-f','concat','-safe','0','-i',WD+'/l.txt','-i',WD+'/audio.wav','-c:v','libx264','-preset','medium','-crf','18','-maxrate','14M','-bufsize','28M','-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-c:a','aac','-b:a','192k','-ar','48000','-movflags','+faststart','-t',f'{n/FPS}',sys.argv[2]],check=True);print('OK',sys.argv[2])
