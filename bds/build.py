@@ -40,12 +40,12 @@ async def tts(text):
 async def allt():
     s=asyncio.Semaphore(2)
     async def g(x):
-        for k in range(4):
+        for k in range(8):
             try:
                 async with s: return await tts(x)
             except (edge_tts.exceptions.EdgeTTSException,OSError):
-                if k==3: raise
-                await asyncio.sleep(4*(k+1))
+                if k==7: raise
+                await asyncio.sleep(min(20,4*(k+1)))
     return await asyncio.gather(*[g(' '.join(b for _,b in toks(l))) for sc in EP['scenes'] for l in sc.get('vo',[])])
 F=iter(asyncio.run(allt())); clips=[]; TL={'scenes':[]}; t=0
 for sc in EP['scenes']:

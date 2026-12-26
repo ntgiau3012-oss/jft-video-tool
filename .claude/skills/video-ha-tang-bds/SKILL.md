@@ -85,3 +85,9 @@ Mã nguồn ở `bds/` (trong kho mã, hoặc thư mục `bds/` nằm cạnh t�
 - Camera: `{"k":"air","x":0,"z":-60,"r":720,"up":260,"az":25,"ty":15}`, mét. Gốc ở giữa mặt trước nhà ga; x dọc nhà ga, z âm ra đường băng. az 0 nhìn từ phía đường vào, 180 nhìn từ phía đường băng, 270 nhìn dọc đường băng.
 - Trong cảnh: `"fly":[{"kind":"takeoff|land|taxi|cruise",...}]` máy bay chuyển động; `"border":{"at":1.6,"dur":2.4}` vẽ ranh dự án; `"shadow"`, `"sunAt":[x,z]` chỉnh vùng đổ bóng. Nhãn gắn vào mô hình: `"air":[x,y,z]`.
 - Luôn ghi "Mô phỏng 3D" trên cảnh dựng, và nói rõ phần nào là minh họa.
+
+## Cảnh cầu đi bộ 3D
+- Mẫu: `cau-di-bo`. Tập có `"bridge": true`; mô hình ở `template/bridge.js` dựng riêng cho cầu đi bộ sông Sài Gòn, dữ liệu nền do `tools/prep_bridge.py` tạo. Camera `air` như cảnh sân bay.
+- Trong cảnh: `night`, `led` (số hoặc `[[giây, kiểu],...]`; 0 trắng, 1 cầu vồng, 2 lục, 3 cờ, 4 tím xanh, 5 lơ), `ledAt`, `grow:{at,dur}` cầu mọc dần, `boats:[[x,z,vz],...]`, `under` cắt mặt nước để thấy móng.
+- `media` có `"full":true` nhận ảnh, clip 9:16 kín khung (1080×1920). `noteY` đổi vị trí dòng ghi chú.
+- Danh hiệu kiểu "nhất", "thứ tư thế giới": nêu rõ ai nói, cả trong lời đọc.

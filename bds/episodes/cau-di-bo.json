@@ -1,0 +1,986 @@
+{
+ "slug": "cau-di-bo",
+ "bridge": true,
+ "rail": false,
+ "brand": "",
+ "bpm": 104,
+ "note": "",
+ "foot": "Bản đồ: Overture Maps, © OpenStreetMap · Vệ tinh: Copernicus Sentinel-2 (2026)",
+ "stations": [],
+ "props": [],
+ "cover": {
+  "t": 80,
+  "tag": "TIẾN ĐỘ 12/2026",
+  "lines": [
+   "Cầu đi bộ",
+   "*sông Sài Gòn*"
+  ],
+  "chips": [
+   [
+    "33,2",
+    "m rộng"
+   ],
+   [
+    "17.484",
+    "đèn"
+   ]
+  ],
+  "q": "Nhịp vòm *187 m* giữa sông"
+ },
+ "scenes": [
+  {
+   "id": "hook",
+   "tr": "none",
+   "boom": true,
+   "vo": [
+    "Giữa sông Sài Gòn, một tàu lá dừa khổng lồ vừa bừng sáng.",
+    "Theo nhà thiết kế, đây là cầu đi bộ dạng vòm có nhịp dài thứ tư thế giới."
+   ],
+   "post": 0.2,
+   "cam": [
+    {
+     "k": "map",
+     "c": [
+      106.708,
+      10.774
+     ],
+     "h": 9000,
+     "tilt": 3,
+     "az": 0
+    }
+   ],
+   "els": [
+    {
+     "t": "media",
+     "full": true,
+     "at": 0,
+     "dir": "assets/co",
+     "n": 108,
+     "zoom": 0.03,
+     "out": "s1-0.02"
+    },
+    {
+     "t": "media",
+     "full": true,
+     "at": "s1-0.05",
+     "dir": "assets/cau2",
+     "n": 132,
+     "zoom": 0.03
+    },
+    {
+     "t": "title",
+     "at": 0,
+     "lines": [
+      "Cầu đi bộ",
+      "*sông Sài Gòn*"
+     ],
+     "y": 735,
+     "size": 170
+    },
+    {
+     "t": "src",
+     "text": "Tối 23/12/2026 · Video: Sài Gòn City View / TikTok",
+     "y": 1215,
+     "at": 0.3,
+     "out": "s1-0.05"
+    },
+    {
+     "t": "src",
+     "text": "9/12/2026 · Video: La Cà Sài Gòn / TikTok",
+     "y": 1215,
+     "at": "s1"
+    },
+    {
+     "t": "src",
+     "text": "Hạng 4: theo TS Kudo Hiroshi, chủ nhiệm thiết kế",
+     "y": 1146,
+     "at": "s1+0.3"
+    }
+   ]
+  },
+  {
+   "id": "ngay",
+   "vo": [
+    "Cầu nối bến Bạch Đằng với Thủ Thiêm, dài khoảng {720 m,|bảy trăm hai mươi mét,}",
+    "do Nutifood tài trợ toàn bộ, gần {1.000 tỷ đồng.|một nghìn tỷ đồng.}"
+   ],
+   "post": 0.35,
+   "cam": [
+    {
+     "k": "map",
+     "c": [
+      106.708,
+      10.774
+     ],
+     "h": 9000,
+     "tilt": 3,
+     "az": 0
+    }
+   ],
+   "els": [
+    {
+     "t": "media",
+     "full": true,
+     "at": 0,
+     "dir": "assets/sang",
+     "n": 204,
+     "zoom": 0.03,
+     "out": "s1-0.02"
+    },
+    {
+     "t": "media",
+     "full": true,
+     "at": "s1-0.05",
+     "dir": "assets/bitexco",
+     "n": 102,
+     "zoom": 0.03,
+     "rate": 0.9
+    },
+    {
+     "t": "count",
+     "to": "720",
+     "unit": "m",
+     "sub": "tổng chiều dài, gồm cầu dẫn",
+     "y": 200,
+     "at": "s0+1.6",
+     "out": "s1-0.1"
+    },
+    {
+     "t": "count",
+     "to": "1.000",
+     "unit": "tỷ",
+     "sub": "tổng mức đầu tư gần 1.000 tỷ đồng",
+     "y": 200,
+     "at": "s1+1"
+    },
+    {
+     "t": "src",
+     "text": "21/10/2026 · Video: Sài Gòn City View / TikTok",
+     "y": 1215,
+     "at": 0.2,
+     "out": "s1-0.05"
+    },
+    {
+     "t": "src",
+     "text": "6/11/2026 · Video: Sài Gòn City View / TikTok",
+     "y": 1215,
+     "at": "s1"
+    }
+   ]
+  },
+  {
+   "id": "vitri",
+   "vo": [
+    "Vị trí nằm ngay trung tâm thành phố, giữa cầu Ba Son và hầm vượt sông."
+   ],
+   "post": 0.5,
+   "cam": [
+    {
+     "k": "map",
+     "c": [
+      106.708,
+      10.774
+     ],
+     "h": 42000,
+     "tilt": 2,
+     "az": 0
+    },
+    {
+     "k": "map",
+     "c": [
+      106.708,
+      10.7728
+     ],
+     "h": 5600,
+     "tilt": 8,
+     "az": 0,
+     "at": 2.4
+    }
+   ],
+   "els": [
+    {
+     "t": "title",
+     "at": 0.1,
+     "lines": [
+      "Ngay *trung tâm*"
+     ],
+     "y": 210,
+     "size": 150
+    },
+    {
+     "t": "pin",
+     "geo": [
+      106.7083,
+      10.77405
+     ],
+     "at": 1.7
+    },
+    {
+     "t": "label",
+     "geo": [
+      106.7083,
+      10.77405
+     ],
+     "text": "Cầu đi bộ",
+     "s": "y",
+     "dy": -190,
+     "dx": 190,
+     "at": 2.3
+    },
+    {
+     "t": "label",
+     "geo": [
+      106.7085,
+      10.7804
+     ],
+     "text": "Cầu Ba Son",
+     "dy": -130,
+     "at": 2.7
+    },
+    {
+     "t": "label",
+     "geo": [
+      106.7092,
+      10.7699
+     ],
+     "text": "Hầm sông Sài Gòn",
+     "dy": -10,
+     "dx": -230,
+     "at": 3.1
+    }
+   ]
+  },
+  {
+   "id": "moc",
+   "vo": [
+    "Cầu được tạo hình như tàu lá dừa nước: một sống lá ở giữa,",
+    "hai vòm biên, và những gân thép xòe rộng tới {33,2 m.|ba mươi ba phẩy hai mét.}"
+   ],
+   "post": 1.0,
+   "grow": {
+    "at": 0,
+    "dur": 5.4
+   },
+   "cam": [
+    {
+     "k": "air",
+     "x": 5,
+     "z": 0,
+     "r": 230,
+     "up": 70,
+     "az": 40,
+     "ty": 12
+    },
+    {
+     "k": "air",
+     "x": 2,
+     "z": 0,
+     "r": 215,
+     "up": 120,
+     "az": -62,
+     "ty": 12,
+     "at": "end"
+    }
+   ],
+   "note": "Mô phỏng 3D theo số liệu công bố và ảnh chụp. Màu mặt cầu, người và tàu là minh họa",
+   "els": [
+    {
+     "t": "title",
+     "at": 0.2,
+     "lines": [
+      "Tàu *lá dừa nước*"
+     ],
+     "y": 210,
+     "size": 150
+    },
+    {
+     "t": "label",
+     "air": [
+      -20,
+      34,
+      0
+     ],
+     "text": "Sống lá",
+     "dy": -120,
+     "at": "s1-1.0",
+     "out": "s1+1.6"
+    },
+    {
+     "t": "label",
+     "air": [
+      25,
+      31,
+      16
+     ],
+     "text": "Mái rộng 33,2 m",
+     "s": "y",
+     "dy": -150,
+     "dx": 60,
+     "at": "s1e-1.3"
+    }
+   ]
+  },
+  {
+   "id": "hang4",
+   "vo": [
+    "Nhịp chính dài {187 m.|một trăm tám mươi bảy mét.}",
+    "Tiến sĩ Kudo Hiroshi, chủ nhiệm thiết kế người Nhật, gọi đây là cây cầu khó nhất thế giới, cả về thiết kế lẫn thi công."
+   ],
+   "post": 0.3,
+   "boats": [
+    [
+     -5,
+     70,
+     -7
+    ]
+   ],
+   "cam": [
+    {
+     "k": "air",
+     "x": 0,
+     "z": 0,
+     "r": 300,
+     "up": 34,
+     "az": 12,
+     "ty": 20
+    },
+    {
+     "k": "air",
+     "x": 0,
+     "z": 0,
+     "r": 250,
+     "up": 62,
+     "az": -22,
+     "ty": 18,
+     "at": "end"
+    }
+   ],
+   "note": "Mô phỏng 3D theo số liệu công bố và ảnh chụp. Màu mặt cầu, người và tàu là minh họa",
+   "els": [
+    {
+     "t": "count",
+     "to": "187",
+     "unit": "m",
+     "sub": "nhịp vòm, dài thứ tư thế giới ở cầu đi bộ dạng vòm",
+     "y": 200,
+     "at": 0.3
+    },
+    {
+     "t": "src",
+     "text": "Theo TS Kudo Hiroshi (Chodai) / Tiền Phong, 10/2026",
+     "y": 1215,
+     "at": "s1"
+    }
+   ]
+  },
+  {
+   "id": "gio",
+   "vo": [
+    "Mái lá càng rộng càng dễ bị gió nâng.",
+    "Vì vậy thiết kế phải qua ba đợt thử hầm gió, tính chịu gió tới {45 m/s.|bốn mươi lăm mét trên giây.}"
+   ],
+   "post": 0.4,
+   "cam": [
+    {
+     "k": "air",
+     "x": -20,
+     "z": 0,
+     "r": 64,
+     "up": 18.6,
+     "az": -90,
+     "ty": 20
+    },
+    {
+     "k": "air",
+     "x": 28,
+     "z": 0,
+     "r": 64,
+     "up": 18.6,
+     "az": -90,
+     "ty": 22,
+     "at": "end",
+     "ease": "lin"
+    }
+   ],
+   "note": "Mô phỏng 3D theo số liệu công bố và ảnh chụp. Màu mặt cầu, người và tàu là minh họa",
+   "els": [
+    {
+     "t": "count",
+     "to": "45",
+     "unit": "m/s",
+     "sub": "sức gió tính toán, sau 3 đợt thử hầm gió",
+     "y": 200,
+     "at": "s1+1.4"
+    },
+    {
+     "t": "title",
+     "at": 0.1,
+     "lines": [
+      "Sợ nhất *là gió*"
+     ],
+     "y": 230,
+     "size": 150,
+     "out": "s1+1.2"
+    }
+   ]
+  },
+  {
+   "id": "tau",
+   "vo": [
+    "Dưới gầm, tàu thuyền vẫn qua lại nhờ khoang thông thuyền ngang {80 m,|tám mươi mét,} cao {10 m.|mười mét.}"
+   ],
+   "post": 0.5,
+   "boats": [
+    [
+     24,
+     -70,
+     11
+    ],
+    [
+     -8,
+     72,
+     -9
+    ]
+   ],
+   "cam": [
+    {
+     "k": "air",
+     "x": 0,
+     "z": 0,
+     "r": 175,
+     "up": 13,
+     "az": 10,
+     "ty": 13
+    },
+    {
+     "k": "air",
+     "x": 0,
+     "z": 0,
+     "r": 150,
+     "up": 20,
+     "az": -14,
+     "ty": 12,
+     "at": "end"
+    }
+   ],
+   "note": "Mô phỏng 3D theo số liệu công bố và ảnh chụp. Màu mặt cầu, người và tàu là minh họa",
+   "els": [
+    {
+     "t": "title",
+     "at": 0.1,
+     "lines": [
+      "Tàu vẫn *chạy qua*"
+     ],
+     "y": 210,
+     "size": 150
+    },
+    {
+     "t": "stat",
+     "v": "80 × 10",
+     "u": "m",
+     "k": "khoang thông thuyền<br>ngang × cao",
+     "y": 430,
+     "at": 2.2
+    }
+   ]
+  },
+  {
+   "id": "mong",
+   "vo": [
+    "Bí mật nằm dưới mặt nước: bệ trụ chính rộng gần {1.800 m²,|một nghìn tám trăm mét vuông,}",
+    "được giấu đi để cầu nhìn vẫn thanh mảnh, mà đủ sức chống tàu va."
+   ],
+   "post": 0.4,
+   "under": 1,
+   "shadow": 260,
+   "cam": [
+    {
+     "k": "air",
+     "x": 60,
+     "z": 0,
+     "r": 190,
+     "up": 46,
+     "az": -28,
+     "ty": 6
+    },
+    {
+     "k": "air",
+     "x": 98,
+     "z": 0,
+     "r": 120,
+     "up": 26,
+     "az": -48,
+     "ty": -2,
+     "at": "s0+2.6"
+    },
+    {
+     "k": "air",
+     "x": 100,
+     "z": 0,
+     "r": 108,
+     "up": 22,
+     "az": -20,
+     "ty": -2,
+     "at": "end"
+    }
+   ],
+   "note": "Mô phỏng 3D theo số liệu công bố và ảnh chụp. Màu mặt cầu, người và tàu là minh họa",
+   "els": [
+    {
+     "t": "title",
+     "at": 0.1,
+     "lines": [
+      "Khối móng *giấu kín*"
+     ],
+     "y": 210,
+     "size": 150
+    },
+    {
+     "t": "label",
+     "air": [
+      100,
+      -4,
+      18
+     ],
+     "text": "Bệ trụ gần 1.800 m²",
+     "sub": "48,5 × 39 × 3 m, chìm dưới sông",
+     "s": "y",
+     "dy": 200,
+     "dx": -40,
+     "at": 2.6
+    },
+    {
+     "t": "label",
+     "air": [
+      112,
+      2.5,
+      -20
+     ],
+     "text": "Cánh hoa dẫn hướng tàu",
+     "dy": -330,
+     "dx": 60,
+     "at": "s1+0.8"
+    }
+   ]
+  },
+  {
+   "id": "hoplong",
+   "vo": [
+    "Ngày {21/10,|hai mươi mốt tháng mười,} khối thép {3.400 tấn,|ba nghìn bốn trăm tấn,} tính cả khung đỡ,",
+    "được sà lan đưa vào đúng vị trí giữa sông để hợp long."
+   ],
+   "post": 0.4,
+   "cam": [
+    {
+     "k": "map",
+     "c": [
+      106.708,
+      10.774
+     ],
+     "h": 9000,
+     "tilt": 3,
+     "az": 0
+    }
+   ],
+   "els": [
+    {
+     "t": "media",
+     "full": true,
+     "at": 0,
+     "dir": "assets/salan",
+     "n": 178,
+     "zoom": 0.03,
+     "out": "s1-0.02",
+     "rate": 1
+    },
+    {
+     "t": "media",
+     "full": true,
+     "at": "s1-0.05",
+     "dir": "assets/hop",
+     "n": 204,
+     "zoom": 0.03
+    },
+    {
+     "t": "count",
+     "to": "3.400",
+     "unit": "tấn",
+     "sub": "vòm thép và hệ khung đỡ",
+     "y": 200,
+     "at": 1.4,
+     "out": "s1-0.1"
+    },
+    {
+     "t": "title",
+     "at": "s1",
+     "lines": [
+      "*Hợp long*",
+      "21/10/2026"
+     ],
+     "y": 200,
+     "size": 150
+    },
+    {
+     "t": "src",
+     "text": "19/10/2026 · Video: La Cà Sài Gòn / TikTok",
+     "y": 1215,
+     "at": 0.2,
+     "out": "s1-0.05"
+    },
+    {
+     "t": "src",
+     "text": "21/10/2026 · Video: Sài Gòn City View / TikTok",
+     "y": 1215,
+     "at": "s1"
+    }
+   ]
+  },
+  {
+   "id": "tiendo",
+   "vo": [
+    "Đến đầu tháng 12, kết cấu thép đạt khoảng {90%.|chín mươi phần trăm.}",
+    "Khung đỡ đã tháo. Mặt cầu dùng công nghệ Nhật Bản, lần đầu làm ở Việt Nam."
+   ],
+   "post": 0.4,
+   "cam": [
+    {
+     "k": "map",
+     "c": [
+      106.708,
+      10.774
+     ],
+     "h": 9000,
+     "tilt": 3,
+     "az": 0
+    }
+   ],
+   "els": [
+    {
+     "t": "media",
+     "at": 0,
+     "img": "assets/tn1.jpg",
+     "pan": [
+      0.35,
+      0.75
+     ],
+     "out": "s1-0.02"
+    },
+    {
+     "t": "media",
+     "at": "s1-0.05",
+     "img": "assets/tb12.jpg",
+     "pan": [
+      0.5,
+      0.75
+     ],
+     "out": "s1+2.2"
+    },
+    {
+     "t": "media",
+     "at": "s1+2.15",
+     "img": "assets/tn7.jpg",
+     "pan": [
+      0.3,
+      0.6
+     ]
+    },
+    {
+     "t": "count",
+     "to": "90",
+     "unit": "%",
+     "sub": "kết cấu thép (3/12/2026)",
+     "y": 200,
+     "at": 1.2,
+     "out": "s1-0.1"
+    },
+    {
+     "t": "title",
+     "at": "s1",
+     "lines": [
+      "Đang *hoàn thiện*"
+     ],
+     "y": 210,
+     "size": 150
+    },
+    {
+     "t": "src",
+     "text": "4/12/2026 · Ảnh: Thanh Niên",
+     "y": 1215,
+     "at": 0.2,
+     "out": "s1-0.05"
+    },
+    {
+     "t": "src",
+     "text": "12/2026 · Ảnh: Tuổi Trẻ",
+     "y": 1215,
+     "at": "s1",
+     "out": "s1+2.1"
+    },
+    {
+     "t": "src",
+     "text": "4/12/2026 · Ảnh: Thanh Niên",
+     "y": 1215,
+     "at": "s1+2.2"
+    }
+   ]
+  },
+  {
+   "id": "den",
+   "riser": true,
+   "vo": [
+    "Nhưng ngoạn mục nhất là buổi tối:",
+    "{17.484|mười bảy nghìn bốn trăm tám mươi tư} đèn LED, chạy thử {20|hai mươi} kịch bản ánh sáng."
+   ],
+   "post": 2.2,
+   "cam": [
+    {
+     "k": "map",
+     "c": [
+      106.708,
+      10.774
+     ],
+     "h": 9000,
+     "tilt": 3,
+     "az": 0
+    }
+   ],
+   "els": [
+    {
+     "t": "media",
+     "full": true,
+     "at": 0,
+     "dir": "assets/trang",
+     "n": 135,
+     "zoom": 0.03,
+     "out": "s1+0.6"
+    },
+    {
+     "t": "media",
+     "full": true,
+     "at": "s1+0.55",
+     "dir": "assets/cau1",
+     "n": 71,
+     "zoom": 0.03,
+     "out": "s1+2.7"
+    },
+    {
+     "t": "media",
+     "full": true,
+     "at": "s1+2.65",
+     "dir": "assets/ngang",
+     "n": 94,
+     "zoom": 0.03,
+     "out": "s1+4.9"
+    },
+    {
+     "t": "media",
+     "at": "s1+4.85",
+     "img": "assets/ta9.jpg",
+     "pan": [
+      0.5,
+      0.5
+     ],
+     "zoom": 0.12
+    },
+    {
+     "t": "count",
+     "to": "17.484",
+     "unit": "",
+     "sub": "đèn LED · 20 kịch bản ánh sáng",
+     "y": 200,
+     "at": "s1+0.2"
+    },
+    {
+     "t": "src",
+     "text": "10/12/2026 · Video: Sài Gòn City View / TikTok",
+     "y": 1215,
+     "at": 0.2,
+     "out": "s1+0.55"
+    },
+    {
+     "t": "src",
+     "text": "9/12/2026 · Video: La Cà Sài Gòn / TikTok",
+     "y": 1215,
+     "at": "s1+0.65",
+     "out": "s1+2.65"
+    },
+    {
+     "t": "src",
+     "text": "10/12/2026 · Video: Sài Gòn City View / TikTok",
+     "y": 1215,
+     "at": "s1+2.75",
+     "out": "s1+4.85"
+    },
+    {
+     "t": "src",
+     "text": "Tối 23/12/2026 · Ảnh: Tuổi Trẻ",
+     "y": 1215,
+     "at": "s1+4.95"
+    }
+   ]
+  },
+  {
+   "id": "dem3d",
+   "vo": [
+    "Mô hình này gắn đúng chừng ấy điểm sáng.",
+    "Màu chạy theo từng gân lá, gợn như sóng nước, rồi hóa thành lá cờ Tổ quốc."
+   ],
+   "post": 1.2,
+   "night": 1,
+   "led": [
+    [
+     0,
+     1
+    ],
+    [
+     3.2,
+     2
+    ],
+    [
+     5.4,
+     4
+    ],
+    [
+     7.4,
+     3
+    ]
+   ],
+   "boats": [
+    [
+     -10,
+     75,
+     -6
+    ]
+   ],
+   "cam": [
+    {
+     "k": "air",
+     "x": 0,
+     "z": 0,
+     "r": 175,
+     "up": 33,
+     "az": 28,
+     "ty": 18
+    },
+    {
+     "k": "air",
+     "x": 0,
+     "z": 0,
+     "r": 150,
+     "up": 48,
+     "az": -30,
+     "ty": 16,
+     "at": 3.6
+    },
+    {
+     "k": "air",
+     "x": 0,
+     "z": 0,
+     "r": 170,
+     "up": 104,
+     "az": -90,
+     "ty": 6,
+     "at": 7.4
+    },
+    {
+     "k": "air",
+     "x": 0,
+     "z": 0,
+     "r": 158,
+     "up": 104,
+     "az": -90,
+     "ty": 6,
+     "at": "end"
+    }
+   ],
+   "note": "Mô phỏng 3D, số điểm sáng bằng số đèn công bố. Hiệu ứng màu là minh họa",
+   "els": [
+    {
+     "t": "title",
+     "at": 0.2,
+     "lines": [
+      "*17.484* điểm sáng"
+     ],
+     "y": 210,
+     "size": 150,
+     "out": 5.2
+    }
+   ]
+  },
+  {
+   "id": "ket",
+   "vo": [
+    "Từng lỡ hẹn dịp {2/9,|mùng hai tháng chín,} giờ cầu đặt mục tiêu mở cửa dịp Tết Đinh Mùi {2027.|hai nghìn không trăm hai mươi bảy.}",
+    "Bạn có muốn đi bộ qua sông trong ngày đầu tiên không? Bình luận cho mình biết nhé!"
+   ],
+   "post": 1.2,
+   "cam": [
+    {
+     "k": "map",
+     "c": [
+      106.708,
+      10.774
+     ],
+     "h": 9000,
+     "tilt": 3,
+     "az": 0
+    }
+   ],
+   "els": [
+    {
+     "t": "media",
+     "full": true,
+     "at": 0,
+     "dir": "assets/bay",
+     "n": 300,
+     "zoom": 0.03,
+     "out": "s1-0.02"
+    },
+    {
+     "t": "media",
+     "at": "s1-0.05",
+     "img": "assets/ta4.jpg",
+     "pan": [
+      0.45,
+      0.6
+     ]
+    },
+    {
+     "t": "title",
+     "at": 0.8,
+     "lines": [
+      "Mục tiêu",
+      "*Tết Đinh Mùi 2027*"
+     ],
+     "y": 200,
+     "size": 150,
+     "out": "s1-0.1"
+    },
+    {
+     "t": "title",
+     "at": "s1",
+     "lines": [
+      "Bạn có đi",
+      "*ngày đầu tiên?*"
+     ],
+     "y": 200,
+     "size": 165
+    },
+    {
+     "t": "src",
+     "text": "1/11/2026 · Video: Sài Gòn City View / TikTok",
+     "y": 1215,
+     "at": 0.2,
+     "out": "s1-0.05"
+    },
+    {
+     "t": "src",
+     "text": "Tối 23/12/2026 · Ảnh: Tuổi Trẻ",
+     "y": 1215,
+     "at": "s1"
+    }
+   ]
+  }
+ ],
+ "noteY": 1826
+}
