@@ -36,3 +36,11 @@ python3 + numpy, ffmpeg, curl, node + playwright (chromium). Mạng phải tới
 - Lời đọc tiếng Việt (`vo_*`) nên tránh chữ Nhật/romaji; nếu cần, viết theo cách đọc tiếng Việt (vd "san" → "xan").
 - Mọi mốc hoạt hình tự khớp theo độ dài giọng đọc (file `work/<slug>/timeline.js`).
 - Đổi logo: thay `template/logo.png` (PNG nền trong suốt). Đổi màu/bố cục: sửa CSS trong `template/index.html`.
+
+## Video truyền động lực (`motivation/`)
+Khung vuông ở giữa (ảnh 2.5D có mây/nước/mưa/pháo hoa chuyển động), phụ đề chạy theo từng chữ kèm nét bút dạ,
+thanh 12 tháng, logo góc phải trên. Giọng đọc `vi-VN-NamMinhNeural`, nhạc nền tự sáng tác.
+- Chạy: `./motivation/make.sh` (xem trước: `PREVIEW=1,5,20 ./motivation/make.sh`). Cần mạng tới `speech.platform.bing.com`.
+- `script.json`: `t` lời đọc, `s` tên cảnh trong `assets/img`, `hl` từ khóa tô bút dạ, `rate` tốc độ, `gap` nghỉ sau câu (giây).
+- Mỗi cảnh gồm `ten.jpg` (1200×1200) và `ten_d.jpg` (bản đồ chiều sâu, sáng = gần). Chuyển động từng cảnh chỉnh ở `CAM`, `FLOW`, `RIP`, `MASKS` trong `render.py`.
+- Mốc nhạc (`music.py`) và câu quote cuối (`render.py`) đang gắn với thứ tự câu của kịch bản này; đổi kịch bản thì chỉnh lại.
