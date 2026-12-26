@@ -62,7 +62,8 @@ export async function createEngine(canvas,LAYERS_=LAYERS){ // LAYERS_: doi bo lo
    vertexShader:`varying vec3 p;void main(){p=position;gl_Position=projectionMatrix*viewMatrix*vec4(position,1.);}`,
    fragmentShader:`varying vec3 p;uniform vec3 eye;void main(){vec3 d=normalize(p-eye);float b=length(cross(eye,d));gl_FragColor=vec4(vec3(.2,.55,1.)*pow(clamp((1.09-b)/.09,0.,1.),2.2)*.9,1.);}`}));gs.add(atm);
   const cam=new THREE.PerspectiveCamera(38,W/H,.01,100);
-  function place(c,asp){cam.aspect=asp;cam.fov=c.fov||38;const t=world(c.lon,c.lat),p=c.pitch*D,b=(c.bearing||0)*D;
+  function place(c,asp){cam.aspect=asp/(c.ax||1); // ax: bu ti le ngang cho noi xa vi do 36 (TP.HCM: 1.21), chi dung khi bearing gan 0
+    cam.fov=c.fov||38;const t=world(c.lon,c.lat),p=c.pitch*D,b=(c.bearing||0)*D;
     // pitch 0 = nhin thang xuong, 70 = nghieng sat chan troi
     const off=new THREE.Vector3(-Math.sin(b)*Math.sin(p),-Math.cos(b)*Math.sin(p),Math.cos(p)).multiplyScalar(c.dist);
     cam.position.copy(t).add(off);cam.up.set(Math.sin(b),Math.cos(b),.0001);cam.lookAt(t);cam.near=c.dist*.02;cam.far=c.dist*30;cam.updateProjectionMatrix();cam.updateMatrixWorld();}

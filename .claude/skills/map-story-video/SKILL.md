@@ -20,6 +20,12 @@ Mã nguồn ở `mapvideo/`. Mẫu hoàn chỉnh: `mapvideo/stories/map01/`. L�
 9. **Giọng nam đều, nhanh vừa** (~4 giây/câu), nhạc nền nhẹ, giảm nhạc khi có giọng; độ to khoảng −15 đến −17 LUFS.
 10. **Kết**: quay lại câu hỏi đầu, mời comment một lựa chọn cụ thể.
 
+## Mẫu thứ hai: "hai nơi lên bàn cân" (`mapvideo/stories/map02`)
+Dùng khi so sánh hai thành phố hoặc hai nước, hoặc khi anh Giàu gửi video kiểu @assetzone.app. Trình tự: bìa chia đôi kèm nghịch lý → cân đĩa với 3 tiêu chí → mỗi tiêu chí một hình riêng (bản đồ cùng tỉ lệ, cân thăng bằng, chồng tiền, hai khung lương giờ) → "vì sao" → chỗ lật (điều bên mạnh đang thiếu) → câu hỏi comment → đơn đang tuyển và liên hệ.
+- Hàm dùng lại trong `scene.js`: `scale` (cân), `stack` (chồng tiền), `man` (hình người tô theo phần trăm), `duo` (hai bản đồ trên/dưới), `tokyoAt` (đặt hình một nơi lên bản đồ nơi khác đúng tỉ lệ), `at`/`pic` (đặt chữ, ảnh theo toạ độ thật).
+- Nơi ngoài Nhật: thêm `ax` vào camera để bù bề ngang (TP.HCM 1.21), giữ góc xoay bằng 0. Lớp ảnh và viền TP.HCM mới: `geo/hcm.py`. Tập cần lớp riêng thì viết `geo.sh` trong thư mục tập, `make.sh` tự chạy.
+- Video tham khảo chỉ để học cách kể; không dùng lại lời, hình, số liệu chưa kiểm của họ.
+
 ## Quy trình tập mới
 1. **Số liệu trước, kịch bản sau.** Tìm số mới nhất, đối chiếu ít nhất 2 nguồn, ghi vào `sources` trong story.json và hiện nguồn trên khung hình. Thứ hạng đổi rất nhanh (6/2026 Osaka vượt Aichi) nên luôn tìm lại.
 2. Chép `stories/map01` → `stories/mapXX`, sửa `story.json`. Số trong `vo` viết bằng chữ.
