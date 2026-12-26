@@ -1,0 +1,41 @@
+{
+  "series": "NÓI ĐÚNG Ở CHỖ LÀM",
+  "episode": 9,
+  "slug": "ep09_5-cau-khi-om-met",
+  "hook": {
+    "line1": "Ốm mà <span>nói kiểu này</span>",
+    "line2": "sếp tưởng lười",
+    "stamp": "BỊ HIỂU LẦM!",
+    "line3": "5 câu <i>khi ốm, mệt</i>",
+    "emoji": "🤒",
+    "vo1": "Ốm thật mà nói kiểu này là sếp tưởng bạn lười!",
+    "vo2": "Năm câu khi ốm, mệt ở chỗ làm bạn phải sửa liền."
+  },
+  "vo_wrong": "Đừng nói",
+  "vo_right": "mà hãy nói",
+  "items": [
+    {"sit":"Đang làm thì thấy <em>trong người không khỏe</em>","w":"疲れました","wr":"tsukaremashita","r":"少し体調が悪いのですが…","rr":"sukoshi taichou ga warui no desu ga…",
+     "tip":"💡 <b>疲れました</b> chỉ là mệt vì làm nhiều. Người không khỏe → <b>体調が悪い</b>.",
+     "vo_sit":"Tình huống một: đang làm thì thấy trong người không khỏe.","vo_tip":"Chỉ kêu mệt thì sếp tưởng bạn than việc nhiều, hãy nói rõ là trong người không khỏe."},
+    {"sit":"Bị sốt, <em>gọi điện xin nghỉ</em>","w":"行けません","wr":"ikemasen","r":"熱があるので、休ませてください","rr":"netsu ga aru node, yasumasete kudasai",
+     "tip":"💡 <b>行けません</b> cụt lủn, thiếu lý do. Nói lý do trước: <b>〜ので</b>, rồi mới xin nghỉ.",
+     "vo_sit":"Tình huống hai: bị sốt, gọi điện xin nghỉ.","vo_tip":"Chỉ báo không đi được thì cụt lủn, hãy nêu lý do trước rồi mới xin nghỉ."},
+    {"sit":"Mệt quá, muốn <em>xin&nbsp;về&nbsp;sớm</em>","w":"帰りたいです","wr":"kaeritai desu","r":"早退させていただけますか","rr":"soutai sasete itadakemasu ka",
+     "tip":"💡 <b>帰りたい</b> nghe như chán việc. Từ đúng ở chỗ làm là <b>早退</b> (về sớm).",
+     "vo_sit":"Tình huống ba: mệt quá, muốn xin về sớm.","vo_tip":"Nói muốn về thì nghe như chán việc, hãy lịch sự xin phép được về sớm."},
+    {"sit":"<em>Bị đứt tay</em> khi đang làm&nbsp;việc","w":"大丈夫です","wr":"daijoubu desu","r":"手を切ってしまいました","rr":"te wo kitte shimaimashita",
+     "tip":"💡 Vết thương nhỏ cũng phải <b>báo ngay</b>. Giấu đi thì khó làm <b>労災</b> (bảo hiểm).",
+     "vo_sit":"Tình huống bốn: bị đứt tay khi đang làm việc.","vo_tip":"Đừng giấu vết thương, báo ngay thì mới dễ làm bảo hiểm tai nạn lao động."},
+    {"sit":"<em>Đi làm lại</em> sau khi nghỉ&nbsp;ốm","w":"もう元気です","wr":"mou genki desu","r":"昨日はご迷惑をおかけしました","rr":"kinou wa gomeiwaku wo okake shimashita",
+     "tip":"💡 Hôm bạn nghỉ, người khác làm thay. Mở lời bằng <b>ご迷惑をおかけしました</b>.",
+     "vo_sit":"Tình huống năm: đi làm lại sau khi nghỉ ốm.","vo_tip":"Hôm bạn nghỉ đã có người làm thay, hãy xin lỗi vì đã làm phiền mọi người trước."}
+  ],
+  "cta": {
+    "title": "Bạn đúng<br>mấy câu? 🤔",
+    "sub": "Comment số câu bạn đúng 👇",
+    "button": "＋ Follow học tiếp",
+    "footer": "👉 Tập sau: 5 câu khi máy hỏng ở xưởng",
+    "vo1": "Bạn đúng mấy câu? Comment số câu ngay bên dưới nhé!",
+    "vo2": "Follow để xem tập sau: năm câu cần nói khi máy hỏng ở xưởng!"
+  }
+}
