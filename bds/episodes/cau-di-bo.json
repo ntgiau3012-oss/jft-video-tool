@@ -9,7 +9,7 @@
  "stations": [],
  "props": [],
  "cover": {
-  "t": 80,
+  "t": 82.9,
   "tag": "TIẾN ĐỘ 12/2026",
   "lines": [
    "Cầu đi bộ",
@@ -25,7 +25,9 @@
     "đèn"
    ]
   ],
-  "q": "Nhịp vòm *187 m* giữa sông"
+  "q": "Nhịp vòm *187 m* giữa sông",
+  "dy": 320,
+  "sky": "#05154e"
  },
  "scenes": [
   {
