@@ -1,0 +1,1106 @@
+{
+ "slug": "can-gio",
+ "brand": "",
+ "bpm": 104,
+ "voice": {
+  "name": "vi-VN-NamMinhNeural",
+  "rate": "+16%"
+ },
+ "rail": false,
+ "note": "",
+ "foot": "Ảnh vệ tinh: Copernicus Sentinel-2 (2025–2026) · Bản đồ: Overture Maps, © OpenStreetMap",
+ "stations": [],
+ "props": [],
+ "cover": {
+  "t": 4,
+  "img": "assets/sau.jpg",
+  "x": 0.5,
+  "tag": "CẬP NHẬT 12/2026",
+  "lines": [
+   "Cần Giờ",
+   "*tới đâu rồi?*"
+  ],
+  "chips": [
+   [
+    "15/1",
+    "THÔNG 2 NHÁNH"
+   ],
+   [
+    "95%",
+    "SAN LẤP"
+   ]
+  ],
+  "q": "Nút giao Rừng Sác & khu đô thị lấn biển"
+ },
+ "scenes": [
+  {
+   "id": "hook",
+   "vo": [
+    "Cần Giờ nhìn từ vệ tinh.",
+    "Tháng {3/2025,|ba năm ngoái,} đây còn là biển.",
+    "Tháng {12/2026,|mười hai này,} đất đã hiện ra."
+   ],
+   "post": 0.35,
+   "cam": [
+    {
+     "k": "map",
+     "c": [
+      106.85,
+      10.55
+     ],
+     "h": 50000,
+     "tilt": 3,
+     "az": 0
+    }
+   ],
+   "els": [
+    {
+     "t": "media",
+     "at": 0,
+     "pan": [
+      0.5,
+      0.5
+     ],
+     "dir": "assets/wipe",
+     "n": 200,
+     "zoom": 0.03
+    },
+    {
+     "t": "title",
+     "at": 0,
+     "lines": [
+      "Cần Giờ",
+      "*tới đâu rồi?*"
+     ],
+     "y": 150,
+     "size": 160
+    },
+    {
+     "t": "src",
+     "text": "Vệ tinh 12/3/2025",
+     "y": 1250,
+     "at": 0.2,
+     "out": "s2-0.05"
+    },
+    {
+     "t": "src",
+     "text": "Vệ tinh 12/12/2026",
+     "y": 1250,
+     "at": "s2"
+    }
+   ],
+   "tr": "none",
+   "boom": true
+  },
+  {
+   "id": "vitri",
+   "vo": [
+    "Có hai công trình cần xem: nút giao Rừng Sác,",
+    "và khu đô thị lấn biển của Vingroup, cách nhau khoảng {32 km.|ba mươi hai ki lô mét.}"
+   ],
+   "post": 0.35,
+   "cam": [
+    {
+     "k": "map",
+     "c": [
+      106.855,
+      10.515
+     ],
+     "h": 52000,
+     "tilt": 3,
+     "az": 0
+    },
+    {
+     "k": "map",
+     "c": [
+      106.855,
+      10.515
+     ],
+     "h": 50000,
+     "tilt": 3,
+     "az": 0,
+     "at": "end"
+    }
+   ],
+   "els": [
+    {
+     "t": "north"
+    },
+    {
+     "t": "line",
+     "at": 0.2,
+     "c": "c",
+     "dur": 1,
+     "pts": [
+      [
+       106.716,
+       10.6671
+      ],
+      [
+       106.722,
+       10.6662
+      ],
+      [
+       106.728,
+       10.6634
+      ],
+      [
+       106.734,
+       10.661
+      ],
+      [
+       106.74,
+       10.6597
+      ],
+      [
+       106.746,
+       10.6563
+      ],
+      [
+       106.752,
+       10.655
+      ],
+      [
+       106.758,
+       10.6529
+      ],
+      [
+       106.764,
+       10.6508
+      ],
+      [
+       106.77,
+       10.6494
+      ],
+      [
+       106.776,
+       10.6494
+      ],
+      [
+       106.782,
+       10.6511
+      ],
+      [
+       106.788,
+       10.6535
+      ],
+      [
+       106.8,
+       10.6582
+      ],
+      [
+       106.815,
+       10.6635
+      ],
+      [
+       106.83,
+       10.668
+      ],
+      [
+       106.845,
+       10.6715
+      ],
+      [
+       106.86,
+       10.6734
+      ],
+      [
+       106.878,
+       10.672
+      ],
+      [
+       106.896,
+       10.6657
+      ],
+      [
+       106.914,
+       10.6601
+      ],
+      [
+       106.932,
+       10.6542
+      ],
+      [
+       106.95,
+       10.6547
+      ],
+      [
+       106.968,
+       10.6619
+      ]
+     ]
+    },
+    {
+     "t": "line",
+     "at": "s1",
+     "c": "y",
+     "from": 0.1,
+     "to": 31.9,
+     "dur": 2.4
+    },
+    {
+     "t": "label",
+     "at": 0.8,
+     "text": "Nút giao *Rừng Sác*",
+     "y3": 20,
+     "km": 0.14,
+     "dx": 130,
+     "dy": 110
+    },
+    {
+     "t": "label",
+     "at": "s1+0.4",
+     "text": "Khu *lấn biển*",
+     "geo": [
+      106.933,
+      10.392
+     ],
+     "dx": -60,
+     "dy": -120
+    },
+    {
+     "t": "count",
+     "at": "s1+1.6",
+     "to": "32",
+     "unit": "KM",
+     "y": 440
+    },
+    {
+     "t": "ring",
+     "at": 0.8,
+     "km": 0.14
+    },
+    {
+     "t": "src",
+     "text": "Đo theo tim đường trên bản đồ OpenStreetMap",
+     "y": 660,
+     "at": "s1+1.6"
+    }
+   ],
+   "capY": 1640
+  },
+  {
+   "id": "nut",
+   "vo": [
+    "Nút giao khởi công tháng {7/2026,|bảy vừa rồi,} vốn gần {3.000 tỷ đồng.|ba nghìn tỷ đồng.}",
+    "Sau gần sáu tháng, các nhánh cầu đã lộ hình."
+   ],
+   "post": 0.35,
+   "cam": [
+    {
+     "k": "map",
+     "c": [
+      106.85,
+      10.55
+     ],
+     "h": 50000,
+     "tilt": 3,
+     "az": 0
+    }
+   ],
+   "els": [
+    {
+     "t": "media",
+     "at": 0,
+     "pan": [
+      0.35,
+      0.75
+     ],
+     "img": "assets/n2.jpg",
+     "out": "s1-0.02"
+    },
+    {
+     "t": "media",
+     "at": "s1-0.05",
+     "pan": [
+      0.2,
+      0.55
+     ],
+     "img": "assets/n3.jpg"
+    },
+    {
+     "t": "title",
+     "at": 0.05,
+     "lines": [
+      "Nút giao",
+      "*gần 3.000 tỷ*"
+     ],
+     "y": 180,
+     "size": 145
+    },
+    {
+     "t": "src",
+     "text": "Công trường 25/12/2026 · Ảnh: Thuận Văn / Tuổi Trẻ",
+     "y": 1180,
+     "at": 0.3
+    }
+   ]
+  },
+  {
+   "id": "thong",
+   "vo": [
+    "Hai trong bốn nhánh đang gấp rút hoàn thiện,",
+    "dự kiến thông xe ngày {15/1/2027.|mười lăm tháng một tới.}"
+   ],
+   "post": 0.35,
+   "cam": [
+    {
+     "k": "map",
+     "c": [
+      106.85,
+      10.55
+     ],
+     "h": 50000,
+     "tilt": 3,
+     "az": 0
+    }
+   ],
+   "els": [
+    {
+     "t": "media",
+     "at": 0,
+     "pan": [
+      0.45,
+      0.7
+     ],
+     "img": "assets/nhua.jpg",
+     "out": "s1-0.02"
+    },
+    {
+     "t": "media",
+     "at": "s1-0.05",
+     "pan": [
+      0.25,
+      0.6
+     ],
+     "img": "assets/mat.jpg"
+    },
+    {
+     "t": "title",
+     "at": 0.05,
+     "lines": [
+      "Thông 2 nhánh",
+      "*15/1/2027*"
+     ],
+     "y": 180,
+     "size": 145
+    },
+    {
+     "t": "src",
+     "text": "25/12/2026 · Ảnh: Thuận Văn / Tuổi Trẻ · Mốc dự kiến",
+     "y": 1180,
+     "at": 0.3
+    }
+   ]
+  },
+  {
+   "id": "pha",
+   "vo": [
+    "Khi đó, ô tô xuống Cần Giờ khỏi chờ phà Bình Khánh,",
+    "dự kiến bớt khoảng {45 phút.|bốn mươi lăm phút.}"
+   ],
+   "post": 0.35,
+   "cam": [
+    {
+     "k": "map",
+     "c": [
+      106.85,
+      10.55
+     ],
+     "h": 50000,
+     "tilt": 3,
+     "az": 0
+    }
+   ],
+   "els": [
+    {
+     "t": "media",
+     "at": 0,
+     "pan": [
+      0.25,
+      0.6
+     ],
+     "img": "assets/pha.jpg"
+    },
+    {
+     "t": "title",
+     "at": 0.05,
+     "lines": [
+      "Ô tô khỏi",
+      "*chờ phà*"
+     ],
+     "y": 180,
+     "size": 145
+    },
+    {
+     "t": "stat",
+     "at": "s1",
+     "y": 830,
+     "i": 0,
+     "v": "−45",
+     "u": " phút",
+     "k": "dự kiến bớt được<br>khi đi ô tô"
+    },
+    {
+     "t": "src",
+     "text": "Phà Bình Khánh · Ảnh: Tuổi Trẻ · Số liệu: Tiền Phong 25/12/2026",
+     "y": 1180,
+     "at": 0.3
+    }
+   ]
+  },
+  {
+   "id": "huong",
+   "vo": [
+    "Nhưng khoan vội. Hướng nào mở trước thì các báo ghi khác nhau:",
+    "nơi ghi phía Bến Lức, nơi ghi phía Long Thành.",
+    "Nên chờ thông báo chính thức rồi hãy đi."
+   ],
+   "post": 0.35,
+   "cam": [
+    {
+     "k": "map",
+     "c": [
+      106.786,
+      10.645
+     ],
+     "h": 24000,
+     "tilt": 3,
+     "az": 0
+    },
+    {
+     "k": "map",
+     "c": [
+      106.786,
+      10.645
+     ],
+     "h": 22000,
+     "tilt": 3,
+     "az": 0,
+     "at": "end"
+    }
+   ],
+   "els": [
+    {
+     "t": "line",
+     "at": 0,
+     "c": "y",
+     "from": 0.1,
+     "to": 31.9,
+     "a": 0.6
+    },
+    {
+     "t": "line",
+     "at": "s1",
+     "c": "c",
+     "dur": 0.8,
+     "pts": [
+      [
+       106.782,
+       10.6511
+      ],
+      [
+       106.776,
+       10.6494
+      ],
+      [
+       106.77,
+       10.6494
+      ],
+      [
+       106.764,
+       10.6508
+      ],
+      [
+       106.758,
+       10.6529
+      ],
+      [
+       106.752,
+       10.655
+      ],
+      [
+       106.746,
+       10.6563
+      ],
+      [
+       106.74,
+       10.6597
+      ],
+      [
+       106.734,
+       10.661
+      ],
+      [
+       106.728,
+       10.6634
+      ],
+      [
+       106.722,
+       10.6662
+      ],
+      [
+       106.716,
+       10.6671
+      ]
+     ]
+    },
+    {
+     "t": "line",
+     "at": "s1+1.1",
+     "c": "p",
+     "dur": 0.8,
+     "pts": [
+      [
+       106.782,
+       10.6511
+      ],
+      [
+       106.788,
+       10.6535
+      ],
+      [
+       106.8,
+       10.6582
+      ],
+      [
+       106.815,
+       10.6635
+      ],
+      [
+       106.83,
+       10.668
+      ],
+      [
+       106.845,
+       10.6715
+      ],
+      [
+       106.86,
+       10.6734
+      ]
+     ]
+    },
+    {
+     "t": "label",
+     "at": 0.3,
+     "text": "Nút *Rừng Sác*",
+     "y3": 20,
+     "km": 0.14,
+     "dx": 40,
+     "dy": 190
+    },
+    {
+     "t": "label",
+     "at": "s1+0.1",
+     "text": "← Phía *Bến Lức*",
+     "geo": [
+      106.755,
+      10.654
+     ],
+     "dx": 0,
+     "dy": -110,
+     "sub": "Tiền Phong, VietNamNet"
+    },
+    {
+     "t": "label",
+     "at": "s1+1.2",
+     "text": "Phía *Long Thành* →",
+     "geo": [
+      106.812,
+      10.6625
+     ],
+     "dx": -10,
+     "dy": -150,
+     "sub": "Tuổi Trẻ 25/12"
+    },
+    {
+     "t": "title",
+     "at": 0.05,
+     "lines": [
+      "*Hướng nào* mở trước?"
+     ],
+     "y": 190,
+     "size": 130
+    },
+    {
+     "t": "ring",
+     "at": 0,
+     "km": 0.14
+    }
+   ]
+  },
+  {
+   "id": "xemay",
+   "vo": [
+    "Xe máy vẫn phải đi phà, vì cao tốc cấm xe máy.",
+    "Toàn bộ nút giao dự kiến xong tháng {5/2027.|năm sang năm.}"
+   ],
+   "post": 0.35,
+   "cam": [
+    {
+     "k": "map",
+     "c": [
+      106.85,
+      10.55
+     ],
+     "h": 50000,
+     "tilt": 3,
+     "az": 0
+    }
+   ],
+   "els": [
+    {
+     "t": "media",
+     "at": 0,
+     "pan": [
+      0.4,
+      0.6
+     ],
+     "img": "assets/n1.jpg",
+     "out": "s1-0.02"
+    },
+    {
+     "t": "media",
+     "at": "s1-0.05",
+     "pan": [
+      0.2,
+      0.6
+     ],
+     "img": "assets/ham.jpg"
+    },
+    {
+     "t": "title",
+     "at": 0.05,
+     "lines": [
+      "Xe máy",
+      "*vẫn đi phà*"
+     ],
+     "y": 180,
+     "size": 145,
+     "out": "s1-0.1"
+    },
+    {
+     "t": "title",
+     "at": "s1",
+     "lines": [
+      "Xong toàn bộ:",
+      "*5/2027*"
+     ],
+     "y": 180,
+     "size": 145
+    },
+    {
+     "t": "src",
+     "text": "25/12/2026 · Ảnh: Thuận Văn / Tuổi Trẻ · Mốc dự kiến",
+     "y": 1180,
+     "at": 0.3
+    }
+   ]
+  },
+  {
+   "id": "lanbien",
+   "vo": [
+    "Còn khu lấn biển rộng {2.870 ha.|hai nghìn tám trăm bảy mươi héc ta.}",
+    "Sau {20 tháng,|hai mươi tháng,} san lấp đã hơn {95%.|chín mươi lăm phần trăm.}"
+   ],
+   "post": 0.35,
+   "cam": [
+    {
+     "k": "map",
+     "c": [
+      106.85,
+      10.55
+     ],
+     "h": 50000,
+     "tilt": 3,
+     "az": 0
+    }
+   ],
+   "els": [
+    {
+     "t": "media",
+     "at": 0,
+     "pan": [
+      0.5,
+      0.5
+     ],
+     "img": "assets/sau.jpg",
+     "zoom": 0.12
+    },
+    {
+     "t": "title",
+     "at": 0.05,
+     "lines": [
+      "Khu lấn biển",
+      "*2.870 ha*"
+     ],
+     "y": 150,
+     "size": 145
+    },
+    {
+     "t": "count",
+     "at": "s1+0.5",
+     "to": "95",
+     "unit": "% SAN LẤP",
+     "y": 520
+    },
+    {
+     "t": "src",
+     "text": "Vệ tinh 12/12/2026 · Số liệu: VTC News, 24/12/2026",
+     "y": 1250,
+     "at": 0.3
+    }
+   ]
+  },
+  {
+   "id": "duong",
+   "vo": [
+    "Hai trục đường chính đã trải nhựa.",
+    "Nhiều dãy nhà phố xong mặt ngoài, một số khối khách sạn đã cất nóc."
+   ],
+   "post": 0.35,
+   "cam": [
+    {
+     "k": "map",
+     "c": [
+      106.933,
+      10.392
+     ],
+     "h": 26000,
+     "tilt": 3,
+     "az": 0
+    },
+    {
+     "k": "map",
+     "c": [
+      106.933,
+      10.392
+     ],
+     "h": 23000,
+     "tilt": 3,
+     "az": 0,
+     "at": "end"
+    }
+   ],
+   "els": [
+    {
+     "t": "title",
+     "at": 0.05,
+     "lines": [
+      "Đã thấy:",
+      "*đường, nhà phố*"
+     ],
+     "y": 150,
+     "size": 130
+    },
+    {
+     "t": "doc",
+     "img": "assets/cf_9.jpg",
+     "x": 70,
+     "y": 490,
+     "w": 940,
+     "at": 0.1,
+     "rot": -1.5,
+     "out": "s1-0.05"
+    },
+    {
+     "t": "doc",
+     "img": "assets/cf_7.jpg",
+     "x": 70,
+     "y": 490,
+     "w": 940,
+     "at": "s1",
+     "rot": 1.5,
+     "out": "s1+1.75"
+    },
+    {
+     "t": "doc",
+     "img": "assets/cf_15.jpg",
+     "x": 70,
+     "y": 490,
+     "w": 940,
+     "at": "s1+1.7",
+     "rot": -1.5
+    },
+    {
+     "t": "src",
+     "text": "Ảnh và tư liệu: VTC News, 24/12/2026",
+     "y": 1235,
+     "at": 0.3
+    }
+   ]
+  },
+  {
+   "id": "dangxay",
+   "vo": [
+    "Nhưng nhà hát Sóng Xanh mới ở phần móng và tầng đầu.",
+    "Khu Mũi Danh Vọng, nơi quy hoạch tháp {108|một trăm lẻ tám} tầng, chủ yếu còn làm hạ tầng."
+   ],
+   "post": 0.35,
+   "cam": [
+    {
+     "k": "map",
+     "c": [
+      106.933,
+      10.392
+     ],
+     "h": 23000,
+     "tilt": 3,
+     "az": 0
+    },
+    {
+     "k": "map",
+     "c": [
+      106.933,
+      10.392
+     ],
+     "h": 26000,
+     "tilt": 3,
+     "az": 0,
+     "at": "end"
+    }
+   ],
+   "els": [
+    {
+     "t": "title",
+     "at": 0.05,
+     "lines": [
+      "Còn dở:",
+      "*công trình lớn*"
+     ],
+     "y": 150,
+     "size": 130
+    },
+    {
+     "t": "doc",
+     "img": "assets/cf_5.jpg",
+     "x": 70,
+     "y": 490,
+     "w": 940,
+     "at": 0.1,
+     "rot": -1.5,
+     "out": "s1-0.05"
+    },
+    {
+     "t": "doc",
+     "img": "assets/cf_6.jpg",
+     "x": 70,
+     "y": 485,
+     "w": 940,
+     "at": "s1",
+     "rot": -1.5
+    },
+    {
+     "t": "src",
+     "text": "Khu nhà hát, Vịnh Tiên · Ảnh: VTC News, 24/12/2026",
+     "y": 1235,
+     "at": 0.3,
+     "out": "s1-0.05"
+    },
+    {
+     "t": "src",
+     "text": "Toàn cảnh công trường · Ảnh: VTC News, 24/12/2026",
+     "y": 1235,
+     "at": "s1"
+    }
+   ]
+  },
+  {
+   "id": "moc",
+   "vo": [
+    "Theo kế hoạch, {1/7/2027|mồng một tháng bảy sang năm} mở VinWonders, sân golf, khách sạn.",
+    "Nhà hát thì tới tháng {11/2027.|mười một.}"
+   ],
+   "post": 0.35,
+   "cam": [
+    {
+     "k": "map",
+     "c": [
+      106.933,
+      10.392
+     ],
+     "h": 30000,
+     "tilt": 3,
+     "az": 0
+    },
+    {
+     "k": "map",
+     "c": [
+      106.933,
+      10.392
+     ],
+     "h": 27000,
+     "tilt": 3,
+     "az": 0,
+     "at": "end"
+    }
+   ],
+   "els": [
+    {
+     "t": "title",
+     "at": 0.05,
+     "lines": [
+      "Kế hoạch",
+      "*khai trương*"
+     ],
+     "y": 150,
+     "size": 145
+    },
+    {
+     "t": "stat",
+     "at": 0.8,
+     "y": 520,
+     "i": 0,
+     "v": "1/7/2027",
+     "u": "",
+     "k": "VinWonders,<br>sân golf, khách sạn"
+    },
+    {
+     "t": "stat",
+     "at": "s1",
+     "y": 760,
+     "i": 1,
+     "v": "1/11/2027",
+     "u": "",
+     "k": "Nhà hát Sóng Xanh"
+    },
+    {
+     "t": "src",
+     "text": "Kế hoạch của chủ đầu tư, có thể thay đổi · VTC News, 24/12/2026",
+     "y": 1130,
+     "at": 0.3
+    }
+   ]
+  },
+  {
+   "id": "ketnoi",
+   "vo": [
+    "Kết nối lớn còn phải chờ: đường sắt dự kiến chạy năm {2029,|hai nghìn không trăm hai mươi chín,}",
+    "cầu Cần Giờ hồi tháng chín còn đang thẩm định,",
+    "đường vượt biển được đề xuất xong trước tháng {7/2030.|bảy năm hai nghìn không trăm ba mươi.}"
+   ],
+   "post": 0.35,
+   "cam": [
+    {
+     "k": "map",
+     "c": [
+      106.85,
+      10.55
+     ],
+     "h": 50000,
+     "tilt": 3,
+     "az": 0
+    }
+   ],
+   "els": [
+    {
+     "t": "media",
+     "at": 0,
+     "pan": [
+      0.2,
+      0.6
+     ],
+     "img": "assets/metro.jpg"
+    },
+    {
+     "t": "title",
+     "at": 0.05,
+     "lines": [
+      "*Phải chờ* thêm"
+     ],
+     "y": 170,
+     "size": 145
+    },
+    {
+     "t": "stat",
+     "at": 1.2,
+     "y": 370,
+     "i": 0,
+     "v": "2029",
+     "u": "",
+     "k": "đường sắt<br>Bến Thành – Cần Giờ"
+    },
+    {
+     "t": "stat",
+     "at": "s1",
+     "y": 590,
+     "i": 1,
+     "v": "?",
+     "u": "",
+     "k": "cầu Cần Giờ: 9/2026<br>còn thẩm định"
+    },
+    {
+     "t": "stat",
+     "at": "s2",
+     "y": 810,
+     "i": 0,
+     "v": "2030",
+     "u": "",
+     "k": "đường vượt biển<br>đi Vũng Tàu (đề xuất)"
+    },
+    {
+     "t": "src",
+     "text": "Tuổi Trẻ 13/9, 1/12 · Thanh Niên 8/12/2026 · Ảnh: Thuận Văn / Tuổi Trẻ",
+     "y": 1180,
+     "at": 0.3
+    }
+   ]
+  },
+  {
+   "id": "cta",
+   "vo": [
+    "Tóm lại: đường sắp mở, đất đã có, nhưng nhiều công trình vẫn đang xây.",
+    "Muốn mua, hãy xem kỹ pháp lý từng căn.",
+    "Tết này bạn có chạy thử xuống Cần Giờ không? Bình luận nhé.",
+    "Cần tư vấn, tìm Facebook @FB."
+   ],
+   "post": 1.2,
+   "cam": [
+    {
+     "k": "map",
+     "c": [
+      106.85,
+      10.55
+     ],
+     "h": 50000,
+     "tilt": 3,
+     "az": 0
+    }
+   ],
+   "els": [
+    {
+     "t": "media",
+     "at": 0,
+     "pan": [
+      0.35,
+      0.6
+     ],
+     "img": "assets/n4.jpg",
+     "zoom": 0.04
+    },
+    {
+     "t": "title",
+     "at": 0.05,
+     "lines": [
+      "Tết này đi",
+      "*Cần Giờ?*"
+     ],
+     "y": 170,
+     "size": 165
+    },
+    {
+     "t": "src",
+     "text": "25/12/2026 · Ảnh: Thuận Văn / Tuổi Trẻ",
+     "y": 1180,
+     "at": 0.3
+    },
+    {
+     "t": "contact",
+     "at": "s3-0.1"
+    }
+   ],
+   "boom": true
+  }
+ ]
+}
