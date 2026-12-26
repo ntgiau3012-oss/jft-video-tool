@@ -33,6 +33,9 @@ Dùng khi so sánh hai thành phố hoặc hai nước, hoặc khi anh Giàu g�
 4. Xem trước khoảng 20 khung hình rải đều, sửa, rồi mới render.
 5. Render xong, tách khung hình của MP4 để soát lại và kiểm độ to.
 
+## Ảnh bìa TikTok
+`node bia.js stories/mapXX/bia.json ../output/<slug>_bia.jpg` (mẫu: `stories/map02/bia.json`; hai ảnh lấy trong `ph/`). Bìa ít chữ, đọc được khi thu nhỏ; có liên hệ và logo. Luôn xem thử bản cắt 3:4 ở giữa thu còn khoảng 240 px (khung trang cá nhân).
+
 ## Ảnh, liên hệ, tuyển dụng (yêu cầu cố định của anh Giàu)
 - **Tới địa điểm nào hoặc nêu số liệu nào cũng phải có ảnh.** Đặt ảnh ở `stories/mapXX/ph/<tên>.jpg`, khai báo tác giả trong `photos.json` (`by`, `lic`, `src`), gọi `card(id,'tên','nhãn',t,bắt đầu,kết thúc)` hoặc `full(...)` cho ảnh toàn màn hình. Dòng ghi nguồn cuối video tự lấy từ `photos.json`.
 - Nguồn ảnh dùng được: YFCC100M (siêu dữ liệu trên huggingface `dalle-mini/YFCC100M_OpenAI_subset`, ảnh ở `multimedia-commons.s3-us-west-2.amazonaws.com/data/images/<3 ký tự đầu của key>/<3 ký tự sau>/<key>.jpg`). Chỉ lấy CC BY; bỏ NC, ND. Cảnh chung chung (xưởng, nhà thuê) có thể tạo bằng Canva và **phải ghi "Ảnh minh hoạ"**; không dùng ảnh AI giả làm địa danh thật.
