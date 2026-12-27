@@ -1,0 +1,109 @@
+{
+ "slug": "nhan-dien-bien-bao",
+ "brand": "HỌC LÁI XE",
+ "voice": {
+  "name": "vi-VN-NamMinhNeural",
+  "rate": "+13%"
+ },
+ "scenes": [
+  {
+   "id": "hook",
+   "vo": [
+    "Rẽ nhầm vào đường có biển này,",
+    "tài xế ô tô bị phạt {18 đến 20 triệu|mười tám đến hai mươi triệu đồng}."
+   ]
+  },
+  {
+   "id": "bi-quyet",
+   "vo": [
+    "Biển báo có hàng trăm loại,",
+    "nhưng chỉ cần nhìn hình dạng và màu nền",
+    "là biết biển đang nói gì."
+   ]
+  },
+  {
+   "id": "cam",
+   "vo": [
+    "Hình tròn, viền đỏ là biển cấm.",
+    "Như biển này: không được chạy quá {50 km/h|năm mươi ki lô mét một giờ}."
+   ]
+  },
+  {
+   "id": "nguy-hiem",
+   "vo": [
+    "Tam giác, viền đỏ, nền vàng là cảnh báo nguy hiểm.",
+    "Có trẻ em qua đường,",
+    "thấy là giảm tốc và sẵn sàng dừng lại."
+   ]
+  },
+  {
+   "id": "hieu-lenh",
+   "vo": [
+    "Hình tròn, nền xanh là hiệu lệnh,",
+    "tức là bắt buộc phải làm theo.",
+    "Gặp vòng xuyến thì đi theo chiều mũi tên."
+   ]
+  },
+  {
+   "id": "chi-dan",
+   "vo": [
+    "Hình vuông hay chữ nhật, nền xanh là chỉ dẫn,",
+    "ví dụ như nơi đỗ xe."
+   ]
+  },
+  {
+   "id": "phu",
+   "vo": [
+    "Còn bảng trắng viền đen gắn bên dưới là biển phụ,",
+    "nói rõ thêm: chỗ này dành cho ô tô con."
+   ]
+  },
+  {
+   "id": "stop",
+   "vo": [
+    "Riêng hai biển có hình đặc biệt.",
+    "Bát giác đỏ: phải dừng hẳn trước vạch."
+   ]
+  },
+  {
+   "id": "nhuong",
+   "vo": [
+    "Tam giác lộn ngược:",
+    "nhường đường cho xe trên đường ưu tiên."
+   ]
+  },
+  {
+   "id": "nho-nhanh",
+   "vo": [
+    "Vậy là nhớ nhanh nhé:",
+    "tròn đỏ thì cấm, tam giác vàng thì coi chừng,",
+    "tròn xanh phải theo, vuông xanh chỉ dẫn."
+   ]
+  },
+  {
+   "id": "hoi",
+   "vo": [
+    "Đố bạn: biển {STOP|xì tóp} màu đỏ là biển cấm hay hiệu lệnh?",
+    "Bình luận đáp án, và theo dõi để học tiếp nhé!"
+   ],
+   "post": 1.6
+  }
+ ],
+ "grid": [
+  "P102",
+  "W225",
+  "R303",
+  "I423b",
+  "P130",
+  "P127-50",
+  "W224",
+  "R301a",
+  "I408",
+  "W208",
+  "P103a",
+  "W207a",
+  "P122",
+  "P123a",
+  "W205a"
+ ]
+}

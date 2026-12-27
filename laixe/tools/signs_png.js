@@ -1,0 +1,4 @@
+// node tools/signs_png.js signs WORKDIR/signs  : đổi SVG biển báo sang PNG nền trong suốt 1024px
+const {chromium}=require('playwright'),fs=require('fs');(async()=>{const [,,D,O]=process.argv;fs.mkdirSync(O,{recursive:true});const b=await chromium.launch(),p=await b.newPage({viewport:{width:1100,height:1400}});
+for(const f of fs.readdirSync(D).filter(f=>f.endsWith('.svg'))){const o=O+'/'+f.replace('.svg','.png');if(fs.existsSync(o)&&fs.statSync(o).mtimeMs>fs.statSync(D+'/'+f).mtimeMs)continue;
+await p.setContent(`<body style="margin:0;background:transparent"><img id=i style="width:1024px" src="data:image/svg+xml;base64,${fs.readFileSync(D+'/'+f).toString('base64')}">`);await p.waitForFunction(()=>i.complete&&i.naturalWidth);await (await p.$('#i')).screenshot({path:o,omitBackground:true})}await b.close()})()
