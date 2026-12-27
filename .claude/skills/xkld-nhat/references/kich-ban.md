@@ -24,7 +24,8 @@ Mẫu đầy đủ: `xaxu/episodes/mau-truoc-khi-bay.json` (chỉ dùng cảnh m
 | `bg` | bối cảnh; bỏ trống = nền tia màu |
 | `who` | `mai` `huy` `both` `none`; mặc định là người đang nói |
 | `pose` | `point` `left` `up` `wave` `hip` `cheer` `joy` (kèm pháo giấy) `worry` `oops` (đổ mồ hôi) |
-| `wear` | Mai mặc `xuong` (đồ xưởng, mũ) hoặc `dong` (đồ mùa đông) |
+| `wear` | Mai mặc `xuong` (đồ xưởng, mũ) `dong` (đồ mùa đông), `holy` (đồng phục hộ lý) hoặc `yta` (áo trắng, ống nghe) |
+| `ba` | `1` = thêm bà cụ ngồi xe lăn cạnh Mai; có `bubble` thì bong bóng là lời bà. Không dùng với `num`, `items` |
 | `big` | chữ lớn, `A|B` = hai dòng; `color`: `hong` `vang` `luc` `xanh` `cam` `den` |
 | `num` | số đếm chạy: `{"to":190000,"pre":"≈","unit":"yên/tháng, chưa trừ","step":1000,"key":"190"}`; `plain:1` = không chấm hàng nghìn |
 | `items` | 1–4 thẻ đánh số: `"CHỮ"` hoặc `{"t":"CHỮ","s":"ghi chú nhỏ","key":"từ"}` |
@@ -37,10 +38,10 @@ Mẫu đầy đủ: `xaxu/episodes/mau-truoc-khi-bay.json` (chỉ dùng cảnh m
 
 `num` và `items` đưa nhân vật xuống góc dưới. Không dùng chung `num`, `items` và `bubble` trong một câu; `big` một dòng kết hợp được với từng loại, nhưng với `items` thì tối đa 3 thẻ.
 
-**Bối cảnh:** `fuji` `sky` (thành phố, tháp) `street` `train` `factory` `market` (siêu thị) `room` (phòng trọ) `pho` (bàn ăn; hợp nhất với `who:"none"`) `konbini` `sakura` `hanabi` (lễ hội) `koyo` (lá đỏ) `snow`.
+**Bối cảnh:** `fuji` `sky` (thành phố, tháp) `street` `train` `factory` `market` (siêu thị) `room` (phòng trọ) `pho` (bàn ăn; hợp nhất với `who:"none"`) `konbini` `sakura` `hanabi` (lễ hội) `koyo` (lá đỏ) `snow` `vien` (viện dưỡng lão) `benhvien`.
 
 ## Cảnh cuối
 `"id":"contact"`, không khai báo `shots`: câu 1 mời đăng ký, câu 2 đọc số (chia đúng các nhóm trong `contact.phone`), câu 3 tùy chọn của Huy. Chép từ mẫu.
 
 ## Ý tưởng tập tiếp theo
-Trước khi bay; tháng lương đầu tiên; một ngày ở xưởng thực phẩm; nghề điều dưỡng; học tiếng từ số 0; chọn đơn hàng; phân biệt công ty có phép và môi giới; ba điều ước gì biết sớm; về nước rồi làm gì.
+Trước khi bay; tháng lương đầu tiên; một ngày ở xưởng thực phẩm; học tiếng từ số 0; chọn đơn hàng; phân biệt công ty có phép và môi giới; ba điều ước gì biết sớm; về nước rồi làm gì.
