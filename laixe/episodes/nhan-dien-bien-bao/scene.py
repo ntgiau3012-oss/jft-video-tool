@@ -25,7 +25,7 @@ for y0,y1 in((231,253.8),(270.2,289)):
 # ---------- biển báo ----------
 p102=sign(SIGN('P102'),(8.7,-4.5,.13),-math.pi/2,.95,2.0)[0]; sign(SIGN('P102'),(8.7,4.6,.13),-math.pi/2,.95,2.0)
 p127=sign(SIGN('P127-50'),(7.75,44,.13),0,.95)[0]; w225=sign(SIGN('W225'),(7.75,88,.13),0,1.1)[0]; sign(SIGN('I423b'),(7.7,ZC-2.6,.13),0,.8); sign(SIGN('I423b'),(-7.7,ZC+2.6,.13),math.pi,.8)
-r303=sign(SIGN('R303'),(7.85,143,.13),0,1.0)[0]; i408,s505=sign(SIGN('I408'),(10.15,202.6,.13),0,.85,2.05,sub=SIGN('S505a'),sub_w=.85)
+r303=sign(SIGN('R303'),(7.85,143,.13),0,1.0)[0]; i408,s505=sign(SIGN('I408'),(10.15,202.6,.13),0,.85,2.05,sub=SIGN('S505a-oto-con'),sub_w=.85)
 r122=sign(SIGN('P122'),(-10.4,262-4.4,.13),-math.pi/2,1.0,2.0)[0]; w208=sign(SIGN('W208'),(-10.4,297-4.4,.13),-math.pi/2,1.1,2.0)[0]
 # ---------- xe tập lái (nhân vật chính) ----------
 t0=T('bi-quyet',0,d=-.15); arc=[(11.3*cos(a),165+11.3*sin(a)) for a in np.linspace(-1.02,1.02,12)]
@@ -85,7 +85,7 @@ OVER=[dict(t='hook',tag='RẼ NHẦM 1 BIỂN',l1='MẤT TỚI',l2='20 TRIỆU �
  K('Bảng trắng = BIỂN PHỤ',T('phu',0,d=.4),T('phu',1),NAV,'gắn dưới biển chính để nói rõ thêm'),L('Dành cho ô tô con',s505,T('phu',1),T('phu',1,1,-.9),NAV,-250,170),
  K('Bát giác đỏ = DỪNG HẲN',T('stop',1),T('stop',1,1,.15),RED),L('Dừng trước vạch',(-9.8,259.2,.05),T('stop',1,d=1.0),T('stop',1,1,.1),RED,-150,-230),
  K('Tam giác ngược = NHƯỜNG',T('nhuong',0,d=.15),T('nhuong',1,1,.15),YEL),L('Đường ưu tiên',(-2.5,298.5,.05),T('nhuong',1,d=.3),T('nhuong',1,1,.1),GRN,-60,-150),
- dict(t='table',title='NHỚ NHANH KHI ĐI ĐƯỜNG',rows=[['P127-50','Tròn viền đỏ: cấm',T('nho-nhanh',1)],['W225','Tam giác vàng: nguy hiểm',T('nho-nhanh',1,d=1.1)],['R303','Tròn xanh: phải theo',T('nho-nhanh',2)],['I408','Vuông xanh: chỉ dẫn',T('nho-nhanh',2,d=1.0)],['S505a','Bảng trắng: biển phụ',T('nho-nhanh',2,1,-.2)]],a=T('nho-nhanh',0,d=.2),b=T('hoi',0,d=-.05)),
+ dict(t='table',title='NHỚ NHANH KHI ĐI ĐƯỜNG',rows=[['P127-50','Tròn viền đỏ: cấm',T('nho-nhanh',1)],['W225','Tam giác vàng: nguy hiểm',T('nho-nhanh',1,d=1.1)],['R303','Tròn xanh: phải theo',T('nho-nhanh',2)],['I408','Vuông xanh: chỉ dẫn',T('nho-nhanh',2,d=1.0)],['S505a-oto-con','Bảng trắng: biển phụ',T('nho-nhanh',2,1,-.2)]],a=T('nho-nhanh',0,d=.2),b=T('hoi',0,d=-.05)),
  dict(t='quiz',text='Biển STOP màu đỏ là…',opts=['A. Biển cấm','B. Biển hiệu lệnh'],a=T('hoi',0,d=.5),b=TOTAL+1),dict(t='cta',text='Bình luận đáp án · Theo dõi để học tiếp',a=T('hoi',1),b=TOTAL+1),
  dict(t='note',text='Mô phỏng 3D. Nội dung theo QCVN 41:2024/BGTVT',a=t0+.4,b=TOTAL)]
 # ---------- tiếng động (giây, loại, độ to) ----------

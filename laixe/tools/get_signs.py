@@ -1,18 +1,18 @@
-"""python3 tools/get_signs.py "P102 W225 R303 S505a"  -> signs/<mã>.svg (Wikimedia Commons, mỗi biển đúng một lượt tải).
-Bị giới hạn lượt tải thì chờ đúng thời gian máy chủ yêu cầu rồi thử lại."""
-import hashlib,os,sys,time,urllib.error,urllib.request
-OUT=os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),'signs'); os.makedirs(OUT,exist_ok=True); bad=[]
+"""python3 tools/get_signs.py "P102 W225 R303 S505a"  -> signs/<mã>.svg
+Nguồn: gói npm @road-signs/vn (giấy phép MIT, hình từ Wikimedia Commons). Chỉ đọc gói như dữ liệu, không chạy mã trong gói.
+python3 tools/get_signs.py tim 505   -> liệt kê các mã có chứa 505"""
+import io,json,os,re,sys,tarfile,tempfile,urllib.request
+OUT=os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),'signs'); os.makedirs(OUT,exist_ok=True); V='0.2.0'
+C=f'{tempfile.gettempdir()}/road-signs-vn-{V}.tgz'
+if not os.path.exists(C): b=urllib.request.urlopen(f'https://registry.npmjs.org/@road-signs/vn/-/vn-{V}.tgz',timeout=60).read(); open(C,'wb').write(b)
+s=tarfile.open(C).extractfile('package/dist/esm/signs.generated.js').read().decode()
+D={}; code=None
+for m in re.finditer(r'\bcode"?:\s*("(?:[^"\\]|\\.)*")|\bsvg"?:\s*("(?:[^"\\]|\\.)*")|assets/[^"]*?Vietnam_road_sign_([^"/]*?)_\d+x\d+\.png',s):
+    if m[3]: code=m[3]
+    elif m[2] and code and "<svg" in m[2]: D.setdefault(code.replace('.','').lower(),json.loads(m[2]))
+key=lambda n:n.replace('.','').lower()
+if sys.argv[1]=='tim': print(*sorted(k for k in D if key(sys.argv[2]) in k)); sys.exit()
+bad=[n for n in sys.argv[1].split() if key(n) not in D]
 for n in sys.argv[1].split():
-    p=f'{OUT}/{n}.svg'
-    if os.path.exists(p): continue
-    f=f'Vietnam_road_sign_{n}.svg'; h=hashlib.md5(f.encode()).hexdigest(); u=f'https://upload.wikimedia.org/wikipedia/commons/{h[0]}/{h[:2]}/{f}'
-    for k in range(30):
-        try:
-            b=urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'video-tool/1.0'}),timeout=30).read(); assert b'<svg' in b and b'<!DOCTYPE html>' not in b
-            open(p,'wb').write(b); print(n,len(b),flush=True); time.sleep(4); break
-        except urllib.error.HTTPError as e:
-            if e.code==404: print('KHÔNG CÓ',n,'(xem tên tệp trên Commons)',flush=True); bad.append(n); break
-            if e.code!=429: raise
-            w=max(5,int(e.headers.get('Retry-After') or 30))+1; print(n,'bị giới hạn, chờ',w,'giây',flush=True); time.sleep(w)
-    else: bad.append(n)
-if bad: sys.exit('chưa có: '+' '.join(bad))
+    if n not in bad: open(f'{OUT}/{n}.svg','w',encoding='utf-8').write(D[key(n)])
+print('đã lấy',len(sys.argv[1].split())-len(bad),'biển',*(['- KHÔNG CÓ:',*bad] if bad else []))
