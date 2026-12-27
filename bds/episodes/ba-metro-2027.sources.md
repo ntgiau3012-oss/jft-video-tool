@@ -15,5 +15,5 @@
 (*) Chỉ đọc được qua kết quả tìm kiếm, chưa mở được trang gốc vì mạng của phiên làm việc chặn.
 
 Số vênh: vốn sơ bộ ba tuyến từng được nêu là khoảng 254.000 tỉ (giữa 2026); tập này dùng số mới hơn của Thanh Niên 14/12/2026. Tuyến 2 có báo ghi 17,8 km trên cao, có báo ghi 17,8 km đi ngầm; 13 trong 24 ga là ga ngầm.
-Phần "Dự đoán" là suy luận của người làm video.
+Phần "Dự báo" là suy luận, không trích từ nguồn nào.
 Ảnh Nhật: Wikimedia Commons, QBK (phạm vi công cộng), にっしーーー và Archiroid21 (CC BY-SA 4.0).

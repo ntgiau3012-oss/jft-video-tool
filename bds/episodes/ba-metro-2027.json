@@ -72,7 +72,7 @@
     "TUYẾN"
    ]
   ],
-  "q": "Khu vực của bạn được gì, mất gì?"
+  "q": "Tác động kinh tế, xã hội và cơ hội việc làm"
  },
  "scenes": [
   {
@@ -86,8 +86,8 @@
    "train2": 6.9,
    "vo": [
     "Ngày {4/1/2027,|bốn tháng một năm hai nghìn không trăm hai mươi bảy,}",
-    "{TP.HCM|thành phố Hồ Chí Minh} dự kiến khởi công cùng lúc ba tuyến metro.",
-    "Khu vực của bạn được gì, mất gì?"
+    "{TP.HCM|thành phố Hồ Chí Minh} dự kiến khởi công đồng loạt ba tuyến metro.",
+    "Kinh tế, xã hội dọc tuyến chịu tác động ra sao?"
    ],
    "cam": [
     {
@@ -138,9 +138,9 @@
    "id": "bao",
    "note": "",
    "vo": [
-    "Nhưng lễ khởi công chưa phải ngày đào đất.",
-    "Mục tiêu thi công thật là quý {3/2027,|ba năm hai nghìn không trăm hai mươi bảy,}",
-    "khi đủ mặt bằng và thủ tục."
+    "Theo Ban Quản lý đường sắt đô thị, sau lễ khởi công,",
+    "thành phố phấn đấu thi công cả ba dự án trong quý {3/2027,|ba năm hai nghìn không trăm hai mươi bảy,}",
+    "khi đáp ứng đủ các điều kiện theo quy định."
    ],
    "post": 0.4,
    "cam": [
@@ -221,8 +221,8 @@
    "id": "t1",
    "note": "Hướng tuyến vẽ khái quát theo sơ đồ Ban Quản lý đường sắt đô thị · minh họa",
    "vo": [
-    "Tuyến {1:|một:} thành phố mới Bình Dương về Suối Tiên,",
-    "khoảng {31 km,|ba mươi mốt ki lô mét,} đi trên cao toàn bộ."
+    "Tuyến số {1|một} nối thành phố mới Bình Dương với Suối Tiên,",
+    "dài khoảng {31 km,|ba mươi mốt ki lô mét,} toàn tuyến đi trên cao."
    ],
    "post": 0.2,
    "cam": [
@@ -556,8 +556,8 @@
    "id": "t2",
    "note": "Hướng tuyến vẽ khái quát theo sơ đồ Ban Quản lý đường sắt đô thị · minh họa",
    "vo": [
-    "Tuyến {2:|hai:} Thủ Dầu Một về công viên Tao Đàn,",
-    "{33 km,|ba mươi ba ki lô mét,} {24 ga,|hai mươi bốn ga,} hơn nửa đi ngầm."
+    "Tuyến số {2|hai} nối Thủ Dầu Một với công viên Tao Đàn,",
+    "dài {33 km,|ba mươi ba ki lô mét,} gồm {24 ga,|hai mươi bốn ga,} hơn một nửa đi ngầm."
    ],
    "post": 0.2,
    "cam": [
@@ -1095,9 +1095,9 @@
    "id": "t6",
    "note": "Hướng tuyến vẽ khái quát theo sơ đồ Ban Quản lý đường sắt đô thị · minh họa",
    "vo": [
-    "Tuyến {6:|sáu:} sân bay Tân Sơn Nhất sang Phú Hữu,",
-    "gần {23 km,|hai mươi ba ki lô mét,} phần lớn đi ngầm.",
-    "Cộng lại khoảng {87 km,|tám mươi bảy ki lô mét,} vốn sơ bộ gần {324.000 tỉ đồng.|ba trăm hai mươi bốn nghìn tỉ đồng.}"
+    "Tuyến số {6|sáu} nối sân bay Tân Sơn Nhất với Phú Hữu,",
+    "dài gần {23 km,|hai mươi ba ki lô mét,} phần lớn đi ngầm.",
+    "Tổng chiều dài khoảng {87 km,|tám mươi bảy ki lô mét,} vốn sơ bộ gần {324.000 tỉ đồng.|ba trăm hai mươi bốn nghìn tỉ đồng.}"
    ],
    "post": 0.5,
    "cam": [
@@ -1867,9 +1867,9 @@
    "id": "loi",
    "note": "",
    "vo": [
-    "Cái được đầu tiên là đi lại.",
-    "Metro số {1|một} đang chở gần {67.000|sáu mươi bảy nghìn} khách mỗi ngày,",
-    "tăng khoảng {21%|hai mươi mốt phần trăm} so với năm trước."
+    "Tác động rõ nhất là năng lực vận tải công cộng.",
+    "Metro số {1|một} hiện phục vụ gần {67.000|sáu mươi bảy nghìn} lượt khách mỗi ngày,",
+    "tăng khoảng {21%|hai mươi mốt phần trăm} so với cùng kỳ năm trước."
    ],
    "post": 0.3,
    "cam": [
@@ -1928,9 +1928,9 @@
    "id": "mat",
    "note": "",
    "vo": [
-    "Cái giá trước mắt là mặt bằng.",
-    "Riêng tuyến {2|hai} ảnh hưởng khoảng {2.652|hai nghìn sáu trăm năm mươi hai} trường hợp.",
-    "Ai buôn bán mặt tiền nên tính trước mấy năm rào chắn."
+    "Thách thức lớn nhất là giải phóng mặt bằng.",
+    "Riêng tuyến số {2|hai} ảnh hưởng khoảng {2.652|hai nghìn sáu trăm năm mươi hai} trường hợp.",
+    "Các hộ kinh doanh dọc tuyến cần chủ động phương án trong thời gian thi công."
    ],
    "post": 0.3,
    "cam": [
@@ -1994,9 +1994,9 @@
    "train2": 6.7,
    "note": "Vòng 300 m vẽ quanh một ga giả định vị trí · minh họa",
    "vo": [
-    "Còn {TOD|ti ô đi} là dồn nhà ở, việc làm, cửa hàng quanh nhà ga.",
-    "Trong ranh {TOD,|ti ô đi,} bán nhà đất lần đầu phải nộp thêm",
-    "{1%|một phần trăm} nếu cách ga dưới {300 mét,|ba trăm mét,} ngoài đó {0,5%.|không phẩy năm phần trăm.}"
+    "Mô hình {TOD|ti ô đi} tập trung nhà ở, việc làm và dịch vụ quanh nhà ga.",
+    "Trong ranh giới {TOD,|ti ô đi,} giao dịch nhà đất lần đầu chịu mức thu",
+    "{1%|một phần trăm} trong bán kính {300 mét,|ba trăm mét,} phần còn lại {0,5%.|không phẩy năm phần trăm.}"
    ],
    "post": 0.3,
    "cam": [
@@ -2252,7 +2252,7 @@
      "t": "title",
      "at": 0.05,
      "lines": [
-      "TOD là gì?"
+      "Mô hình *TOD*"
      ],
      "y": 200,
      "size": 170,
@@ -2279,9 +2279,9 @@
    "id": "cham",
    "note": "Hướng tuyến vẽ khái quát theo sơ đồ Ban Quản lý đường sắt đô thị · minh họa",
    "vo": [
-    "Lưu ý: {TOD|ti ô đi} ở tuyến {6|sáu} và các tuyến đi Bình Dương",
-    "nằm trong lộ trình {2030 đến 2045.|hai nghìn không trăm ba mươi đến hai nghìn không trăm bốn mươi lăm.}",
-    "Ai rao đất {TOD|ti ô đi} hôm nay, hãy hỏi quy hoạch đã duyệt chưa."
+    "Theo lộ trình, {TOD|ti ô đi} tại tuyến số {6|sáu} và các tuyến đi Bình Dương",
+    "được triển khai trong giai đoạn {2030 đến 2045.|hai nghìn không trăm ba mươi đến hai nghìn không trăm bốn mươi lăm.}",
+    "Người mua đất cần kiểm tra quy hoạch đã được phê duyệt hay chưa."
    ],
    "post": 0.3,
    "cam": [
@@ -2990,7 +2990,7 @@
     {
      "t": "label",
      "at": "s2",
-     "text": "Hỏi *quy hoạch đã duyệt*",
+     "text": "Kiểm tra *quy hoạch*",
      "geo": [
       106.735,
       10.9
@@ -3005,9 +3005,9 @@
    "id": "viec",
    "note": "",
    "vo": [
-    "Việc làm là cơ hội rõ nhất.",
-    "Đến {2030,|hai nghìn không trăm ba mươi,} mạng metro cần {11.840|mười một nghìn tám trăm bốn mươi} người vận hành, bảo trì.",
-    "Trong đó hơn {8.300|tám nghìn ba trăm} là công nhân kỹ thuật."
+    "Về việc làm, nhu cầu nhân lực rất lớn.",
+    "Đến năm {2030,|hai nghìn không trăm ba mươi,} mạng lưới metro cần {11.840|mười một nghìn tám trăm bốn mươi} người vận hành, bảo trì.",
+    "Trong đó có hơn {8.300|tám nghìn ba trăm} công nhân kỹ thuật, kỹ thuật viên."
    ],
    "post": 0.3,
    "cam": [
@@ -3025,11 +3025,11 @@
    "els": [
     {
      "t": "media",
-     "img": "assets/hocvien.jpg",
+     "img": "assets/tau2.jpg",
      "at": 0,
      "pan": [
-      0.25,
-      0.5
+      0.55,
+      0.8
      ]
     },
     {
@@ -3050,7 +3050,7 @@
     },
     {
      "t": "src",
-     "text": "Lớp đào tạo ngành đường sắt · Ảnh: Trí Đức / Tuổi Trẻ",
+     "text": "Metro số 1 · Ảnh: Nhật Thịnh / Thanh Niên",
      "y": 1130,
      "at": 0.3
     },
@@ -3066,9 +3066,9 @@
    "id": "nghe",
    "note": "",
    "vo": [
-    "Ngành cần: cơ khí, điện, tự động hóa, xây dựng.",
-    "Quanh ga: bán lẻ, ăn uống, nhà cho thuê, xe gom khách.",
-    "Có thêm ngoại ngữ là lợi thế."
+    "Các ngành cần nhân lực gồm cơ khí, điện, tự động hóa, xây dựng.",
+    "Quanh nhà ga, bán lẻ, ăn uống, cho thuê nhà và xe buýt kết nối có thêm dư địa.",
+    "Đơn vị vận hành cũng đặc biệt chú trọng năng lực ngoại ngữ."
    ],
    "post": 0.3,
    "cam": [
@@ -3109,7 +3109,7 @@
      "at": "s1",
      "lines": [
       "Bán lẻ · Ăn uống",
-      "*Cho thuê · Xe gom*"
+      "*Cho thuê · Xe buýt*"
      ],
      "y": 200,
      "size": 130,
@@ -3119,7 +3119,7 @@
      "t": "title",
      "at": "s2",
      "lines": [
-      "Thêm *ngoại ngữ*"
+      "Chú trọng *ngoại ngữ*"
      ],
      "y": 200,
      "size": 150
@@ -3136,10 +3136,10 @@
    "id": "nhat1",
    "note": "",
    "vo": [
-    "Giờ nhìn sang Nhật.",
-    "Tuyến Tsukuba Express mở năm {2005,|hai nghìn không trăm lẻ năm,}",
-    "chở {150.000|một trăm năm mươi nghìn} khách mỗi ngày.",
-    "Hai mươi năm sau: {423.000.|bốn trăm hai mươi ba nghìn.}"
+    "Kinh nghiệm từ Nhật Bản cho thấy hiệu quả cần thời gian.",
+    "Tuyến Tsukuba Express khai trương năm {2005,|hai nghìn không trăm lẻ năm,}",
+    "phục vụ {150.000|một trăm năm mươi nghìn} khách mỗi ngày trong năm đầu.",
+    "Sau hai mươi năm, con số này đạt {423.000.|bốn trăm hai mươi ba nghìn.}"
    ],
    "post": 0.4,
    "cam": [
@@ -3168,7 +3168,7 @@
      "t": "title",
      "at": 0.05,
      "lines": [
-      "Nhìn sang *Nhật Bản*"
+      "Kinh nghiệm *Nhật Bản*"
      ],
      "y": 200,
      "size": 150,
@@ -3202,9 +3202,9 @@
    "id": "nhat2",
    "note": "",
    "vo": [
-    "Thành phố Nagareyama dọc tuyến",
-    "tăng từ khoảng {151.000|một trăm năm mươi mốt nghìn} lên {213.000|hai trăm mười ba nghìn} dân.",
-    "Năm nay, giá đất ở vẫn tăng {13,3%.|mười ba phẩy ba phần trăm.}"
+    "Dân số thành phố Nagareyama dọc tuyến",
+    "tăng từ khoảng {151.000|một trăm năm mươi mốt nghìn} lên {213.000|hai trăm mười ba nghìn} người.",
+    "Năm {2026,|hai nghìn không trăm hai mươi sáu,} giá đất ở tại đây tăng {13,3%.|mười ba phẩy ba phần trăm.}"
    ],
    "post": 0.3,
    "cam": [
@@ -3278,10 +3278,10 @@
    },
    "train2": 10.6,
    "vo": [
-    "Khác biệt nằm ở đất.",
-    "Nhật sắp xếp lại hơn {1.000 héc-ta|một nghìn héc ta} đất quanh ga,",
-    "song song với làm đường tàu.",
-    "Mình thì đi xuyên khu dân cư đã đông."
+    "Điểm khác biệt nằm ở quỹ đất.",
+    "Nhật Bản tái điều chỉnh hơn {1.000 héc-ta|một nghìn héc ta} đất dọc tuyến,",
+    "song song với xây dựng đường sắt.",
+    "Tại {TP.HCM,|thành phố Hồ Chí Minh,} nhiều đoạn đi qua khu dân cư hiện hữu."
    ],
    "post": 0.3,
    "cam": [
@@ -3308,8 +3308,8 @@
      "t": "title",
      "at": "s1",
      "lines": [
-      "Nhật: *xếp lại đất*",
-      "song song làm tàu"
+      "Nhật: *tái điều chỉnh đất*",
+      "song song xây đường sắt"
      ],
      "y": 200,
      "size": 140,
@@ -3326,8 +3326,8 @@
      "t": "title",
      "at": "s3",
      "lines": [
-      "TP.HCM: *làm trong*",
-      "*khu dân cư đông*"
+      "TP.HCM: *đi qua*",
+      "*khu dân cư hiện hữu*"
      ],
      "y": 200,
      "size": 140
@@ -3341,11 +3341,11 @@
     "to": 13.3
    },
    "train2": 14.0,
-   "note": "Dự đoán của người làm video, không phải cam kết hay tư vấn đầu tư",
+   "note": "Dự báo mang tính tham khảo, không phải cam kết hay tư vấn đầu tư",
    "vo": [
-    "Dự đoán của mình: đến khoảng {2031|hai nghìn không trăm ba mươi mốt} là rào chắn và bồi thường.",
-    "Sau khi tàu chạy, khách và cửa hàng mới dồn dần về ga.",
-    "Đô thị quanh ga cần {10 đến 20 năm|mười đến hai mươi năm} mới rõ hình."
+    "Dự báo, đến khoảng năm {2031,|hai nghìn không trăm ba mươi mốt,} trọng tâm là bồi thường và thi công.",
+    "Sau khi vận hành, hành khách và dịch vụ sẽ dần tập trung về nhà ga.",
+    "Các đô thị quanh ga có thể cần {10 đến 20 năm|mười đến hai mươi năm} để định hình."
    ],
    "post": 0.4,
    "cam": [
@@ -3372,7 +3372,7 @@
      "t": "stat",
      "v": "2027 – 31",
      "u": "",
-     "k": "rào chắn, bồi thường",
+     "k": "bồi thường, thi công",
      "y": 200,
      "at": 0.6
     },
@@ -3380,7 +3380,7 @@
      "t": "stat",
      "v": "5 năm đầu",
      "u": "",
-     "k": "khách và cửa hàng dồn về ga",
+     "k": "khách, dịch vụ tập trung về ga",
      "y": 380,
      "at": "s1"
     },
@@ -3388,7 +3388,7 @@
      "t": "stat",
      "v": "10 – 20",
      "u": "năm",
-     "k": "đô thị quanh ga rõ hình",
+     "k": "đô thị quanh ga định hình",
      "y": 560,
      "at": "s2"
     }
@@ -3398,8 +3398,8 @@
    "id": "hoi",
    "note": "Hướng tuyến vẽ khái quát theo sơ đồ Ban Quản lý đường sắt đô thị · minh họa",
    "vo": [
-    "Nhà bạn gần tuyến {1,|một,} tuyến {2|hai} hay tuyến {6?|sáu?}",
-    "Bình luận tên phường, mình soi tiếp."
+    "Ba tuyến metro được kỳ vọng mở ra không gian phát triển mới cho thành phố.",
+    "Tiến độ các dự án sẽ tiếp tục được cập nhật."
    ],
    "post": 1.2,
    "cam": [
@@ -4130,7 +4130,7 @@
      "t": "title",
      "at": "s1",
      "lines": [
-      "Bạn ở *phường nào?*"
+      "3 tuyến · *87 km*"
      ],
      "y": 190,
      "size": 150
