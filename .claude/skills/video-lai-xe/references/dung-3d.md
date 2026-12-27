@@ -29,6 +29,7 @@ Nắng từ phía tây nam (`setup(sun=(52,-130))`): mặt biển quay về −y
 - Hai xe chồng nhau khi cùng làn khác tốc độ: kiểm tra ở các mốc xem trước, nhất là lúc xe dừng chờ.
 - Đường bay máy quay đi xuyên nhà: nâng z trên 16 m khi vượt qua dãy nhà.
 - Lỗi giữa cú lướt (bay xuyên tán cây, sát nóc xe) không lộ ra ở mốc câu đọc: xem trước mỗi cú lướt ở 4–5 mốc cách nhau 0,2 giây. Chữa bằng cách thêm một mốc máy quay vòng qua lòng đường, rồi xóa và dựng lại các khung từ mốc liền trước tới hai mốc sau.
+- Nhãn chỉ vào người hoặc xe đang di chuyển: neo bằng hàm theo thời gian (`lambda t:(*M.path.at(M.d(t)),1.25)` với `M` là `Mover`), không dùng điểm cố định; đặt nhãn sao cho không che biển trên xe.
 - `Path` cua gấp với bán kính nhỏ làm mũi tên chồng lên nhau: dùng r ≥ 3.
 - Biển báo lấy từ gói npm `@road-signs/vn` (hình của Wikimedia Commons), chỉ đọc như dữ liệu. Tìm số hiệu: `python3 tools/get_signs.py tim 505`. Biển đã lấy nằm trong `laixe/signs`.
 - Bước ghép chữ báo `source image cannot be decoded`: thiếu một biển có tên trong `script.json` (`grid`) hoặc bảng nhớ nhanh. Lấy thêm biển đó. `ov.jpg` lúc này vẫn là ảnh CŨ, đừng duyệt nhầm.

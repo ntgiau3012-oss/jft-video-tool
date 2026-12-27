@@ -44,7 +44,7 @@ for i,(o,x,y,t1,v) in enumerate([(Bike('#2255aa',shirt='#7a9a5a'),-5.6,40,0,7),(
 # qua đường
 k0=T('nguy-hiem',0,d=.1)
 for i,(dx,dy,sh,kid,sp) in enumerate([(0,.5,'#fbfbfa',1,1.5),(.75,-.4,'#fbfbfa',1,1.5),(1.6,.35,'#d97a9a',0,1.5),(2.6,-.5,'#fbfbfa',1,1.52),(3.2,.7,'#fbfbfa',1,1.5)]):
-    q=Person(sh,'#223f78' if kid else '#4a3b34',kid=bool(kid),hat=not kid); m=Mover(q,[(8.6+dx,ZC+dy),(-9.4,ZC+dy)],[(k0-3,.0),(k0,.05),(k0+12,.05+12*sp)],r=1); m.z=lambda p:.15 if abs(p[0])>7.1 else 0; V.append(m)
+    q=Person(sh,'#223f78' if kid else '#4a3b34',kid=bool(kid),hat=not kid); m=Mover(q,[(8.6+dx,ZC+dy),(-9.4,ZC+dy)],[(k0-3,.0),(k0,.05),(k0+12,.05+12*sp)],r=1); m.z=lambda p:.15 if abs(p[0])>7.1 else 0; V.append(m); EM=m if i==3 else (EM if i else None)
 A(Car('#b9382f',plate='30A-000.00'),[(-1.9,175),(-1.9,60)],[(13,8),(k0+1.8,49.2),(T('hieu-lenh',0,d=1.2),49.4),(T('hieu-lenh',2),82)],hold=False,r=1); A(Bike('#e0a020',shirt='#4a6fa5'),[(2.0,40),(2.0,140)],[(13,8),(k0+2.6,71.6),(T('hieu-lenh',0,d=.5),71.8),(T('hieu-lenh',1),88)],hold=False,r=1)
 # vòng xuyến
 rr=[(9.6*cos(a),165+9.6*sin(a)) for a in np.linspace(-2.6,2.4,26)]; A(Bike('#c8202c',shirt='#e8d9b0'),rr,[(T('hieu-lenh',0),0),(T('hieu-lenh',2,1,1.4),44)],hold=False,r=1); rr=[(13.6*cos(a),165+13.6*sin(a)) for a in np.linspace(.9,3.6,18)]; A(Car('#2f7d54',plate='30A-000.00'),rr+[(-15.5,152)],[(T('hieu-lenh',0),2),(T('hieu-lenh',2,1),36)],hold=False,r=1)
@@ -79,7 +79,7 @@ OVER=[dict(t='hook',tag='RẼ NHẦM 1 BIỂN',l1='MẤT TỚI',l2='20 TRIỆU �
  L('Cấm đi ngược chiều',up(p102,.1),.7,t0,RED,-40,-190),
  dict(t='grid',a=T('bi-quyet',0),m=T('bi-quyet',1,d=.2),b=T('cam',0,d=-.35)),
  K('Tròn + viền đỏ = CẤM',T('cam',0,d=.35),T('cam',1,1,.1),RED),L('Tối đa 50 km/h',up(p127,-.1),T('cam',1),T('cam',1,1,-1.0),RED,-330,-70),
- K('Tam giác vàng = NGUY HIỂM',T('nguy-hiem',0,d=.4),T('nguy-hiem',0,1,.45),YEL),L('Trẻ em qua đường',(3.6,ZC,1.3),T('nguy-hiem',1,d=.2),T('nguy-hiem',2,1,.1),YEL,60,-250),L('Giảm tốc, dừng chờ',(5.25,ZC-7.2,1.75),T('nguy-hiem',2),T('nguy-hiem',2,1,.15),GRN,60,190),
+ K('Tam giác vàng = NGUY HIỂM',T('nguy-hiem',0,d=.4),T('nguy-hiem',0,1,.45),YEL),L('Trẻ em qua đường',lambda t:(*EM.path.at(EM.d(t)),1.25),T('nguy-hiem',1,d=.2),T('nguy-hiem',2,1,.1),YEL,60,-250),L('Giảm tốc, dừng chờ',lambda t:(HY(t)[0]-.88,HY(t)[1]+.1,.75),T('nguy-hiem',2),T('nguy-hiem',2,1,.15),GRN,-90,215),
  K('Tròn xanh = PHẢI THEO',T('hieu-lenh',0,d=.4),T('hieu-lenh',1,1),BLU,'biển hiệu lệnh'),L('Đi theo chiều mũi tên',(9.4,156.5,.1),T('hieu-lenh',2,d=.2),T('hieu-lenh',2,1,.15),BLU,-330,130),
  K('Vuông xanh = CHỈ DẪN',T('chi-dan',0,d=.6),T('chi-dan',1,1,.1),BLU),L('Nơi đỗ xe',up(i408,-.1),T('chi-dan',1),T('chi-dan',1,1,.2),BLU,-330,-40),
  K('Bảng trắng = BIỂN PHỤ',T('phu',0,d=.4),T('phu',1),NAV,'gắn dưới biển chính để nói rõ thêm'),L('Dành cho ô tô con',s505,T('phu',1),T('phu',1,1,-.9),NAV,-250,170),
