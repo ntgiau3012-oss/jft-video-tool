@@ -13,7 +13,7 @@ Khung 55–60 giây: móc câu (4s) → quy luật chung (4s) → 4–6 ý, mỗ
 ## Hình 3D trông như thật
 - Vật đúng kích thước thật, cạnh bo nhẹ, một nguồn nắng rõ hướng cộng ánh sáng trời; bóng đổ mềm và dính chân vật.
 - Bề mặt có vết: nhựa đường có vệt lốp, sơn vạch mòn, gạch vỉa hè lệch màu.
-- Chi tiết nhận ra ngay là Việt Nam: nhà ống có mái hiên sọc, bồn nước inox, cục nóng máy lạnh, dây điện, xe tay ga, nón lá, học sinh khăn quàng đỏ, xe "TẬP LÁI".
+- Chi tiết nhận ra ngay là Việt Nam: nhà ống có mái hiên sọc, bồn nước inox, cục nóng máy lạnh, dây điện, xe tay ga, nón lá, học sinh khăn quàng đỏ, xe tập lái gắn 2 biển xanh "TẬP LÁI" trước, sau.
 - Luôn có thứ đang chuyển động phụ ở nền.
 
 ## Máy quay và chuyển cảnh

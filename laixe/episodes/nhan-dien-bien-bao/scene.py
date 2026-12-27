@@ -31,7 +31,7 @@ r122=sign(SIGN('P122'),(-10.4,262-4.4,.13),-math.pi/2,1.0,2.0)[0]; w208=sign(SIG
 t0=T('bi-quyet',0,d=-.15); arc=[(11.3*cos(a),165+11.3*sin(a)) for a in np.linspace(-1.02,1.02,12)]
 hp=Path([(5.25,-30),(5.25,150)]+arc+[(5.25,180.5),(5.25,207),(8.35,214.5),(8.35,225)],4); far=lambda y:float(np.interp(y,hp.p[:120,1],hp.s[:120])) if y<150 else None
 dEnd=hp.len-1.32-1.0; dIn=30+150; dOut=dIn+(hp.len-dIn)-(225-180.5)-1.2
-hero=Mover(Car('#f4f5f6',plate='TẬP LÁI',roof=('TẬP LÁI','#ffffff')),hp,[(0,9),(1.7,22.6),(t0,22.7),(T('cam'),30+27),(T('cam',1),30+44),(T('nguy-hiem'),30+77),(T('nguy-hiem',1),30+110.5),(T('nguy-hiem',2,1),30+112.2),(T('hieu-lenh',0,d=.4),30+112.4),(T('hieu-lenh',2),30+147),(T('chi-dan',0),dOut+3),(T('phu',0),dEnd-9),(T('phu',0,1),dEnd-.1),(TOTAL,dEnd)])
+hero=Mover(Car('#f4f5f6',tap_lai=True),hp,[(0,9),(1.7,22.6),(t0,22.7),(T('cam'),30+27),(T('cam',1),30+44),(T('nguy-hiem'),30+77),(T('nguy-hiem',1),30+110.5),(T('nguy-hiem',2,1),30+112.2),(T('hieu-lenh',0,d=.4),30+112.4),(T('hieu-lenh',2),30+147),(T('chi-dan',0),dOut+3),(T('phu',0),dEnd-9),(T('phu',0,1),dEnd-.1),(TOTAL,dEnd)])
 hero.lamp=lambda t:dict(right=int(t*3)%2==0 and (t<t0 or T('chi-dan',1)-1.5<t<T('phu',0,1)),**({'brake':False} if t>T('phu',1) else {}))
 HY=lambda t:hp.at(hero.d(t))
 V=[hero]; A=lambda *a,**k:V.append(Mover(*a,**k))

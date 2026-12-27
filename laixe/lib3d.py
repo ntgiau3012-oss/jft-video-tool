@@ -167,9 +167,9 @@ def _wheel():
     for s in(-1,1): B.rings([[Vector((s*x,r*math.cos(a),r*math.sin(a))) for a in np.linspace(0,2*math.pi,n,endpoint=False)] for x,r in((.09,.185),(.104,.19),(.104,.212),(.09,.215))],A,cap=False)
     _M['_wheel']=B.mesh('wheel'); return _M['_wheel']
 class Car:
-    def __init__(s,color='#e8eaec',kind='sedan',plate='30A-000.00',roof=None,taxi=None):
-        key=('car',color,kind,plate,roof,taxi); s.root=empty(); s.kind=kind; s.wheels=[]
-        if key not in _M: _M[key]=s._body(color,kind,plate,roof,taxi)
+    def __init__(s,color='#e8eaec',kind='sedan',plate='30A-000.00',roof=None,taxi=None,tap_lai=False):
+        key=('car',color,kind,plate,roof,taxi,tap_lai); s.root=empty(); s.kind=kind; s.wheels=[]
+        if key not in _M: _M[key]=s._body(color,kind,plate,roof,taxi,tap_lai)
         s.body=obj(_M[key],parent=s.root); s.w=[]; k=1.08 if kind=='suv' else 1
         for x in(-1,1):
             for y in(1.36,-1.32): p=empty(); p.parent=s.root; p.location=(x*.775,y,.32*k); w=obj(_wheel(),parent=p,scale=k); s.w.append((p,w,y>0))
@@ -177,7 +177,7 @@ class Car:
         R=mat('#ff2a1c',.3,emit=9); O=mat('#ff9a14',.3,emit=12)
         for nm,m,L in(('brake',R,[(sx*.71,-2.205,.8) for sx in(-1,1)]),('right',O,[(.79,2.0,.62),(.72,-2.2,.8)]),('left',O,[(-.79,2.0,.62),(-.72,-2.2,.8)])):
             B=Build(); [B.ball(p,1,m,(.07,.03,.035),12,7) for p in L]; s.lamps[nm]=obj(B.mesh(nm),parent=s.root); s.lamps[nm].hide_render=True
-    def _body(s,color,kind,plate,roof,taxi):
+    def _body(s,color,kind,plate,roof,taxi,tap_lai=False):
         suv=kind=='suv'; H=1.7 if suv else 1.46
         # thân dưới: (y, nửa rộng, đáy, vai, giữa nắp)
         low=[(2.2,.62,.36,.6,.62),(2.13,.76,.25,.68,.72),(1.9,.85,.2,.75,.8),(1.36,.885,.2,.86,.91),(1.0,.89,.2,.93,.96),(0,.895,.2,.95,.97),(-1.0,.895,.2,.97,.99),(-1.4,.885,.2,.99,1.02),(-1.95,.85,.22,.98,1.02),(-2.14,.78,.27,.93,.97),(-2.2,.66,.38,.86,.88)]
@@ -217,6 +217,13 @@ class Car:
         if roof:
             W,H2=roof[1:] if len(roof)>2 else (.62,.2); im=Image.new('RGB',(620,200),roof[1] if len(roof)==2 else '#f4c400'); d=ImageDraw.Draw(im); d.text((310,98),roof[0],font=FONT(104,'Black'),fill='#c8102e' if len(roof)==2 else '#111',anchor='mm'); d.rectangle([6,6,613,193],outline='#c8102e',width=8); pp=f'{TEX}/roof_{abs(hash(roof))%10**6}.png'; im.save(pp); IM=image_mat(pp,.4)
             y=-.2; z=H+.02; E.box((0,y,z+.115),(.66,.13,.23),mat('#ffffff',.4)); E.quad([(-.31,y-.067,z+.015),(.31,y-.067,z+.015),(.31,y-.067,z+.215),(-.31,y-.067,z+.215)],IM); E.quad([(.31,y+.067,z+.015),(-.31,y+.067,z+.015),(-.31,y+.067,z+.215),(.31,y+.067,z+.215)],IM)
+        if tap_lai:                                                  # 2 biển TẬP LÁI theo Phụ lục I NĐ 94/2026: trước 350x150, sau 450x200 mm, xanh lam chữ trắng, viền trắng 5 mm, bo góc 10 mm, lắp bên trái
+            u=.1 if suv else 0
+            for nm,x,y,z,w,h,ch,q in(('truoc',-.5,2.225,.445+u*.5,.35,.15,80,1),('sau',-.475,-2.215,.485+u*.5,.45,.2,100,-1)):
+                W,H2=int(w*2000),int(h*2000); im=Image.new('RGB',(W,H2),'#ffffff'); d=ImageDraw.Draw(im); d.rounded_rectangle([10,10,W-11,H2-11],20,fill='#0b52a8')
+                f=FONT(400,'Bold'); l,t_,r_,b_=f.getbbox('TẬP LÁI'); cap=f.getbbox('P'); k=ch*2/(cap[3]-cap[1]); tx=Image.new('L',(r_-l,b_-t_)); ImageDraw.Draw(tx).text((-l,-t_),'TẬP LÁI',font=f,fill=255); tx=tx.resize((int(W*.87),int((b_-t_)*k)),Image.LANCZOS); im.paste('#ffffff',((W-tx.width)//2,(H2-tx.height)//2),tx)
+                pp=f'{TEX}/taplai_{nm}.png'; im.save(pp); IM=image_mat(pp,.4)
+                E.box((x,y-q*.05,z),(w,.1,h),mat('#d9dde2',.4)); E.quad([(x-q*-w/2,y+q*.003,z-h/2),(x+q*-w/2,y+q*.003,z-h/2),(x+q*-w/2,y+q*.003,z+h/2),(x-q*-w/2,y+q*.003,z+h/2)],IM)
         for m in[ms[k] for k in order]+[K]: me.materials.append(m)
         bm.to_mesh(me); bm.free(); o=obj(me); e=obj(E.mesh('ex')); 
         with bpy.context.temp_override(active_object=o,object=o,selected_objects=[o,e],selected_editable_objects=[o,e]): bpy.ops.object.join()

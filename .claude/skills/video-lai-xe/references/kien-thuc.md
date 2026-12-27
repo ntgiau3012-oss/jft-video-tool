@@ -9,6 +9,7 @@ Tra ngày 27/12/2026. **Đây là bản đồ để biết phải tra cái gì, 
 | Biển báo, vạch kẻ, đèn | QCVN 41:2024/BGTVT (Thông tư 51/2024/TT-BGTVT), từ 01/01/2025. Có dự thảo QCVN 41:2026/BXD thay thế: **kiểm tra đã ban hành chưa** |
 | Mức phạt, trừ điểm | Nghị định 168/2024/NĐ-CP, sửa đổi bởi Nghị định 238/2026/NĐ-CP từ 15/8/2026 |
 | Đào tạo | Thông tư 14/2025/TT-BXD, sửa đổi bởi Thông tư 17/2026/TT-BXD từ 01/7/2026 |
+| Cơ sở đào tạo, xe tập lái, sân tập, trung tâm sát hạch | Nghị định 94/2026/NĐ-CP, từ 01/7/2026, bãi bỏ Nghị định 160/2024/NĐ-CP (đã đọc toàn văn trên giaothongvietnam.vn và luatnguyen.vn) |
 | Sát hạch, cấp bằng | Thông tư 108/2026/TT-BCA, từ 01/7/2026, thay Thông tư 12/2025/TT-BCA |
 
 Bài viết trước 2025 (bằng B1, B2; 600 câu; Nghị định 100) phần lớn đã lỗi thời.
@@ -27,6 +28,13 @@ Thứ tự ưu tiên khi các báo hiệu khác nhau (Điều 11 Luật 36/2024)
 ## Hạng bằng ô tô (✱ độ tuổi)
 B: xe đến 8 chỗ (không kể người lái), tải đến 3,5 tấn; C1: tải trên 3,5 đến 7,5 tấn; C: trên 7,5 tấn; D1: trên 8 đến 16 chỗ; D2: trên 16 đến 29 chỗ; D: trên 29 chỗ, giường nằm; BE, C1E, CE, D1E, D2E, DE: kéo rơ moóc.
 Tuổi: B, C1 từ 18; C, BE từ 21; D1, D2, C1E, CE từ 24; D, D1E, D2E, DE từ 27. Bộ Công an đang đề xuất hạ tuổi nhiều hạng. B và C1 có hạn 10 năm; các hạng ô tô còn lại 5 năm.
+
+## Xe tập lái (Nghị định 94/2026, Điều 9 khoản 2 và Phụ lục I)
+Mọi cảnh có xe tập lái phải đúng các điểm này:
+- Gắn **2 biển "TẬP LÁI"**, một trước một sau. Nền **xanh lam, chữ trắng**, viền trắng 5 mm, bo góc 10 mm, phản quang loại IV. Biển trước 350×150 mm, chữ cao 80 mm; biển sau 450×200 mm, chữ cao theo QCVN 41:2024.
+- Vị trí, nguyên văn: "Biển lắp bên trái phía trước và bên sau xe". Không che biển số. Xe vẫn mang biển số bình thường, không thay biển số bằng chữ "TẬP LÁI".
+- Có phanh phụ bên ghế giáo viên; xe chạy trên đường có thiết bị giám sát thời gian, quãng đường.
+- Kích thước cũ (10×25 cm, 35×35 cm) theo Nghị định 160/2024 và 65/2016 đã hết áp dụng, nhiều trang vẫn còn đăng.
 
 ## Đào tạo từ 01/7/2026 (✱)
 Tổng giờ tối thiểu: B số tự động 196, B số sàn 228, C1 237. Lý thuyết B số tự động 136 giờ. Giờ và km sân tập đã giảm so với trước. Vẫn học 120 tình huống mô phỏng để xét hoàn thành khóa.

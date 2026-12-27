@@ -28,6 +28,8 @@ Mỗi tập là một thư mục `laixe/episodes/<tên>/`: `script.json` (lời 
 
 ## Danh sách soát lỗi luật giao thông trong hình
 Hình sai luật thì hỏng cả video, dù lời đúng. Soát trên ảnh xem trước:
+- Xe tập lái có 2 biển "TẬP LÁI" nền xanh chữ trắng, một trước một sau (`tap_lai=True`), biển số bình thường.
+- Mọi vật có quy định riêng (biển trên xe, đồng phục, vạch, cọc tiêu, đèn) cũng phải tra mẫu trước khi dựng, không dựng theo ấn tượng.
 - Xe đi bên phải; vòng xuyến chạy ngược chiều kim đồng hồ.
 - Vạch vàng ngăn hai chiều ngược nhau, vạch trắng ngăn làn cùng chiều.
 - Biển đặt bên phải theo chiều đi, mặt biển quay về phía người lái liên quan.

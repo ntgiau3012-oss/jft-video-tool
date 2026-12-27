@@ -9,7 +9,7 @@ Khai báo hết rồi mới gọi `S.build(seed, nohouse, notree)`; vỉa hè, b
 - `notree=[(bên, y, bán kính)]` giữ khoảng trống quanh biển báo. `nohouse=[(x0,y0,x1,y1)]`.
 
 ## Đồ vật
-- `Car(màu, 'sedan'|'suv', plate, roof=('TẬP LÁI','#ffffff'))`, `Truck(màu)`, `Bike(màu, shirt, helmet)`, `Person(áo, quần, kid=True, hat=True)`, `house(seed)`, `tree(seed)`.
+- `Car(màu, 'sedan'|'suv', plate, tap_lai=True)` (`tap_lai` tự gắn 2 biển xanh đúng mẫu Nghị định 94/2026; đừng tự chế hộp chữ trên nóc), `Truck(màu)`, `Bike(màu, shirt, helmet)`, `Person(áo, quần, kid=True, hat=True)`, `house(seed)`, `tree(seed)`.
 - Biển số xe để dạng `30A-000.00`, tránh trùng xe có thật.
 - `sign(SIGN('P102'), (x,y,.13), góc, rộng, cao, sub=...)` trả về tâm biển để gắn nhãn. Góc 0: người đi về +y đọc được; −π/2: người đi về +x; π/2: người đi về −x; π: người đi về −y. Biển phóng to khoảng 1,3 lần thật để đọc được trên điện thoại.
 - `Mover(vật, điểm, [(giây, quãng đường)], hold=False)`: xe tự bẻ lái, nghiêng, quay bánh, bật đèn phanh. `hold=False` thì ẩn ngoài khoảng giờ. `m.lamp=lambda t: dict(right=...)` cho xi nhan (`left`, `right`).
