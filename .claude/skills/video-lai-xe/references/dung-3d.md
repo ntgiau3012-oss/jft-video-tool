@@ -29,6 +29,10 @@ Nắng từ phía tây nam (`setup(sun=(52,-130))`): mặt biển quay về −y
 - Hai xe chồng nhau khi cùng làn khác tốc độ: kiểm tra ở các mốc xem trước, nhất là lúc xe dừng chờ.
 - Đường bay máy quay đi xuyên nhà: nâng z trên 16 m khi vượt qua dãy nhà.
 - `Path` cua gấp với bán kính nhỏ làm mũi tên chồng lên nhau: dùng r ≥ 3.
-- Wikimedia trả lỗi 429 khi tải dồn: `get_signs.py` tự chờ, có thể mất hơn 10 phút. Biển đã tải nằm trong `laixe/signs`, dùng lại được.
+- Biển báo lấy từ gói npm `@road-signs/vn` (hình của Wikimedia Commons), chỉ đọc như dữ liệu. Tìm số hiệu: `python3 tools/get_signs.py tim 505`. Biển đã lấy nằm trong `laixe/signs`.
+- Bước ghép chữ báo `source image cannot be decoded`: thiếu một biển có tên trong `script.json` (`grid`) hoặc bảng nhớ nhanh. Lấy thêm biển đó. `ov.jpg` lúc này vẫn là ảnh CŨ, đừng duyệt nhầm.
+- Một số hiệu có nhiều hình: S.505a đổi hình xe theo loại xe được áp dụng, tệp gốc vẽ xe tải. Lời nói "ô tô con" thì dùng `S505a-oto-con`. Luôn so hình với lời.
+- Điểm neo của nhãn phải là chỗ nhìn thấy được ở mốc đó; neo xuống mặt đường sau một chiếc xe thì nhãn thành chỉ vào xe.
+- Mặc định dựng 648×1152, 24 khung/giây rồi phóng lên 1080×1920; chữ vẫn vẽ ở 1080×1920 nên nét.
 - Dịch vụ giọng đọc đôi khi treo: `build.py` tự gọi lại, câu nào xong được giữ.
 - Tên trong `scene.py` không đặt trùng biến có sẵn (`T`, `S`, `SIGN`, `TOTAL`, `R_`, `W_`, `Y_`).

@@ -18,7 +18,7 @@ Bài viết trước 2025 (bằng B1, B2; 600 câu; Nghị định 100) phần l
 |---|---|---|
 | Cấm (P) | tròn, viền đỏ, nền trắng, hình đen | P.102 cấm đi ngược chiều: nền đỏ, vạch trắng ngang. P.130, P.131 cấm dừng, đỗ: nền xanh viền đỏ |
 | Nguy hiểm, cảnh báo (W) | tam giác đều đỉnh lên, viền đỏ, nền vàng | W.208 giao nhau với đường ưu tiên: đỉnh quay xuống |
-| Hiệu lệnh (R) | tròn, nền xanh lam, hình trắng | R.122 STOP: bát giác nền đỏ chữ trắng nhưng **thuộc nhóm hiệu lệnh** (tên cũ P.122; tệp ảnh trên Wikimedia vẫn tên P122) |
+| Hiệu lệnh (R) | tròn, nền xanh lam, hình trắng | R.122 STOP: bát giác nền đỏ chữ trắng nhưng **thuộc nhóm hiệu lệnh** (tên cũ P.122; tệp ảnh vẫn tên `P122`) |
 | Chỉ dẫn (I) | vuông hoặc chữ nhật, nền xanh | |
 | Phụ (S) | vuông hoặc chữ nhật, nền trắng viền đen | đặt dưới biển chính |
 

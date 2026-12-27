@@ -5,6 +5,6 @@ Các trang luật bị mạng của máy dựng chặn, nên **chưa mở đư�
 - STOP là R.122, nhóm hiệu lệnh, hình bát giác: https://bienbaogiaothong.com/bien-bao-hieu-lenh/r-122/ . Tam giác ngược W.208 nhường đường: https://bienbaogiaothong.com/bien-bao-hinh-tam-giac-nguoc/
 - Ô tô đi ngược chiều đường có biển cấm: phạt 18–20 triệu đồng, trừ 4 điểm, điểm d khoản 9 Điều 6 Nghị định 168/2024/NĐ-CP: https://thuvienphapluat.vn/chinh-sach-phap-luat-moi/vn/iThong/98066/muc-phat-nguoi-dieu-khien-xe-o-to-va-xe-may-di-nguoc-chieu . Nghị định 238/2026 (từ 15/8/2026) không đổi mức này theo https://onthigplx.vn/bai-viet/phat-di-nguoc-chieu/
 - QCVN 41:2026/BXD mới là dự thảo (tin tháng 10/2026): https://baoxaydung.vn/du-thao-quy-chuan-bao-hieu-duong-bo-nhieu-diem-moi-ve-bien-bao-den-tin-hieu-192261013162603402.htm
-- Hình biển: Wikimedia Commons, bộ "Vietnam road sign".
+- Hình biển: gói npm `@road-signs/vn` 0.2.0, hình gốc của Wikimedia Commons. `S505a-oto-con` do mình ghép: khung S.505a + hình ô tô con của P.103a, vì hình trên S.505a thay theo loại xe.
 
 Đáp án câu đố: B. Biển hiệu lệnh (R.122).

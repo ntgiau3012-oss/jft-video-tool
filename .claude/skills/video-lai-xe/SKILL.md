@@ -19,7 +19,7 @@ Mỗi tập là một thư mục `laixe/episodes/<tên>/`: `script.json` (lời 
 1. **Chốt một ý chính.** Một video trả lời một câu hỏi. Người dùng chỉ đưa chủ đề rộng thì tự chọn ý hẹp và hay nhầm nhất.
 2. **Kiểm chứng luật trước khi viết.** Luật giao thông Việt Nam đổi liên tục (riêng năm 2026 đã đổi đào tạo, sát hạch, xử phạt). Tra lại văn bản còn hiệu lực ở thời điểm làm, kể cả những gì ghi trong `kien-thuc.md`. Ghi vào `sources.md`: điều khoản, đường dẫn, ngày tra, đã đọc văn bản gốc hay chỉ nguồn dẫn lại. Không kiểm được thì bỏ khỏi video hoặc nói rõ với người dùng. Người xem đem điều này đi thi và lái xe thật.
 3. **Viết lời** 50–65 giây, theo `phong-cach.md`. `python3 build.py episodes/<tên> ../work/<tên>` cho ra mốc giây từng câu.
-4. **Lấy biển báo thật:** `python3 tools/get_signs.py "P102 W225"`. Không tự vẽ biển theo trí nhớ. Xem lại từng biển bằng mắt: đúng số hiệu, đúng bản quy chuẩn.
+4. **Lấy biển báo thật:** `python3 tools/get_signs.py "P102 W225"`. Không tự vẽ biển theo trí nhớ. Xem lại từng biển bằng mắt: đúng số hiệu, đúng bản quy chuẩn, hình trên biển khớp với lời đọc.
 5. **Viết `scene.py`**, chép từ tập mẫu rồi sửa.
 6. **Xem trước, sửa, lặp lại** (dưới 1 phút mỗi lần): `./make.sh <tên> xem 1,5,9,14` rồi mở `work/<tên>/ov.jpg`. Lấy ít nhất một mốc cho mỗi câu đọc và một mốc giữa mỗi lần máy quay lướt.
 7. **Dựng thật:** `./make.sh <tên>` chạy nền, khoảng 2 giờ cho 60 giây phim trên máy 4 nhân; bị ngắt thì chạy lại, khung đã có được giữ. Chỉ bắt đầu khi bản xem trước đã đạt. Sửa chữ hoặc tiếng thì không phải dựng lại 3D: `./make.sh <tên> ghep`. Sửa một đoạn 3D: xóa đúng các khung đó trong `work/<tên>/frames` rồi chạy lại.

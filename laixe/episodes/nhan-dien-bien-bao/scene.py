@@ -84,7 +84,7 @@ OVER=[dict(t='hook',tag='RẼ NHẦM 1 BIỂN',l1='MẤT TỚI',l2='20 TRIỆU �
  K('Vuông xanh = CHỈ DẪN',T('chi-dan',0,d=.6),T('chi-dan',1,1,.1),BLU),L('Nơi đỗ xe',up(i408,-.1),T('chi-dan',1),T('chi-dan',1,1,.2),BLU,-330,-40),
  K('Bảng trắng = BIỂN PHỤ',T('phu',0,d=.4),T('phu',1),NAV,'gắn dưới biển chính để nói rõ thêm'),L('Dành cho ô tô con',s505,T('phu',1),T('phu',1,1,-.9),NAV,-250,170),
  K('Bát giác đỏ = DỪNG HẲN',T('stop',1),T('stop',1,1,.15),RED),L('Dừng trước vạch',(-9.8,259.2,.05),T('stop',1,d=1.0),T('stop',1,1,.1),RED,-150,-230),
- K('Tam giác ngược = NHƯỜNG',T('nhuong',0,d=.15),T('nhuong',1,1,.15),YEL),L('Đường ưu tiên',(-2.5,298.5,.05),T('nhuong',1,d=.3),T('nhuong',1,1,.1),GRN,-60,-150),
+ K('Tam giác ngược = NHƯỜNG',T('nhuong',0,d=.15),T('nhuong',1,1,.15),YEL),L('Đường ưu tiên',(-4.5,293.9,.05),T('nhuong',1,d=.3),T('nhuong',1,1,.1),GRN,-60,-150),
  dict(t='table',title='NHỚ NHANH KHI ĐI ĐƯỜNG',rows=[['P127-50','Tròn viền đỏ: cấm',T('nho-nhanh',1)],['W225','Tam giác vàng: nguy hiểm',T('nho-nhanh',1,d=1.1)],['R303','Tròn xanh: phải theo',T('nho-nhanh',2)],['I408','Vuông xanh: chỉ dẫn',T('nho-nhanh',2,d=1.0)],['S505a-oto-con','Bảng trắng: biển phụ',T('nho-nhanh',2,1,-.2)]],a=T('nho-nhanh',0,d=.2),b=T('hoi',0,d=-.05)),
  dict(t='quiz',text='Biển STOP màu đỏ là…',opts=['A. Biển cấm','B. Biển hiệu lệnh'],a=T('hoi',0,d=.5),b=TOTAL+1),dict(t='cta',text='Bình luận đáp án · Theo dõi để học tiếp',a=T('hoi',1),b=TOTAL+1),
  dict(t='note',text='Mô phỏng 3D. Nội dung theo QCVN 41:2024/BGTVT',a=t0+.4,b=TOTAL)]
