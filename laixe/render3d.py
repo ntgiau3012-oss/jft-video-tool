@@ -3,7 +3,7 @@ import sys,os,json,importlib.util,time
 ED,WD,MODE=sys.argv[1:4]; ARG=sys.argv[4] if len(sys.argv)>4 else ''; os.environ['TEXDIR']=os.path.abspath(WD)+'/tex'
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import bpy,lib3d; from mathutils import Vector; from bpy_extras.object_utils import world_to_camera_view as wcv
-TL=json.load(open(WD+'/timeline.json')); FPS=int(os.environ.get('FPS',30)); W,H=(int(x) for x in os.environ.get('SIZE','720x1280').split('x')); SPP=int(os.environ.get('SPP',8))
+TL=json.load(open(WD+'/timeline.json')); FPS=int(os.environ.get('FPS',24)); W,H=(int(x) for x in os.environ.get('SIZE','648x1152').split('x')); SPP=int(os.environ.get('SPP',4))
 def T(sid,i=0,end=False,d=0): g=next(s for s in TL['scenes'] if s['id']==sid); return (g['segs'][i]['end' if end else 'start'] if i is not None else g['end' if end else 'start'])+d
 s,cam=lib3d.setup(W,H,SPP); sp=importlib.util.spec_from_file_location('scene',ED+'/scene.py'); m=importlib.util.module_from_spec(sp); a=time.time(); m.T=T; m.TOTAL=TL['total']; m.SIGN=lambda n:f'{WD}/signs/{n}.png'; sp.loader.exec_module(m); print('dựng cảnh',round(time.time()-a,1),'giây',flush=True)
 def go(t): m.update(t); p,q,f=m.CAM.at(t); lib3d.look(cam,p,q,f)
