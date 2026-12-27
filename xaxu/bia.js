@@ -1,0 +1,3 @@
+// node bia.js WORKDIR episodes/x.bia.js RA.png : ảnh bìa 1080x1920, dùng lại nhân vật và bối cảnh của phim (chạy make.sh trước). Chữ nằm trong y 250-1670 để không mất khi TikTok cắt ô 3:4.
+const{chromium}=require('playwright'),fs=require('fs'),path=require('path');(async()=>{const b=await chromium.launch({args:['--allow-file-access-from-files']}),p=await b.newPage({viewport:{width:1080,height:1920}});p.on('pageerror',e=>{console.error(e.stack);process.exit(1)});
+await p.goto('file://'+path.resolve(process.argv[2])+'/index.html');await p.waitForFunction('window.READY');const d=await p.evaluate(fs.readFileSync(process.argv[3],'utf8')+';cv.toDataURL("image/png")');fs.writeFileSync(process.argv[4],Buffer.from(d.slice(22),'base64'));await b.close()})();
