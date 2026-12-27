@@ -4,7 +4,7 @@ H=n=>{const x=Math.sin(n*127.1+11.7)*43758.5453;return x-Math.floor(x)},N=t=>Mat
 const mk=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');f&&f(x,w,h);return c};
 const lg=(c,x0,y0,x1,y1,...s)=>{const g=c.createLinearGradient(x0,y0,x1,y1);s.forEach((q,i)=>Array.isArray(q)?g.addColorStop(...q):g.addColorStop(i/(s.length-1),q));return g};
 const rr=(c,x,y,w,h,r)=>{c.beginPath();c.roundRect(x,y,w,h,r)},el=(c,x,y,a,b=a,r=0)=>{c.beginPath();c.ellipse(x,y,Math.max(0,a),Math.max(0,b),r,0,TAU)};
-const F=(w,s,f='BV')=>`${w} ${s}px ${f}`,tx=(c,s,x,y,f,col,al='center')=>{c.font=f;c.fillStyle=col;c.textAlign=al;c.fillText(s,x,y)};
+const F=(w,s,f='BV')=>`${w} ${s}px ${f},JP`,tx=(c,s,x,y,f,col,al='center')=>{c.font=f;c.fillStyle=col;c.textAlign=al;c.fillText(s,x,y)};
 const _g={};const glow=(c,x,y,r,col,a=1)=>{const g=_g[col]||(_g[col]=mk(256,256,q=>{const m=/(\d+),(\d+),(\d+)/.exec(col),k=m.slice(1).join();const z=q.createRadialGradient(128,128,0,128,128,128);z.addColorStop(0,`rgba(${k},1)`);z.addColorStop(.25,`rgba(${k},.45)`);z.addColorStop(.6,`rgba(${k},.1)`);z.addColorStop(1,`rgba(${k},0)`);q.fillStyle=z;q.fillRect(0,0,256,256)}));
  const o=c.globalCompositeOperation,ga=c.globalAlpha;c.globalCompositeOperation='lighter';c.globalAlpha=ga*cl(a);c.drawImage(g,x-r,y-r,2*r,2*r);c.globalAlpha=ga;c.globalCompositeOperation=o};
 const poly=(c,p,col)=>{c.beginPath();p.forEach((q,i)=>i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));c.closePath();if(col){c.fillStyle=col;c.fill()}};

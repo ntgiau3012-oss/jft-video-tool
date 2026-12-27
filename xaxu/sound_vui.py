@@ -35,14 +35,26 @@ def make(TL,clips,WD,SR):
         put(mus,bass(r-12+(12 if b%4==2 else 0),B*.9),t,.36);put(mus,bass(r-5 if b%4==3 else r,B*.4),t+B*.5,.2)
         put(mus,uke(c),t,.2,-.35);put(mus,uke(c,1),t+B/2+.01,.26,-.35)
         for k in range(2): m=c[[0,2,1,3,2,0,3,1][(b*2+k)%8]]+12;put(mus,kal(m),t+k*B/2,.16,.4);put(wet,kal(m),t+k*B/2,.12,-.3)
-    for s in ('morning','fun','contact'):
+    ids=[s['id'] for s in TL['scenes']];end=ids[-1]
+    for s in dict.fromkeys(('morning','fun',end) if 'morning' in S and 'fun' in S else (ids[len(ids)//4],ids[len(ids)*2//3],end)):
         t0=S[s]['start']
         for q,m,d in hook:
-            if t0+q*B<min(T-B,S[s]['end']+(B*4 if s!='contact' else 0)): put(wet,whistle(m,d*B*.95),t0+q*B,.085 if s!='fun' else .11,.15)
+            if t0+q*B<min(T-B,S[s]['end']+(B*4 if s!=end else 0)): put(wet,whistle(m,d*B*.95),t0+q*B,.085 if s!='fun' else .11,.15)
     # tiếng động
     u=U(.16);pop=np.sin(2*np.pi*(380*u+2600*u*u))*np.exp(-u*24);ding=sum(np.sin(2*np.pi*f*U(1.2))*np.exp(-U(1.2)*(4+k*2))/(k+1) for k,f in enumerate((1318,1976,2637)));u=U(.4)
     who=flt(noise(.34),[500,4000],'band')*np.sin(np.pi*U(.34)/.34)**2;snap=flt(noise(.09),2500,'high')*np.exp(-U(.09)*45);coin=sum(np.sin(2*np.pi*f*U(.7))*np.exp(-U(.7)*(8+k*2)) for k,f in enumerate((1976,2637)))
     boing=np.sin(2*np.pi*(190*u+26*np.sin(2*np.pi*9*u)/(2*np.pi)*3))*np.exp(-u*7);tick=np.sin(2*np.pi*1900*U(.03))*np.exp(-U(.03)*170);sha=flt(noise(.2),4000,'high')*np.exp(-U(.2)*20)
+    def gen(s):
+        out=[]
+        for j,g in enumerate(s['segs']):
+            q=(s.get('shots') or [])[j:j+1];q=q[0] if q else {}
+            w=lambda key,d:next((y[1] for y in g['words'] if key and y[0].lower().startswith(str(key).lower())),g['start']+d)
+            if j or not s['ask']: out.append((boing if q.get('pose') in('worry','oops') else pop,g['start'],.35))
+            if q.get('big'): out.append((snap,w(q.get('key'),.1),.4))
+            if q.get('num'): a=w(q['num'].get('key'),.2);out+=[(tick,a-.1+n*.035,.2) for n in range(16)]+[(coin if '¥' in str(q['num']) or 'yên' in str(q['num']) else ding,a+.5,.16)]
+            for n,i in enumerate(q.get('items',[])): out.append((ding,w(i.get('key') if isinstance(i,dict) else None,.15+n*.35),.1))
+            if q.get('pose') in('joy','up'): out.append((ding,g['start']+.3,.12))
+        return out
     for k,s in enumerate(TL['scenes']):
         g=s['segs'];o=s['start']
         if k: put(fx,who,o-.2,.42,-.4 if k%2 else .4);put(fx,snap,o,.3)
@@ -58,7 +70,8 @@ def make(TL,clips,WD,SR):
            'grow':lambda:[(ding,w(1,x),.13) for x in('tiếng','tay','tự')],
            'start':lambda:[(snap,g[j]['start'],.5) for j in(1,2,3)]+[(ding,g[j]['end']-.1,.12) for j in(1,2,3)],
            'end':lambda:[(tick,w(0,'28')-.1+n*.035,.2) for n in range(18)]+[(ding,w(0,'28')+.6,.14),(pop,g[1]['start'],.4)],
-           'contact':lambda:[(pop,g[0]['start']+.1,.4),(pop,g[1]['start'],.4)]+[(ding,g[1]['start']-.35+n*.13,.09) for n in range(3)]+[(snap,w(1,k),.4) for k in('0935','100','583')]+[(ding,g[2]['start'],.16)]}[s['id']]()
+           'contact':lambda:[(pop,g[0]['start']+.1,.4),(pop,g[1]['start'],.4)]+[(ding,g[1]['start']-.35+n*.13,.09) for n in range(3)]+[(snap,w(1,k),.4) for k in TL['contact']['phone'].split()]+[(ding,x['start'],.16) for x in g[2:]]}
+        L=gen(s) if s.get('shots') or s['id'] not in L else L[s['id']]()
         for x,t,a in L: put(fx,x,t,a,rng.uniform(-.3,.3))
     u=U(1.1);ir=np.stack([flt(noise(1.1),6000)*np.exp(-u*6) for _ in(0,1)]);ir/=np.sqrt((ir**2).sum(1,keepdims=True));mus=mus+np.stack([fftconvolve(wet[c],ir[c])[:N] for c in(0,1)])+wet*.5
     vo=np.zeros(N)

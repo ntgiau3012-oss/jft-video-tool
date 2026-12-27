@@ -23,15 +23,20 @@ async def tts(text,v):
     if not os.path.exists(f+'.json'):
         for k in range(5):
             try:
-                w=[];c=edge_tts.Communicate(text,V['name'],rate=V['rate'],pitch=V['pitch'],boundary='WordBoundary')
-                with open(f+'.mp3','wb') as o:
-                    async for x in c.stream():
-                        if x['type']=='audio': o.write(x['data'])
+                async def go():
+                    w=[];B=b''
+                    async for x in edge_tts.Communicate(text,V['name'],rate=V['rate'],pitch=V['pitch'],boundary='WordBoundary').stream():
+                        if x['type']=='audio': B+=x['data']
                         else: w.append([x['text'],x['offset']/1e7,(x['offset']+x['duration'])/1e7])
+                    return w,B
+                w,B=await asyncio.wait_for(go(),12)  # dịch vụ đôi khi treo: bỏ và gọi lại
+                if not w: raise OSError('giọng đọc trả về rỗng')
+                open(f+'.mp3','wb').write(B)
                 json.dump(w,open(f+'.json','w'),ensure_ascii=False); break
-            except (edge_tts.exceptions.EdgeTTSException,OSError):
+            except (edge_tts.exceptions.EdgeTTSException,OSError,asyncio.TimeoutError) as e:
+                print('giọng đọc: thử lại',k+1,type(e).__name__,file=sys.stderr)
                 if k==4: raise
-                await asyncio.sleep(3*(k+1))
+                await asyncio.sleep(1+k)
     return f
 LN=[(sc,l if isinstance(l,dict) else {'t':l}) for sc in EP['scenes'] for l in sc['vo']]
 async def al():
@@ -60,7 +65,7 @@ for sc in EP['scenes']:
         q['f']=q['e']+len(q['send'])/(9 if m.get('waver') else CPS); q['g']=q['f']+(1.3 if m.get('waver') else .3); ms.append({k:(round(v,3) if isinstance(v,float) else v) for k,v in q.items()}); t=max(t,q['g']+.55)
     t+=sc.get('post',.1)
     if EP.get('style')=='vui': t=max(1,np.ceil((t-.12)/BT))*BT  # cắt cảnh đúng phách
-    out.append({'id':sc['id'],'title':sc.get('title',''),'jp':sc.get('jp',''),'vn':sc.get('vn',''),'ask':sc.get('ask',0),'tr':sc.get('tr'),'start':round(st,3),'end':round(t,3),'segs':segs,'msg':ms})
+    out.append({'id':sc['id'],'title':sc.get('title',''),'jp':sc.get('jp',''),'vn':sc.get('vn',''),'ask':sc.get('ask',0),'tr':sc.get('tr'),'shots':sc.get('shots'),'color':sc.get('color'),'start':round(st,3),'end':round(t,3),'segs':segs,'msg':ms})
 TL={'total':round(t,3),'series':EP['series'],'note':EP['note'],'contact':EP.get('contact'),'scenes':out}; open(WD+'/timeline.js','w').write('window.TL='+json.dumps(TL,ensure_ascii=False)+';'); print('tổng',TL['total']); [print(s['id'],s['start'],round(s['end']-s['start'],2)) for s in out]
 if os.environ.get('NOAUDIO'): sys.exit()
 import importlib; sound=importlib.import_module('sound_vui' if EP.get('style')=='vui' else 'sound'); sound.make(TL,clips,WD,SR)
