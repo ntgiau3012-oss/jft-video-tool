@@ -10,6 +10,7 @@ Mã nguồn ở `bds/` (trong kho mã, hoặc thư mục `bds/` nằm cạnh t�
 - `vanh-dai-3`: chủ yếu là ảnh và cảnh quay thật, xen bản đồ vệ tinh mới.
 - `tam-nhin-100-nam`: đọc một đồ án quy hoạch: trích trang quyết định có tô vàng, bản đồ tô màu theo xã, ảnh và cảnh quay thật.
 - `san-bay-long-thanh`: phân tích một tin lớn, có mô hình 3D cả sân bay (máy bay cất cánh, nhà ga, ranh dự án).
+- `ql22-10-lan`: mở rộng đường, có mô hình đường 60 m 10 làn mọc ra dọc tuyến.
 - `lo-dat-mau`: chào bán lô đất, mô phỏng công trình giả định.
 
 ## Phong cách
@@ -48,6 +49,11 @@ Mã nguồn ở `bds/` (trong kho mã, hoặc thư mục `bds/` nằm cạnh t�
 - Người xem xem trên điện thoại ngoài trời: mặc định là ban ngày, trời xanh, bản đồ sáng. Không phủ lớp tối lên hình; chữ dễ đọc nhờ viền xanh đậm, không nhờ nền tối.
 - Ưu tiên ảnh chụp ban ngày; tránh ảnh đêm và `dark`. `mapBright` để 1.
 - Sau khi render, đo độ sáng trung bình các khung hình: nên từ 110/255 trở lên.
+
+## Mở rộng đường (`road10`)
+- Trong tệp tập: `"road10":{"from":2.9,"to":10.7,"fly":[4.11,...]}` (km đoạn mở rộng, km các cầu vượt), `"oldHalf":15` (nửa bề rộng đường cũ), `"deck":17` (cao độ metro để vượt trên cầu vượt). Chạy lại `prep_geo.py` để dọn nhà trong lộ giới.
+- Mặt cắt cố định 60 m: giữa 6 m, mỗi bên 2 + 2 + 1 làn, vỉa hè 4 m. Tuyến khác mặt cắt thì sửa khối `if(R10)` trong `template/engine.js`.
+- Theo cảnh: `"r10":false` hiện đường cũ, `"rail":false` ẩn metro. Cho mọc dần: `{"t":"grow","k":"road|rail","at":0.9,"dur":2.4,"from":5.2,"to":6.6,"full":true}`.
 
 ## Lô đất (`props` loại `lots`)
 ```json

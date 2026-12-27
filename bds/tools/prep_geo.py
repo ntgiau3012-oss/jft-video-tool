@@ -37,7 +37,7 @@ if not LIGHT:
     s=np.where((b[:,0]>q[0])&(b[:,2]<q[2])&(b[:,1]>q[1])&(b[:,3]<q[3]))[0]; g=shapely.transform(g[s],tr)
     H=t['height'].to_numpy(zero_copy_only=False)[s]; shapely.prepare(corr); c=shapely.centroid(g); k=shapely.contains(corr,c)&(shapely.area(g)>14); g=g[k];H=H[k];c=c[k]
     D=shapely.line_locate_point(route,c); off=shapely.distance(route,g); print('nhà',len(g))
-    k=(off>21)&~shapely.intersects(clear,g); g,H,c,D=g[k],H[k],c[k],D[k]
+    RT=EPJ.get('road10') or {'from':1e9,'to':0}; k=(off>np.where((D>RT['from']*1000-60)&(D<RT['to']*1000+60),32,21))&~shapely.intersects(clear,g); g,H,c,D=g[k],H[k],c[k],D[k]
     SM=np.array([[146,96,80],[128,84,70],[160,118,98],[128,122,116],[158,152,144],[196,192,184],[112,104,98],[92,118,146],[176,150,120],[98,128,112]]);WS=np.array([.17,.12,.1,.16,.14,.1,.1,.05,.04,.02]);WS/=WS.sum()
     BG=np.array([[214,220,224],[186,196,204],[92,132,176],[120,156,190],[150,160,168],[204,196,184]])
     def extr(P,h,col,wall,V,C):
@@ -94,7 +94,7 @@ if not LIGHT:
     N=620000; s_=rng.uniform(0,L,N); o=rng.uniform(-900,900,N); rc=np.array(route.coords); i=np.clip((s_/20).astype(int),0,len(rc)-2); d=rc[i+1]-rc[i]; d/=np.linalg.norm(d,axis=1)[:,None]
     P=rc[i]+d*(s_%20)[:,None]+np.stack([-d[:,1],d[:,0]],1)*o[:,None]
     u=((P[:,0]-sb[0])/(sb[2]-sb[0])*Ww).astype(int); v=((sb[3]-P[:,1])/(sb[3]-sb[1])*Hh).astype(int); ok=(u>0)&(u<Ww)&(v>0)&(v<Hh); px=a[np.clip(v,0,Hh-1),np.clip(u,0,Ww-1)]
-    ex=px[:,1]-(px[:,0]+px[:,2])/2; k=ok&(np.abs(o)>28)&(rng.uniform(0,1,N)<np.clip((ex-1)/14,0.05,1)*.8)&~shapely.contains_xy(clear,P[:,0],P[:,1]); P=P[k];s_=s_[k]
+    ex=px[:,1]-(px[:,0]+px[:,2])/2; RT=EPJ.get('road10') or {'from':1e9,'to':0}; k=ok&(np.abs(o)>np.where((s_>RT['from']*1000-60)&(s_<RT['to']*1000+60),34,28))&(rng.uniform(0,1,N)<np.clip((ex-1)/14,0.05,1)*.8)&~shapely.contains_xy(clear,P[:,0],P[:,1]); P=P[k];s_=s_[k]
     tb=shapely.STRtree(shapely.buffer(c,6)); hit=np.unique(tb.query(shapely.points(P),'intersects')[0]); kk=np.ones(len(P),bool);kk[hit]=0;P=P[kk];s_=s_[kk]; oo=np.argsort(s_);P=np.column_stack([P[oo],s_[oo]]); print('cây',len(P))
     open(O+'/trees.bin','wb').write(np.uint32([len(P)]).tobytes()+P.astype(np.float32).tobytes())
 # --- ranh giới, KCN ---

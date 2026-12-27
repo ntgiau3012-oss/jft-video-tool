@@ -1,0 +1,1075 @@
+{
+ "slug": "ql22-10-lan",
+ "brand": "",
+ "bpm": 104,
+ "voice": {
+  "name": "vi-VN-NamMinhNeural",
+  "rate": "+16%"
+ },
+ "deck": 17,
+ "oldHalf": 15,
+ "road10": {
+  "from": 2.9,
+  "to": 10.7,
+  "fly": [
+   4.11,
+   4.94,
+   6.14,
+   7.14,
+   7.97,
+   9.13,
+   10.16
+  ]
+ },
+ "note": "Mô phỏng 3D minh họa theo phương án trình 12/2026 · cầu vượt, vị trí ga tương đối",
+ "foot": "Ảnh vệ tinh: Copernicus Sentinel-2 · Bản đồ: Overture Maps, © OpenStreetMap",
+ "stations": [
+  {
+   "id": "S01",
+   "km": 0.5
+  },
+  {
+   "id": "S02",
+   "km": 1.45
+  },
+  {
+   "id": "S03",
+   "km": 2.35
+  },
+  {
+   "id": "S04",
+   "km": 3.7
+  },
+  {
+   "id": "S05",
+   "km": 5.3
+  },
+  {
+   "id": "S06",
+   "km": 7.17
+  },
+  {
+   "id": "S07",
+   "km": 8.1
+  },
+  {
+   "id": "S08",
+   "km": 9.3
+  },
+  {
+   "id": "S09",
+   "km": 10.4
+  },
+  {
+   "id": "S10",
+   "km": 11.7
+  },
+  {
+   "id": "S11",
+   "km": 12.95,
+   "name": "An Hạ"
+  },
+  {
+   "id": "S12",
+   "km": 13.9,
+   "name": "Tân Phú Trung"
+  },
+  {
+   "id": "S13",
+   "km": 14.95,
+   "name": "Hương Lộ 2"
+  },
+  {
+   "id": "S14",
+   "km": 16.93,
+   "name": "Đào Thị Kiểm"
+  },
+  {
+   "id": "S15",
+   "km": 18.17,
+   "name": "Lê Minh Nhựt"
+  },
+  {
+   "id": "S16",
+   "km": 19.4,
+   "name": "Tân Thông Hội"
+  },
+  {
+   "id": "S17",
+   "km": 20.56,
+   "name": "Trần Tử Bình"
+  },
+  {
+   "id": "S18",
+   "km": 21.48,
+   "name": "Huỳnh Văn Cọ"
+  },
+  {
+   "id": "S19",
+   "km": 22.9,
+   "name": "Củ Chi"
+  },
+  {
+   "id": "S20",
+   "km": 24.0,
+   "name": "Bệnh viện Củ Chi"
+  },
+  {
+   "id": "S21",
+   "km": 24.82,
+   "name": "Nguyễn Thị Rành"
+  },
+  {
+   "id": "S22",
+   "km": 26.4,
+   "name": "Tân An Hội"
+  },
+  {
+   "id": "S23",
+   "km": 27.81,
+   "name": "Ba Sa"
+  },
+  {
+   "id": "S24",
+   "km": 29.0,
+   "name": "Phước Hiệp"
+  },
+  {
+   "id": "S25",
+   "km": 30.65,
+   "name": "Tỉnh lộ 7"
+  },
+  {
+   "id": "S26",
+   "km": 32.2,
+   "name": "Thái Mỹ"
+  }
+ ],
+ "props": [],
+ "scenes": [
+  {
+   "id": "hook",
+   "tr": "none",
+   "boom": true,
+   "r10": true,
+   "train": {
+    "from": 4.45,
+    "to": 4.85
+   },
+   "train2": 5.2,
+   "vo": [
+    "{Quốc lộ 22|Quốc lộ hai mươi hai} sắp lên {10 làn xe,|mười làn xe,}",
+    "chừa sẵn {6 m|sáu mét} ở giữa cho metro số {2.|hai.}"
+   ],
+   "post": 0.3,
+   "cam": [
+    {
+     "k": "ride",
+     "km": 4.42,
+     "back": 60,
+     "side": 95,
+     "up": 52,
+     "ahead": 120,
+     "ty": 8
+    },
+    {
+     "k": "ride",
+     "km": 4.5,
+     "back": 190,
+     "side": 30,
+     "up": 105,
+     "ahead": 230,
+     "ty": 0,
+     "at": "end"
+    }
+   ],
+   "els": [
+    {
+     "t": "title",
+     "at": 0,
+     "script": "Cửa ngõ Tây Bắc",
+     "lines": [
+      "Quốc lộ 22",
+      "*lên 10 làn*"
+     ],
+     "y": 190,
+     "size": 175
+    }
+   ]
+  },
+  {
+   "id": "ket",
+   "note": "",
+   "vo": [
+    "Mỗi ngày đêm, khoảng {128.000|một trăm hai mươi tám nghìn} lượt xe qua đây,",
+    "mà đường mới có {4 đến 6 làn.|bốn đến sáu làn.}"
+   ],
+   "post": 0.3,
+   "cam": [
+    {
+     "k": "map",
+     "c": [
+      106.553,
+      10.905
+     ],
+     "h": 30000,
+     "tilt": 4,
+     "az": 0
+    }
+   ],
+   "els": [
+    {
+     "t": "media",
+     "img": "assets/ket.jpg",
+     "at": 0,
+     "pan": [
+      0.35,
+      0.7
+     ]
+    },
+    {
+     "t": "stat",
+     "v": "128.000",
+     "u": "",
+     "k": "lượt xe mỗi ngày đêm, cả 2 hướng",
+     "y": 190,
+     "at": 0.7
+    },
+    {
+     "t": "src",
+     "text": "Quốc lộ 22 · Ảnh: Đức Phú / Tuổi Trẻ, 5/12/2026",
+     "y": 1130,
+     "at": 0.3
+    },
+    {
+     "t": "src",
+     "text": "Số liệu: Tuổi Trẻ, 26/12/2026",
+     "y": 1195,
+     "at": 0.7
+    }
+   ]
+  },
+  {
+   "id": "map",
+   "vo": [
+    "Đoạn mở rộng dài khoảng {8 km,|tám ki lô mét,}",
+    "từ nút An Sương đến Vành đai {3.|ba.}"
+   ],
+   "post": 0.4,
+   "note": "Vị trí điểm đầu, điểm cuối tương đối",
+   "cam": [
+    {
+     "k": "map",
+     "c": [
+      106.585,
+      10.862
+     ],
+     "h": 26000,
+     "tilt": 4,
+     "az": 0
+    },
+    {
+     "k": "map",
+     "c": [
+      106.585,
+      10.862
+     ],
+     "h": 19500,
+     "tilt": 4,
+     "az": 0,
+     "at": "end"
+    }
+   ],
+   "els": [
+    {
+     "t": "north"
+    },
+    {
+     "t": "line",
+     "at": 0.1,
+     "dur": 1.6,
+     "from": 2.7,
+     "to": 10.7,
+     "c": "r",
+     "w": 0.022
+    },
+    {
+     "t": "count",
+     "at": 0.3,
+     "to": "8",
+     "unit": "KM",
+     "y": 170
+    },
+    {
+     "t": "label",
+     "at": "s1",
+     "km": 2.7,
+     "text": "An Sương",
+     "s": "w",
+     "dy": 10,
+     "dx": -230
+    },
+    {
+     "t": "label",
+     "at": "s1+0.8",
+     "km": 10.7,
+     "text": "Vành đai 3",
+     "s": "w",
+     "dy": 40,
+     "dx": 250
+    }
+   ]
+  },
+  {
+   "id": "noi",
+   "rail": false,
+   "vo": [
+    "Mặt đường từ {28 đến 32 m|hai mươi tám đến ba mươi hai mét} sẽ nới ra {60 m.|sáu mươi mét.}"
+   ],
+   "post": 0.5,
+   "cam": [
+    {
+     "k": "ride",
+     "km": 5.35,
+     "back": 120,
+     "side": 0,
+     "up": 120,
+     "ahead": 130,
+     "ty": 0
+    },
+    {
+     "k": "ride",
+     "km": 5.5,
+     "back": 150,
+     "side": 0,
+     "up": 105,
+     "ahead": 170,
+     "ty": 0,
+     "at": "end"
+    }
+   ],
+   "els": [
+    {
+     "t": "grow",
+     "k": "road",
+     "at": 0.9,
+     "dur": 2.4,
+     "from": 5.2,
+     "to": 6.6,
+     "full": true
+    },
+    {
+     "t": "count",
+     "at": 1.6,
+     "to": 60,
+     "unit": "MÉT",
+     "y": 230
+    }
+   ]
+  },
+  {
+   "id": "lan",
+   "r10": true,
+   "rail": false,
+   "vo": [
+    "Mỗi bên {5 làn:|năm làn:}",
+    "hai làn sát tim chạy {80,|tám mươi,} hai làn kế chạy {60,|sáu mươi,}",
+    "làn ngoài cùng cho xe hỗn hợp."
+   ],
+   "post": 0.4,
+   "cam": [
+    {
+     "k": "ride",
+     "km": 5.5,
+     "back": 26,
+     "side": 0,
+     "up": 74,
+     "ahead": 20,
+     "ts": 14,
+     "ty": 0
+    },
+    {
+     "k": "ride",
+     "km": 5.53,
+     "back": 30,
+     "side": 3,
+     "up": 68,
+     "ahead": 16,
+     "ts": 15,
+     "ty": 0,
+     "at": "end"
+    }
+   ],
+   "els": [
+    {
+     "t": "title",
+     "at": 0,
+     "lines": [
+      "Mỗi bên *5 làn*"
+     ],
+     "y": 190,
+     "size": 150,
+     "out": "end"
+    },
+    {
+     "t": "label",
+     "at": "s1",
+     "km": 5.555,
+     "off": 7,
+     "y3": 2,
+     "text": "2 làn · *80 km/h*",
+     "dy": -190,
+     "dx": -190
+    },
+    {
+     "t": "label",
+     "at": "s1+1.5",
+     "km": 5.53,
+     "off": 15.5,
+     "y3": 2,
+     "text": "2 làn · *60 km/h*",
+     "dy": -100,
+     "dx": -40
+    },
+    {
+     "t": "label",
+     "at": "s2",
+     "km": 5.555,
+     "off": 22.3,
+     "y3": 2,
+     "text": "Làn hỗn hợp",
+     "s": "y",
+     "dy": -110,
+     "dx": 130
+    }
+   ]
+  },
+  {
+   "id": "nut",
+   "r10": true,
+   "rail": false,
+   "vo": [
+    "Dọc tuyến làm {7|bảy} nút giao khác mức,",
+    "để dòng xe đi thẳng thoát các ngã tư lớn."
+   ],
+   "post": 0.3,
+   "cam": [
+    {
+     "k": "ride",
+     "km": 4.02,
+     "back": 60,
+     "side": 75,
+     "up": 26,
+     "ahead": 110,
+     "ty": 4
+    },
+    {
+     "k": "ride",
+     "km": 4.02,
+     "back": 130,
+     "side": 80,
+     "up": 62,
+     "ahead": 170,
+     "ty": 0,
+     "at": "end"
+    }
+   ],
+   "els": [
+    {
+     "t": "count",
+     "at": 0.2,
+     "to": 7,
+     "unit": "NÚT GIAO",
+     "y": 210
+    },
+    {
+     "t": "label",
+     "at": 0.9,
+     "km": 4.11,
+     "y3": 8,
+     "text": "Nguyễn Ảnh Thủ",
+     "s": "w",
+     "dy": -120
+    },
+    {
+     "t": "src",
+     "text": "Cầu vượt cho làn nhanh, hai đơn nguyên · minh họa",
+     "y": 1130,
+     "at": "s1"
+    }
+   ]
+  },
+  {
+   "id": "metro",
+   "r10": true,
+   "train": {
+    "from": 7.05,
+    "to": 7.3
+   },
+   "train2": 7.9,
+   "vo": [
+    "{6 m|Sáu mét} ở giữa là chỗ cho metro chạy trên cao.",
+    "Riêng đoạn này dự kiến {6 ga,|sáu ga,} từ {S04 đến S09.|ét không bốn đến ét không chín.}"
+   ],
+   "post": 0.4,
+   "cam": [
+    {
+     "k": "ride",
+     "km": 6.75,
+     "back": 170,
+     "side": 95,
+     "up": 95,
+     "ahead": 260,
+     "ty": 5
+    },
+    {
+     "k": "ride",
+     "km": 6.95,
+     "back": 170,
+     "side": 80,
+     "up": 78,
+     "ahead": 230,
+     "ty": 8,
+     "at": "end"
+    }
+   ],
+   "els": [
+    {
+     "t": "grow",
+     "k": "rail",
+     "at": 0.2,
+     "dur": 2.3,
+     "from": 6.5,
+     "to": 8.3,
+     "full": true
+    },
+    {
+     "t": "title",
+     "at": "s1",
+     "lines": [
+      "6 ga · *S04 – S09*"
+     ],
+     "y": 190,
+     "size": 150
+    },
+    {
+     "t": "label",
+     "at": "s1+0.4",
+     "km": 7.17,
+     "y3": 28,
+     "text": "*S06* · Trần Văn Mười – Bà Triệu",
+     "dy": -150
+    }
+   ]
+  },
+  {
+   "id": "matbang",
+   "note": "",
+   "vo": [
+    "Mặt bằng thì đang làm thật.",
+    "Tính tới {4/11,|bốn tháng mười một,} gần {82%|tám mươi hai phần trăm} diện tích thu hồi đã bàn giao."
+   ],
+   "post": 0.4,
+   "cam": [
+    {
+     "k": "map",
+     "c": [
+      106.553,
+      10.905
+     ],
+     "h": 30000,
+     "tilt": 4,
+     "az": 0
+    }
+   ],
+   "els": [
+    {
+     "t": "media",
+     "img": "assets/pha.jpg",
+     "at": 0,
+     "out": "s1",
+     "pan": [
+      0.35,
+      0.6
+     ]
+    },
+    {
+     "t": "media",
+     "img": "assets/trong.jpg",
+     "at": "s1",
+     "pan": [
+      0.75,
+      0.35
+     ]
+    },
+    {
+     "t": "src",
+     "text": "Tháo dỡ nhà ở Xuân Thới Sơn · Ảnh: Ngọc Khải / Tuổi Trẻ",
+     "y": 1130,
+     "at": 0.3,
+     "out": "s1"
+    },
+    {
+     "t": "stat",
+     "v": "81,9%",
+     "u": "",
+     "k": "diện tích đã bàn giao",
+     "y": 190,
+     "at": "s1+0.6"
+    },
+    {
+     "t": "stat",
+     "v": "1.407",
+     "u": "/1.605",
+     "k": "trường hợp đồng ý bàn giao",
+     "y": 370,
+     "at": "s1+1.8"
+    },
+    {
+     "t": "src",
+     "text": "Dọc quốc lộ 22 · Ảnh: Tuổi Trẻ, 11/2026",
+     "y": 1130,
+     "at": "s1+0.3"
+    },
+    {
+     "t": "src",
+     "text": "Số liệu: 3 xã cung cấp, tính đến 4/11/2026",
+     "y": 1195,
+     "at": "s1+0.6"
+    }
+   ]
+  },
+  {
+   "id": "hai",
+   "capY": 1385,
+   "vo": [
+    "Còn metro gồm hai đoạn nối nhau:",
+    "số {2|hai} từ Tham Lương đến An Hạ,",
+    "{2S|hai ét} từ An Hạ lên Thái Mỹ.",
+    "Cả thảy {34 km, 26 ga,|ba mươi bốn ki lô mét, hai mươi sáu ga,} sơ bộ hơn {101.000 tỉ.|một trăm lẻ một nghìn tỉ.}"
+   ],
+   "post": 0.4,
+   "note": "",
+   "foot": "Vị trí ga tương đối theo hồ sơ tham vấn · Ảnh vệ tinh: Copernicus Sentinel-2 · Overture Maps, © OpenStreetMap",
+   "cam": [
+    {
+     "k": "map",
+     "c": [
+      106.528,
+      10.895
+     ],
+     "h": 58000,
+     "tilt": 4,
+     "az": 0
+    },
+    {
+     "k": "map",
+     "c": [
+      106.528,
+      10.895
+     ],
+     "h": 55000,
+     "tilt": 4,
+     "az": 0,
+     "at": "end"
+    }
+   ],
+   "els": [
+    {
+     "t": "line",
+     "at": "s1",
+     "dur": 1.3,
+     "from": 0,
+     "to": 12.95,
+     "c": "b"
+    },
+    {
+     "t": "label",
+     "at": "s1+0.2",
+     "km": 0.1,
+     "text": "Tham Lương",
+     "s": "w",
+     "dy": 100,
+     "dx": -20
+    },
+    {
+     "t": "label",
+     "at": "s1+1",
+     "km": 12.95,
+     "text": "An Hạ",
+     "s": "w",
+     "dy": -90,
+     "dx": 130
+    },
+    {
+     "t": "label",
+     "at": "s1+0.7",
+     "km": 7,
+     "text": "*Metro 2*",
+     "dy": 60,
+     "dx": -230
+    },
+    {
+     "t": "line",
+     "at": "s2",
+     "dur": 1.5,
+     "from": 12.95,
+     "to": 99,
+     "c": "y"
+    },
+    {
+     "t": "label",
+     "at": "s2+0.4",
+     "km": 22,
+     "text": "Metro 2S",
+     "s": "y",
+     "dy": 90,
+     "dx": -200
+    },
+    {
+     "t": "label",
+     "at": "s2+1.2",
+     "km": 32.6,
+     "text": "Thái Mỹ",
+     "s": "w",
+     "dy": -90,
+     "dx": 60
+    },
+    {
+     "t": "dots",
+     "at": "s3"
+    },
+    {
+     "t": "title",
+     "at": "s3",
+     "lines": [
+      "34 km · *26 ga*"
+     ],
+     "y": 190,
+     "size": 160
+    }
+   ]
+  },
+  {
+   "id": "chuanbi",
+   "note": "",
+   "vo": [
+    "Tổ khoan đã lấy mẫu địa chất dọc tuyến.",
+    "Ngày {2/12,|hai tháng mười hai,} ba xã Củ Chi, Tân An Hội, Thái Mỹ đã tham vấn người dân."
+   ],
+   "post": 0.4,
+   "cam": [
+    {
+     "k": "map",
+     "c": [
+      106.553,
+      10.905
+     ],
+     "h": 30000,
+     "tilt": 4,
+     "az": 0
+    }
+   ],
+   "els": [
+    {
+     "t": "media",
+     "img": "assets/khoan1.jpg",
+     "at": 0,
+     "out": "s1",
+     "pan": [
+      0.45,
+      0.6
+     ]
+    },
+    {
+     "t": "media",
+     "img": "assets/hop.jpg",
+     "at": "s1",
+     "pan": [
+      0.15,
+      0.6
+     ]
+    },
+    {
+     "t": "title",
+     "at": 0,
+     "lines": [
+      "Khoan *địa chất*"
+     ],
+     "y": 180,
+     "size": 140,
+     "out": "s1"
+    },
+    {
+     "t": "title",
+     "at": "s1",
+     "lines": [
+      "Tham vấn *2/12*"
+     ],
+     "y": 180,
+     "size": 140
+    },
+    {
+     "t": "src",
+     "text": "Khoan khảo sát metro · Ảnh: Ngọc Khải / Tuổi Trẻ",
+     "y": 1130,
+     "at": 0.3,
+     "out": "s1"
+    },
+    {
+     "t": "src",
+     "text": "Hội nghị tham vấn · Ảnh: Ngọc Khải / Tuổi Trẻ",
+     "y": 1130,
+     "at": "s1+0.3"
+    }
+   ]
+  },
+  {
+   "id": "von",
+   "capY": 1290,
+   "note": "Mức phí khởi điểm dự kiến với xe nhóm 1, theo hồ sơ trình 12/2026",
+   "vo": [
+    "Đường làm kiểu {BOT,|bê ô tê,} nên sẽ thu phí:",
+    "dự kiến {2.100 đồng|hai nghìn một trăm đồng} một cây số ở làn {80,|tám mươi,}",
+    "{1.470|một nghìn bốn trăm bảy mươi} ở làn {60,|sáu mươi,} làn hỗn hợp miễn phí."
+   ],
+   "post": 0.4,
+   "r10": true,
+   "cam": [
+    {
+     "k": "ride",
+     "km": 9.5,
+     "back": 120,
+     "side": 0,
+     "up": 95,
+     "ahead": 130,
+     "ty": 0
+    },
+    {
+     "k": "ride",
+     "km": 9.65,
+     "back": 120,
+     "side": 0,
+     "up": 88,
+     "ahead": 130,
+     "ty": 0,
+     "at": "end"
+    }
+   ],
+   "rail": false,
+   "els": [
+    {
+     "t": "stat",
+     "v": "2.100đ",
+     "u": "/km",
+     "k": "làn 80 km/h",
+     "y": 190,
+     "at": "s1"
+    },
+    {
+     "t": "stat",
+     "v": "1.470đ",
+     "u": "/km",
+     "k": "làn 60 km/h",
+     "y": 370,
+     "at": "s2"
+    },
+    {
+     "t": "stat",
+     "v": "0đ",
+     "u": "",
+     "k": "làn hỗn hợp",
+     "y": 550,
+     "at": "s2+1.9"
+    },
+    {
+     "t": "src",
+     "text": "Dân trí, 4/12/2026 · thu phí 23 năm 8 tháng",
+     "y": 740,
+     "at": 0.4
+    }
+   ]
+  },
+  {
+   "id": "moc",
+   "r10": true,
+   "train": {
+    "from": 8.2,
+    "to": 8.6
+   },
+   "train2": 9.0,
+   "vo": [
+    "Đường có kế hoạch khởi công đầu {2027,|hai nghìn không trăm hai mươi bảy,} dùng từ tháng {6/2029.|sáu hai nghìn không trăm hai mươi chín.}",
+    "Metro thì lỡ mốc tháng {12,|mười hai,} nay phấn đấu trình duyệt quý {1/2027,|một hai nghìn không trăm hai mươi bảy,}",
+    "chưa có ngày khởi công."
+   ],
+   "post": 0.5,
+   "cam": [
+    {
+     "k": "ride",
+     "km": 8.1,
+     "back": 200,
+     "side": -100,
+     "up": 120,
+     "ahead": 260,
+     "ty": 0
+    },
+    {
+     "k": "ride",
+     "km": 8.4,
+     "back": 200,
+     "side": -70,
+     "up": 100,
+     "ahead": 260,
+     "ty": 0,
+     "at": "end"
+    }
+   ],
+   "els": [
+    {
+     "t": "stat",
+     "v": "Đầu 2027",
+     "u": "",
+     "k": "quốc lộ 22: kế hoạch khởi công",
+     "y": 190,
+     "at": 0.2
+    },
+    {
+     "t": "stat",
+     "v": "6/2029",
+     "u": "",
+     "k": "quốc lộ 22: dự kiến sử dụng",
+     "y": 370,
+     "at": 2.6
+    },
+    {
+     "t": "stat",
+     "v": "Quý 1/2027",
+     "u": "",
+     "k": "metro 2 + 2S: trình phê duyệt",
+     "y": 550,
+     "at": "s1+0.8"
+    },
+    {
+     "t": "src",
+     "text": "Tuổi Trẻ và Dân trí, 26/12/2026",
+     "y": 740,
+     "at": 0.5
+    }
+   ]
+  },
+  {
+   "id": "cta",
+   "note": "",
+   "vo": [
+    "Bạn hay kẹt ở ngã tư nào trên {Quốc lộ 22?|Quốc lộ hai mươi hai?}",
+    "Bình luận cho mình biết nhé."
+   ],
+   "post": 1.6,
+   "cam": [
+    {
+     "k": "map",
+     "c": [
+      106.585,
+      10.873
+     ],
+     "h": 21000,
+     "tilt": 6,
+     "az": 0
+    },
+    {
+     "k": "map",
+     "c": [
+      106.585,
+      10.873
+     ],
+     "h": 19500,
+     "tilt": 6,
+     "az": 0,
+     "at": "end"
+    }
+   ],
+   "els": [
+    {
+     "t": "line",
+     "at": 0,
+     "from": 2.7,
+     "to": 10.7,
+     "c": "r",
+     "w": 0.022
+    },
+    {
+     "t": "title",
+     "at": 0.1,
+     "lines": [
+      "Bạn hay kẹt",
+      "*ở nút nào?*"
+     ],
+     "y": 180,
+     "size": 160
+    },
+    {
+     "t": "pin",
+     "at": 0.6,
+     "km": 4.11,
+     "n": "1"
+    },
+    {
+     "t": "pin",
+     "at": 0.78,
+     "km": 4.94,
+     "n": "2"
+    },
+    {
+     "t": "pin",
+     "at": 0.96,
+     "km": 6.14,
+     "n": "3"
+    },
+    {
+     "t": "pin",
+     "at": 1.1400000000000001,
+     "km": 7.14,
+     "n": "4"
+    },
+    {
+     "t": "pin",
+     "at": 1.3199999999999998,
+     "km": 7.97,
+     "n": "5"
+    },
+    {
+     "t": "pin",
+     "at": 1.5,
+     "km": 9.13,
+     "n": "6"
+    },
+    {
+     "t": "pin",
+     "at": 1.6800000000000002,
+     "km": 10.16,
+     "n": "7"
+    }
+   ]
+  }
+ ],
+ "cover": {
+  "t": 1.2,
+  "tag": "KẾ HOẠCH KHỞI CÔNG ĐẦU 2027",
+  "lines": [
+   "Quốc lộ 22",
+   "*lên 10 làn*"
+  ],
+  "chips": [
+   [
+    "60",
+    "MÉT"
+   ],
+   [
+    "7",
+    "NÚT GIAO"
+   ]
+  ],
+  "q": "Chừa 6 m giữa cho metro 2"
+ }
+}
