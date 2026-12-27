@@ -1,0 +1,382 @@
+{
+ "slug": "nm-b12-ikimasenka",
+ "format": "story",
+ "no": 12,
+ "style": "mission",
+ "source": {
+  "book": "Nhập môn",
+  "lesson": 12,
+  "topic": "Được sếp và bạn rủ đi ăn, đi chơi",
+  "kaiwa": "Người ở chỗ làm rủ nhau cùng đi ăn, đi chơi; người được rủ nhận lời hoặc xin lỗi vì bận",
+  "pattern": "いっしょに〜に行きませんか？ / 行きましょう"
+ },
+ "answer": {
+  "ja": "いいですね。行[い]きましょう！",
+  "romaji": "ii desu ne. ikimashou!",
+  "vi": "Hay quá ạ. Mình đi thôi!"
+ },
+ "scenes": [
+  {
+   "place": "restaurant",
+   "sign": "ラーメン",
+   "music": "izakaya",
+   "beats": [
+    {
+     "who": "bot",
+     "ja": "はい！行[い]きません！",
+     "bot": "shock",
+     "botHold": "emoji:🍜",
+     "card": {
+      "tone": "hook",
+      "lines": [
+       "Sếp rủ đi ăn ramen,",
+       "đã dạ mà {MẤT PHẦN}??"
+      ]
+     },
+     "sounds": [
+      {
+       "name": "huh",
+       "delay": 44,
+       "volume": 0.6
+      }
+     ]
+    },
+    {
+     "say": "Vina đồng ý rồi mà, sao sếp lại đi ăn một mình?",
+     "keep": true,
+     "bot": "front"
+    }
+   ]
+  },
+  {
+   "place": "office",
+   "partner": "boss",
+   "label": "NHIỆM VỤ: đi ăn với sếp",
+   "music": "work",
+   "beats": [
+    {
+     "who": "partner",
+     "ja": "ラーメン、行[い]きませんか？",
+     "vi": "Đi ăn ramen không em?",
+     "partner": "offer",
+     "partnerHold": "emoji:🍜",
+     "botHold": null
+    },
+    {
+     "who": "bot",
+     "ja": "はい！行[い]きません！",
+     "vi": "Dạ! Em không đi ạ!",
+     "bot": "joy",
+     "partner": "idle"
+    },
+    {
+     "who": "partner",
+     "ja": "そうですか…じゃ、また…",
+     "vi": "Vậy à… thôi bữa khác…",
+     "partner": "shy",
+     "bot": "nod"
+    },
+    {
+     "pause": 84,
+     "hush": true,
+     "shot": "partner",
+     "partner": "freeze",
+     "bot": "idle",
+     "stamp": {
+      "text": "SẾP ĐI MỘT MÌNH!",
+      "ok": false
+     },
+     "sounds": [
+      {
+       "name": "sad",
+       "delay": 4
+      },
+      {
+       "name": "laugh-crowd",
+       "delay": 32
+      }
+     ]
+    },
+    {
+     "say": "Sếp đang rủ đi ăn, mà em tưởng sếp hỏi là em không đi hả!",
+     "bot": "shy",
+     "partner": "idle",
+     "card": {
+      "tone": "bad",
+      "lines": [
+       "{「はい、いきません」}",
+       "= Dạ, em KHÔNG đi"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "place": "factory",
+   "partner": "friend",
+   "helmets": true,
+   "label": "Kèo thứ hai, ở xưởng:",
+   "music": "sneaky",
+   "beats": [
+    {
+     "who": "partner",
+     "ja": "カラオケ、行[い]きませんか？",
+     "vi": "Đi hát karaoke không?",
+     "partner": "offer",
+     "partnerHold": "emoji:🎤"
+    },
+    {
+     "who": "bot",
+     "ja": "いいえ、いいえ！",
+     "vi": "Không, đâu có không đi!",
+     "bot": "shout",
+     "partner": "idle"
+    },
+    {
+     "who": "partner",
+     "ja": "そう？じゃ、また今度[こんど]！",
+     "vi": "Vậy hả? Thôi hẹn bữa khác!",
+     "partner": "talk",
+     "bot": "idle"
+    },
+    {
+     "pause": 72,
+     "hush": true,
+     "shot": "bot",
+     "bot": "shock",
+     "partner": "idle",
+     "stamp": {
+      "text": "LẠI HỤT KÈO!",
+      "ok": false
+     },
+     "sounds": [
+      {
+       "name": "fail"
+      },
+      {
+       "name": "laugh-group",
+       "delay": 26
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "place": "shop",
+   "music": "bouncy",
+   "beats": [
+    {
+     "say": "Muốn nhận lời thì trả lời ngay câu này:",
+     "bot": "point",
+     "card": {
+      "tone": "good",
+      "answer": true
+     }
+    },
+    {
+     "who": "bot",
+     "ja": "いいですね。行[い]きましょう！",
+     "keep": true,
+     "bot": "joy"
+    },
+    {
+     "say": "Đừng dạ, cũng đừng không. Cứ khen hay quá là được đi!",
+     "keep": true,
+     "bot": "point"
+    }
+   ]
+  },
+  {
+   "place": "office",
+   "partner": "boss",
+   "label": "Cứu lại kèo ramen:",
+   "music": "work",
+   "beats": [
+    {
+     "who": "partner",
+     "ja": "ラーメン、行[い]きませんか？",
+     "vi": "Đi ăn ramen không em?",
+     "partner": "offer"
+    },
+    {
+     "who": "bot",
+     "ja": "いいですね。行[い]きましょう！",
+     "vi": "Hay quá ạ. Mình đi thôi!",
+     "bot": "joy",
+     "partner": "nod"
+    },
+    {
+     "who": "partner",
+     "ja": "よし、大盛[おおも]りで！",
+     "vi": "Được, ăn tô lớn luôn!",
+     "partner": "joy",
+     "bot": "joy",
+     "table": {
+      "kind": "emoji:🍜",
+      "count": 2
+     },
+     "stamp": {
+      "text": "ĐÚNG RỒI!",
+      "ok": true
+     },
+     "sounds": [
+      {
+       "name": "tada",
+       "delay": 30,
+       "volume": 0.5
+      }
+     ]
+    },
+    {
+     "laugh": {
+      "who": "partner",
+      "sound": "laugh-boss"
+     },
+     "keep": true,
+     "bot": "laugh"
+    }
+   ]
+  },
+  {
+   "place": "supermarket",
+   "partner": "neighbor",
+   "label": "Tới lượt Vina đi rủ:",
+   "music": "travel",
+   "beats": [
+    {
+     "who": "bot",
+     "ja": "花火[はなび]、いっしょに行[い]きませんか？",
+     "vi": "Mình đi xem pháo hoa không ạ?",
+     "bot": "offer",
+     "botHold": "emoji:🎆"
+    },
+    {
+     "who": "partner",
+     "ja": "いいですね！いつですか？",
+     "vi": "Hay đó! Khi nào vậy em?",
+     "partner": "joy",
+     "bot": "nod",
+     "sounds": [
+      {
+       "name": "ding"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "place": "station",
+   "music": "bouncy",
+   "beats": [
+    {
+     "say": "Đi được hay không đi được, đều có câu để nói!",
+     "bot": "point",
+     "card": {
+      "tone": "good",
+      "lines": [
+       "Được rủ thì đáp sao?"
+      ]
+     }
+    },
+    {
+     "who": "bot",
+     "ja": "いいですね！",
+     "keep": true,
+     "bot": "joy",
+     "row": {
+      "icon": "😄",
+      "ja": "いいですね",
+      "text": "Đi liền"
+     }
+    },
+    {
+     "who": "bot",
+     "ja": "今日[きょう]は、ちょっと…！",
+     "keep": true,
+     "bot": "shy",
+     "row": {
+      "icon": "🙏",
+      "ja": "今日[きょう]は、ちょっと…",
+      "text": "Hôm nay bận rồi"
+     }
+    },
+    {
+     "who": "bot",
+     "ja": "また今度[こんど]！",
+     "keep": true,
+     "bot": "bow",
+     "row": {
+      "icon": "📅",
+      "ja": "また今度[こんど]",
+      "text": "Hẹn bữa khác"
+     }
+    }
+   ]
+  },
+  {
+   "place": "home",
+   "partner": "boss",
+   "label": "5 giờ sáng Chủ nhật:",
+   "music": "sneaky",
+   "beats": [
+    {
+     "who": "partner",
+     "ja": "マラソン、行[い]きませんか？",
+     "vi": "Đi chạy marathon không em?",
+     "partner": "joy",
+     "partnerHold": "emoji:👟",
+     "bot": "idle"
+    },
+    {
+     "who": "bot",
+     "ja": "いいですね！",
+     "vi": "Hay quá ạ!",
+     "bot": "joy",
+     "partner": "nod"
+    },
+    {
+     "pause": 66,
+     "hush": true,
+     "shot": "bot",
+     "bot": "shock",
+     "partner": "joy",
+     "stamp": {
+      "text": "LỠ MIỆNG RỒI!!",
+      "ok": false
+     },
+     "sounds": [
+      {
+       "name": "drop"
+      },
+      {
+       "name": "chuckle-soft",
+       "delay": 24
+      }
+     ]
+    },
+    {
+     "say": "Quen miệng nhận lời luôn! Là bạn thì có dậy nổi không?",
+     "shot": "bot",
+     "bot": "front",
+     "partner": "idle",
+     "card": {
+      "tone": "hook",
+      "lines": [
+       "5 giờ sáng, bạn đi không?"
+      ],
+      "credit": true
+     }
+    },
+    {
+     "laugh": {
+      "who": "bot",
+      "sound": "giggle-vina"
+     },
+     "keep": true,
+     "shot": "bot",
+     "partner": "idle"
+    }
+   ]
+  }
+ ]
+}
