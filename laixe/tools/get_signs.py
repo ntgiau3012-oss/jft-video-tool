@@ -1,21 +1,18 @@
-"""python3 tools/get_signs.py "P102 W225 R303 S505a"  -> signs/<mã>.svg (Wikimedia Commons).
-Trang này giới hạn lượt tải: mỗi biển cách nhau vài giây, bị từ chối thì chờ theo Retry-After."""
-import json,os,sys,time,urllib.error,urllib.parse,urllib.request
-OUT=os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),'signs'); UA={'User-Agent':'video-tool/1.0'}
-def get(u):
-    for k in range(8):
-        try: return urllib.request.urlopen(urllib.request.Request(u,headers=UA),timeout=30).read()
+"""python3 tools/get_signs.py "P102 W225 R303 S505a"  -> signs/<mã>.svg (Wikimedia Commons, mỗi biển đúng một lượt tải).
+Bị giới hạn lượt tải thì chờ đúng thời gian máy chủ yêu cầu rồi thử lại."""
+import hashlib,os,sys,time,urllib.error,urllib.request
+OUT=os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),'signs'); os.makedirs(OUT,exist_ok=True); bad=[]
+for n in sys.argv[1].split():
+    p=f'{OUT}/{n}.svg'
+    if os.path.exists(p): continue
+    f=f'Vietnam_road_sign_{n}.svg'; h=hashlib.md5(f.encode()).hexdigest(); u=f'https://upload.wikimedia.org/wikipedia/commons/{h[0]}/{h[:2]}/{f}'
+    for k in range(30):
+        try:
+            b=urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'video-tool/1.0'}),timeout=30).read(); assert b'<svg' in b and b'<!DOCTYPE html>' not in b
+            open(p,'wb').write(b); print(n,len(b),flush=True); time.sleep(4); break
         except urllib.error.HTTPError as e:
+            if e.code==404: print('KHÔNG CÓ',n,'(xem tên tệp trên Commons)',flush=True); bad.append(n); break
             if e.code!=429: raise
-            w=max(30,int(e.headers.get('Retry-After') or 0)); print('bị giới hạn, chờ',w,'giây',flush=True); time.sleep(w)
-    raise SystemExit('Wikimedia vẫn từ chối, thử lại sau')
-N=[n for n in sys.argv[1].split() if not os.path.exists(f'{OUT}/{n}.svg')]
-if N:
-    q='|'.join(f'File:Vietnam road sign {n}.svg' for n in N)
-    r=json.loads(get('https://commons.wikimedia.org/w/api.php?action=query&format=json&redirects=1&prop=imageinfo&iiprop=url|extmetadata&titles='+urllib.parse.quote(q)))
-    back={x['to']:x['from'] for x in r['query'].get('redirects',[])}
-    for p in r['query']['pages'].values():
-        n=back.get(p['title'],p['title']).replace('File:Vietnam road sign ','').replace('.svg','')
-        if 'imageinfo' not in p: print('KHÔNG CÓ',n); continue
-        i=p['imageinfo'][0]; b=get(i['url']); assert b'<!DOCTYPE html>' not in b,n
-        open(f'{OUT}/{n}.svg','wb').write(b); print(n,len(b),i['extmetadata'].get('LicenseShortName',{}).get('value'),flush=True); time.sleep(3)
+            w=max(5,int(e.headers.get('Retry-After') or 30))+1; print(n,'bị giới hạn, chờ',w,'giây',flush=True); time.sleep(w)
+    else: bad.append(n)
+if bad: sys.exit('chưa có: '+' '.join(bad))
