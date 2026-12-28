@@ -1,0 +1,2163 @@
+{
+ "slug": "san-pvf",
+ "brand": "",
+ "bpm": 104,
+ "voice": {
+  "name": "vi-VN-NamMinhNeural",
+  "rate": "+16%"
+ },
+ "rail": false,
+ "note": "",
+ "foot": "Ảnh vệ tinh: Copernicus Sentinel-2 (28/12/2026) · Bản đồ: Overture Maps, © OpenStreetMap",
+ "stations": [],
+ "props": [],
+ "stadium": {
+  "geo": [
+   105.9409,
+   20.9315
+  ],
+  "az": 2
+ },
+ "cover": {
+  "t": 3,
+  "img": "assets/nang.jpg",
+  "x": 0.5,
+  "tag": "TIẾN ĐỘ · 28/12/2026",
+  "lines": [
+   "Sân vận động PVF",
+   "*nâng mái 8.600 tấn*"
+  ],
+  "chips": [
+   [
+    "60.000",
+    "CHỖ"
+   ],
+   [
+    "12–20",
+    "PHÚT"
+   ]
+  ],
+  "q": "Mái đóng mở tự động đầu tiên Việt Nam"
+ },
+ "scenes": [
+  {
+   "id": "hook",
+   "tr": "none",
+   "boom": true,
+   "vo": [
+    "{8.600 tấn|Tám nghìn sáu trăm tấn} thép, nặng hơn cả khung thép tháp Eiffel,",
+    "vừa được kéo lên nóc một sân vận động ở Hưng Yên."
+   ],
+   "post": 0.3,
+   "cam": [
+    {
+     "k": "map",
+     "c": [
+      105.9409,
+      20.9315
+     ],
+     "h": 60000,
+     "tilt": 3,
+     "az": 0
+    }
+   ],
+   "els": [
+    {
+     "t": "media",
+     "at": 0,
+     "pan": [
+      0.5,
+      0.5
+     ],
+     "dir": "assets/hook",
+     "n": 256
+    },
+    {
+     "t": "title",
+     "at": 0.05,
+     "lines": [
+      "*8.600 tấn*",
+      "kéo lên nóc sân"
+     ],
+     "y": 200,
+     "size": 190
+    },
+    {
+     "t": "src",
+     "text": "Cảnh quay 9/2026 · Video: VTC News",
+     "y": 1190,
+     "at": 0.3
+    }
+   ]
+  },
+  {
+   "id": "quymo",
+   "vo": [
+    "Đây là sân vận động PVF: {60.000 chỗ,|sáu mươi nghìn chỗ,} gấp rưỡi sân Mỹ Đình.",
+    "Lớn thứ hai cả nước, chỉ sau sân {135.000 chỗ|một trăm ba mươi lăm nghìn chỗ} đang xây ở Hà Nội."
+   ],
+   "post": 0.4,
+   "note": "Mô phỏng 3D minh họa theo thông số công bố và ảnh chụp thực tế",
+   "shadow": 420,
+   "std": {
+    "open": [
+     [
+      0,
+      0
+     ],
+     [
+      "s1",
+      0
+     ],
+     [
+      "end",
+      1
+     ]
+    ]
+   },
+   "cam": [
+    {
+     "k": "air",
+     "x": 0,
+     "z": 0,
+     "r": 700,
+     "up": 450,
+     "az": 38,
+     "ty": 5,
+     "at": 0
+    },
+    {
+     "k": "air",
+     "x": 0,
+     "z": 0,
+     "r": 600,
+     "up": 430,
+     "az": -8,
+     "ty": 5,
+     "at": "end"
+    }
+   ],
+   "els": [
+    {
+     "t": "count",
+     "at": 0.3,
+     "to": "60.000",
+     "unit": "CHỖ",
+     "y": 190
+    },
+    {
+     "t": "title",
+     "at": 0.1,
+     "lines": [
+      "Sân vận động *PVF*"
+     ],
+     "y": 470,
+     "size": 110
+    },
+    {
+     "t": "src",
+     "text": "Mỹ Đình: khoảng 40.000 chỗ · Nguồn: CafeF, VTC News",
+     "y": 1190,
+     "at": 1
+    }
+   ]
+  },
+  {
+   "id": "ai",
+   "capY": 1290,
+   "vo": [
+    "Chủ đầu tư là Bộ Công an.",
+    "Vinhomes, thuộc Vingroup, là tổng thầu.",
+    "Khởi công ngày {19/10/2025,|mười chín tháng mười năm hai nghìn không trăm hai mươi lăm,} trong tổ hợp {92 ha.|chín mươi hai héc ta.}"
+   ],
+   "post": 0.4,
+   "cam": [
+    {
+     "k": "map",
+     "c": [
+      105.9409,
+      20.9315
+     ],
+     "h": 60000,
+     "tilt": 3,
+     "az": 0
+    }
+   ],
+   "els": [
+    {
+     "t": "media",
+     "at": 0,
+     "pan": [
+      0.3,
+      0.55
+     ],
+     "img": "assets/pc.jpg"
+    },
+    {
+     "t": "title",
+     "at": 0.05,
+     "lines": [
+      "Ai làm *sân này?*"
+     ],
+     "y": 190,
+     "size": 140
+    },
+    {
+     "t": "stat",
+     "at": 0.3,
+     "y": 400,
+     "i": 0,
+     "v": "Bộ Công an",
+     "u": "",
+     "k": "chủ đầu tư"
+    },
+    {
+     "t": "stat",
+     "at": "s1",
+     "y": 600,
+     "i": 1,
+     "v": "Vinhomes",
+     "u": "",
+     "k": "tổng thầu xây dựng<br>(Vingroup)"
+    },
+    {
+     "t": "stat",
+     "at": "s2",
+     "y": 800,
+     "i": 0,
+     "v": "19/10/2025",
+     "u": "",
+     "k": "khởi công"
+    },
+    {
+     "t": "stat",
+     "at": "s2+1.8",
+     "y": 1000,
+     "i": 1,
+     "v": "92",
+     "u": "ha",
+     "k": "toàn khu tổ hợp<br>thể thao – dịch vụ"
+    },
+    {
+     "t": "src",
+     "text": "Phối cảnh: Bộ Công an · Nguồn: Tuổi Trẻ, CafeF",
+     "y": 1190,
+     "at": 0.3
+    }
+   ]
+  },
+  {
+   "id": "vetinh",
+   "capY": 1400,
+   "vo": [
+    "Nhìn từ vệ tinh: tháng {11/2025,|mười một năm ngoái,} nơi này còn là ruộng vườn.",
+    "Tháng {5/2026,|năm,} khán đài đã thành vòng tròn.",
+    "Và đây là hôm nay, {28/12:|hai mươi tám tháng mười hai:} mái đã trắng gần kín."
+   ],
+   "post": 1.1,
+   "cam": [
+    {
+     "k": "map",
+     "c": [
+      105.9409,
+      20.9315
+     ],
+     "h": 60000,
+     "tilt": 3,
+     "az": 0
+    }
+   ],
+   "els": [
+    {
+     "t": "dim",
+     "a": 0.35
+    },
+    {
+     "t": "title",
+     "at": 0.05,
+     "lines": [
+      "Hơn một năm",
+      "*nhìn từ vệ tinh*"
+     ],
+     "y": 170,
+     "size": 125
+    },
+    {
+     "t": "clip",
+     "img": "assets/vt0.jpg",
+     "n": 1,
+     "r": 1,
+     "x": 90,
+     "y": 480,
+     "w": 900,
+     "h": 800,
+     "zoom": 0.012,
+     "at": 0.05,
+     "out": "s0e+0.2"
+    },
+    {
+     "t": "clip",
+     "img": "assets/vt1.jpg",
+     "n": 1,
+     "r": 1,
+     "x": 90,
+     "y": 480,
+     "w": 900,
+     "h": 800,
+     "zoom": 0.012,
+     "at": "s0e-0.1",
+     "mute": true,
+     "out": "s1+0.3"
+    },
+    {
+     "t": "clip",
+     "img": "assets/vt2.jpg",
+     "n": 1,
+     "r": 1,
+     "x": 90,
+     "y": 480,
+     "w": 900,
+     "h": 800,
+     "zoom": 0.012,
+     "at": "s1",
+     "mute": true,
+     "out": "s1e+0.3"
+    },
+    {
+     "t": "clip",
+     "img": "assets/vt3.jpg",
+     "n": 1,
+     "r": 1,
+     "x": 90,
+     "y": 480,
+     "w": 900,
+     "h": 800,
+     "zoom": 0.012,
+     "at": "s1e",
+     "mute": true,
+     "out": "s2+0.3"
+    },
+    {
+     "t": "clip",
+     "img": "assets/vt4.jpg",
+     "n": 1,
+     "r": 1,
+     "x": 90,
+     "y": 480,
+     "w": 900,
+     "h": 800,
+     "zoom": 0.012,
+     "at": "s2",
+     "mute": true,
+     "out": "s2+1.7"
+    },
+    {
+     "t": "clip",
+     "img": "assets/vt6.jpg",
+     "n": 1,
+     "r": 1,
+     "x": 90,
+     "y": 480,
+     "w": 900,
+     "h": 800,
+     "zoom": 0.012,
+     "at": "s2+1.4",
+     "mute": true
+    },
+    {
+     "t": "stat",
+     "at": 0.05,
+     "y": 1130,
+     "i": 0,
+     "v": "13/11/2025",
+     "u": "",
+     "k": "",
+     "out": "s0e-0.1"
+    },
+    {
+     "t": "stat",
+     "at": "s0e-0.1",
+     "y": 1130,
+     "i": 0,
+     "v": "7/1/2026",
+     "u": "",
+     "k": "",
+     "mute": true,
+     "out": "s1"
+    },
+    {
+     "t": "stat",
+     "at": "s1",
+     "y": 1130,
+     "i": 0,
+     "v": "27/5/2026",
+     "u": "",
+     "k": "",
+     "mute": true,
+     "out": "s1e"
+    },
+    {
+     "t": "stat",
+     "at": "s1e",
+     "y": 1130,
+     "i": 0,
+     "v": "10/8/2026",
+     "u": "",
+     "k": "",
+     "mute": true,
+     "out": "s2"
+    },
+    {
+     "t": "stat",
+     "at": "s2",
+     "y": 1130,
+     "i": 0,
+     "v": "6/10/2026",
+     "u": "",
+     "k": "",
+     "mute": true,
+     "out": "s2+1.4"
+    },
+    {
+     "t": "stat",
+     "at": "s2+1.4",
+     "y": 1130,
+     "i": 0,
+     "v": "28/12/2026",
+     "u": "",
+     "k": "",
+     "mute": true
+    },
+    {
+     "t": "src",
+     "text": "Ảnh vệ tinh Copernicus Sentinel-2",
+     "y": 1310,
+     "at": 0.3
+    }
+   ]
+  },
+  {
+   "id": "tocdo",
+   "capY": 1290,
+   "vo": [
+    "Cốp pha trượt chạy {24/24 giờ:|suốt ngày đêm:}",
+    "{52 ngày|năm mươi hai ngày} xong bốn trụ chính, {70 ngày|bảy mươi ngày} xong tám mươi trụ phụ,",
+    "{93 ngày|chín mươi ba ngày} xong khán đài sáu mươi nghìn chỗ."
+   ],
+   "post": 0.5,
+   "cam": [
+    {
+     "k": "map",
+     "c": [
+      105.9409,
+      20.9315
+     ],
+     "h": 60000,
+     "tilt": 3,
+     "az": 0
+    }
+   ],
+   "els": [
+    {
+     "t": "media",
+     "at": 0,
+     "pan": [
+      0.3,
+      0.6
+     ],
+     "img": "assets/coc.jpg",
+     "out": "s1-0.05"
+    },
+    {
+     "t": "media",
+     "at": "s1-0.1",
+     "pan": [
+      0.25,
+      0.6
+     ],
+     "img": "assets/aug1.jpg"
+    },
+    {
+     "t": "title",
+     "at": 0.05,
+     "lines": [
+      "Thi công",
+      "*thần tốc*"
+     ],
+     "y": 190,
+     "size": 150,
+     "out": "s1-0.05"
+    },
+    {
+     "t": "title",
+     "at": "s1",
+     "lines": [
+      "Thi công *thần tốc*"
+     ],
+     "y": 190,
+     "size": 130
+    },
+    {
+     "t": "stat",
+     "at": "s1+0.1",
+     "y": 400,
+     "i": 0,
+     "v": "52",
+     "u": "ngày",
+     "k": "bốn trụ chính"
+    },
+    {
+     "t": "stat",
+     "at": "s1+1.9",
+     "y": 600,
+     "i": 1,
+     "v": "70",
+     "u": "ngày",
+     "k": "80 trụ phụ<br>vành đai mái"
+    },
+    {
+     "t": "stat",
+     "at": "s2+0.1",
+     "y": 800,
+     "i": 0,
+     "v": "93",
+     "u": "ngày",
+     "k": "khán đài<br>60.000 chỗ"
+    },
+    {
+     "t": "src",
+     "text": "Ảnh 2/2026: Tuổi Trẻ",
+     "y": 1190,
+     "at": 0.3,
+     "out": "s1-0.05"
+    },
+    {
+     "t": "src",
+     "text": "Số liệu: báo cáo thường niên Coteccons · Ảnh 8/2026: VTC News",
+     "y": 1190,
+     "at": "s1+0.3"
+    }
+   ]
+  },
+  {
+   "id": "dam",
+   "vo": [
+    "Xương sống của mái là hai dầm vòm khổng lồ.",
+    "Mỗi dầm dài {269 m,|hai trăm sáu mươi chín mét,} hơn hai sân bóng rưỡi nối lại,",
+    "và nặng gần {4.500 tấn.|bốn nghìn năm trăm tấn.}"
+   ],
+   "post": 0.4,
+   "note": "Mô phỏng 3D minh họa theo thông số công bố và ảnh chụp thực tế",
+   "shadow": 330,
+   "std": {
+    "site": 1,
+    "hl": 1,
+    "lift": 0,
+    "sec": 0,
+    "mem": 0,
+    "mov": false,
+    "tower": 1,
+    "ends": false
+   },
+   "cam": [
+    {
+     "k": "air",
+     "x": 0,
+     "z": 0,
+     "r": 560,
+     "up": 350,
+     "az": 58,
+     "ty": 12,
+     "at": 0
+    },
+    {
+     "k": "air",
+     "x": 0,
+     "z": 0,
+     "r": 470,
+     "up": 300,
+     "az": 18,
+     "ty": 12,
+     "at": "end"
+    }
+   ],
+   "els": [
+    {
+     "t": "title",
+     "at": 0.05,
+     "lines": [
+      "Hai dầm vòm",
+      "*dài 269 m*"
+     ],
+     "y": 190,
+     "size": 150
+    },
+    {
+     "t": "label",
+     "at": "s0+1.2",
+     "text": "Dầm *1*",
+     "air": [
+      20,
+      48,
+      46
+     ],
+     "dx": -190,
+     "dy": -190
+    },
+    {
+     "t": "label",
+     "at": "s0+1.6",
+     "text": "Dầm *2*",
+     "air": [
+      -20,
+      46,
+      -46
+     ],
+     "dx": 150,
+     "dy": -150
+    },
+    {
+     "t": "stat",
+     "at": "s2",
+     "y": 990,
+     "i": 0,
+     "v": "4.500",
+     "u": "tấn",
+     "k": "mỗi dầm (gần đúng)"
+    },
+    {
+     "t": "src",
+     "text": "Nguồn: CafeF, 6/8 và 5/10/2026",
+     "y": 1190,
+     "at": 0.6
+    }
+   ]
+  },
+  {
+   "id": "nang",
+   "riser": true,
+   "vo": [
+    "Khối mái được ghép sẵn ở dưới thấp.",
+    "Rồi cáp kích rút ở bốn cụm trụ kéo cả khối lên.",
+    "Ngày {22/9/2026,|hai mươi hai tháng chín,} mái vào đúng vị trí, trên bốn trụ cao {44,8 m.|bốn mươi bốn phẩy tám mét.}"
+   ],
+   "post": 0.4,
+   "note": "Mô phỏng 3D minh họa theo thông số công bố và ảnh chụp thực tế",
+   "shadow": 330,
+   "std": {
+    "site": 1,
+    "hl": 1,
+    "lift": [
+     [
+      "s1",
+      0
+     ],
+     [
+      "s2+0.6",
+      1
+     ]
+    ],
+    "sec": 0,
+    "mem": 0,
+    "mov": false,
+    "tower": 1,
+    "ends": false
+   },
+   "cam": [
+    {
+     "k": "air",
+     "x": 0,
+     "z": 0,
+     "r": 500,
+     "up": 262,
+     "az": 14,
+     "ty": 22,
+     "at": 0
+    },
+    {
+     "k": "air",
+     "x": 0,
+     "z": 0,
+     "r": 470,
+     "up": 250,
+     "az": -12,
+     "ty": 24,
+     "at": "s1"
+    },
+    {
+     "k": "air",
+     "x": 0,
+     "z": 0,
+     "r": 520,
+     "up": 272,
+     "az": -40,
+     "ty": 24,
+     "at": "end"
+    }
+   ],
+   "els": [
+    {
+     "t": "title",
+     "at": 0.05,
+     "lines": [
+      "Nâng mái",
+      "*8.600 tấn*"
+     ],
+     "y": 190,
+     "size": 165
+    },
+    {
+     "t": "label",
+     "at": "s1+0.1",
+     "text": "Cáp kích rút",
+     "air": [
+      86,
+      60,
+      46
+     ],
+     "dx": -120,
+     "dy": -190,
+     "out": "s2-0.05"
+    },
+    {
+     "t": "label",
+     "at": "s1+0.8",
+     "text": "Trụ nâng",
+     "air": [
+      -86,
+      40,
+      46
+     ],
+     "dx": 60,
+     "dy": 120,
+     "out": "s2-0.05"
+    },
+    {
+     "t": "label",
+     "at": "s2+0.5",
+     "text": "Đúng cao độ 22/9/2026",
+     "air": [
+      0,
+      72,
+      46
+     ],
+     "dx": 0,
+     "dy": -130,
+     "s": "y"
+    }
+   ]
+  },
+  {
+   "id": "nangthat",
+   "vo": [
+    "Đây là hiện trường thật. Cần cẩu lớn nhất nâng được {1.250 tấn.|một nghìn hai trăm năm mươi tấn.}",
+    "Tổng thép cho cả hệ mái: hơn {20.000 tấn.|hai mươi nghìn tấn.}"
+   ],
+   "post": 0.4,
+   "cam": [
+    {
+     "k": "map",
+     "c": [
+      105.9409,
+      20.9315
+     ],
+     "h": 60000,
+     "tilt": 3,
+     "az": 0
+    }
+   ],
+   "els": [
+    {
+     "t": "media",
+     "at": 0,
+     "pan": [
+      0.5,
+      0.5
+     ],
+     "dir": "assets/kich",
+     "n": 286,
+     "out": "s1-0.02"
+    },
+    {
+     "t": "media",
+     "at": "s1-0.05",
+     "pan": [
+      0.5,
+      0.5
+     ],
+     "dir": "assets/kich2",
+     "n": 195
+    },
+    {
+     "t": "title",
+     "at": 0.05,
+     "lines": [
+      "Hiện trường *thật*"
+     ],
+     "y": 190,
+     "size": 140,
+     "out": "s1-0.05"
+    },
+    {
+     "t": "count",
+     "at": "s1+0.2",
+     "to": "20.000",
+     "unit": "TẤN",
+     "y": 190,
+     "sub": "hơn 20.000 tấn thép cho toàn hệ mái"
+    },
+    {
+     "t": "src",
+     "text": "Cảnh quay 9/2026 · Video: Tiền Phong",
+     "y": 1190,
+     "at": 0.3,
+     "out": "s1-0.05"
+    },
+    {
+     "t": "src",
+     "text": "Nguồn: CafeF 5/10/2026 · Video: Tiền Phong",
+     "y": 1190,
+     "at": "s1+0.1"
+    }
+   ]
+  },
+  {
+   "id": "dongmo",
+   "vo": [
+    "Điểm độc nhất: mái đóng mở tự động.",
+    "Hai tấm mái xuyên sáng, mỗi tấm {78 x 125 m,|bảy mươi tám nhân một trăm hai mươi lăm mét,} rộng hơn một sân bóng,",
+    "trượt trên ray, đóng hoặc mở hoàn toàn trong {12–20 phút.|mười hai đến hai mươi phút.}"
+   ],
+   "post": 0.7,
+   "note": "Mô phỏng 3D minh họa theo thông số công bố và ảnh chụp thực tế · tốc độ đã tua nhanh",
+   "shadow": 380,
+   "std": {
+    "open": [
+     [
+      0,
+      0
+     ],
+     [
+      "s1+0.5",
+      0
+     ],
+     [
+      "s2+0.8",
+      1
+     ],
+     [
+      "end-1.6",
+      1
+     ],
+     [
+      "end",
+      0.25
+     ]
+    ],
+    "rails": 1
+   },
+   "cam": [
+    {
+     "k": "air",
+     "x": 0,
+     "z": 0,
+     "r": 560,
+     "up": 430,
+     "az": 12,
+     "ty": 10,
+     "at": 0
+    },
+    {
+     "k": "air",
+     "x": 0,
+     "z": 0,
+     "r": 480,
+     "up": 470,
+     "az": -10,
+     "ty": 10,
+     "at": "s2"
+    },
+    {
+     "k": "air",
+     "x": 0,
+     "z": 0,
+     "r": 560,
+     "up": 380,
+     "az": -34,
+     "ty": 10,
+     "at": "end"
+    }
+   ],
+   "els": [
+    {
+     "t": "title",
+     "at": 0.05,
+     "lines": [
+      "Mái *đóng – mở*"
+     ],
+     "y": 170,
+     "size": 160
+    },
+    {
+     "t": "label",
+     "at": "s1+0.1",
+     "text": "Tấm *A*",
+     "air": [
+      -36,
+      78,
+      10
+     ],
+     "dx": -120,
+     "dy": -110,
+     "out": "s2-0.05"
+    },
+    {
+     "t": "label",
+     "at": "s1+0.4",
+     "text": "Tấm *B*",
+     "air": [
+      36,
+      78,
+      10
+     ],
+     "dx": 120,
+     "dy": -110,
+     "out": "s2-0.05"
+    },
+    {
+     "t": "count",
+     "at": "s2+0.3",
+     "to": "12–20",
+     "unit": "PHÚT",
+     "y": 330
+    },
+    {
+     "t": "src",
+     "text": "Theo thiết kế công bố · Mô hình tham chiếu: AT&T Stadium, Mỹ",
+     "y": 1190,
+     "at": 0.8
+    }
+   ]
+  },
+  {
+   "id": "congnghe",
+   "vo": [
+    "Mái phủ màng {ETFE:|ê tê ép ê:} nhẹ, và cho ánh sáng tự nhiên xuyên qua.",
+    "Mặt sân dùng cỏ lai mô đun, kiểu sân Wembley: bền và thoát nước nhanh."
+   ],
+   "post": 0.4,
+   "cam": [
+    {
+     "k": "air",
+     "x": 0,
+     "z": 0,
+     "r": 66,
+     "up": 34,
+     "az": 50,
+     "ty": 3,
+     "at": 0
+    },
+    {
+     "k": "air",
+     "x": 0,
+     "z": 0,
+     "r": 66,
+     "up": 34,
+     "az": 50,
+     "ty": 3,
+     "at": "s1-0.1"
+    },
+    {
+     "k": "air",
+     "x": 0,
+     "z": 0,
+     "r": 78,
+     "up": 40,
+     "az": 12,
+     "ty": 4,
+     "at": "end"
+    }
+   ],
+   "note": "",
+   "shadow": 260,
+   "els": [
+    {
+     "t": "media",
+     "at": 0,
+     "pan": [
+      0.2,
+      0.6
+     ],
+     "img": "assets/mang2.jpg",
+     "out": "s0+2.4"
+    },
+    {
+     "t": "media",
+     "at": "s0+2.35",
+     "pan": [
+      0.15,
+      0.6
+     ],
+     "img": "assets/d3.jpg",
+     "out": "s1-0.02"
+    },
+    {
+     "t": "title",
+     "at": 0.05,
+     "lines": [
+      "Màng *ETFE*",
+      "xuyên sáng"
+     ],
+     "y": 190,
+     "size": 150,
+     "out": "s1-0.05"
+    },
+    {
+     "t": "title",
+     "at": "s1",
+     "lines": [
+      "Cỏ lai *hybrid*"
+     ],
+     "y": 190,
+     "size": 150
+    },
+    {
+     "t": "src",
+     "text": "12/2026 · Ảnh: Hà Nội Mới, VTC News",
+     "y": 1190,
+     "at": 0.3,
+     "out": "s1-0.05"
+    },
+    {
+     "t": "src",
+     "text": "Mô phỏng 3D · Mặt cỏ theo thiết kế, chưa phải hiện trạng",
+     "y": 1190,
+     "at": "s1+0.1"
+    }
+   ],
+   "std": {
+    "open": 1
+   }
+  },
+  {
+   "id": "hoanthien",
+   "vo": [
+    "Đầu tháng {12,|mười hai,} khung mái đã cơ bản xong, thợ đang căng màng.",
+    "Ghế đỏ tầng một, ghế vàng tầng hai lắp dần trên cả bốn khán đài.",
+    "Ngay bên cạnh, nhà thi đấu {4.500 chỗ|bốn nghìn năm trăm chỗ} cũng đang lên mái."
+   ],
+   "post": 0.4,
+   "cam": [
+    {
+     "k": "map",
+     "c": [
+      105.9409,
+      20.9315
+     ],
+     "h": 60000,
+     "tilt": 3,
+     "az": 0
+    }
+   ],
+   "els": [
+    {
+     "t": "media",
+     "at": 0,
+     "pan": [
+      0.3,
+      0.6
+     ],
+     "img": "assets/d1.jpg",
+     "out": "s1-0.02"
+    },
+    {
+     "t": "media",
+     "at": "s1-0.05",
+     "pan": [
+      0.1,
+      0.5
+     ],
+     "img": "assets/ghe3.jpg",
+     "out": "s1+2.2"
+    },
+    {
+     "t": "media",
+     "at": "s1+2.15",
+     "pan": [
+      0.2,
+      0.55
+     ],
+     "img": "assets/ghe.jpg",
+     "out": "s2-0.02"
+    },
+    {
+     "t": "media",
+     "at": "s2-0.05",
+     "pan": [
+      0.35,
+      0.6
+     ],
+     "img": "assets/nha.jpg"
+    },
+    {
+     "t": "title",
+     "at": 0.05,
+     "lines": [
+      "Tới đâu rồi?",
+      "*Đang hoàn thiện*"
+     ],
+     "y": 190,
+     "size": 145
+    },
+    {
+     "t": "src",
+     "text": "6/12/2026 · Ảnh: Viên Minh / VTC News",
+     "y": 1190,
+     "at": 0.3,
+     "out": "s1-0.05"
+    },
+    {
+     "t": "src",
+     "text": "12/2026 · Ảnh: Hà Nội Mới, VTC News",
+     "y": 1190,
+     "at": "s1+0.1",
+     "out": "s2-0.05"
+    },
+    {
+     "t": "src",
+     "text": "Nhà thi đấu, 9/2026 · Ảnh: VTC News",
+     "y": 1190,
+     "at": "s2+0.1"
+    }
+   ]
+  },
+  {
+   "id": "dich",
+   "vo": [
+    "Đích đến: tháng {3/2027.|ba năm hai nghìn không trăm hai mươi bảy.}",
+    "Từ ruộng vườn thành sân vận động, chỉ khoảng {17 tháng.|mười bảy tháng.}"
+   ],
+   "post": 0.4,
+   "cam": [
+    {
+     "k": "map",
+     "c": [
+      105.9409,
+      20.9315
+     ],
+     "h": 60000,
+     "tilt": 3,
+     "az": 0
+    }
+   ],
+   "els": [
+    {
+     "t": "media",
+     "at": 0,
+     "pan": [
+      0.5,
+      0.5
+     ],
+     "dir": "assets/vong",
+     "n": 285
+    },
+    {
+     "t": "title",
+     "at": 0.05,
+     "lines": [
+      "Hoàn thành",
+      "*3/2027*"
+     ],
+     "y": 190,
+     "size": 175
+    },
+    {
+     "t": "count",
+     "at": "s1+0.1",
+     "to": "17",
+     "unit": "THÁNG",
+     "y": 620
+    },
+    {
+     "t": "src",
+     "text": "Kế hoạch công bố · Cảnh quay 11/2026: VTC News",
+     "y": 1190,
+     "at": 0.3
+    }
+   ]
+  },
+  {
+   "id": "kyluc",
+   "capY": 1290,
+   "vo": [
+    "Kỷ lục nào đang chờ?",
+    "Sân đầu tiên ở Việt Nam có mái đóng mở tự động.",
+    "Lần đầu nâng cả khối mái sân vận động bằng kích.",
+    "Sức chứa lớn thứ hai cả nước.",
+    "Còn kỷ lục thế giới thì chưa có tổ chức nào xác nhận."
+   ],
+   "post": 0.4,
+   "cam": [
+    {
+     "k": "map",
+     "c": [
+      105.9409,
+      20.9315
+     ],
+     "h": 60000,
+     "tilt": 3,
+     "az": 0
+    }
+   ],
+   "els": [
+    {
+     "t": "media",
+     "at": 0,
+     "pan": [
+      0.35,
+      0.6
+     ],
+     "img": "assets/d2.jpg"
+    },
+    {
+     "t": "title",
+     "at": 0.05,
+     "lines": [
+      "Những dấu mốc",
+      "*kỷ lục*"
+     ],
+     "y": 165,
+     "size": 130
+    },
+    {
+     "t": "stat",
+     "at": "s1",
+     "y": 460,
+     "i": 0,
+     "v": "Đầu tiên",
+     "u": "",
+     "k": "mái đóng mở<br>tự động ở Việt Nam"
+    },
+    {
+     "t": "stat",
+     "at": "s2",
+     "y": 660,
+     "i": 1,
+     "v": "Đầu tiên",
+     "u": "",
+     "k": "nâng khối mái<br>8.600 tấn bằng kích"
+    },
+    {
+     "t": "stat",
+     "at": "s3",
+     "y": 860,
+     "i": 0,
+     "v": "Thứ hai",
+     "u": "",
+     "k": "sức chứa cả nước<br>khi hoàn thành"
+    },
+    {
+     "t": "stat",
+     "at": "s4",
+     "y": 1060,
+     "i": 1,
+     "v": "Chưa có",
+     "u": "",
+     "k": "xác nhận<br>kỷ lục thế giới"
+    }
+   ]
+  },
+  {
+   "id": "tienich",
+   "vo": [
+    "Quanh sân có quảng trường và bãi xe rộng {18 ha,|mười tám héc ta,} cùng trung tâm đào tạo bóng đá trẻ PVF.",
+    "Trong bán kính khoảng {5 km|năm ki lô mét} là Ecopark, Ocean Park {2|hai} và Ocean Park {3.|ba.}"
+   ],
+   "post": 0.6,
+   "cam": [
+    {
+     "k": "map",
+     "c": [
+      105.9425,
+      20.9295
+     ],
+     "h": 5200,
+     "tilt": 4,
+     "az": 0
+    },
+    {
+     "k": "map",
+     "c": [
+      105.9425,
+      20.9295
+     ],
+     "h": 4700,
+     "tilt": 4,
+     "az": 0,
+     "at": "s1-0.4"
+    },
+    {
+     "k": "map",
+     "c": [
+      105.9535,
+      20.9418
+     ],
+     "h": 15500,
+     "tilt": 3,
+     "az": 0,
+     "at": "s1+1.2"
+    },
+    {
+     "k": "map",
+     "c": [
+      105.9535,
+      20.9418
+     ],
+     "h": 14800,
+     "tilt": 3,
+     "az": 0,
+     "at": "end"
+    }
+   ],
+   "els": [
+    {
+     "t": "title",
+     "at": 0.05,
+     "lines": [
+      "Tiện ích *quanh sân*"
+     ],
+     "y": 170,
+     "size": 140
+    },
+    {
+     "t": "label",
+     "at": 0.3,
+     "text": "Sân PVF",
+     "geo": [
+      105.9409,
+      20.9315
+     ],
+     "dx": -130,
+     "dy": -130,
+     "s": "y",
+     "out": "s1-0.3"
+    },
+    {
+     "t": "label",
+     "at": "s0+1.0",
+     "text": "Bãi xe · quảng trường",
+     "geo": [
+      105.9447,
+      20.9318
+     ],
+     "dx": 70,
+     "dy": -230,
+     "out": "s1-0.3"
+    },
+    {
+     "t": "label",
+     "at": "s0+1.6",
+     "text": "Nhà thi đấu 4.500 chỗ",
+     "geo": [
+      105.9381,
+      20.9274
+     ],
+     "dx": -70,
+     "dy": -110,
+     "out": "s1-0.3"
+    },
+    {
+     "t": "label",
+     "at": "s0+2.8",
+     "text": "Trung tâm PVF",
+     "geo": [
+      105.9446,
+      20.9272
+     ],
+     "dx": 130,
+     "dy": -100,
+     "out": "s1-0.3"
+    },
+    {
+     "t": "label",
+     "at": "s1+1.1",
+     "text": "Sân PVF",
+     "geo": [
+      105.9409,
+      20.9315
+     ],
+     "dx": -70,
+     "dy": -120,
+     "s": "y"
+    },
+    {
+     "t": "label",
+     "at": "s1+1.4",
+     "text": "Ecopark",
+     "geo": [
+      105.9337,
+      20.961
+     ],
+     "dx": -60,
+     "dy": -110,
+     "s": "w"
+    },
+    {
+     "t": "label",
+     "at": "s1+2.0",
+     "text": "Ocean Park *2*",
+     "geo": [
+      105.9782,
+      20.9439
+     ],
+     "dx": 40,
+     "dy": 130,
+     "s": "w"
+    },
+    {
+     "t": "label",
+     "at": "s1+2.6",
+     "text": "Ocean Park *3*",
+     "geo": [
+      105.9743,
+      20.9598
+     ],
+     "dx": 40,
+     "dy": -130,
+     "s": "w"
+    },
+    {
+     "t": "src",
+     "text": "Ảnh vệ tinh Sentinel-2 chụp 28/12/2026",
+     "y": 1190,
+     "at": 0.6
+    }
+   ]
+  },
+  {
+   "id": "ketnoi",
+   "vo": [
+    "Từ trung tâm Hà Nội, qua cầu Thanh Trì, xuống đường {379,|ba bảy chín,} khoảng {30 phút.|ba mươi phút.}",
+    "Phía đông là cao tốc Hà Nội – Hải Phòng.",
+    "Sắp tới có Vành đai {3,5|ba phẩy năm} với cầu Ngọc Hồi, mục tiêu tháng {7/2027,|bảy năm hai nghìn không trăm hai mươi bảy,}",
+    "và Vành đai {4|bốn} với cầu Mễ Sở."
+   ],
+   "post": 0.6,
+   "cam": [
+    {
+     "k": "map",
+     "c": [
+      105.905,
+      20.975
+     ],
+     "h": 39000,
+     "tilt": 3,
+     "az": 0
+    },
+    {
+     "k": "map",
+     "c": [
+      105.915,
+      20.955
+     ],
+     "h": 36000,
+     "tilt": 3,
+     "az": 0,
+     "at": "s1"
+    },
+    {
+     "k": "map",
+     "c": [
+      105.918,
+      20.938
+     ],
+     "h": 33000,
+     "tilt": 3,
+     "az": 0,
+     "at": "s2+1.5"
+    },
+    {
+     "k": "map",
+     "c": [
+      105.918,
+      20.91
+     ],
+     "h": 32000,
+     "tilt": 3,
+     "az": 0,
+     "at": "end"
+    }
+   ],
+   "els": [
+    {
+     "t": "line",
+     "at": 0.1,
+     "c": "b",
+     "dur": 0.8,
+     "pts": [
+      [
+       105.8,
+       20.9894
+      ],
+      [
+       105.8028,
+       20.9915
+      ],
+      [
+       105.8039,
+       20.9909
+      ],
+      [
+       105.8149,
+       20.9759
+      ],
+      [
+       105.8173,
+       20.9736
+      ],
+      [
+       105.8262,
+       20.9704
+      ],
+      [
+       105.8339,
+       20.9666
+      ],
+      [
+       105.8408,
+       20.9659
+      ],
+      [
+       105.8514,
+       20.9657
+      ],
+      [
+       105.8622,
+       20.964
+      ],
+      [
+       105.8734,
+       20.9649
+      ],
+      [
+       105.8765,
+       20.9667
+      ],
+      [
+       105.8815,
+       20.973
+      ],
+      [
+       105.8867,
+       20.9769
+      ],
+      [
+       105.9157,
+       21.0095
+      ],
+      [
+       105.921,
+       21.0165
+      ],
+      [
+       105.9271,
+       21.0217
+      ],
+      [
+       105.933,
+       21.0332
+      ]
+     ]
+    },
+    {
+     "t": "line",
+     "at": 0.9,
+     "c": "y",
+     "dur": 1.5,
+     "pts": [
+      [
+       105.9017,
+       20.9933
+      ],
+      [
+       105.9124,
+       21.0054
+      ],
+      [
+       105.914,
+       21.0062
+      ],
+      [
+       105.914,
+       21.0056
+      ],
+      [
+       105.9125,
+       21.0053
+      ],
+      [
+       105.9115,
+       21.0041
+      ],
+      [
+       105.9165,
+       21.0015
+      ],
+      [
+       105.9184,
+       20.9992
+      ],
+      [
+       105.9269,
+       20.9807
+      ],
+      [
+       105.9278,
+       20.976
+      ],
+      [
+       105.9304,
+       20.9721
+      ],
+      [
+       105.9302,
+       20.9661
+      ],
+      [
+       105.9309,
+       20.964
+      ],
+      [
+       105.941,
+       20.952
+      ],
+      [
+       105.9419,
+       20.947
+      ],
+      [
+       105.9425,
+       20.9471
+      ],
+      [
+       105.9421,
+       20.9454
+      ],
+      [
+       105.9454,
+       20.934
+      ]
+     ]
+    },
+    {
+     "t": "line",
+     "at": "s1",
+     "c": "g",
+     "dur": 1.0,
+     "pts": [
+      [
+       105.926,
+       21.0038
+      ],
+      [
+       105.9412,
+       20.9871
+      ],
+      [
+       105.9457,
+       20.9809
+      ],
+      [
+       105.9624,
+       20.9505
+      ],
+      [
+       105.9709,
+       20.9331
+      ],
+      [
+       105.9722,
+       20.9307
+      ],
+      [
+       105.9728,
+       20.9297
+      ],
+      [
+       105.9779,
+       20.9203
+      ],
+      [
+       105.9795,
+       20.9174
+      ],
+      [
+       105.9826,
+       20.9119
+      ],
+      [
+       105.9831,
+       20.9111
+      ],
+      [
+       105.9828,
+       20.9122
+      ],
+      [
+       105.9826,
+       20.9121
+      ],
+      [
+       105.9823,
+       20.9119
+      ],
+      [
+       105.982,
+       20.9118
+      ],
+      [
+       105.9897,
+       20.8996
+      ],
+      [
+       106.0057,
+       20.877
+      ],
+      [
+       106.0316,
+       20.8531
+      ],
+      [
+       106.038,
+       20.8486
+      ],
+      [
+       106.0437,
+       20.8463
+      ],
+      [
+       106.0501,
+       20.8452
+      ],
+      [
+       106.0557,
+       20.8454
+      ],
+      [
+       106.068,
+       20.847
+      ]
+     ]
+    },
+    {
+     "t": "line",
+     "at": "s2",
+     "c": "p",
+     "dur": 0.9,
+     "pts": [
+      [
+       105.8638,
+       20.934
+      ],
+      [
+       105.9155,
+       20.9381
+      ],
+      [
+       105.9249,
+       20.9381
+      ],
+      [
+       105.9364,
+       20.9377
+      ],
+      [
+       105.9435,
+       20.9398
+      ]
+     ]
+    },
+    {
+     "t": "line",
+     "at": "s3",
+     "c": "c",
+     "dur": 1.1,
+     "pts": [
+      [
+       105.797,
+       20.8885
+      ],
+      [
+       105.8645,
+       20.8905
+      ],
+      [
+       105.8756,
+       20.89
+      ],
+      [
+       105.8921,
+       20.8846
+      ],
+      [
+       105.8963,
+       20.8845
+      ],
+      [
+       105.8998,
+       20.8859
+      ],
+      [
+       105.9078,
+       20.8925
+      ],
+      [
+       105.9164,
+       20.8968
+      ],
+      [
+       105.9617,
+       20.9069
+      ],
+      [
+       105.9853,
+       20.9161
+      ],
+      [
+       105.9883,
+       20.9178
+      ],
+      [
+       105.9945,
+       20.9232
+      ],
+      [
+       105.9996,
+       20.9299
+      ],
+      [
+       106.01,
+       20.95
+      ],
+      [
+       106.009,
+       20.971
+      ],
+      [
+       106.016,
+       20.998
+      ],
+      [
+       106.043,
+       21.011
+      ],
+      [
+       106.075,
+       21.002
+      ]
+     ]
+    },
+    {
+     "t": "title",
+     "at": 0.05,
+     "lines": [
+      "Đường nào *tới sân?*"
+     ],
+     "y": 170,
+     "size": 140
+    },
+    {
+     "t": "label",
+     "at": 0.3,
+     "text": "Sân PVF",
+     "geo": [
+      105.9409,
+      20.9315
+     ],
+     "dx": 150,
+     "dy": 20,
+     "s": "y"
+    },
+    {
+     "t": "label",
+     "at": 0.8,
+     "text": "Cầu Thanh Trì",
+     "geo": [
+      105.9025,
+      20.995
+     ],
+     "dx": -150,
+     "dy": -110,
+     "out": "s2-0.1"
+    },
+    {
+     "t": "label",
+     "at": 1.8,
+     "text": "Đường *379*",
+     "geo": [
+      105.9285,
+      20.968
+     ],
+     "dx": -190,
+     "dy": 60,
+     "out": "s2-0.1"
+    },
+    {
+     "t": "label",
+     "at": "s1+0.3",
+     "text": "CT Hà Nội – Hải Phòng",
+     "geo": [
+      105.9585,
+      20.957
+     ],
+     "dx": 40,
+     "dy": -200,
+     "out": "s2+0.4"
+    },
+    {
+     "t": "label",
+     "at": "s2+0.3",
+     "text": "Vành đai 3,5 · Cầu *Ngọc Hồi*",
+     "geo": [
+      105.892,
+      20.9363
+     ],
+     "dx": 20,
+     "dy": -130
+    },
+    {
+     "t": "label",
+     "at": "s3+0.3",
+     "text": "Vành đai 4 · Cầu *Mễ Sở*",
+     "geo": [
+      105.909,
+      20.8905
+     ],
+     "dx": 10,
+     "dy": -120
+    },
+    {
+     "t": "src",
+     "text": "CafeF 8/2026 · Hướng tuyến vẽ khái quát",
+     "y": 1190,
+     "at": 0.6
+    }
+   ]
+  },
+  {
+   "id": "thachthuc",
+   "vo": [
+    "Bài toán còn lại là giao thông: đường {379|ba bảy chín} hiện hay ùn ứ giờ cao điểm.",
+    "Hạ tầng phải kịp trước ngày mở cửa."
+   ],
+   "post": 0.3,
+   "cam": [
+    {
+     "k": "map",
+     "c": [
+      105.9409,
+      20.9315
+     ],
+     "h": 60000,
+     "tilt": 3,
+     "az": 0
+    }
+   ],
+   "els": [
+    {
+     "t": "media",
+     "at": 0,
+     "pan": [
+      0.3,
+      0.6
+     ],
+     "img": "assets/dt379.jpg"
+    },
+    {
+     "t": "title",
+     "at": 0.05,
+     "lines": [
+      "Thách thức:",
+      "*giao thông*"
+     ],
+     "y": 190,
+     "size": 155
+    },
+    {
+     "t": "src",
+     "text": "Đường Hà Nội – Hưng Yên, 2/2026 · Ảnh: Hồng Quang / Tuổi Trẻ",
+     "y": 1190,
+     "at": 0.3
+    }
+   ]
+  },
+  {
+   "id": "tuonglai",
+   "vo": [
+    "Ngày {27/8,|hai mươi bảy tháng tám,} Chủ tịch FIFA đã tới tận công trường.",
+    "Sân thiết kế theo tiêu chuẩn FIFA, hướng tới ASIAD, Olympic,",
+    "cả World Cup, nếu Việt Nam giành quyền đăng cai.",
+    "Cùng với đó là ca nhạc, du lịch, dịch vụ cho cả vùng phía đông Hà Nội."
+   ],
+   "post": 0.5,
+   "note": "Mô phỏng 3D minh họa theo thông số công bố và ảnh chụp thực tế",
+   "shadow": 420,
+   "std": {
+    "open": [
+     [
+      0,
+      1
+     ],
+     [
+      "end",
+      1
+     ]
+    ]
+   },
+   "cam": [
+    {
+     "k": "air",
+     "x": 0,
+     "z": 0,
+     "r": 640,
+     "up": 370,
+     "az": -58,
+     "ty": 14,
+     "at": 0
+    },
+    {
+     "k": "air",
+     "x": 0,
+     "z": 0,
+     "r": 590,
+     "up": 370,
+     "az": -20,
+     "ty": 14,
+     "at": "s1+2"
+    },
+    {
+     "k": "air",
+     "x": 0,
+     "z": 0,
+     "r": 620,
+     "up": 430,
+     "az": 22,
+     "ty": 8,
+     "at": "end"
+    }
+   ],
+   "els": [
+    {
+     "t": "title",
+     "at": 0.05,
+     "lines": [
+      "Tương lai:",
+      "*sân chơi quốc tế*"
+     ],
+     "y": 190,
+     "size": 145
+    },
+    {
+     "t": "label",
+     "at": "s1+1.6",
+     "text": "ASIAD",
+     "air": [
+      -60,
+      76,
+      30
+     ],
+     "dx": -190,
+     "dy": -120,
+     "out": "s3-0.05"
+    },
+    {
+     "t": "label",
+     "at": "s1+2.1",
+     "text": "Olympic",
+     "air": [
+      0,
+      80,
+      -20
+     ],
+     "dx": 0,
+     "dy": -120,
+     "out": "s3-0.05"
+    },
+    {
+     "t": "label",
+     "at": "s2+0.2",
+     "text": "World Cup",
+     "air": [
+      60,
+      76,
+      30
+     ],
+     "dx": 190,
+     "dy": -120,
+     "s": "y",
+     "out": "s3-0.05"
+    },
+    {
+     "t": "src",
+     "text": "Định hướng, chưa xác nhận giải nào · CafeF 27/8/2026",
+     "y": 1190,
+     "at": "s1+0.3"
+    }
+   ]
+  },
+  {
+   "id": "cta",
+   "boom": true,
+   "vo": [
+    "Theo bạn, trận mở màn ở đây nên là trận nào?",
+    "Bình luận nhé, và theo dõi để xem ngày mái đóng lại lần đầu!",
+    "Cần tư vấn, tìm Facebook @FB."
+   ],
+   "post": 1.0,
+   "cam": [
+    {
+     "k": "map",
+     "c": [
+      105.9409,
+      20.9315
+     ],
+     "h": 60000,
+     "tilt": 3,
+     "az": 0
+    }
+   ],
+   "els": [
+    {
+     "t": "media",
+     "at": 0,
+     "pan": [
+      0.35,
+      0.6
+     ],
+     "zoom": 0.07,
+     "img": "assets/nang.jpg"
+    },
+    {
+     "t": "title",
+     "at": 0.05,
+     "lines": [
+      "Trận mở màn",
+      "*bạn muốn gặp ai?*"
+     ],
+     "y": 200,
+     "size": 145
+    },
+    {
+     "t": "src",
+     "text": "Sân PVF, 10/2026 · Ảnh: Như Hoàn",
+     "y": 1190,
+     "at": 0.3
+    },
+    {
+     "t": "contact",
+     "at": "s2-0.1"
+    }
+   ]
+  }
+ ]
+}

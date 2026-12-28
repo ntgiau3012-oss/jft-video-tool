@@ -38,14 +38,14 @@ async def tts(text):
         json.dump(w,open(f+'.json','w'),ensure_ascii=False)
     return f
 async def allt():
-    s=asyncio.Semaphore(2)
+    s=asyncio.Semaphore(4)  # câu nào quá 15 giây chưa xong thì bỏ kết nối, thử lại
     async def g(x):
-        for k in range(4):
+        for k in range(6):
             try:
-                async with s: return await tts(x)
-            except (edge_tts.exceptions.EdgeTTSException,OSError):
-                if k==3: raise
-                await asyncio.sleep(4*(k+1))
+                async with s: return await asyncio.wait_for(tts(x),15)
+            except (edge_tts.exceptions.EdgeTTSException,OSError,asyncio.TimeoutError):
+                if k==5: raise
+                await asyncio.sleep(1+2*k)
     return await asyncio.gather(*[g(' '.join(b for _,b in toks(l))) for sc in EP['scenes'] for l in sc.get('vo',[])])
 F=iter(asyncio.run(allt())); clips=[]; TL={'scenes':[]}; t=0
 for sc in EP['scenes']:
