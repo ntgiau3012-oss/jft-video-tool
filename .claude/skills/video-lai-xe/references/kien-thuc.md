@@ -46,9 +46,10 @@ Tổng giờ tối thiểu: B số tự động 196, B số sàn 228, C1 237. L�
 - Các bài sa hình quen thuộc: xuất phát, dừng nhường người đi bộ, dừng và khởi hành ngang dốc, vệt bánh xe và đường vuông góc, ngã tư có đèn, đường quanh co, ghép xe dọc, ghép xe ngang, tạm dừng nơi có đường sắt, thay đổi số trên đường bằng, tình huống nguy hiểm, kết thúc. Thứ tự, số bài và mức trừ điểm: tra phụ lục.
 
 ## Sa hình hạng B (loạt nhiều tập, mỗi tập một bài)
-Thứ tự: 1 xuất phát ✔, 2 dừng nhường người đi bộ, 3 dừng và khởi hành ngang dốc, 4 vệt bánh xe và đường vuông góc, 5 ngã tư có đèn, 6 đường vòng quanh co, 7 ghép xe dọc, 8 ghép xe ngang, 9 giao đường sắt, 10 thay đổi số, 11 kết thúc. 100 điểm, đạt từ 80, 18 phút.
+Thứ tự: 1 xuất phát ✔, 2 dừng nhường người đi bộ ✔, 3 dừng và khởi hành ngang dốc, 4 vệt bánh xe và đường vuông góc, 5 ngã tư có đèn, 6 đường vòng quanh co, 7 ghép xe dọc, 8 ghép xe ngang, 9 giao đường sắt, 10 thay đổi số, 11 kết thúc. 100 điểm, đạt từ 80, 18 phút.
 - Căn cứ: Thông tư 108/2026/TT-BCA Phụ lục III (sa hình áp dụng từ 01/3/2027; trước đó phụ lục Thông tư 12/2025, phải so lại từng bài). Đọc đúng mục của bài đó trước khi viết.
 - Xuất phát: thắt dây, dừng trước vạch, chờ lệnh; đèn xanh + loa thì bật xi nhan trái và đi; tắt xi nhan ở 5 m sau vạch (đèn xanh trên xe tắt). Mỗi lỗi −5: dây an toàn, không bật, không tắt xi nhan, quá 20 giây chưa qua vạch, chết máy, quá 4000 vòng/phút. Quá 30 giây hoặc lên vỉa hè: đình chỉ. Quá tốc độ (B: 24 km/h) cứ 3 giây −1.
+- Dừng nhường người đi bộ: dừng hẳn trước vạch dừng, thanh cản trước cách vạch không quá 50 cm, dù không có ai qua. Mỗi lỗi −5: không dừng, dừng sớm, dừng quá vạch, chết máy.
 - Xe sát hạch (Nghị định 94/2026 Điều 24, Phụ lục XIII): 2 biển "SÁT HẠCH" nền xanh chữ trắng, hạng B 10x25 cm, trước ở thanh cản bên trái, sau ở **giữa** thành xe.
 - Thiết bị (QCVN 40:2024 mục 2.3.4.2): nóc xe có đèn xanh (lệnh xuất phát, đạt), vàng (đang thi), đỏ; trong xe có đèn xanh–đỏ, màn hình, loa đọc kết quả và tên bài tiếp theo. Câu chữ loa mỗi nơi mỗi khác: ghi rõ là minh họa.
 - QCVN 15:2026/BCA được cho là đã thay QCVN 40:2024; chưa đọc được bản gốc.

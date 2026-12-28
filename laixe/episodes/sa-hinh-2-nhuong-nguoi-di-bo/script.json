@@ -1,0 +1,19 @@
+{
+ "slug": "sa-hinh-2-nhuong-nguoi-di-bo",
+ "brand": "HỌC LÁI XE",
+ "voice": {"name": "vi-VN-NamMinhNeural", "rate": "+7%"},
+ "loa": {"name": "vi-VN-HoaiMyNeural", "rate": "+4%"},
+ "scenes": [
+  {"id": "hook", "vo": ["Vạch đi bộ không có ai qua, em có phải dừng không?", "Có nhé! Không dừng là mất năm điểm. Thầy chỉ em bài hai."]},
+  {"id": "loa1", "loa": 1, "pre": 0.7, "vo": ["Bài tiếp theo: dừng và nhường đường cho người đi bộ."], "post": 0.3},
+  {"id": "bien", "vo": ["Em nhìn bên phải: có biển người đi bộ, có biển dừng lại.", "Dưới đường là vạch dừng, qua khỏi đó mới tới vạch đi bộ."], "post": 0.2},
+  {"id": "vung", "vo": ["Đầu xe phải nằm trước vạch dừng, cách vạch không quá {50 cm|năm mươi xăng ti mét}."], "post": 0.4},
+  {"id": "giam", "vo": ["Xe đang bò số một. Còn chừng năm mét, em đạp côn sát sàn,", "chân phải rà phanh nhẹ, cho xe trôi chậm lại."], "post": 0.2},
+  {"id": "moc", "vo": ["Làm sao biết sắp tới vạch? Em liếc qua gương trái.", "Vạch dừng vừa nằm dưới gương, em đạp phanh, dừng hẳn.", "Mốc này mỗi xe mỗi khác, em tập xe nào thì nhớ mốc xe đó."], "post": 0.2},
+  {"id": "dung", "vo": ["Ra ngoài xem nhé: đầu xe cách vạch {35 cm|ba mươi lăm xăng ti mét}, vậy là đạt."], "post": 0.3},
+  {"id": "di", "vo": ["Xe đứng hẳn rồi em mới đi.", "Nhả côn chậm, xe rung thì buông phanh."], "post": 1.2},
+  {"id": "loa2", "loa": 1, "pre": 0.7, "vo": ["Kết thúc bài hai. Một trăm điểm.", "Bài tiếp theo: dừng và khởi hành xe ngang dốc."], "post": 0.3},
+  {"id": "loi", "vo": ["Thầy dặn mấy lỗi hay gặp, mỗi lỗi mất năm điểm:", "thấy vắng nên chạy luôn, không dừng,", "dừng sớm quá, còn cách vạch hơn nửa mét,", "dừng lố, đầu xe qua khỏi vạch,", "và đạp phanh mà quên đạp côn, xe chết máy."], "post": 0.4},
+  {"id": "ket", "vo": ["Nhớ nhé: côn trước, phanh sau, dừng sát vạch.", "Tập sau là bài nhiều em sợ nhất: dừng và khởi hành ngang dốc.", "Theo dõi để thầy chỉ tiếp nhé!"], "post": 1.0}
+ ]
+}

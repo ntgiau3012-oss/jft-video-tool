@@ -20,7 +20,9 @@ Khai báo hết rồi mới gọi `S.build(seed, nohouse, notree)`; vỉa hè, b
 `X=Khoang('05')`, mỗi khung gọi `X.pose(tâm, góc, quãng đường, ...)` với `day, so, phanhtay, con, phanh, ga, xn` từ 0 tới 1, `nhay`, `den='xanh'`, `man='tên màn hình'` (tạo bằng `X.man(...)`), `tayP`/`tayT` là thế tay `volang, keo, canso, phanhtay, xinhan` hoặc `(thế A, thế B, 0..1)` để chuyển. Xem hàm `tay()` trong tập mẫu. Góc cận đã thử (tọa độ theo xe): khóa dây (.08,.18,1.02); chân côn, phanh (−.43,.50,.61); cần số (.33,−.04,1.03); phanh tay (.36,.10,1.0); cần xi nhan (−.69,.10,1.04); màn hình + đèn (−.03,.08,1.15).
 - Thử thế tay mới: `tools/cabview.sh OUT so,pt,xn` (góc khai trong `tools/test_cabin.py`).
 - Trong xe tối hơn ngoài trời: `EXPO(t)` nâng phơi sáng khoảng +0,5 khi máy quay ở trong. `clip_start=.03`.
-- Ra vào xe qua cửa kính bên, tránh gương và đầu người lái.
+- Ra vào xe qua cửa kính bên, tránh gương và đầu người lái. Đừng vào qua kính lái rồi quay đầu 180 độ: máy sẽ chui qua màn hình và táp-lô. Từ cửa kính trái xuống bàn đạp: chép dãy mốc của cảnh `giam` trong tập 2.
+- Góc mắt người lái nhìn gương trái (canh vạch): (−.36,−.24,1.235) nhìn tới (−1.0,.62,.98), ẩn đầu người lái (`X.hd`) trong đoạn đó.
+- Cho thấy lỗi thí sinh: dùng xe thứ hai (xe 07) làm sai ở phần dặn lỗi, xe chính luôn làm đúng.
 
 ## Sân sát hạch: `sahinh.py`
 `S=San(SIGN)` dựng đủ 11 bài, vạch, bảng tên bài, biển, dốc, đèn, đường ray, nhà điều hành. Vạch xuất phát y=0, xe ở x=1,75 chạy lên +y; vạch dừng bài 2 ở y=20; tâm xe tới thanh cản trước 2,2 m. Xem sân: `tools/sanview.sh OUT "cao,xp do,ga"`.

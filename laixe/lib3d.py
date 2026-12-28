@@ -227,7 +227,12 @@ class Car:
                 l[uv].uv=((q.y+2.35)/4.7,q.z/1.8) if i==0 else (((1-q.x)/2 if i==1 else (q.x+1)/2),q.z/1.4) if i<3 else ((q.x+1)/2,(q.y+2.35)/4.7)
         me=bpy.data.meshes.new('car'); 
         E=Build(); C=mat(color,.3,coat=.6); DK=mat('#141618',.35)
-        for x in(-1,1): E.ball((x*.98,.86,1.02+(.1 if suv else 0)),1,C,(.1,.06,.07),14,8); E.box((x*.9,.88,.98+(.1 if suv else 0)),(.12,.03,.03),DK); E.box((x*.98,.8,1.02+(.1 if suv else 0)),(.15,.01,.1),mat('#9fb2c0',.05,1))
+        def guong(x):                                                 # gương chiếu hậu nhìn gần: vỏ bo tròn, viền đen, mặt kính nghiêng về mắt người lái
+            Q=Euler((math.radians(-4),0,math.radians(-x*14))).to_matrix(); o=Vector((x*.99,.80,1.02+(.1 if suv else 0))); se=lambda y,k,h=1:[o+Q@Vector((.115*k*math.copysign(abs(math.cos(a))**.55,math.cos(a)),y,.075*k*h*math.copysign(abs(math.sin(a))**.62,math.sin(a)))) for a in np.linspace(0,2*math.pi,36,endpoint=False)]
+            E.rings([se(0,1),se(.03,1.03),se(.07,.98),se(.105,.8),se(.125,.5),se(.13,.08)],C); E.rings([se(-.001,1.0),se(-.007,.97),se(-.007,.90),se(-.002,.88)],DK); E.rings([se(-.004,.89),se(-.0045,.02)],mat('#c3d0da',.03,1)); E.box((x*.86,.86,.965+(.1 if suv else 0)),(.17,.05,.035),DK)
+        for x in(-1,1):
+            if trong: guong(x); continue
+            E.ball((x*.98,.86,1.02+(.1 if suv else 0)),1,C,(.1,.06,.07),14,8); E.box((x*.9,.88,.98+(.1 if suv else 0)),(.12,.03,.03),DK); E.box((x*.98,.8,1.02+(.1 if suv else 0)),(.15,.01,.1),mat('#9fb2c0',.05,1))
         if suv: [E.box((x*.52,-.5,H),(.04,1.3,.04),DK) for x in(-1,1)]
         if roof:
             W,H2=roof[1:] if len(roof)>2 else (.62,.2); im=Image.new('RGB',(620,200),roof[1] if len(roof)==2 else '#f4c400'); d=ImageDraw.Draw(im); d.text((310,98),roof[0],font=FONT(104,'Black'),fill='#c8102e' if len(roof)==2 else '#111',anchor='mm'); d.rectangle([6,6,613,193],outline='#c8102e',width=8); pp=f'{TEX}/roof_{abs(hash(roof))%10**6}.png'; im.save(pp); IM=image_mat(pp,.4)
