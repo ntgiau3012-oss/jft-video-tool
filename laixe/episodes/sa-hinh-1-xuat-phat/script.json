@@ -1,0 +1,20 @@
+{
+ "slug": "sa-hinh-1-xuat-phat",
+ "brand": "HỌC LÁI XE",
+ "voice": {"name": "vi-VN-NamMinhNeural", "rate": "+13%"},
+ "loa": {"name": "vi-VN-HoaiMyNeural", "rate": "+4%"},
+ "scenes": [
+  {"id": "hook", "vo": ["Lên xe sát hạch, làm gì trước để không mất điểm?", "Bài một, xuất phát, quay liền một mạch cho bạn dễ hình dung."]},
+  {"id": "day", "vo": ["Ngồi vào ghế, kéo dây an toàn, cài nghe tiếng tách.", "Quên thắt dây là trừ năm điểm."], "post": 0.1},
+  {"id": "cho", "vo": ["Xe đang dừng trước vạch.", "Chân trái đạp hết côn, chân phải giữ phanh,", "tay vào sẵn số một, rồi chờ lệnh."], "post": 0.5},
+  {"id": "loa1", "loa": 1, "pre": 0.9, "vo": ["Bắt đầu thi. Xuất phát!"], "post": 0.25},
+  {"id": "lenh", "vo": ["Đèn xanh sáng rồi! Bạn có hai mươi giây để qua vạch."]},
+  {"id": "xinhan", "vo": ["Gạt cần xuống, bật xi nhan trái trước."]},
+  {"id": "phanhtay", "vo": ["Hạ phanh tay.", "Nhả côn từ từ, xe hơi rung thì buông phanh, xe tự bò đi."]},
+  {"id": "vach", "vo": ["Xe lăn qua vạch, khoan tắt xi nhan,", "đi thêm khoảng năm mét nữa."], "post": 0.9},
+  {"id": "tat", "vo": ["Nghe chuông, đèn xanh tắt: tắt xi nhan ngay."], "post": 0.3},
+  {"id": "loa2", "loa": 1, "pre": 0.5, "vo": ["Kết thúc bài xuất phát. Một trăm điểm.", "Bài tiếp theo: dừng và nhường đường cho người đi bộ."]},
+  {"id": "loi", "vo": ["Nhớ bốn lỗi, mỗi lỗi trừ năm điểm:", "quên dây an toàn, quên bật xi nhan,", "không tắt xi nhan, và để xe chết máy.", "Còn quá ba mươi giây chưa qua vạch là bị đình chỉ."]},
+  {"id": "ket", "vo": ["Cả sân có mười một bài, đạt từ tám mươi điểm.", "Tập sau: dừng nhường người đi bộ sao cho đúng vạch.", "Theo dõi để học trọn sa hình nhé!"], "post": 1.0}
+ ]
+}

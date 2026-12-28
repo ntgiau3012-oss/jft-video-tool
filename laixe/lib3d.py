@@ -157,6 +157,12 @@ def _car_tex(kind,plate,taxi=None):
 def _car_mat(path,color,flip=False):
     m,nt,b=_new('car'); N=nt.nodes; L=nt.links; t=N.new('ShaderNodeTexImage'); t.image=bpy.data.images.load(path,check_existing=True); t.extension='CLIP'
     x=N.new('ShaderNodeMix'); x.data_type='RGBA'; L.new(t.outputs['Alpha'],x.inputs[0]); x.inputs[6].default_value=(*lin(color),1); L.new(t.outputs['Color'],x.inputs[7]); L.new(x.outputs[2],b.inputs['Base Color'])
+    if flip:
+        im=Image.open(path).convert('RGBA'); q=np.array(im).astype(int); mk=(np.abs(q-np.array([14,18,24,255])).sum(-1)<6)*255; mp=path[:-4]+'_kinh.png'; Image.fromarray(mk.astype('uint8')).save(mp)
+        g=N.new('ShaderNodeTexImage'); g.image=bpy.data.images.load(mp,check_existing=True); g.image.colorspace_settings.name='Non-Color'; g.extension='CLIP'; tr=N.new('ShaderNodeBsdfTransparent'); tr.inputs[0].default_value=(.80,.86,.86,1); gl=N.new('ShaderNodeBsdfGlossy'); gl.inputs['Roughness'].default_value=.02; fr=N.new('ShaderNodeFresnel'); fr.inputs[0].default_value=1.35
+        ge=N.new('ShaderNodeNewGeometry'); fa=N.new('ShaderNodeMath'); fa.operation='MULTIPLY'; iv=N.new('ShaderNodeMath'); iv.operation='SUBTRACT'; iv.inputs[0].default_value=1; L.new(ge.outputs['Backfacing'],iv.inputs[1]); L.new(fr.outputs[0],fa.inputs[0]); L.new(iv.outputs[0],fa.inputs[1])
+        g1=N.new('ShaderNodeMixShader'); L.new(fa.outputs[0],g1.inputs[0]); L.new(tr.outputs[0],g1.inputs[1]); L.new(gl.outputs[0],g1.inputs[2]); tm=N.new('ShaderNodeBsdfPrincipled'); tm.inputs['Base Color'].default_value=(*lin('#b9b6ae'),1); tm.inputs['Roughness'].default_value=.95; tm.inputs['Emission Color'].default_value=(*lin('#b9b6ae'),1); tm.inputs['Emission Strength'].default_value=.22; g2=N.new('ShaderNodeMixShader'); L.new(ge.outputs['Backfacing'],g2.inputs[0]); L.new(b.outputs[0],g2.inputs[1]); L.new(tm.outputs[0],g2.inputs[2])
+        g3=N.new('ShaderNodeMixShader'); L.new(g.outputs[0],g3.inputs[0]); L.new(g2.outputs[0],g3.inputs[1]); L.new(g1.outputs[0],g3.inputs[2]); L.new(g3.outputs[0],N['Material Output'].inputs[0])
     r=N.new('ShaderNodeMapRange'); L.new(t.outputs['Alpha'],r.inputs[0]); r.inputs[3].default_value=.32; r.inputs[4].default_value=.12; L.new(r.outputs[0],b.inputs['Roughness']); b.inputs['Coat Weight'].default_value=.6; b.inputs['Coat Roughness'].default_value=.04; b.inputs['Metallic'].default_value=.0
     return m
 def _wheel():
@@ -167,9 +173,9 @@ def _wheel():
     for s in(-1,1): B.rings([[Vector((s*x,r*math.cos(a),r*math.sin(a))) for a in np.linspace(0,2*math.pi,n,endpoint=False)] for x,r in((.09,.185),(.104,.19),(.104,.212),(.09,.215))],A,cap=False)
     _M['_wheel']=B.mesh('wheel'); return _M['_wheel']
 class Car:
-    def __init__(s,color='#e8eaec',kind='sedan',plate='30A-000.00',roof=None,taxi=None,tap_lai=False):
-        key=('car',color,kind,plate,roof,taxi,tap_lai); s.root=empty(); s.kind=kind; s.wheels=[]
-        if key not in _M: _M[key]=s._body(color,kind,plate,roof,taxi,tap_lai)
+    def __init__(s,color='#e8eaec',kind='sedan',plate='30A-000.00',roof=None,taxi=None,tap_lai=False,sat_hach=None,trong=False):
+        key=('car',color,kind,plate,roof,taxi,tap_lai,sat_hach,trong); s.root=empty(); s.kind=kind; s.wheels=[]
+        if key not in _M: _M[key]=s._body(color,kind,plate,roof,taxi,tap_lai,sat_hach,trong)
         s.body=obj(_M[key],parent=s.root); s.w=[]; k=1.08 if kind=='suv' else 1
         for x in(-1,1):
             for y in(1.36,-1.32): p=empty(); p.parent=s.root; p.location=(x*.775,y,.32*k); w=obj(_wheel(),parent=p,scale=k); s.w.append((p,w,y>0))
@@ -177,7 +183,11 @@ class Car:
         R=mat('#ff2a1c',.3,emit=9); O=mat('#ff9a14',.3,emit=12)
         for nm,m,L in(('brake',R,[(sx*.71,-2.205,.8) for sx in(-1,1)]),('right',O,[(.79,2.0,.62),(.72,-2.2,.8)]),('left',O,[(-.79,2.0,.62),(-.72,-2.2,.8)])):
             B=Build(); [B.ball(p,1,m,(.07,.03,.035),12,7) for p in L]; s.lamps[nm]=obj(B.mesh(nm),parent=s.root); s.lamps[nm].hide_render=True
-    def _body(s,color,kind,plate,roof,taxi,tap_lai=False):
+        if sat_hach:
+            for nm,x,c in(('noc_xanh',-.2,'#19c95a'),('noc_vang',0,'#ffb21a'),('noc_do',.2,'#ff2a22')):
+                z=1.66; B=Build(); B.cyl((x,-.25,z),(x,-.25,z+.05),.045,mat(c,.25,coat=.5),20); B.ball((x,-.25,z+.05),.045,mat(c,.25,coat=.5),(1,1,.8),20,6,0,90); obj(B.mesh('den'),parent=s.root)
+                B=Build(); B.cyl((x,-.25,z),(x,-.25,z+.05),.05,mat(c,.25,emit=5),20); B.ball((x,-.25,z+.05),.05,mat(c,.25,emit=5),(1,1,.8),20,6,0,90); s.lamps[nm]=obj(B.mesh('densang'),parent=s.root); s.lamps[nm].hide_render=True
+    def _body(s,color,kind,plate,roof,taxi,tap_lai=False,sat_hach=None,trong=False):
         suv=kind=='suv'; H=1.7 if suv else 1.46
         # thân dưới: (y, nửa rộng, đáy, vai, giữa nắp)
         low=[(2.2,.62,.36,.6,.62),(2.13,.76,.25,.68,.72),(1.9,.85,.2,.75,.8),(1.36,.885,.2,.86,.91),(1.0,.89,.2,.93,.96),(0,.895,.2,.95,.97),(-1.0,.895,.2,.97,.99),(-1.4,.885,.2,.99,1.02),(-1.95,.85,.22,.98,1.02),(-2.14,.78,.27,.93,.97),(-2.2,.66,.38,.86,.88)]
@@ -192,9 +202,14 @@ class Car:
         k=Build(); K=mat('#0c0d0e',.9)
         for y in(1.36,-1.32): k.cyl((-1.2,y,.33),(-.55,y,.33),.385*(1.08 if suv else 1),K,40); k.cyl((.55,y,.33),(1.2,y,.33),.385*(1.08 if suv else 1),K,40)
         cut=obj(k.mesh('cut',0)); a.data.materials.append(K); bo=a.modifiers.new('x','BOOLEAN'); bo.object=cut; bo.solver='EXACT'; bpy.context.view_layer.update()
-        T=_car_tex(kind,plate,taxi); ms={k:_car_mat(p,color) for k,p in T.items()}; bm=bmesh.new()
+        T=_car_tex(kind,plate,taxi); ms={k:_car_mat(p,color,trong) for k,p in T.items()}; bm=bmesh.new()
         for o in(a,c):
             me=o.evaluated_get(dg()).to_mesh(); bm.from_mesh(me)
+            if trong:                                                # khoét sàn/nắp giữa hai khối để khoang lái rỗng
+                bm.normal_update()
+                if o is c: bmesh.ops.reverse_faces(bm,faces=[f for f in bm.faces if not f.tag]); bm.normal_update()    # khối kính dựng ngược chiều: lật ra ngoài
+                de=[f for f in bm.faces if (lambda p,n:(-1.62<p.y<1.12 and abs(p.x)<.74 and p.z>.8 and n.z>.45 and p.z<bz+.12) if o is a else (abs(n.z)>.5 and p.z<bz+.02))(f.calc_center_median(),f.normal) and not f.tag]
+                bmesh.ops.delete(bm,geom=de,context='FACES'); [setattr(f,'tag',True) for f in bm.faces]
         for o in(a,c,cut): bpy.data.objects.remove(o)
         uv=bm.loops.layers.uv.new('UV'); bm.normal_update(); order=['side','front','rear','top']; cutr=.392*(1.08 if suv else 1)
         for f in bm.faces:
@@ -224,6 +239,13 @@ class Car:
                 f=FONT(400,'Bold'); l,t_,r_,b_=f.getbbox('TẬP LÁI'); cap=f.getbbox('P'); k=ch*2/(cap[3]-cap[1]); tx=Image.new('L',(r_-l,b_-t_)); ImageDraw.Draw(tx).text((-l,-t_),'TẬP LÁI',font=f,fill=255); tx=tx.resize((int(W*.87),int((b_-t_)*k)),Image.LANCZOS); im.paste('#ffffff',((W-tx.width)//2,(H2-tx.height)//2),tx)
                 pp=f'{TEX}/taplai_{nm}.png'; im.save(pp); IM=image_mat(pp,.4)
                 E.box((x,y-q*.05,z),(w,.1,h),mat('#d9dde2',.4)); E.quad([(x-q*-w/2,y+q*.003,z-h/2),(x+q*-w/2,y+q*.003,z-h/2),(x+q*-w/2,y+q*.003,z+h/2),(x-q*-w/2,y+q*.003,z+h/2)],IM)
+        if sat_hach:                                                 # 2 biển SÁT HẠCH theo Phụ lục XIII NĐ 94/2026 (hạng B: 10x25 cm; trước: thanh cản bên trái; sau: giữa thành xe, không trùng biển số), số xe + đèn 3 màu trên nóc (QCVN 40:2024 mục 2.3.4.2.7)
+            u=.1 if suv else 0; pp=f'{TEX}/sathach.png'; im=Image.new('RGB',(750,300),'#0b52a8'); d=ImageDraw.Draw(im); d.text((375,146),'SÁT HẠCH',font=FONT(138,'Bold'),fill='#fff',anchor='mm'); im.save(pp); IM=image_mat(pp,.4)
+            for x,y,z,q in((-.47,2.225,.44+u*.5,1),(0,-2.225,.815+u,-1)):
+                w,h=.25,.10; E.box((x,y-q*.05,z),(w+.01,.1,h+.01),mat('#d9dde2',.4)); E.quad([(x-q*-w/2,y+q*.003,z-h/2),(x+q*-w/2,y+q*.003,z-h/2),(x+q*-w/2,y+q*.003,z+h/2),(x-q*-w/2,y+q*.003,z+h/2)],IM)
+            pp=f'{TEX}/so{sat_hach}.png'; im=Image.new('RGB',(560,200),'#ffffff'); d=ImageDraw.Draw(im); d.text((280,96),f'XE SỐ {sat_hach}',font=FONT(108,'Black'),fill='#0b3f8a',anchor='mm'); im.save(pp); IM=image_mat(pp,.4)
+            y=-.25; z=H+.015; E.box((0,y,z+.09),(.62,.14,.18),mat('#ffffff',.4)); [E.quad([(-q*.28,y-q*.072,z+.01),(q*.28,y-q*.072,z+.01),(q*.28,y-q*.072,z+.17),(-q*.28,y-q*.072,z+.17)],IM) for q in(1,-1)]
+            pp=f'{TEX}/cua{sat_hach}.png'; im=Image.new('RGB',(300,300),'#ffffff'); d=ImageDraw.Draw(im); d.ellipse([6,6,293,293],fill='#fff',outline='#0b3f8a',width=16); d.text((150,142),sat_hach,font=FONT(150,'Black'),fill='#0b3f8a',anchor='mm'); im.save(pp)
         for m in[ms[k] for k in order]+[K]: me.materials.append(m)
         bm.to_mesh(me); bm.free(); o=obj(me); e=obj(E.mesh('ex')); 
         with bpy.context.temp_override(active_object=o,object=o,selected_objects=[o,e],selected_editable_objects=[o,e]): bpy.ops.object.join()

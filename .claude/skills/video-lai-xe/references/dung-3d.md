@@ -16,6 +16,18 @@ Khai báo hết rồi mới gọi `S.build(seed, nohouse, notree)`; vỉa hè, b
 - `Chevrons(điểm, màu, từ, tới, tắt)`: mũi tên trên mặt đường hiện dần.
 - Vật mới: ghép khối bằng `Build()` (`box`, `cyl`, `capsule`, `ball`, `rings`) rồi `obj(B.mesh('tên'), vị trí, bevel=.02)`. Thử riêng bằng `tools/test_asset.py`.
 
+## Khoang lái: `cabin.py`
+`X=Khoang('05')`, mỗi khung gọi `X.pose(tâm, góc, quãng đường, ...)` với `day, so, phanhtay, con, phanh, ga, xn` từ 0 tới 1, `nhay`, `den='xanh'`, `man='tên màn hình'` (tạo bằng `X.man(...)`), `tayP`/`tayT` là thế tay `volang, keo, canso, phanhtay, xinhan` hoặc `(thế A, thế B, 0..1)` để chuyển. Xem hàm `tay()` trong tập mẫu. Góc cận đã thử (tọa độ theo xe): khóa dây (.08,.18,1.02); chân côn, phanh (−.43,.50,.61); cần số (.33,−.04,1.03); phanh tay (.36,.10,1.0); cần xi nhan (−.69,.10,1.04); màn hình + đèn (−.03,.08,1.15).
+- Thử thế tay mới: `tools/cabview.sh OUT so,pt,xn` (góc khai trong `tools/test_cabin.py`).
+- Trong xe tối hơn ngoài trời: `EXPO(t)` nâng phơi sáng khoảng +0,5 khi máy quay ở trong. `clip_start=.03`.
+- Ra vào xe qua cửa kính bên, tránh gương và đầu người lái.
+
+## Sân sát hạch: `sahinh.py`
+`S=San(SIGN)` dựng đủ 11 bài, vạch, bảng tên bài, biển, dốc, đèn, đường ray, nhà điều hành. Vạch xuất phát y=0, xe ở x=1,75 chạy lên +y; vạch dừng bài 2 ở y=20; tâm xe tới thanh cản trước 2,2 m. Xem sân: `tools/sanview.sh OUT "cao,xp do,ga"`.
+
+## Tiếng và chữ cho bài thi
+Cảnh `"loa": 1` trong `script.json` đọc bằng giọng `loa`, lọc như loa trên xe, phụ đề vàng. SFX: `bingbong, tach, keoday, gat, vaoso, phanhtay, role`; `ENG=[(giây, vòng tua, độ to)]` là tiếng máy; `NHAC` độ to nhạc. Lớp chữ `clock`: đồng hồ 20 giây; `table` nhận `-5`, `LOẠI` thay cho hình biển.
+
 ## Máy quay: `Camera([(giây, vị trí, điểm nhìn, góc mở)])`
 - Giây lấy theo lời: `T('cảnh', câu, end, d)`. Mỗi ý hai mốc gần giống nhau (đầu và cuối đoạn giảng) thì máy quay đứng gần yên; khoảng giữa hai ý chính là cú lướt.
 - Khung dọc chỉ rộng khoảng 27° khi góc mở 46°: vật muốn thấy cùng lúc phải nằm trong ±12° quanh hướng nhìn. Cận biển: cách 9–11 m, lệch sang trái biển 2–3 m, cao 2,6 m.
@@ -28,7 +40,7 @@ Nắng từ phía tây nam (`setup(sun=(52,-130))`): mặt biển quay về −y
 ## Lỗi đã gặp
 - Hai xe chồng nhau khi cùng làn khác tốc độ: kiểm tra ở các mốc xem trước, nhất là lúc xe dừng chờ.
 - Đường bay máy quay đi xuyên nhà: nâng z trên 16 m khi vượt qua dãy nhà.
-- Lỗi giữa cú lướt (bay xuyên tán cây, sát nóc xe) không lộ ra ở mốc câu đọc: xem trước mỗi cú lướt ở 4–5 mốc cách nhau 0,2 giây. Chữa bằng cách thêm một mốc máy quay vòng qua lòng đường, rồi xóa và dựng lại các khung từ mốc liền trước tới hai mốc sau.
+- Lỗi giữa cú lướt (bay xuyên tán cây, sát nóc xe) không lộ ra ở mốc câu đọc: soi cả đoạn bằng `tools/sweep.sh <tên> "3:7 12:16" 0.4`. Chữa bằng cách thêm một mốc máy quay vòng qua lòng đường, rồi xóa và dựng lại các khung từ mốc liền trước tới hai mốc sau.
 - Nhãn chỉ vào người hoặc xe đang di chuyển: neo bằng hàm theo thời gian (`lambda t:(*M.path.at(M.d(t)),1.25)` với `M` là `Mover`), không dùng điểm cố định; đặt nhãn sao cho không che biển trên xe.
 - `Path` cua gấp với bán kính nhỏ làm mũi tên chồng lên nhau: dùng r ≥ 3.
 - Biển báo lấy từ gói npm `@road-signs/vn` (hình của Wikimedia Commons), chỉ đọc như dữ liệu. Tìm số hiệu: `python3 tools/get_signs.py tim 505`. Biển đã lấy nằm trong `laixe/signs`.

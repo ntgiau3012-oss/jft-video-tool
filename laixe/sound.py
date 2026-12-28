@@ -16,6 +16,10 @@ u=tt(.7); S['brake']=nm(band(nz(.7),900,2600)*np.minimum(u/.05,1)*np.maximum(0,1
 u=tt(.05); S['blink']=nm(np.sin(2*np.pi*1500*u)*np.exp(-u*150)+nz(.05)*np.exp(-u*300)*.4); S['tick']=nm(np.sin(2*np.pi*2300*u)*np.exp(-u*120))
 u=tt(.13); S['pop']=nm(np.sin(2*np.pi*(430*u+2600*u*u))*np.exp(-u*30)); u=tt(.4); S['thud']=nm(np.sin(2*np.pi*(62*u+5*(1-np.exp(-u*40))))*np.exp(-u*13)); S['card']=nm(np.pad(sweep(.28,700,2600),(0,1))+0)
 u=tt(1.1); bl=lambda f,r:sum(np.sin(2*np.pi*f*k*u)*np.exp(-u*r*k)/k for k in(1,2.76,5.4)); S['bell']=nm(bl(2050,7)+np.roll(bl(2050,7),int(.13*SR))*(u>.13)); S['quiz']=nm(sum(np.where(u>=d,np.sin(2*np.pi*hz(m)*(u-d))*np.exp(-np.maximum(0,u-d)*5),0) for d,m in((0,76),(.13,81),(.26,88)))); S['ding']=nm(np.sin(2*np.pi*hz(88)*u)*np.exp(-u*6)+.4*np.sin(2*np.pi*hz(95)*u)*np.exp(-u*9))
+# sa hình: chuông thiết bị chấm điểm, dây an toàn, cần xi nhan, cần số, phanh tay
+u=tt(1.9); dl=lambda f,t0,r:np.where(u>=t0,sum(np.sin(2*np.pi*f*k*(u-t0))*np.exp(-np.maximum(0,u-t0)*r*(1+.5*k))/k**1.4 for k in(1,2,3.01)),0); S['bingbong']=nm(np.tanh(1.6*band(dl(659.3,0,2.2)+dl(523.3,.52,1.9),380,3600)))
+u=tt(.16); S['tach']=nm(band(nz(.16),1400,7000)*(np.exp(-u*170)+.8*np.where(u>.045,np.exp(-np.maximum(0,u-.045)*150),0))+.5*np.sin(2*np.pi*2900*u)*np.exp(-u*90)); S['keoday']=nm(band(nz(1.2),900,4200)*np.sin(np.pi*tt(1.2)/1.2)**.7*(1+.4*np.sin(2*np.pi*31*tt(1.2)))); S['gat']=nm(band(nz(.16),300,2600)*np.exp(-u*75)+np.sin(2*np.pi*210*u)*np.exp(-u*60)); u=tt(.3); S['vaoso']=nm(band(nz(.3),180,1900)*(np.exp(-u*55)+1.2*np.where(u>.13,np.exp(-np.maximum(0,u-.13)*60),0))+.8*np.sin(2*np.pi*120*u)*np.where(u>.13,np.exp(-np.maximum(0,u-.13)*35),0))
+u=tt(.6); S['phanhtay']=nm(sum(np.where(u>=d,band(nz(.6),700,4500)*np.exp(-np.maximum(0,u-d)*190),0)*g for d,g in((0,1),(.22,.6),(.40,1.2)))); S['role']=nm(band(nz(.05),900,5200)*np.exp(-tt(.05)*230)+.6*np.sin(2*np.pi*1150*tt(.05))*np.exp(-tt(.05)*170))
 fx=np.zeros(N+SR*3)
 def put(k,t,g): i=max(0,int(t*SR)); x=S[k]; n=min(len(x),len(fx)-i); fx[i:i+n]+=x[:n]*g if n>0 else 0
 for t,k,g in D['sfx']: put(k,t,g)
@@ -43,9 +47,11 @@ for b in range(int(D['total']/(4*bt))+1):
     for k in range(4): add(kick,T+k*bt,.3 if k%2==0 else .0); add(snap,T+k*bt,.1 if k%2 else 0); add(sh,T+k*bt+bt/2,.05,.3)
 # nền phố xá rất nhỏ + vài tiếng còi xa
 amb=band(nz(N/SR),70,650)[:N]; amb=nm(np.pad(amb,(0,N-len(amb))))*.05
-for t in np.arange(5,D['total']-8,11.3): u=tt(.35); h=(np.sin(2*np.pi*420*u)+np.sin(2*np.pi*525*u))*np.minimum(u/.02,1)*np.minimum((.35-u)/.05,1); i=int(t*SR); amb[i:i+len(h)]+=band(h,200,1500)[:len(h)]*.012
+for t in (np.arange(5,D['total']-8,11.3) if not D.get('eng') else []): u=tt(.35); h=(np.sin(2*np.pi*420*u)+np.sin(2*np.pi*525*u))*np.minimum(u/.02,1)*np.minimum((.35-u)/.05,1); i=int(t*SR); amb[i:i+len(h)]+=band(h,200,1500)[:len(h)]*.012
+if D.get('eng'):                                                    # tiếng máy nổ liên tục theo vòng tua + độ to
+    e=np.array(D['eng'],float); ti=np.arange(N)/SR; rp=np.interp(ti,e[:,0],e[:,1]); vo_=np.interp(ti,e[:,0],e[:,2]); ph=2*np.pi*np.cumsum(rp/30)/SR; q=sum(np.sin(ph*k_+k_*1.7)/k_**.9 for k_ in(.5,1,1.5,2,3,4,6))+.5*band(rng.standard_normal(N),50,500)*(1+.6*np.sin(ph)); amb+=nm(band(q,45,900))*vo_
 k=int(.16*SR); duck=1-.55*np.clip(np.convolve((np.abs(vo)>.012).astype(float),np.ones(k)/k,'same')*2.2,0,1); f=np.ones(N); f[-int(1.3*SR):]=np.linspace(1,0,int(1.3*SR)); vo=vo/np.abs(vo).max()
-X=np.stack([(q[:N]*.55*duck+amb*duck+fx[:N]*.62)*f+vo*.95 for q in(L,R)],1); X=np.tanh(X/np.abs(X).max()*1.5)
+X=np.stack([(q[:N]*.55*D.get('nhac',1)*duck+amb*duck+fx[:N]*.62)*f+vo*.95 for q in(L,R)],1); X=np.tanh(X/np.abs(X).max()*1.5)
 w=wave.open(WD+'/raw.wav','wb'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((X*30000).astype(np.int16).tobytes()); w.close()
 subprocess.run(['ffmpeg','-v','error','-y','-i',WD+'/raw.wav','-af','loudnorm=I=-14:TP=-1.5:LRA=7','-ar',str(SR),WD+'/audio.wav'],check=True)
-sp=np.convolve((np.abs(vo)>.02).astype(float),np.ones(2400)/2400,'same')>.2; bed=(L[:N]*.55*duck+amb*duck+fx[:N]*.62)[sp]; print('giọng to hơn nền khi đang đọc:',round(20*np.log10(np.sqrt(np.mean((vo[sp]*.95)**2))/np.sqrt(np.mean(bed**2))),1),'dB (nên 9-14)')
+sp=np.convolve((np.abs(vo)>.02).astype(float),np.ones(2400)/2400,'same')>.2; bed=(L[:N]*.55*D.get('nhac',1)*duck+amb*duck+fx[:N]*.62)[sp]; print('giọng to hơn nền khi đang đọc:',round(20*np.log10(np.sqrt(np.mean((vo[sp]*.95)**2))/np.sqrt(np.mean(bed**2))),1),'dB (nên 9-14)')

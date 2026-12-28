@@ -13,6 +13,9 @@
 .grid{left:70px;top:330px;width:860px;display:grid;grid-template-columns:repeat(5,1fr);gap:26px 22px}.grid div{height:146px;display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 6px 10px #0006)}.grid img{max-width:146px;max-height:146px}
 .table{left:78px;top:290px;width:850px;background:#fffffff5;border-radius:34px;overflow:hidden;box-shadow:0 12px 40px #0005}.table h1{background:#0b62a8;color:#fff;font-size:46px;font-weight:900;text-align:center;padding:20px 0 26px}.row{display:flex;align-items:center;gap:32px;height:126px;padding:0 40px;font-size:43px}.row span{width:112px;display:flex;justify-content:center}.row img{max-width:112px;max-height:100px}
 .quiz{left:78px;top:270px;width:850px;text-align:center}.quiz b{display:block;background:#fff;border-radius:28px;padding:22px 20px 28px;font-size:56px;font-weight:900;box-shadow:0 8px 28px #0004}.quiz i{font-style:normal;display:block;margin-top:22px;border-radius:26px;padding:18px 0 24px;font-size:50px;color:#fff;box-shadow:0 8px 24px #0004}
+.badge{width:112px;border-radius:18px;background:#d71920;color:#fff;font-size:44px;font-weight:900;text-align:center;padding:6px 0 12px}.badge.l{font-size:36px;padding:12px 0 17px}
+.clock{left:88px;top:300px;background:#fff;border-radius:28px;padding:14px 34px 24px;width:600px;white-space:nowrap;box-shadow:0 8px 28px #0004}.clock b{font-size:84px;font-weight:900;line-height:1.1}.clock span{font-size:38px;margin-left:14px;color:#24384d}.clock div{height:16px;border-radius:9px;background:#dfe6ee;overflow:hidden;margin-top:6px}.clock i{display:block;height:16px;border-radius:9px}
+#sub.loa{color:#ffe04a}
 .cta{left:90px;top:1215px;width:820px;text-align:center;background:#ffc92e;color:#0b1c34;border-radius:26px;padding:18px 10px 24px;font-size:38px;box-shadow:0 8px 24px #0005}
 </style><body><img id=bg><div id=vig></div><svg id=ln width=1080 height=1920></svg><div id=box></div><div id=logo class=o></div><div id=sub class=o></div><script>
 const $=s=>document.querySelector(s),cl=x=>Math.max(0,Math.min(1,x)),eo=x=>1-(1-cl(x))**3,bk=x=>{x=cl(x);const c=1.9;return 1+(c+1)*(x-1)**3+c*(x-1)**2};let E=[];
@@ -23,20 +26,22 @@ function init(){const D=window.TRK;$('#logo').innerHTML=(window.LOGO?`<img src="
   if(o.t=='card'){e.innerHTML=o.text.replace(/ = /,' <span style="color:#0c1f33">=</span> ')+(o.sub?`<small>${o.sub}</small>`:'');e.style.color=o.c;e.style.borderColor=o.c}
   if(o.t=='label'){e.textContent=o.text;e.style.color=e.style.borderColor=o.c}
   if('src note cta'.includes(o.t)){e.textContent=o.text;if(o.t=='note')e.className='o src'}
+  if(o.t=='clock')e.innerHTML='<b></b><span>/ 20 giây để qua vạch</span><div><i></i></div>';
   if(o.t=='grid')e.innerHTML=window.GRID.map(n=>`<div data-g="${window.GRP(n)}">${im(n)}</div>`).join('');
-  if(o.t=='table')e.innerHTML=`<h1>${o.title}</h1>`+o.rows.map(r=>`<div class=row><span>${im(r[0])}</span>${r[1]}</div>`).join('');
+  if(o.t=='table')e.innerHTML=`<h1>${o.title}</h1>`+o.rows.map(r=>`<div class=row>${r[0][0]=='-'||r[0]=='LOẠI'?`<div class="badge ${r[0]=='LOẠI'?'l':''}">${r[0].replace('-','−')}</div>`:`<span>${im(r[0])}</span>`}${r[1]}</div>`).join('');
   if(o.t=='quiz')e.innerHTML=`<b>${o.text}</b><i style="background:#d71920">${o.opts[0]}</i><i style="background:#0b62a8">${o.opts[1]}</i>`;
   $('#box').append(e);E.push([o,e])}
  window.READY=Promise.all([document.fonts.load('800 20px B'),document.fonts.load('900 20px B'),document.fonts.load('700 20px B'),...[...document.images].filter(i=>i.id!='bg').map(i=>i.decode())])}
 function draw(f){const D=window.TRK,t=f/D.fps;let L='';
- const g=D.segs.find(s=>t>=s.start-.08&&t<s.end+.12)||0,hk=D.over.find(o=>o.t=='hook');$('#sub').textContent=g&&!(hk&&t<hk.b)?g.text:'';
+ const g=D.segs.find(s=>t>=s.start-.08&&t<s.end+.12)||0,hk=D.over.find(o=>o.t=='hook');$('#sub').textContent=g&&!(hk&&t<hk.b)?(g.loa?'Loa trên xe: “'+g.text+'”':g.text):'';$('#sub').className='o'+(g&&g.loa?' loa':'');
  for(const[o,e]of E){if(t<o.a||t>=o.b){e.style.display='none';continue}e.style.display='';const p=t-o.a,q=o.b-t,out=cl(q/.16);e.style.opacity=Math.min(cl(p/.14+.001),out);let T='';
   if(o.t=='hook'){e.style.opacity=out;[...e.children].forEach((c,i)=>{const k=bk((p-.0-i*.12)/.32+(i==0?.4:0));c.style.transform=`scale(${.6+.4*k})`;c.style.opacity=cl(k*1.4)})}
   if(o.t=='card')T=`translate(${(1-eo(p/.32))*-90}px,${o.y||0}px)`;
   if(o.t=='label'){const a=o.tr[f]||o.tr.at(-1),w=e.offsetWidth,h=e.offsetHeight,x=Math.max(56,Math.min(940-w,a[0]+o.dx-w/2)),y=Math.max(255,Math.min(1330,a[1]+o.dy-h/2)),k=bk(p/.3);T=`translate(${x}px,${y}px) scale(${.7+.3*k})`;e.style.left=e.style.top=0;const m=eo((p-.05)/.3),cx=x+w/2,cy=y+h/2,ex=cx+(a[0]-cx)*m,ey=cy+(a[1]-cy)*m;L+=`<g opacity="${e.style.opacity}"><path d="M${cx} ${cy}L${ex} ${ey}" stroke="#fff" stroke-width="8"/><path d="M${cx} ${cy}L${ex} ${ey}" stroke="${o.c}" stroke-width="4"/><circle cx="${ex}" cy="${ey}" r="9" fill="#fff" stroke="${o.c}" stroke-width="5"/></g>`}
   if(o.t=='grid'){[...e.children].forEach((c,i)=>{const k=bk((p-.04*i)/.28);const m=t>=o.m;const G=+c.dataset.g,st=['P127-50','W225','R303','I408'],lead=c.querySelector('img').src.includes('/'+st[G]+'.');const d=cl((t-o.m-(G*.05))/.35);c.style.transform=`scale(${Math.max(0,k)*(m?(lead?1+.16*d:1-.14*d):1)})`;c.style.opacity=m&&!lead?1-.62*d:1})}
-  if(o.t=='table'){T=`translateY(${(1-eo(p/.35))*60}px)`;[...e.querySelectorAll('.row')].forEach((r,i)=>{const k=eo((t-o.rows[i][2])/.28);r.style.opacity=k;r.style.transform=`translateX(${(1-k)*-40}px)`})}
+  if(o.t=='table'){T=`translateY(${(1-eo(p/.35))*60}px)`;[...e.querySelectorAll('.row')].forEach((r,i)=>{const k=eo((t-o.rows[i][2])/.28);r.style.opacity=k;if(D.eng)r.style.height=126*k+'px';r.style.transform=`translateX(${(1-k)*-40}px)`})}
   if(o.t=='quiz')[...e.children].forEach((c,i)=>{const k=bk((p-[0,.9,1.5][i])/.32);c.style.transform=`scale(${.7+.3*k})`;c.style.opacity=cl(k*1.5)});
+  if(o.t=='clock'){const v=Math.min(o.s,p)+(o.o||0),c=v<12?'#0f8a4b':v<20?'#d98a00':'#d71920';e.children[0].textContent=Math.floor(v);e.children[0].style.color=c;const i=e.querySelector('i');i.style.width=v/20*100+'%';i.style.background=c;T=`translateX(${(1-eo(p/.32))*-90}px)`}
   if(o.t=='cta')T=`scale(${(.8+.2*bk(p/.3))*(1+.025*Math.max(0,Math.sin(p*5)))})`;
   if(o.t!='label'||1)e.style.transform=T}
  $('#ln').innerHTML=L}
