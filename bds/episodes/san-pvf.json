@@ -19,10 +19,9 @@
   "az": 2
  },
  "cover": {
-  "t": 3,
-  "img": "assets/nang.jpg",
-  "x": 0.5,
-  "tag": "TIẾN ĐỘ · 28/12/2026",
+  "t": 60.5,
+  "dy": 110,
+  "tag": "TIẾN ĐỘ 12/2026 · MÔ PHỎNG 3D",
   "lines": [
    "Sân vận động PVF",
    "*nâng mái 8.600 tấn*"
