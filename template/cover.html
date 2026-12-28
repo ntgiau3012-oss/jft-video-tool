@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<!-- Ảnh bìa TikTok 1080×1920. Lưới trang cá nhân cắt còn 3:4 ở giữa, nên chữ chính nằm trong y = 260–1660. -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="fonts.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;position:relative;background:#FFD23F;font-family:'Be Vietnam Pro',sans-serif;color:#1B2A4A;font-weight:900}
+.a{position:absolute}.c{left:0;right:0;text-align:center;white-space:nowrap}
+#dots{inset:0;background-image:radial-gradient(#1B2A4A1c 4px,transparent 4.5px);background-size:54px 54px}
+#logo{left:70px;top:285px;background:#fff;border:5px solid #1B2A4A;border-radius:26px;padding:12px 22px;box-shadow:7px 7px 0 #1B2A4A}
+#logo img{height:84px;display:block}
+#ep{right:70px;top:285px;background:#1B2A4A;color:#FFD23F;border-radius:26px;padding:0 34px;height:118px;line-height:118px;font-size:62px}
+#l1{top:462px;font-size:118px;line-height:1.1}
+#l2{left:60px;right:60px;top:612px;height:270px;padding-top:26px;background:#FF3B5C;color:#fff;border:8px solid #1B2A4A;border-radius:40px;box-shadow:14px 14px 0 #1B2A4A;display:flex;align-items:center;justify-content:center;transform:rotate(-2deg);white-space:nowrap}
+#l3{top:918px;font-size:92px;line-height:1.15}
+#art{left:0;top:1030px;width:1080px;height:890px}
+#say{left:70px;top:1075px;background:#fff;border:7px solid #1B2A4A;border-radius:36px;padding:16px 36px 22px;font-family:'Noto Sans JP';font-size:68px;box-shadow:9px 9px 0 #1B2A4A}
+#say i{position:absolute;left:22px;right:22px;top:53%;height:12px;border-radius:8px;background:#FF3B5C}
+#say b{position:absolute;right:-42px;top:-42px;width:84px;height:84px;border-radius:50%;background:#FF3B5C;color:#fff;border:6px solid #1B2A4A;font-size:46px;display:flex;align-items:center;justify-content:center}
+#badge{right:55px;top:1050px;width:270px;height:270px;border-radius:50%;background:#2EC4B6;color:#fff;border:8px solid #1B2A4A;box-shadow:9px 9px 0 #1B2A4A;display:flex;align-items:center;justify-content:center;text-align:center;font-size:46px;line-height:1.2;transform:rotate(8deg)}
+</style></head><body>
+<div id="dots" class="a"></div>
+<div id="logo" class="a"><img src="logo.png"></div><div id="ep" class="a"></div>
+<div id="l1" class="a c"></div><div id="l2" class="a"><span></span></div><div id="l3" class="a c"></div>
+<!-- Băng chuyền: hai thùng đạt, một thùng lỗi -->
+<svg id="art" class="a" viewBox="0 0 1080 890" stroke="#1B2A4A" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+ <rect x="-20" y="585" width="1120" height="60" fill="#5B6B8C"/>
+ <g fill="#fff"><circle cx="90" cy="690" r="42"/><circle cx="315" cy="690" r="42"/><circle cx="540" cy="690" r="42"/><circle cx="765" cy="690" r="42"/><circle cx="990" cy="690" r="42"/></g>
+ <g fill="#1B2A4A"><circle cx="90" cy="690" r="8"/><circle cx="315" cy="690" r="8"/><circle cx="540" cy="690" r="8"/><circle cx="765" cy="690" r="8"/><circle cx="990" cy="690" r="8"/></g>
+ <rect x="-20" y="735" width="1120" height="200" fill="#1B2A4A"/>
+ <g id="ok"><rect x="70" y="365" width="230" height="220" rx="10" fill="#E0A565"/><rect x="160" y="365" width="50" height="75" fill="#FFF0D6"/><circle cx="185" cy="512" r="42" fill="#2EC4B6"/><path d="M166 513l14 15 26-30" fill="none" stroke="#fff" stroke-width="11"/></g>
+ <use href="#ok" x="710"/>
+ <g transform="rotate(-7 400 581)"><path d="M400 325L530 325L478 262L345 262Z" fill="#FFB9C3"/><path d="M680 325L550 325L602 262L735 262Z" fill="#FFB9C3"/>
+ <rect x="400" y="325" width="280" height="260" rx="10" fill="#FF8FA0"/><path d="M455 325l28 48-24 34 36 44" fill="none"/><circle cx="555" cy="480" r="66" fill="#FF3B5C"/><path d="M530 455l50 50M580 455l-50 50" stroke="#fff" stroke-width="17"/></g>
+</svg>
+<div id="say" class="a"><span></span><i></i><b>✕</b></div><div id="badge" class="a"></div>
+<script src="episode.js"></script><script>
+const k=EP.cover,q=s=>document.querySelector(s);
+q('#ep').textContent='TẬP '+String(EP.episode).padStart(2,'0');
+q('#l1').innerHTML=k.line1;q('#l2 span').innerHTML=k.line2;q('#l3').innerHTML=k.line3;q('#say span').textContent=k.wrong;q('#badge').innerHTML=k.badge;
+document.fonts.ready.then(()=>{const s=q('#l2 span');let f=172;do s.style.fontSize=f--+'px';while(s.offsetWidth>860)});
+</script></body></html>

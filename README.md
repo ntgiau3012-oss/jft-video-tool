@@ -13,6 +13,9 @@ python3 + numpy, ffmpeg, curl, node + playwright (chromium). Mạng phải tới
    `PREVIEW=2,9,20 ./make.sh episodes/epXX.json` → ảnh ở `work/<slug>/preview_*.png`
 3. Render: `./make.sh episodes/epXX.json` → `output/<slug>.mp4` (~2 phút).
 
+4. Ảnh bìa: `node cover.js work/<slug> output/epXX_cover.png` (tập cần có trường `cover`; hình băng chuyền nằm trong `template/cover.html`).
+5. Nội dung đăng TikTok: lưu ở `posts/epXX.md`.
+
 ## Các trường trong file tập
 - `hook.line1/line2/line3` (HTML: `<span>` = chữ đỏ, `<i>` = nền vàng), `hook.stamp` (con dấu đỏ), `hook.emoji`,
   `hook.vo1` (đọc trước con dấu), `hook.vo2` (đọc sau con dấu).
@@ -31,7 +34,8 @@ python3 + numpy, ffmpeg, curl, node + playwright (chromium). Mạng phải tới
 - Tập 8 – `ep08.json`: 5 câu báo cáo tiến độ với sếp
 - Tập 9 – `ep09.json`: 5 câu khi ốm, mệt ở chỗ làm
 - Tập 10 – `ep10.json`: 5 câu khi máy hỏng ở xưởng
-- Tập 11 (đã hé lộ ở cuối Tập 10): 5 câu khi lỡ làm ra hàng lỗi
+- Tập 11 – `ep11.json`: 5 câu khi lỡ làm ra hàng lỗi
+- Tập 12 (đã hé lộ ở cuối Tập 11): 5 câu khi bàn giao ca
 
 ## Mẹo
 - Chữ con dấu (`hook.stamp`) tự thu nhỏ theo độ dài; vẫn nên giữ ngắn (≤ 10 ký tự) cho mạnh.
