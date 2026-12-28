@@ -8,6 +8,14 @@
 - **Chốt bằng bảng tổng hợp** hiện từng dòng theo lời, để người xem chụp lại.
 - Câu ngắn 5–12 chữ, tiếng nói hằng ngày. Số hiệu biển, điều khoản để trên chữ nhỏ, không đọc.
 
+## Lời cho video thao tác, sa hình: thầy dạy học viên (người dùng yêu cầu)
+- Xưng **thầy, gọi em**, như thầy ngồi ghế bên cạnh chỉ từng bước. Giọng đọc +7%, chậm hơn video biển báo.
+- **Dặn trước rồi mới làm:** lúc chờ lệnh nói gọn các việc sắp làm theo thứ tự (kèm bảng 1, 2, 3), lúc làm đếm lại "Một... Hai... Ba...".
+- Mỗi bước đủ: tay hay chân nào, làm gì, dấu hiệu nhận ra là đúng ("nghe tiếng tách", "thấy xe rung"), quên thì mất mấy điểm.
+- Không nói về cách làm phim ("quay liền một mạch", "cho bạn dễ hình dung"). Lời chỉ nói chuyện lái xe.
+- Đoạn có giới hạn thời gian thi thì lời phải vừa trong giới hạn đó (bài 1: từ lệnh tới lúc chạm vạch dưới 20 giây). Dài quá thì chuyển phần giải thích lên trước hiệu lệnh.
+- Dài 80–95 giây là được.
+
 Khung 55–60 giây: móc câu (4s) → quy luật chung (4s) → 4–6 ý, mỗi ý 5–7s → bảng nhớ nhanh (6s) → câu đố + mời theo dõi (7s). Câu đố nên hỏi đúng chỗ hay nhầm, để người xem tranh luận.
 
 ## Hình 3D trông như thật
@@ -30,6 +38,6 @@ Font Be Vietnam Pro. Vùng an toàn TikTok: x 60–940, y 150–1540.
 - Dòng căn cứ nhỏ dưới phụ đề khi nêu mức phạt hoặc điều luật.
 
 ## Âm thanh
-- Giọng `vi-VN-NamMinhNeural` +13% (≈ 4 âm tiết/giây như video mẫu). Đổi giọng khi người dùng yêu cầu.
+- Giọng `vi-VN-NamMinhNeural` +13% (≈ 4 âm tiết/giây như video mẫu); video thao tác +7%. Đổi giọng khi người dùng yêu cầu.
 - Nhạc nhẹ 100 BPM tự hạ khi có lời; giọng to hơn nền 9–14 dB (`sound.py` in ra số này); tổng −14 LUFS.
 - Tiếng động khớp hình: lướt gió khi máy quay bay, "bóc" khi nhãn hiện, xi nhan, phanh, động cơ, chuông xe đạp. Mỗi giây không quá 2 tiếng.

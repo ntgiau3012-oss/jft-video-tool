@@ -13,7 +13,7 @@
 .grid{left:70px;top:330px;width:860px;display:grid;grid-template-columns:repeat(5,1fr);gap:26px 22px}.grid div{height:146px;display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 6px 10px #0006)}.grid img{max-width:146px;max-height:146px}
 .table{left:78px;top:290px;width:850px;background:#fffffff5;border-radius:34px;overflow:hidden;box-shadow:0 12px 40px #0005}.table h1{background:#0b62a8;color:#fff;font-size:46px;font-weight:900;text-align:center;padding:20px 0 26px}.row{display:flex;align-items:center;gap:32px;height:126px;padding:0 40px;font-size:43px}.row span{width:112px;display:flex;justify-content:center}.row img{max-width:112px;max-height:100px}
 .quiz{left:78px;top:270px;width:850px;text-align:center}.quiz b{display:block;background:#fff;border-radius:28px;padding:22px 20px 28px;font-size:56px;font-weight:900;box-shadow:0 8px 28px #0004}.quiz i{font-style:normal;display:block;margin-top:22px;border-radius:26px;padding:18px 0 24px;font-size:50px;color:#fff;box-shadow:0 8px 24px #0004}
-.badge{width:112px;border-radius:18px;background:#d71920;color:#fff;font-size:44px;font-weight:900;text-align:center;padding:6px 0 12px}.badge.l{font-size:36px;padding:12px 0 17px}
+.badge{width:112px;border-radius:18px;background:#d71920;color:#fff;font-size:44px;font-weight:900;text-align:center;padding:6px 0 12px}.badge.n{background:#0f8a4b}.badge.l{font-size:36px;padding:12px 0 17px}
 .clock{left:88px;top:300px;background:#fff;border-radius:28px;padding:14px 34px 24px;width:600px;white-space:nowrap;box-shadow:0 8px 28px #0004}.clock b{font-size:84px;font-weight:900;line-height:1.1}.clock span{font-size:38px;margin-left:14px;color:#24384d}.clock div{height:16px;border-radius:9px;background:#dfe6ee;overflow:hidden;margin-top:6px}.clock i{display:block;height:16px;border-radius:9px}
 #sub.loa{color:#ffe04a}
 .cta{left:90px;top:1215px;width:820px;text-align:center;background:#ffc92e;color:#0b1c34;border-radius:26px;padding:18px 10px 24px;font-size:38px;box-shadow:0 8px 24px #0005}
@@ -28,7 +28,7 @@ function init(){const D=window.TRK;$('#logo').innerHTML=(window.LOGO?`<img src="
   if('src note cta'.includes(o.t)){e.textContent=o.text;if(o.t=='note')e.className='o src'}
   if(o.t=='clock')e.innerHTML='<b></b><span>/ 20 giây để qua vạch</span><div><i></i></div>';
   if(o.t=='grid')e.innerHTML=window.GRID.map(n=>`<div data-g="${window.GRP(n)}">${im(n)}</div>`).join('');
-  if(o.t=='table')e.innerHTML=`<h1>${o.title}</h1>`+o.rows.map(r=>`<div class=row>${r[0][0]=='-'||r[0]=='LOẠI'?`<div class="badge ${r[0]=='LOẠI'?'l':''}">${r[0].replace('-','−')}</div>`:`<span>${im(r[0])}</span>`}${r[1]}</div>`).join('');
+  if(o.t=='table')e.innerHTML=`<h1>${o.title}</h1>`+o.rows.map(r=>`<div class=row>${r[0][0]=='-'||r[0]=='LOẠI'||/^\d$/.test(r[0])?`<div class="badge ${r[0]=='LOẠI'?'l':/^\d$/.test(r[0])?'n':''}">${r[0].replace('-','−')}</div>`:`<span>${im(r[0])}</span>`}${r[1]}</div>`).join('');
   if(o.t=='quiz')e.innerHTML=`<b>${o.text}</b><i style="background:#d71920">${o.opts[0]}</i><i style="background:#0b62a8">${o.opts[1]}</i>`;
   $('#box').append(e);E.push([o,e])}
  window.READY=Promise.all([document.fonts.load('800 20px B'),document.fonts.load('900 20px B'),document.fonts.load('700 20px B'),...[...document.images].filter(i=>i.id!='bg').map(i=>i.decode())])}

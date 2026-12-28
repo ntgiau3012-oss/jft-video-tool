@@ -1,20 +1,21 @@
 {
  "slug": "sa-hinh-1-xuat-phat",
  "brand": "HỌC LÁI XE",
- "voice": {"name": "vi-VN-NamMinhNeural", "rate": "+13%"},
+ "voice": {"name": "vi-VN-NamMinhNeural", "rate": "+7%"},
  "loa": {"name": "vi-VN-HoaiMyNeural", "rate": "+4%"},
  "scenes": [
-  {"id": "hook", "vo": ["Lên xe sát hạch, làm gì trước để không mất điểm?", "Bài một, xuất phát, quay liền một mạch cho bạn dễ hình dung."]},
-  {"id": "day", "vo": ["Ngồi vào ghế, kéo dây an toàn, cài nghe tiếng tách.", "Quên thắt dây là trừ năm điểm."], "post": 0.1},
-  {"id": "cho", "vo": ["Xe đang dừng trước vạch.", "Chân trái đạp hết côn, chân phải giữ phanh,", "tay vào sẵn số một, rồi chờ lệnh."], "post": 0.5},
+  {"id": "hook", "vo": ["Em ngồi lên xe sát hạch rồi, giờ làm gì trước?", "Thầy chỉ em bài một, xuất phát, từng bước nhé."]},
+  {"id": "day", "vo": ["Việc đầu tiên: kéo dây an toàn qua vai, cắm vào khóa bên hông.", "Nghe tiếng tách là được. Quên bước này, em mất năm điểm."], "post": 0.2},
+  {"id": "cho", "vo": ["Xe đang đứng trước vạch. Em đừng vội đi, mình chuẩn bị sẵn đã.", "Chân trái đạp côn sát sàn, chân phải giữ phanh.", "Tay phải vào số một."], "post": 0.4},
+  {"id": "dan", "vo": ["Giờ chờ lệnh. Có lệnh, em làm ba việc theo thứ tự:", "bật xi nhan trái, hạ phanh tay, rồi nhả côn."], "post": 0.5},
   {"id": "loa1", "loa": 1, "pre": 0.9, "vo": ["Bắt đầu thi. Xuất phát!"], "post": 0.25},
-  {"id": "lenh", "vo": ["Đèn xanh sáng rồi! Bạn có hai mươi giây để qua vạch."]},
-  {"id": "xinhan", "vo": ["Gạt cần xuống, bật xi nhan trái trước."]},
-  {"id": "phanhtay", "vo": ["Hạ phanh tay.", "Nhả côn từ từ, xe hơi rung thì buông phanh, xe tự bò đi."]},
-  {"id": "vach", "vo": ["Xe lăn qua vạch, khoan tắt xi nhan,", "đi thêm khoảng năm mét nữa."], "post": 0.9},
-  {"id": "tat", "vo": ["Nghe chuông, đèn xanh tắt: tắt xi nhan ngay."], "post": 0.3},
+  {"id": "lenh", "vo": ["Đèn xanh bật! Em có hai mươi giây để qua vạch."]},
+  {"id": "xinhan", "vo": ["Một, gạt cần xuống, bật xi nhan trái."]},
+  {"id": "phanhtay", "vo": ["Hai, hạ phanh tay xuống hết.", "Ba, nhả côn thật chậm.", "Thấy xe rung thì giữ yên côn, rồi buông phanh."], "post": 0.55},
+  {"id": "vach", "vo": ["Xe tự bò qua vạch. Khoan tắt xi nhan nhé,", "chạy thêm năm mét nữa đã."], "post": 0.9},
+  {"id": "tat", "vo": ["Nghe chuông, thấy đèn xanh trong xe tắt, lúc này em mới tắt xi nhan."], "post": 0.4},
   {"id": "loa2", "loa": 1, "pre": 0.5, "vo": ["Kết thúc bài xuất phát. Một trăm điểm.", "Bài tiếp theo: dừng và nhường đường cho người đi bộ."]},
-  {"id": "loi", "vo": ["Nhớ bốn lỗi, mỗi lỗi trừ năm điểm:", "quên dây an toàn, quên bật xi nhan,", "không tắt xi nhan, và để xe chết máy.", "Còn quá ba mươi giây chưa qua vạch là bị đình chỉ."]},
-  {"id": "ket", "vo": ["Cả sân có mười một bài, đạt từ tám mươi điểm.", "Tập sau: dừng nhường người đi bộ sao cho đúng vạch.", "Theo dõi để học trọn sa hình nhé!"], "post": 1.0}
+  {"id": "loi", "vo": ["Thầy dặn thêm mấy lỗi hay gặp, mỗi lỗi mất năm điểm:", "quên dây an toàn, quên bật xi nhan trái,", "qua năm mét mà quên tắt xi nhan, để xe chết máy,", "và quá hai mươi giây xe chưa qua vạch.", "Quá ba mươi giây là bị đình chỉ luôn, em nhớ nhé."]},
+  {"id": "ket", "vo": ["Cả sân có mười một bài, từ tám mươi điểm là đạt.", "Tập sau, thầy chỉ em cách dừng đúng vạch, nhường người đi bộ.", "Theo dõi để học đủ cả sa hình nhé!"], "post": 1.0}
  ]
 }
