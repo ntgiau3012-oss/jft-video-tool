@@ -84,6 +84,11 @@ Mã nguồn ở `bds/` (trong kho mã, hoặc thư mục `bds/` nằm cạnh t�
 - Cảnh 3D nhìn từ rất cao: đặt `high` cho cảnh. `shadowMap: 4096` cho bóng đổ nét.
 - Không có ảnh thật đúng nơi được nhắc thì ghi rõ ảnh chụp ở đâu, hoặc vẽ sơ đồ và ghi "minh họa".
 
+## Vùng an toàn TikTok (bắt buộc, người dùng đã yêu cầu)
+- Trên điện thoại 19,5:9, TikTok phóng video đầy màn hình và cắt khoảng 54 px mỗi bên; thanh tìm kiếm che tới y 223; cột nút che từ x 905 khi y > 1000; tên kênh và mô tả che từ y 1650.
+- Vẫn xuất 1080×1920, hình nền tràn khung. Chữ thì `engine.js` (hằng `SAFE`) tự dồn vào vùng nhìn thấy: tiêu đề từ y 245, rộng tối đa 880; thẻ số, biểu đồ, nguồn, phụ đề trong x 90–890; ghi chú và ghi công ngay dưới phụ đề. Không đặt thứ quan trọng của bản đồ (điểm đầu, cuối tuyến) sát mép: để cách mỗi bên ít nhất 60 px.
+- Trước khi render: `node tools/check_safe.js ../work/<slug>` (sau build.py) phải báo "Đạt". Công cụ dò chữ bị che, bị cắt và đè nhau ở cuối mỗi câu đọc.
+
 ## Lưu ý
 - Cần mạng tới `speech.platform.bing.com`, `*.amazonaws.com` và các trang báo muốn trích.
 - Cảnh 3D là mô phỏng: giữ dòng ghi chú "minh họa" ở chân hình.
