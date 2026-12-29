@@ -14,10 +14,10 @@ Mã nguồn ở `bds/` (trong kho mã, hoặc thư mục `bds/` nằm cạnh t�
 - `lo-dat-mau`: chào bán lô đất, mô phỏng công trình giả định.
 
 ## Phong cách
-- Nền vệ tinh tối, trời navy `#0b172b`; xanh tuyến `#3b7dff`; vàng nhấn `#ffb31a`; đỏ khoanh/ghim `#e5263b`.
+- Nền vệ tinh sáng ban ngày, trời xanh có mây; xanh tuyến `#3b7dff`; vàng nhấn `#ffb31a`; đỏ khoanh/ghim `#e5263b`.
 - Tiêu đề: League Gothic in hoa; chữ viết tay: Great Vibes; phụ đề và ghi chú: Montserrat. Cả ba có đủ dấu tiếng Việt.
 - Giọng mặc định (người dùng đã chốt): `vi-VN-NamMinhNeural` +16%, tự áp dụng khi tệp tập không ghi `voice`. Không tự đổi giọng nếu người dùng không yêu cầu. Khi được yêu cầu: giọng nữ `vi-VN-HoaiMyNeural`, hoặc kiểu bản tin `"voice":{"style":"tin-tuc"}` (thông số ở `STYLES` trong `bds/build.py`; nghe thử: `python3 tools/voice_test.py OUTDIR "câu đọc"`). Không sao chép (clone) giọng người khác từ video có sẵn; chỉ dùng giọng thu của chính người dùng hoặc người đã đồng ý. Kèm theo nhạc tự tạo 104 BPM, tự nhỏ khi có giọng; −12 LUFS (người dùng muốn to hơn; đổi bằng `lufs` trong tệp tập).
-- 65–85 giây, 10–13 cảnh. Hook 3D → tư liệu → toàn tuyến → bay dọc tuyến → số liệu → trạng thái pháp lý → câu hỏi bình luận.
+- Mặc định 65–85 giây, 10–13 cảnh; người dùng muốn "càng chi tiết càng tốt" thì 4–5 phút, khoảng 22 cảnh. Hook 3D → tư liệu → toàn tuyến → bay dọc tuyến → số liệu → trạng thái pháp lý → câu hỏi bình luận.
 
 ## Quy trình
 1. **Tìm số liệu**: kiểm tra tin trong 2 tuần gần nhất trước khi chốt trạng thái dự án; mỗi con số cần một nguồn đọc trực tiếp được. Ghi rõ "đề xuất / tham vấn / đã phê duyệt / đã khởi công". Nguồn vênh nhau thì ưu tiên hồ sơ chính thức và báo cho người dùng.
@@ -25,8 +25,10 @@ Mã nguồn ở `bds/` (trong kho mã, hoặc thư mục `bds/` nằm cạnh t�
 3. **Bản đồ**: viết `.geo.json`, rồi
    `python3 tools/fetch_geo.py episodes/x.geo.json GEO data/<slug>` → `python3 tools/prep_geo.py GEO data/<slug> episodes/x.json episodes/x.geo.json`.
    Đối chiếu chiều dài tuyến in ra với số báo nêu. Đặt `stations[].km` theo giao lộ có thật. Chạy lại `prep_geo.py` khi đổi `props`.
-4. **Xem trước**: `PREVIEW=3,12,25 ./make.sh episodes/x.json` → `work/<slug>/preview_*.jpg`. Kiểm tra chữ đè nhau ở mọi cảnh.
-5. **Render**: `./make.sh episodes/x.json` → `output/<slug>.mp4`. Đổi hình thì xóa `work/<slug>/frames` trước. `JOBS=4` để chạy song song.
+4. **Xem trước**: `python3 build.py episodes/x.json ../work/<slug>` → `node tools/check_safe.js ../work/<slug>` phải báo "Đạt" → `PREVIEW=3,12,25 ./make.sh episodes/x.json` → `python3 tools/mock_tiktok.py ../work/<slug> OUT.jpg` để nhìn chữ dưới giao diện TikTok. Xem đủ mọi cảnh.
+5. **Render**: `JOBS=4 ./make.sh episodes/x.json` → `output/<slug>.mp4`. Chạy nền: video 4:43 mất khoảng 22 phút với 4 nhân. Ngắt giữa chừng thì chạy lại lệnh cũ là tiếp tục; đổi nội dung thì khung cũ tự bị bỏ.
+6. **Kiểm tra bản cuối**: âm lượng khoảng −12 LUFS, đỉnh không quá −1 dB (`ffmpeg -af ebur128=peak=true`); độ sáng trung bình từ 110/255; chạy `mock_tiktok.py` trên tệp mp4.
+7. **Giao**: gửi bản nén khoảng 4,5 Mbps (`-b:v 4500k -maxrate 7000k`, 4:43 ≈ 167 MB) cùng ảnh bìa 9:16 và 4:5. Bản gốc chỉ nằm trên máy tạm, nói rõ cho người dùng. Ghi nguồn vào `<tên>.sources.md`, đánh dấu số liệu chỉ đọc được qua kết quả tìm kiếm.
 
 ## Kịch bản (JSON)
 - `vo`: lời đọc; `{chữ hiện|cách đọc}` khi số/ký hiệu cần đọc khác, ví dụ `{2S|hai ét}`.
@@ -66,7 +68,7 @@ Mã nguồn ở `bds/` (trong kho mã, hoặc thư mục `bds/` nằm cạnh t�
 - Luôn ghi "công trình giả định". Không nói được phép xây, số tầng, khả năng tăng giá hay khoảng cách tới metro nếu chưa có giấy tờ hoặc số đo. Lô mẫu phải ghi là lô mẫu.
 
 ## Liên hệ
-- Tên Facebook đặt trong `bds/contact.json`: `{"facebook":"Tên hiển thị","url":"link trang","phone":"số"}` (không đưa lên git). Có tệp này thì mọi video tự hiện tên góc trên bên trái.
+- Tên Facebook đặt trong `bds/contact.json`: `{"facebook":"Tên hiển thị","url":"link trang","phone":"số"}` (không đưa lên git). Có tệp này thì mọi video tự hiện tên góc trên bên trái (y 190; xem lại có chạm thanh tìm kiếm hoặc tiêu đề không).
 - Thẻ cuối video: phần tử `{"t":"contact"}`; có `url` thì tự tạo mã QR, có `phone` thì hiện số. Giữ thẻ ít nhất 5 giây và thử giải mã QR từ khung hình trước khi giao; trong lời đọc, `@FB` được thay bằng tên. Không có tệp thì cả hai tự ẩn.
 
 ## Ảnh bìa
@@ -87,10 +89,14 @@ Mã nguồn ở `bds/` (trong kho mã, hoặc thư mục `bds/` nằm cạnh t�
 ## Vùng an toàn TikTok (bắt buộc, người dùng đã yêu cầu)
 - Trên điện thoại 19,5:9, TikTok phóng video đầy màn hình và cắt khoảng 54 px mỗi bên; thanh tìm kiếm che tới y 223; cột nút che từ x 905 khi y > 1000; tên kênh và mô tả che từ y 1650.
 - Vẫn xuất 1080×1920, hình nền tràn khung. Chữ thì `engine.js` (hằng `SAFE`) tự dồn vào vùng nhìn thấy: tiêu đề từ y 245, rộng tối đa 880; thẻ số, biểu đồ, nguồn, phụ đề trong x 90–890; ghi chú và ghi công ngay dưới phụ đề. Không đặt thứ quan trọng của bản đồ (điểm đầu, cuối tuyến) sát mép: để cách mỗi bên ít nhất 60 px.
-- Trước khi render: `node tools/check_safe.js ../work/<slug>` (sau build.py) phải báo "Đạt". Công cụ dò chữ bị che, bị cắt và đè nhau ở cuối mỗi câu đọc.
+- `check_safe.js` dò chữ bị che, bị cắt và đè nhau ở cuối mỗi câu đọc.
 
 ## Lưu ý
 - Cần mạng tới `speech.platform.bing.com`, `*.amazonaws.com` và các trang báo muốn trích.
+- Wikimedia Commons hay trả lỗi 429 khi tải ảnh gốc: chờ đúng thời gian máy chủ báo, không gọi dồn. Không được thì lấy ảnh báo ở các trang được phép (`cdn2.tuoitre.vn`, `images2.thanhnien.vn`, `cafefcdn.com`).
+- Bản đồ có dải đen hoặc mảng một màu ở mép: thiếu cảnh Sentinel-2. Đặt thêm cảnh ngày khác lên đầu danh sách `sat` trong tệp geo để lấp chỗ trống.
+- Ảnh gốc không lên git nên phiên sau không có: ghi link từng ảnh vào `<tên>.sources.md` để dựng lại được.
+- Mô hình riêng của tập khác nằm ở nhánh chưa gộp: khu đô thị 3D `claude/beautiful-clarke-6upg6m`, sân vận động `claude/confident-ride-xdjeai`, cầu đi bộ `claude/dreamy-pascal-npq0x6`, mở rộng đường `claude/vibrant-planck-hx9ooa`. Cần thì lấy từ đó, giữ phần vùng an toàn của bản này.
 - Cảnh 3D là mô phỏng: giữ dòng ghi chú "minh họa" ở chân hình.
 - Ảnh báo có bản quyền: nhắc người dùng xin phép hoặc thay ảnh tự chụp trước khi chạy quảng cáo.
 
