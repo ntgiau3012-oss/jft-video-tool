@@ -1,0 +1,392 @@
+{
+ "slug": "nm-b14-doko",
+ "format": "story",
+ "no": 14,
+ "style": "retry",
+ "source": {
+  "book": "Nhập môn",
+  "lesson": 14,
+  "topic": "Gọi điện tìm nhau ở chỗ đông người",
+  "kaiwa": "Hai người hẹn nhau, gọi điện hỏi đang ở đâu, người kia nói mình đứng ở vị trí nào so với một chỗ dễ thấy",
+  "pattern": "今、Nの（前・横・中）にいます"
+ },
+ "answer": {
+  "ja": "今[いま]、〜の前[まえ]にいます。",
+  "romaji": "ima, ~ no mae ni imasu.",
+  "vi": "Mình đang đứng trước …"
+ },
+ "scenes": [
+  {
+   "place": "festival",
+   "music": "festival",
+   "beats": [
+    {
+     "who": "bot",
+     "ja": "ここです！ここ！",
+     "bot": "shout",
+     "botHold": "emoji:📱",
+     "card": {
+      "tone": "hook",
+      "lines": [
+       "Lạc bạn giữa lễ hội,",
+       "gọi điện càng {LẠC THÊM}??"
+      ]
+     },
+     "sounds": [
+      {
+       "name": "huh",
+       "delay": 44,
+       "volume": 0.6
+      }
+     ]
+    },
+    {
+     "say": "Nói qua điện thoại kiểu này, có tìm tới sáng cũng không ra!",
+     "keep": true,
+     "bot": "front"
+    }
+   ]
+  },
+  {
+   "place": "festival",
+   "partner": "friend",
+   "label": "LẦN 1: gọi điện tìm nhau",
+   "music": "festival",
+   "beats": [
+    {
+     "who": "partner",
+     "ja": "もしもし、今[いま]、どこですか？",
+     "vi": "A lô, bạn đang ở đâu vậy?",
+     "shot": "partner",
+     "partner": "talk",
+     "partnerHold": "emoji:📱",
+     "botHold": "emoji:📱"
+    },
+    {
+     "who": "bot",
+     "ja": "ここです！ここ！",
+     "vi": "Ở đây nè! Đây nè!",
+     "shot": "bot",
+     "bot": "shout",
+     "partner": "idle"
+    },
+    {
+     "who": "partner",
+     "ja": "「ここ」って、どこ？",
+     "vi": "Ở đây là chỗ nào mới được?",
+     "shot": "partner",
+     "partner": "shy",
+     "bot": "idle"
+    },
+    {
+     "pause": 80,
+     "hush": true,
+     "shot": "bot",
+     "bot": "shout",
+     "partner": "idle",
+     "stamp": {
+      "text": "VẪY AI MÀ THẤY?",
+      "ok": false
+     },
+     "sounds": [
+      {
+       "name": "drop"
+      },
+      {
+       "name": "laugh-crowd-2",
+       "delay": 22
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "place": "festival",
+   "partner": "friend",
+   "label": "⏪ LẦN 2: nói tên chỗ",
+   "music": "sneaky",
+   "beats": [
+    {
+     "who": "bot",
+     "ja": "お祭[まつ]りにいます！",
+     "vi": "Mình đang ở lễ hội!",
+     "shot": "bot",
+     "bot": "joy",
+     "botHold": "emoji:📱",
+     "partnerHold": "emoji:📱"
+    },
+    {
+     "who": "partner",
+     "ja": "わたしも、お祭[まつ]りです！",
+     "vi": "Mình cũng ở lễ hội mà!",
+     "shot": "partner",
+     "partner": "talk",
+     "bot": "idle"
+    },
+    {
+     "pause": 60,
+     "hush": true,
+     "shot": "partner",
+     "partner": "freeze",
+     "bot": "idle",
+     "stamp": {
+      "text": "CẢ NGÀN NGƯỜI!",
+      "ok": false
+     },
+     "sounds": [
+      {
+       "name": "fail"
+      }
+     ]
+    },
+    {
+     "say": "Lễ hội rộng mênh mông, nói vậy thì tìm bằng mắt nào!",
+     "shot": "bot",
+     "bot": "shy",
+     "partner": "idle",
+     "card": {
+      "tone": "bad",
+      "lines": [
+       "{「おまつり」} quá rộng",
+       "Phải chỉ một MỐC rõ ràng"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "place": "home",
+   "music": "bouncy",
+   "beats": [
+    {
+     "say": "Tìm một vật dễ thấy ở gần mình, rồi nói thế này:",
+     "bot": "point",
+     "card": {
+      "tone": "good",
+      "answer": true
+     }
+    },
+    {
+     "who": "bot",
+     "ja": "今[いま]、時計[とけい]の前[まえ]にいます。",
+     "keep": true,
+     "bot": "offer"
+    },
+    {
+     "say": "Chọn thứ gì càng to thì bạn bè càng dễ tìm ra mình.",
+     "keep": true,
+     "bot": "point"
+    }
+   ]
+  },
+  {
+   "place": "festival",
+   "partner": "friend",
+   "label": "⏪ LẦN 3: chỉ mốc rõ ràng",
+   "music": "festival",
+   "beats": [
+    {
+     "who": "bot",
+     "ja": "今[いま]、大[おお]きい時計[とけい]の前[まえ]にいます！",
+     "vi": "Mình đứng trước đồng hồ lớn!",
+     "shot": "bot",
+     "bot": "talk",
+     "botHold": "emoji:📱",
+     "partnerHold": "emoji:📱"
+    },
+    {
+     "who": "partner",
+     "ja": "え？わたしも時計[とけい]の前[まえ]です！",
+     "vi": "Ủa? Mình cũng trước đồng hồ!",
+     "partner": "shock",
+     "bot": "joy",
+     "botHold": null,
+     "partnerHold": null,
+     "table": {
+      "kind": "emoji:🕰️"
+     },
+     "stamp": {
+      "text": "GẶP RỒI NÈ!",
+      "ok": true
+     },
+     "sounds": [
+      {
+       "name": "tada",
+       "delay": 50,
+       "volume": 0.5
+      }
+     ]
+    },
+    {
+     "laugh": {
+      "who": "partner",
+      "sound": "laugh-friend-2"
+     },
+     "keep": true,
+     "bot": "laugh"
+    }
+   ]
+  },
+  {
+   "place": "supermarket",
+   "partner": "neighbor",
+   "label": "Đi siêu thị với cô hàng xóm:",
+   "music": "calm",
+   "beats": [
+    {
+     "who": "partner",
+     "ja": "もしもし、今[いま]、どこですか？",
+     "vi": "A lô, em đang ở đâu đó?",
+     "shot": "partner",
+     "partner": "talk",
+     "partnerHold": "emoji:📱",
+     "botHold": "emoji:🍦"
+    },
+    {
+     "who": "bot",
+     "ja": "アイスの前[まえ]にいます！",
+     "vi": "Em đang đứng trước tủ kem!",
+     "shot": "bot",
+     "bot": "joy",
+     "partner": "idle",
+     "sounds": [
+      {
+       "name": "ding"
+      }
+     ]
+    },
+    {
+     "laugh": {
+      "who": "partner",
+      "sound": "laugh-woman-2"
+     },
+     "shot": "partner",
+     "bot": "laugh"
+    }
+   ]
+  },
+  {
+   "place": "office",
+   "music": "bouncy",
+   "beats": [
+    {
+     "say": "Đứng bên cạnh hay bên trong thì chỉ cần đổi một chữ!",
+     "bot": "point",
+     "card": {
+      "tone": "good",
+      "lines": [
+       "Mình đứng chỗ nào?"
+      ]
+     }
+    },
+    {
+     "who": "bot",
+     "ja": "駅[えき]の前[まえ]です！",
+     "keep": true,
+     "bot": "shout",
+     "row": {
+      "icon": "🚉",
+      "ja": "駅[えき]の前[まえ]です",
+      "text": "Phía trước nhà ga"
+     }
+    },
+    {
+     "who": "bot",
+     "ja": "コンビニの横[よこ]です！",
+     "keep": true,
+     "bot": "offer",
+     "row": {
+      "icon": "🏪",
+      "ja": "コンビニの横[よこ]です",
+      "text": "Bên cạnh cửa hàng tiện lợi"
+     }
+    },
+    {
+     "who": "bot",
+     "ja": "ビルの中[なか]です！",
+     "keep": true,
+     "bot": "nod",
+     "row": {
+      "icon": "🏢",
+      "ja": "ビルの中[なか]です",
+      "text": "Bên trong tòa nhà"
+     }
+    }
+   ]
+  },
+  {
+   "place": "restaurant",
+   "partner": "boss",
+   "label": "Tối, hẹn sếp trước quán:",
+   "music": "izakaya",
+   "beats": [
+    {
+     "who": "bot",
+     "ja": "白[しろ]い車[くるま]の前[まえ]にいます！",
+     "vi": "Em đứng trước xe màu trắng!",
+     "shot": "bot",
+     "bot": "joy",
+     "botHold": "emoji:📱",
+     "partnerHold": "emoji:📱"
+    },
+    {
+     "who": "partner",
+     "ja": "え？車[くるま]、ありませんよ？",
+     "vi": "Hả? Có thấy xe nào đâu?",
+     "shot": "partner",
+     "partner": "talk",
+     "bot": "idle"
+    },
+    {
+     "pause": 72,
+     "hush": true,
+     "shot": "bot",
+     "bot": "shock",
+     "partner": "idle",
+     "stamp": {
+      "text": "XE CHẠY MẤT RỒI!",
+      "ok": false
+     },
+     "sounds": [
+      {
+       "name": "whoosh"
+      },
+      {
+       "name": "laugh-group",
+       "delay": 22
+      }
+     ]
+    },
+    {
+     "say": "Nhớ chọn thứ không biết chạy nha! Bạn từng bị lạc ở đâu chưa?",
+     "shot": "bot",
+     "bot": "front",
+     "partner": "idle",
+     "card": {
+      "tone": "hook",
+      "lines": [
+       "Bạn từng bị lạc ở đâu?"
+      ],
+      "credit": true
+     }
+    },
+    {
+     "laugh": {
+      "who": "bot",
+      "sound": "giggle-vina"
+     },
+     "keep": true,
+     "shot": "bot",
+     "partner": "idle",
+     "sounds": [
+      {
+       "name": "chuckle-soft",
+       "delay": 8,
+       "volume": 0.8
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
