@@ -1,0 +1,2467 @@
+{
+ "slug": "tod-ben-thanh-thai-my",
+ "brand": "",
+ "bpm": 96,
+ "voice": {
+  "name": "vi-VN-NamMinhNeural",
+  "rate": "+16%"
+ },
+ "lufs": -12,
+ "music_gain": 0.34,
+ "railFrom": 10.45,
+ "shadowMap": 4096,
+ "note": "Mô phỏng minh họa · vị trí ga tương đối",
+ "foot": "Vệ tinh: Copernicus Sentinel-2 · Bản đồ: Overture Maps, © OpenStreetMap · Ảnh: nguồn ghi trên hình",
+ "stations": [
+  {
+   "id": "Bến Thành",
+   "km": 0.1,
+   "u": 1
+  },
+  {
+   "id": "Tao Đàn",
+   "km": 1.0,
+   "u": 1
+  },
+  {
+   "id": "Dân Chủ",
+   "km": 1.85,
+   "u": 1
+  },
+  {
+   "id": "Hòa Hưng",
+   "km": 2.9,
+   "u": 1
+  },
+  {
+   "id": "Lê Thị Riêng",
+   "km": 3.75,
+   "u": 1
+  },
+  {
+   "id": "Phạm Văn Hai",
+   "km": 4.6,
+   "u": 1
+  },
+  {
+   "id": "Bảy Hiền",
+   "km": 5.4,
+   "u": 1
+  },
+  {
+   "id": "Nguyễn Hồng Đào",
+   "km": 6.3,
+   "u": 1
+  },
+  {
+   "id": "Bà Quẹo",
+   "km": 7.6,
+   "u": 1
+  },
+  {
+   "id": "Phạm Văn Bạch",
+   "km": 8.6,
+   "u": 1
+  },
+  {
+   "id": "Tây Thạnh",
+   "km": 9.6,
+   "u": 1
+  },
+  {
+   "id": "S01",
+   "km": 10.59
+  },
+  {
+   "id": "S02",
+   "km": 11.54
+  },
+  {
+   "id": "S03",
+   "km": 12.44
+  },
+  {
+   "id": "S04",
+   "km": 13.79
+  },
+  {
+   "id": "S05",
+   "km": 15.39
+  },
+  {
+   "id": "S06",
+   "km": 17.26
+  },
+  {
+   "id": "S07",
+   "km": 18.19
+  },
+  {
+   "id": "S08",
+   "km": 19.39
+  },
+  {
+   "id": "S09",
+   "km": 20.49
+  },
+  {
+   "id": "S10",
+   "km": 21.79
+  },
+  {
+   "id": "S11",
+   "km": 23.04,
+   "name": "An Hạ"
+  },
+  {
+   "id": "S12",
+   "km": 23.99,
+   "name": "Tân Phú Trung"
+  },
+  {
+   "id": "S13",
+   "km": 25.04,
+   "name": "Hương Lộ 2"
+  },
+  {
+   "id": "S14",
+   "km": 27.02,
+   "name": "Đào Thị Kiểm"
+  },
+  {
+   "id": "S15",
+   "km": 28.26,
+   "name": "Lê Minh Nhựt"
+  },
+  {
+   "id": "S16",
+   "km": 29.49,
+   "name": "Tân Thông Hội"
+  },
+  {
+   "id": "S17",
+   "km": 30.65,
+   "name": "Trần Tử Bình"
+  },
+  {
+   "id": "S18",
+   "km": 31.57,
+   "name": "Huỳnh Văn Cọ"
+  },
+  {
+   "id": "S19",
+   "km": 32.99,
+   "name": "Củ Chi"
+  },
+  {
+   "id": "S20",
+   "km": 34.09,
+   "name": "Bệnh viện Củ Chi"
+  },
+  {
+   "id": "S21",
+   "km": 34.91,
+   "name": "Nguyễn Thị Rành"
+  },
+  {
+   "id": "S22",
+   "km": 36.49,
+   "name": "Tân An Hội"
+  },
+  {
+   "id": "S23",
+   "km": 37.9,
+   "name": "Ba Sa"
+  },
+  {
+   "id": "S24",
+   "km": 39.09,
+   "name": "Phước Hiệp"
+  },
+  {
+   "id": "S25",
+   "km": 40.74,
+   "name": "Tỉnh lộ 7"
+  },
+  {
+   "id": "S26",
+   "km": 42.29,
+   "name": "Thái Mỹ"
+  }
+ ],
+ "props": [],
+ "tod": [
+  {
+   "st": "S04",
+   "core": [
+    24,
+    32
+   ],
+   "mid": [
+    12,
+    18
+   ],
+   "low": [
+    4,
+    6
+   ]
+  },
+  {
+   "st": "S11",
+   "core": [
+    26,
+    34
+   ],
+   "mid": [
+    12,
+    20
+   ],
+   "low": [
+    4,
+    7
+   ]
+  },
+  {
+   "st": "S19",
+   "core": [
+    22,
+    30
+   ],
+   "mid": [
+    10,
+    16
+   ],
+   "low": [
+    4,
+    6
+   ]
+  },
+  {
+   "st": "S26",
+   "core": [
+    9,
+    14
+   ],
+   "mid": [
+    5,
+    8
+   ],
+   "low": [
+    2,
+    4
+   ]
+  }
+ ],
+ "cover": {
+  "t": 3.5,
+  "tag": "CẬP NHẬT 12/2026",
+  "lines": [
+   "TOD quanh ga metro",
+   "*Bến Thành – Thái Mỹ*"
+  ],
+  "chips": [
+   [
+    "37",
+    "GA"
+   ],
+   [
+    "940",
+    "HA"
+   ]
+  ],
+  "q": "So với Nhật Bản: *được gì, khó gì?*"
+ },
+ "scenes": [
+  {
+   "id": "hook",
+   "vo": [
+    "Từ Bến Thành về Thái Mỹ, quanh mỗi nhà ga metro",
+    "có thể mọc lên những khu đô thị nén như thế này.",
+    "Bao giờ thành thật, và ai được lợi?"
+   ],
+   "cam": [
+    {
+     "k": "ride",
+     "km": 23.04,
+     "back": 900,
+     "side": -470,
+     "up": 360,
+     "ahead": 60
+    },
+    {
+     "k": "ride",
+     "km": 23.04,
+     "back": 650,
+     "side": -360,
+     "up": 270,
+     "ahead": 60,
+     "at": "s1"
+    },
+    {
+     "k": "ride",
+     "km": 23.04,
+     "back": 430,
+     "side": -230,
+     "up": 190,
+     "ahead": 60,
+     "at": "end"
+    }
+   ],
+   "els": [
+    {
+     "t": "tod",
+     "st": "S11",
+     "at": 0.1,
+     "dur": 3.6
+    },
+    {
+     "t": "title",
+     "lines": [
+      "Đô thị *TOD*",
+      "quanh ga metro"
+     ],
+     "at": 0,
+     "y": 215,
+     "size": 170,
+     "script": "Bến Thành – Thái Mỹ"
+    }
+   ],
+   "tr": "none",
+   "boom": true,
+   "note": "Mô phỏng 3D giả định trên quỹ đất trống · chưa có đồ án được duyệt",
+   "train": {
+    "from": 22.6,
+    "to": 23.3
+   },
+   "train2": 23.9
+  },
+  {
+   "id": "ladi",
+   "vo": [
+    "{TOD|Tê ô đê} là phát triển đô thị bám vào nhà ga.",
+    "Càng gần ga càng cao tầng, nhà ở, cửa hàng, văn phòng nằm chung, đi bộ là tới tàu.",
+    "Thành phố cho phép tính tối đa {1.000 m|một nghìn mét} quanh nhà ga hoặc depot."
+   ],
+   "cam": [
+    {
+     "k": "ride",
+     "km": 23.04,
+     "back": 1000,
+     "side": 520,
+     "up": 900,
+     "ahead": 0
+    },
+    {
+     "k": "ride",
+     "km": 23.04,
+     "back": 1150,
+     "side": 560,
+     "up": 1300,
+     "ahead": 0,
+     "at": "s2"
+    },
+    {
+     "k": "ride",
+     "km": 23.04,
+     "back": 1500,
+     "side": 500,
+     "up": 3700,
+     "ahead": -150,
+     "at": "s2+1.6"
+    },
+    {
+     "k": "ride",
+     "km": 23.04,
+     "back": 1500,
+     "side": 500,
+     "up": 3600,
+     "ahead": -150,
+     "at": "end"
+    }
+   ],
+   "els": [
+    {
+     "t": "tod",
+     "st": "S11",
+     "at": 0,
+     "dur": 0
+    },
+    {
+     "t": "title",
+     "lines": [
+      "TOD là gì?"
+     ],
+     "at": 0.1,
+     "y": 205,
+     "size": 150,
+     "out": "s2-0.1"
+    },
+    {
+     "t": "area",
+     "km": 23.04,
+     "rad": 300,
+     "at": "s1+0.2",
+     "c": "y",
+     "fill": 0.1,
+     "dur": 0.9
+    },
+    {
+     "t": "area",
+     "km": 23.04,
+     "rad": 1000,
+     "at": "s2",
+     "c": "b",
+     "fill": 0.08,
+     "dur": 0.9
+    },
+    {
+     "t": "label",
+     "text": "Lõi *300 m*",
+     "at": "s1+0.6",
+     "km": 23.04,
+     "s": "",
+     "dy": -190,
+     "out": "end"
+    },
+    {
+     "t": "title",
+     "lines": [
+      "Tối đa *1.000 m*"
+     ],
+     "at": "s2",
+     "y": 205,
+     "size": 150
+    },
+    {
+     "t": "src",
+     "text": "Nghị quyết HĐND TP.HCM 22/9/2026 · Tuổi Trẻ",
+     "at": "s2+0.3",
+     "y": 395
+    }
+   ],
+   "note": "Mô phỏng 3D giả định trên quỹ đất trống · chưa có đồ án được duyệt",
+   "high": 5200,
+   "vis": 4,
+   "train": {
+    "from": 22.8,
+    "to": 23.4
+   }
+  },
+  {
+   "id": "haidoan",
+   "vo": [
+    "Trục này gồm hai đoạn.",
+    "Bến Thành đi Tham Lương, hơn {11 km|mười một ki lô mét}, đã khởi công đầu năm {2026|hai nghìn không trăm hai mươi sáu}.",
+    "Tham Lương đi Thái Mỹ, khoảng {34 km|ba mươi bốn ki lô mét}, {26 ga|hai mươi sáu ga} trên cao, còn đang tham vấn."
+   ],
+   "cam": [
+    {
+     "k": "map",
+     "c": [
+      106.54,
+      10.86
+     ],
+     "h": 78000,
+     "tilt": 4,
+     "az": 0
+    },
+    {
+     "k": "map",
+     "c": [
+      106.655,
+      10.783
+     ],
+     "h": 27000,
+     "tilt": 4,
+     "az": 0,
+     "at": "s1+0.4"
+    },
+    {
+     "k": "map",
+     "c": [
+      106.655,
+      10.783
+     ],
+     "h": 25500,
+     "tilt": 4,
+     "az": 0,
+     "at": "s2-0.3"
+    },
+    {
+     "k": "map",
+     "c": [
+      106.54,
+      10.845
+     ],
+     "h": 78000,
+     "tilt": 4,
+     "az": 0,
+     "at": "s2+1.6"
+    },
+    {
+     "k": "map",
+     "c": [
+      106.54,
+      10.845
+     ],
+     "h": 76000,
+     "tilt": 4,
+     "az": 0,
+     "at": "end"
+    }
+   ],
+   "els": [
+    {
+     "t": "north"
+    },
+    {
+     "t": "line",
+     "at": 0.1,
+     "dur": 1.5,
+     "c": "w",
+     "a": 0.6,
+     "w": 0.012
+    },
+    {
+     "t": "line",
+     "at": "s1",
+     "dur": 1.8,
+     "from": 0,
+     "to": 10.5,
+     "c": "g"
+    },
+    {
+     "t": "line",
+     "at": "s2",
+     "dur": 2.4,
+     "from": 10.5,
+     "to": 99,
+     "c": "y"
+    },
+    {
+     "t": "label",
+     "text": "Bến Thành",
+     "at": "s1+0.3",
+     "km": 0.1,
+     "s": "w",
+     "dy": 100,
+     "dx": -190,
+     "geo": [
+      106.697,
+      10.7714
+     ]
+    },
+    {
+     "t": "label",
+     "text": "Tham Lương",
+     "at": "s1+1.3",
+     "km": 10.5,
+     "s": "w",
+     "dy": -60,
+     "dx": -210,
+     "geo": [
+      106.6257,
+      10.828
+     ]
+    },
+    {
+     "t": "label",
+     "text": "Đang thi công",
+     "at": "s1+1.7",
+     "km": 5.4,
+     "s": "",
+     "dy": -150,
+     "dx": 210,
+     "geo": [
+      106.6533,
+      10.7925
+     ],
+     "out": "s2-0.1"
+    },
+    {
+     "t": "label",
+     "text": "An Hạ",
+     "at": "s2+1.6",
+     "km": 23.04,
+     "s": "w",
+     "dy": 30,
+     "dx": 230,
+     "geo": [
+      106.561,
+      10.921
+     ]
+    },
+    {
+     "t": "label",
+     "text": "Thái Mỹ",
+     "at": "s2+2.2",
+     "km": 42.3,
+     "s": "w",
+     "dy": -60,
+     "dx": 190,
+     "geo": [
+      106.413,
+      11.013
+     ]
+    },
+    {
+     "t": "label",
+     "text": "Đang tham vấn",
+     "at": "s2+1.9",
+     "km": 32,
+     "s": "y",
+     "dy": 170,
+     "dx": -170,
+     "geo": [
+      106.494,
+      10.965
+     ]
+    }
+   ],
+   "post": 0.5,
+   "note": "Hướng tuyến theo trục đường, minh họa"
+  },
+  {
+   "id": "namkhu",
+   "vo": [
+    "Đoạn nội đô đã duyệt ranh lập quy hoạch năm khu {TOD|tê ô đê}, gần {940 ha|chín trăm bốn mươi héc ta}.",
+    "Lớn nhất là khu depot Tham Lương, rồi tới cụm Dân Chủ – Bảy Hiền, và Bến Thành – Tao Đàn.",
+    "Hai khu còn lại là Bà Quẹo – Tây Thạnh, và ga Nguyễn Hồng Đào."
+   ],
+   "cam": [
+    {
+     "k": "map",
+     "c": [
+      106.656,
+      10.793
+     ],
+     "h": 21500,
+     "tilt": 4,
+     "az": 0
+    },
+    {
+     "k": "map",
+     "c": [
+      106.656,
+      10.793
+     ],
+     "h": 20000,
+     "tilt": 4,
+     "az": 0,
+     "at": "end"
+    }
+   ],
+   "els": [
+    {
+     "t": "line",
+     "at": 0,
+     "c": "g",
+     "to": 10.5,
+     "w": 0.01
+    },
+    {
+     "t": "area",
+     "km": 0.5,
+     "rad": 775,
+     "at": 0.3,
+     "c": "y",
+     "fill": 0.3,
+     "dur": 0.7
+    },
+    {
+     "t": "label",
+     "at": "s1+2.6",
+     "text": "*188,6 ha*",
+     "sub": "Bến Thành – Tao Đàn",
+     "geo": [
+      106.69241,
+      10.7721
+     ],
+     "dx": -290,
+     "dy": 65
+    },
+    {
+     "t": "area",
+     "km": 3.7,
+     "rad": 918,
+     "at": 0.6499999999999999,
+     "c": "y",
+     "fill": 0.3,
+     "dur": 0.7
+    },
+    {
+     "t": "label",
+     "at": "s1+1.3",
+     "text": "*265 ha*",
+     "sub": "Dân Chủ – Bảy Hiền",
+     "geo": [
+      106.66664,
+      10.78568
+     ],
+     "dx": 250,
+     "dy": -40
+    },
+    {
+     "t": "area",
+     "km": 6.3,
+     "rad": 373,
+     "at": 1.0,
+     "c": "y",
+     "fill": 0.3,
+     "dur": 0.7
+    },
+    {
+     "t": "label",
+     "at": "s2+0.9",
+     "text": "*43,8 ha*",
+     "sub": "Nguyễn Hồng Đào",
+     "geo": [
+      106.64577,
+      10.79704
+     ],
+     "dx": -260,
+     "dy": 30
+    },
+    {
+     "t": "area",
+     "km": 8.6,
+     "rad": 689,
+     "at": 1.3499999999999999,
+     "c": "y",
+     "fill": 0.3,
+     "dur": 0.7
+    },
+    {
+     "t": "label",
+     "at": "s2",
+     "text": "*149 ha*",
+     "sub": "Bà Quẹo – Tây Thạnh",
+     "geo": [
+      106.63317,
+      10.81199
+     ],
+     "dx": -260,
+     "dy": 30
+    },
+    {
+     "t": "area",
+     "km": 10.55,
+     "rad": 965,
+     "at": 1.7,
+     "c": "y",
+     "fill": 0.3,
+     "dur": 0.7
+    },
+    {
+     "t": "label",
+     "at": "s1+0.1",
+     "text": "*292,8 ha*",
+     "sub": "Depot Tham Lương",
+     "geo": [
+      106.62513,
+      10.82728
+     ],
+     "dx": 255,
+     "dy": 75
+    },
+    {
+     "t": "title",
+     "lines": [
+      "5 khu, gần *940 ha*"
+     ],
+     "at": 0.1,
+     "y": 205,
+     "size": 150
+    },
+    {
+     "t": "src",
+     "text": "Quyết định 3651/QĐ-UBND, 19/6/2026 · Thanh Niên",
+     "at": "s0+1.2",
+     "y": 385
+    }
+   ],
+   "note": "Vòng tròn vẽ đúng diện tích, không phải ranh chính thức · vị trí ga tương đối",
+   "post": 0.4
+  },
+  {
+   "id": "noido",
+   "vo": [
+    "Cái khó là phố đã kín nhà.",
+    "Làm {TOD|tê ô đê} ở đây nghĩa là chỉnh trang, tái thiết khu cũ, chứ không phải xây trên đất trống.",
+    "Đồ án dự kiến trình duyệt tháng {4/2027|tư năm hai nghìn không trăm hai mươi bảy}."
+   ],
+   "cam": [
+    {
+     "k": "map",
+     "c": [
+      106.55,
+      10.9
+     ],
+     "h": 60000,
+     "tilt": 4,
+     "az": 0
+    }
+   ],
+   "els": [
+    {
+     "t": "media",
+     "img": "assets/cmt8.jpg",
+     "pan": [
+      0.15,
+      0.8
+     ],
+     "at": 0
+    },
+    {
+     "t": "title",
+     "lines": [
+      "Nội đô:",
+      "*tái thiết phố cũ*"
+     ],
+     "at": 0.1,
+     "y": 205,
+     "size": 140
+    },
+    {
+     "t": "src",
+     "text": "Cách Mạng Tháng Tám · Ảnh: Thanh Niên, 6/2026",
+     "at": 0.4,
+     "y": 1240
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "ansuong",
+   "vo": [
+    "Qua cầu Tham Lương, metro chạy trên cao giữa đường Trường Chinh, vượt nút An Sương,",
+    "rồi vào Bà Điểm với ba ga:",
+    "gần bến xe An Sương, gần đường Nguyễn Ảnh Thủ, và gần chợ đầu mối Hóc Môn."
+   ],
+   "cam": [
+    {
+     "k": "map",
+     "c": [
+      106.6055,
+      10.856
+     ],
+     "h": 16000,
+     "tilt": 8,
+     "az": 0
+    },
+    {
+     "k": "map",
+     "c": [
+      106.6055,
+      10.856
+     ],
+     "h": 14500,
+     "tilt": 8,
+     "az": 0,
+     "at": "end"
+    }
+   ],
+   "els": [
+    {
+     "t": "media",
+     "img": "assets/tl.jpg",
+     "pan": [
+      0.1,
+      0.7
+     ],
+     "at": 0,
+     "out": "s1+0.05"
+    },
+    {
+     "t": "src",
+     "text": "Trường Chinh, gần cầu Tham Lương · Ảnh: Ngọc Khải / Tuổi Trẻ",
+     "at": 0.4,
+     "y": 1240,
+     "out": "s1-0.05"
+    },
+    {
+     "t": "line",
+     "at": 0,
+     "c": "y",
+     "from": 10.5
+    },
+    {
+     "t": "area",
+     "name": "Xã Bà Điểm",
+     "at": "s1",
+     "c": "b",
+     "fill": 0.14,
+     "dur": 0.8
+    },
+    {
+     "t": "label",
+     "at": "s2",
+     "text": "*S3* · Bến xe An Sương",
+     "s": "w",
+     "dx": 200,
+     "dy": -60,
+     "geo": [
+      106.61573,
+      10.8415
+     ]
+    },
+    {
+     "t": "label",
+     "at": "s2+1.2",
+     "text": "*S4* · Nguyễn Ảnh Thủ",
+     "s": "w",
+     "dx": -190,
+     "dy": -30,
+     "geo": [
+      106.60921,
+      10.85197
+     ]
+    },
+    {
+     "t": "label",
+     "at": "s2+2.4",
+     "text": "*S5* · Chợ đầu mối Hóc Môn",
+     "s": "w",
+     "dx": 170,
+     "dy": -90,
+     "geo": [
+      106.60102,
+      10.86396
+     ]
+    },
+    {
+     "t": "title",
+     "lines": [
+      "Xã *Bà Điểm*: 3 ga"
+     ],
+     "at": "s1",
+     "y": 205,
+     "size": 140
+    },
+    {
+     "t": "src",
+     "text": "Hội nghị tham vấn 18/12/2026 · Tuổi Trẻ",
+     "at": "s1+0.4",
+     "y": 375
+    }
+   ],
+   "note": "Vị trí ga tương đối"
+  },
+  {
+   "id": "badiem",
+   "vo": [
+    "Dự thảo quy hoạch Bà Điểm đề xuất ba trục {TOD|tê ô đê},",
+    "chia ba vòng quanh ga: {300|ba trăm}, {600|sáu trăm} và {1.000 m|một nghìn mét}.",
+    "Nhưng nhìn thực tế, nhà dân đã phủ gần kín cả ba vòng."
+   ],
+   "cam": [
+    {
+     "k": "ride",
+     "km": 13.79,
+     "back": 900,
+     "side": 430,
+     "up": 700,
+     "ahead": 0
+    },
+    {
+     "k": "ride",
+     "km": 13.79,
+     "back": 1500,
+     "side": 500,
+     "up": 3700,
+     "ahead": -150,
+     "at": "s1+1.5"
+    },
+    {
+     "k": "ride",
+     "km": 13.79,
+     "back": 1500,
+     "side": 500,
+     "up": 3700,
+     "ahead": -150,
+     "at": "s2+0.1"
+    },
+    {
+     "k": "ride",
+     "km": 13.79,
+     "back": 520,
+     "side": 260,
+     "up": 330,
+     "ahead": 60,
+     "at": "s2+1.2"
+    },
+    {
+     "k": "ride",
+     "km": 13.79,
+     "back": 430,
+     "side": 220,
+     "up": 270,
+     "ahead": 60,
+     "at": "end"
+    }
+   ],
+   "els": [
+    {
+     "t": "title",
+     "lines": [
+      "3 vòng quanh ga *S4*"
+     ],
+     "at": 0.1,
+     "y": 205,
+     "size": 140,
+     "out": "s2-0.1"
+    },
+    {
+     "t": "src",
+     "text": "Dự thảo phân khu 1/2.000, đang lấy ý kiến · CafeF, 14/12/2026",
+     "at": 0.6,
+     "y": 375,
+     "out": "s2-0.1"
+    },
+    {
+     "t": "area",
+     "km": 13.79,
+     "rad": 300,
+     "at": "s1",
+     "c": "y",
+     "fill": 0.16,
+     "dur": 0.9
+    },
+    {
+     "t": "area",
+     "km": 13.79,
+     "rad": 600,
+     "at": "s1+0.6",
+     "c": "b",
+     "fill": 0.08,
+     "dur": 0.9
+    },
+    {
+     "t": "area",
+     "km": 13.79,
+     "rad": 1000,
+     "at": "s1+1.2",
+     "c": "g",
+     "fill": 0.06,
+     "dur": 0.9
+    },
+    {
+     "t": "label",
+     "text": "Ga *S4*",
+     "at": "s2",
+     "km": 13.79,
+     "s": "",
+     "dy": -150
+    }
+   ],
+   "note": "Nhà cửa theo dữ liệu bản đồ mở · metro là mô phỏng",
+   "high": 5200,
+   "vis": 4,
+   "train": {
+    "from": 13.4,
+    "to": 14.1
+   },
+   "post": 0.5
+  },
+  {
+   "id": "hocmon",
+   "vo": [
+    "Lên Hóc Môn, ga {S6|ét sáu} dự kiến nằm gần ngã tư Trần Văn Mười – Bà Triệu, hai bên còn nhiều đất nông nghiệp.",
+    "Quốc lộ {22|hai mươi hai} thì mở rộng lên {60 m|sáu mươi mét}, {10 làn|mười làn}, chừa {6 m|sáu mét} giữa đường cho metro."
+   ],
+   "cam": [
+    {
+     "k": "map",
+     "c": [
+      106.55,
+      10.9
+     ],
+     "h": 60000,
+     "tilt": 4,
+     "az": 0
+    }
+   ],
+   "els": [
+    {
+     "t": "media",
+     "img": "assets/s6.jpg",
+     "pan": [
+      0.1,
+      0.7
+     ],
+     "at": 0,
+     "out": "s1+0.1"
+    },
+    {
+     "t": "title",
+     "lines": [
+      "Hóc Môn: *ga S6*"
+     ],
+     "at": 0.1,
+     "y": 205,
+     "size": 140,
+     "out": "s1-0.05"
+    },
+    {
+     "t": "src",
+     "text": "Ảnh: Đức Phú / Tuổi Trẻ, 12/2026",
+     "at": 0.4,
+     "y": 1240,
+     "out": "s1-0.05"
+    },
+    {
+     "t": "media",
+     "img": "assets/ql22.jpg",
+     "pan": [
+      0.25,
+      0.6
+     ],
+     "at": "s1"
+    },
+    {
+     "t": "title",
+     "lines": [
+      "Quốc lộ 22",
+      "*60 m · 10 làn*"
+     ],
+     "at": "s1+0.1",
+     "y": 205,
+     "size": 140
+    },
+    {
+     "t": "src",
+     "text": "Phối cảnh: Sở Xây dựng TP.HCM / Tuổi Trẻ",
+     "at": "s1+0.4",
+     "y": 1240
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "do",
+   "vo": [
+    "Chúng tôi đo thử trên bản đồ mở, trong vòng một cây số quanh từng ga.",
+    "Ở Bà Điểm, nhà cửa đã phủ {35%|ba mươi lăm phần trăm} mặt đất. Quanh ga An Hạ chỉ khoảng {7,5%|bảy phẩy năm phần trăm}.",
+    "Tức là càng xa trung tâm, càng dễ quy hoạch mới, nhưng khách đi tàu ban đầu cũng ít hơn."
+   ],
+   "cam": [
+    {
+     "k": "map",
+     "c": [
+      106.545,
+      10.885
+     ],
+     "h": 70000,
+     "tilt": 4,
+     "az": 0
+    },
+    {
+     "k": "map",
+     "c": [
+      106.545,
+      10.885
+     ],
+     "h": 64000,
+     "tilt": 4,
+     "az": 0,
+     "at": "end"
+    }
+   ],
+   "els": [
+    {
+     "t": "line",
+     "at": 0,
+     "c": "y",
+     "from": 10.5
+    },
+    {
+     "t": "bars",
+     "at": 0.2,
+     "y": 330,
+     "h": 800,
+     "max": 42,
+     "grid": [
+      10,
+      20,
+      30,
+      40
+     ],
+     "items": [
+      [
+       "S1",
+       37.3,
+       0
+      ],
+      [
+       "S2",
+       38.9,
+       0
+      ],
+      [
+       "S3",
+       34.2,
+       0
+      ],
+      [
+       "S4",
+       35.0,
+       1
+      ],
+      [
+       "S5",
+       35.9,
+       0
+      ],
+      [
+       "S6",
+       28.4,
+       0
+      ],
+      [
+       "S7",
+       27.5,
+       0
+      ],
+      [
+       "S8",
+       28.8,
+       0
+      ],
+      [
+       "S9",
+       16.6,
+       0
+      ],
+      [
+       "S10",
+       2.7,
+       0
+      ],
+      [
+       "S11",
+       7.5,
+       1
+      ],
+      [
+       "S12",
+       11.1,
+       0
+      ],
+      [
+       "S13",
+       17.3,
+       0
+      ],
+      [
+       "S14",
+       20.3,
+       0
+      ],
+      [
+       "S15",
+       17.6,
+       0
+      ],
+      [
+       "S16",
+       19.6,
+       0
+      ],
+      [
+       "S17",
+       22.2,
+       0
+      ],
+      [
+       "S18",
+       22.1,
+       0
+      ],
+      [
+       "S19",
+       20.4,
+       0
+      ],
+      [
+       "S20",
+       17.3,
+       0
+      ],
+      [
+       "S21",
+       13.1,
+       0
+      ],
+      [
+       "S22",
+       7.8,
+       0
+      ],
+      [
+       "S23",
+       10.4,
+       0
+      ],
+      [
+       "S24",
+       6.7,
+       1
+      ],
+      [
+       "S25",
+       12.9,
+       0
+      ],
+      [
+       "S26",
+       10.5,
+       0
+      ]
+     ],
+     "title": "Đất đã có nhà trong 1 km quanh ga",
+     "sub": "% diện tích, theo thứ tự ga từ Tham Lương đến Thái Mỹ",
+     "foot": "S4 Bà Điểm · S11 An Hạ · S24 Phước Hiệp"
+    },
+    {
+     "t": "src",
+     "text": "Tự đo từ Overture Maps, bản 12/2026 · số gần đúng",
+     "at": 0.6,
+     "y": 1160
+    }
+   ],
+   "note": "Đất chưa có nhà không đồng nghĩa với đất được phép xây dựng",
+   "post": 0.4
+  },
+  {
+   "id": "anha",
+   "vo": [
+    "Vì vậy An Hạ là ga đáng chú ý nhất: ga trung chuyển, bốn đường ray, có nhánh sang Bình Dương.",
+    "Nếu làm {TOD|tê ô đê} trên phần đất trống, lõi ga có thể trông thế này:",
+    "tháp cao sát ga, thấp dần ra ngoài, xen công viên và trường học.",
+    "Khu nhà xưởng, nhà dân hiện hữu trong mô phỏng vẫn được giữ lại."
+   ],
+   "cam": [
+    {
+     "k": "ride",
+     "km": 23.04,
+     "back": 900,
+     "side": 430,
+     "up": 330,
+     "ahead": 60
+    },
+    {
+     "k": "ride",
+     "km": 23.04,
+     "back": 820,
+     "side": 400,
+     "up": 300,
+     "ahead": 60,
+     "at": "s1"
+    },
+    {
+     "k": "ride",
+     "km": 23.04,
+     "back": 500,
+     "side": 300,
+     "up": 215,
+     "ahead": 60,
+     "at": "s2+1"
+    },
+    {
+     "k": "ride",
+     "km": 23.3,
+     "back": 420,
+     "side": -330,
+     "up": 190,
+     "ahead": -140,
+     "at": "end"
+    }
+   ],
+   "els": [
+    {
+     "t": "media",
+     "img": "assets/anha.jpg",
+     "pan": [
+      0.2,
+      0.75
+     ],
+     "at": 0,
+     "out": "s1-0.05"
+    },
+    {
+     "t": "title",
+     "lines": [
+      "Ga *An Hạ*"
+     ],
+     "at": 0.1,
+     "y": 205,
+     "size": 160,
+     "out": "s1-0.05"
+    },
+    {
+     "t": "src",
+     "text": "Khu vực cầu An Hạ · Ảnh: Ngọc Khải / Tuổi Trẻ",
+     "at": 0.4,
+     "y": 1240,
+     "out": "s1-0.05"
+    },
+    {
+     "t": "tod",
+     "st": "S11",
+     "at": "s1+0.2",
+     "dur": 4.2
+    },
+    {
+     "t": "title",
+     "lines": [
+      "An Hạ *nếu có TOD*"
+     ],
+     "at": "s1+0.1",
+     "y": 205,
+     "size": 140
+    },
+    {
+     "t": "src",
+     "text": "Mô phỏng giả định, không phải đồ án",
+     "at": "s1+0.6",
+     "y": 375
+    },
+    {
+     "t": "label",
+     "text": "Ga *An Hạ*",
+     "at": "s2",
+     "km": 23.04,
+     "s": "",
+     "dy": -140,
+     "out": "s3"
+    }
+   ],
+   "note": "Mô phỏng 3D giả định trên quỹ đất trống · chưa có đồ án được duyệt",
+   "train": {
+    "from": 22.5,
+    "to": 23.5
+   },
+   "train2": 24.3,
+   "post": 0.6
+  },
+  {
+   "id": "cuchi",
+   "vo": [
+    "Sang Củ Chi và Tân An Hội, metro có {13 ga|mười ba ga} bám theo thị trấn cũ.",
+    "Bến xe Củ Chi được định hướng thành đầu mối giao thông gắn với {TOD|tê ô đê}."
+   ],
+   "cam": [
+    {
+     "k": "map",
+     "c": [
+      106.55,
+      10.9
+     ],
+     "h": 60000,
+     "tilt": 4,
+     "az": 0
+    }
+   ],
+   "els": [
+    {
+     "t": "media",
+     "img": "assets/cuchi.jpg",
+     "pan": [
+      0.1,
+      0.6
+     ],
+     "at": 0,
+     "out": "s1+0.1"
+    },
+    {
+     "t": "title",
+     "lines": [
+      "Củ Chi",
+      "*7 ga + 6 ga*"
+     ],
+     "at": 0.1,
+     "y": 205,
+     "size": 150,
+     "out": "s1-0.05"
+    },
+    {
+     "t": "src",
+     "text": "Cầu vượt Củ Chi · Ảnh: Ngọc Khải / Tuổi Trẻ",
+     "at": 0.4,
+     "y": 1240,
+     "out": "s1-0.05"
+    },
+    {
+     "t": "media",
+     "img": "assets/s21.jpg",
+     "pan": [
+      0.7,
+      0.2
+     ],
+     "at": "s1"
+    },
+    {
+     "t": "title",
+     "lines": [
+      "Bến xe Củ Chi",
+      "*đầu mối TOD*"
+     ],
+     "at": "s1+0.1",
+     "y": 205,
+     "size": 140
+    },
+    {
+     "t": "src",
+     "text": "Theo Quyết định 7308/QĐ-UBND · Ảnh ga S21: Đức Phú / Tuổi Trẻ",
+     "at": "s1+0.4",
+     "y": 1240
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "thaimy",
+   "vo": [
+    "Cuối tuyến là Thái Mỹ, ba ga: Phước Hiệp, Tỉnh lộ {7|bảy} và Thái Mỹ, cùng depot Phước Hiệp.",
+    "Nơi đây phần lớn vẫn là ruộng vườn.",
+    "Theo góc nhìn của chúng tôi, khu ga ở đây hợp với quy mô vừa phải, nhiều cây xanh, có bãi gửi xe và xe buýt gom khách."
+   ],
+   "cam": [
+    {
+     "k": "ride",
+     "km": 42.0,
+     "back": 720,
+     "side": 470,
+     "up": 360,
+     "ahead": 120
+    },
+    {
+     "k": "ride",
+     "km": 42.0,
+     "back": 700,
+     "side": 450,
+     "up": 340,
+     "ahead": 120,
+     "at": "s2"
+    },
+    {
+     "k": "ride",
+     "km": 42.1,
+     "back": 520,
+     "side": 340,
+     "up": 230,
+     "ahead": 140,
+     "at": "end"
+    }
+   ],
+   "els": [
+    {
+     "t": "media",
+     "img": "assets/thaimy.jpg",
+     "pan": [
+      0.75,
+      0.2
+     ],
+     "at": 0,
+     "out": "s1-0.05"
+    },
+    {
+     "t": "title",
+     "lines": [
+      "Xã *Thái Mỹ*"
+     ],
+     "at": 0.1,
+     "y": 205,
+     "size": 160,
+     "out": "s2-0.05"
+    },
+    {
+     "t": "src",
+     "text": "Ảnh: Ngọc Khải / Tuổi Trẻ, 12/2026",
+     "at": 0.4,
+     "y": 1240,
+     "out": "s2-0.05"
+    },
+    {
+     "t": "media",
+     "img": "assets/depot.jpg",
+     "pan": [
+      0.2,
+      0.7
+     ],
+     "at": "s1-0.05",
+     "out": "s2-0.05"
+    },
+    {
+     "t": "tod",
+     "st": "S26",
+     "at": "s2+0.3",
+     "dur": 3
+    },
+    {
+     "t": "title",
+     "lines": [
+      "Quy mô vừa phải",
+      "*nhiều cây xanh*"
+     ],
+     "at": "s2+0.2",
+     "y": 205,
+     "size": 130
+    },
+    {
+     "t": "label",
+     "text": "Ga *Thái Mỹ*",
+     "at": "s2+0.8",
+     "km": 42.29,
+     "s": "",
+     "dy": -130
+    }
+   ],
+   "note": "Mô phỏng 3D giả định trên quỹ đất trống · chưa có đồ án được duyệt",
+   "train": {
+    "from": 41.6,
+    "to": 42.3
+   },
+   "post": 0.5
+  },
+  {
+   "id": "trangthai",
+   "vo": [
+    "Xin lưu ý: đoạn Tham Lương về Củ Chi chưa có đồ án {TOD|tê ô đê} nào được duyệt.",
+    "Kế hoạch thành phố nêu hồi tháng chín là rà ranh xong trong quý {4/2026|bốn năm nay},",
+    "rồi duyệt quy hoạch trong ba quý đầu năm {2027|hai nghìn không trăm hai mươi bảy}."
+   ],
+   "cam": [
+    {
+     "k": "map",
+     "c": [
+      106.55,
+      10.9
+     ],
+     "h": 60000,
+     "tilt": 4,
+     "az": 0
+    }
+   ],
+   "els": [
+    {
+     "t": "media",
+     "img": "assets/thamvan.jpg",
+     "pan": [
+      0.2,
+      0.6
+     ],
+     "at": 0
+    },
+    {
+     "t": "title",
+     "lines": [
+      "Chưa có đồ án",
+      "*được duyệt*"
+     ],
+     "at": 0.1,
+     "y": 205,
+     "size": 150
+    },
+    {
+     "t": "stat",
+     "v": "Quý 4",
+     "u": "2026",
+     "k": "Rà soát ranh giới TOD",
+     "at": "s1",
+     "y": 760,
+     "i": 0
+    },
+    {
+     "t": "stat",
+     "v": "Quý 1–3",
+     "u": "2027",
+     "k": "Dự kiến duyệt quy hoạch",
+     "at": "s2",
+     "y": 930,
+     "i": 1
+    },
+    {
+     "t": "src",
+     "text": "Sở Xây dựng TP.HCM, 24/9/2026 · Ảnh: Ngọc Khải / Tuổi Trẻ",
+     "at": 0.5,
+     "y": 1240
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "nhat",
+   "vo": [
+    "Giờ nhìn sang Nhật Bản, nơi đường sắt và đô thị được làm cùng một lúc.",
+    "Phía tây nam Tokyo, tập đoàn Tokyu phát triển vùng Tama Denentoshi rộng {5.000 ha|năm nghìn héc ta}.",
+    "Đầu thập niên {1950|năm mươi}, nơi này chỉ khoảng {15.000|mười lăm nghìn} dân. Đến năm {2013|hai nghìn không trăm mười ba}, đã vượt {600.000|sáu trăm nghìn}.",
+    "Khu Nagareyama Otakanomori, cách trung tâm Tokyo {20 km|hai mươi ki lô mét}, từ {7.600|bảy nghìn sáu trăm} dân lên {32.000|ba mươi hai nghìn} dân vào năm {2019|hai nghìn không trăm mười chín}."
+   ],
+   "cam": [
+    {
+     "k": "map",
+     "c": [
+      106.55,
+      10.9
+     ],
+     "h": 60000,
+     "tilt": 4,
+     "az": 0
+    }
+   ],
+   "els": [
+    {
+     "t": "media",
+     "img": "assets/jp_shib.jpg",
+     "pan": [
+      0.2,
+      0.7
+     ],
+     "at": 0,
+     "out": "s1-0.05"
+    },
+    {
+     "t": "title",
+     "lines": [
+      "Nhìn sang",
+      "*Nhật Bản*"
+     ],
+     "at": 0.1,
+     "y": 205,
+     "size": 160,
+     "out": "s1-0.05"
+    },
+    {
+     "t": "src",
+     "text": "Phối cảnh khu ga Takanawa Gateway, Tokyo · Shutten-watch / Tuổi Trẻ",
+     "at": 0.4,
+     "y": 1240,
+     "out": "s1-0.05"
+    },
+    {
+     "t": "media",
+     "img": "assets/jp_den.jpg",
+     "pan": [
+      0.2,
+      0.75
+     ],
+     "at": "s1-0.05",
+     "out": "s3-0.05"
+    },
+    {
+     "t": "title",
+     "lines": [
+      "Tama Den-en-toshi"
+     ],
+     "at": "s1+0.1",
+     "y": 205,
+     "size": 140,
+     "out": "s3-0.05"
+    },
+    {
+     "t": "stat",
+     "v": "15.000",
+     "u": "dân",
+     "k": "Đầu thập niên 1950",
+     "at": "s2",
+     "y": 760,
+     "i": 0,
+     "out": "s3-0.05"
+    },
+    {
+     "t": "stat",
+     "v": "600.000",
+     "u": "dân",
+     "k": "Năm 2013",
+     "at": "s2+2.6",
+     "y": 930,
+     "i": 1,
+     "out": "s3-0.05"
+    },
+    {
+     "t": "title",
+     "lines": [
+      "Nagareyama Otakanomori"
+     ],
+     "at": "s3",
+     "y": 205,
+     "size": 105
+    },
+    {
+     "t": "stat",
+     "v": "7.600",
+     "u": "dân",
+     "k": "Trước khi có đô thị quanh ga",
+     "at": "s3+2.6",
+     "y": 760,
+     "i": 0
+    },
+    {
+     "t": "stat",
+     "v": "32.000",
+     "u": "dân",
+     "k": "Năm 2019",
+     "at": "s3+4.4",
+     "y": 930,
+     "i": 1
+    },
+    {
+     "t": "src",
+     "text": "Đường trước ga Tama-Plaza, tuyến Den-en-toshi · Σ64, CC BY 3.0",
+     "at": "s1+0.4",
+     "y": 1240,
+     "out": "s3-0.05"
+    },
+    {
+     "t": "media",
+     "img": "assets/bando.jpg",
+     "pan": [
+      0.15,
+      0.75
+     ],
+     "at": "s3-0.05"
+    },
+    {
+     "t": "src",
+     "text": "Sơ đồ mạng tàu điện Tokyo · Ảnh: CafeF",
+     "at": "s3+0.3",
+     "y": 1240
+    }
+   ],
+   "note": "Số liệu: Tokyu (qua kết quả tìm kiếm) · Tuổi Trẻ 7/12/2026"
+  },
+  {
+   "id": "gopdat",
+   "vo": [
+    "Bí quyết là góp đất và sắp xếp lại.",
+    "Mỗi chủ đất góp một phần để làm đường, công viên, và một phần bán lấy kinh phí.",
+    "Họ nhận lại thửa đất nhỏ hơn, vuông vức hơn, có đường, có ga, ngay trong khu vực."
+   ],
+   "cam": [
+    {
+     "k": "map",
+     "c": [
+      106.55,
+      10.9
+     ],
+     "h": 60000,
+     "tilt": 4,
+     "az": 0
+    }
+   ],
+   "els": [
+    {
+     "t": "media",
+     "img": "assets/gd1.jpg",
+     "pan": [
+      0.5,
+      0.5
+     ],
+     "at": 0,
+     "out": "s1+0.2",
+     "zoom": 0.02
+    },
+    {
+     "t": "media",
+     "img": "assets/gd2.jpg",
+     "pan": [
+      0.5,
+      0.5
+     ],
+     "at": "s1+0.2",
+     "zoom": 0.02
+    },
+    {
+     "t": "title",
+     "lines": [
+      "*Góp đất*, sắp xếp lại"
+     ],
+     "at": 0.1,
+     "y": 235,
+     "size": 140
+    },
+    {
+     "t": "src",
+     "text": "Sơ đồ minh họa nguyên tắc, không phải khu đất có thật",
+     "at": 0.4,
+     "y": 1240
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "futako",
+   "vo": [
+    "Ngay cả ở Nhật, {TOD|tê ô đê} cũng không nhanh.",
+    "Khu Futako Tamagawa Rise chỉ {11,2 ha|mười một phẩy hai héc ta},",
+    "mà từ lúc người dân lập nhóm bàn tái thiết đến khi hoàn thành mất {33 năm|ba mươi ba năm}."
+   ],
+   "cam": [
+    {
+     "k": "map",
+     "c": [
+      106.55,
+      10.9
+     ],
+     "h": 60000,
+     "tilt": 4,
+     "az": 0
+    }
+   ],
+   "els": [
+    {
+     "t": "media",
+     "img": "assets/jp_fut.jpg",
+     "pan": [
+      1,
+      0.7
+     ],
+     "at": 0,
+     "zoom": 0.05
+    },
+    {
+     "t": "title",
+     "lines": [
+      "Futako-Tamagawa"
+     ],
+     "at": 0.1,
+     "y": 205,
+     "size": 140
+    },
+    {
+     "t": "count",
+     "to": 33,
+     "unit": "NĂM",
+     "at": "s2+1.6",
+     "y": 640,
+     "sub": "1982 → 2015"
+    },
+    {
+     "t": "src",
+     "text": "Ga Tama-Plaza, cùng tuyến với Futako-Tamagawa · Σ64, CC BY 3.0",
+     "at": 0.4,
+     "y": 1240
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "mattrai",
+   "vo": [
+    "Và cũng có mặt trái.",
+    "Giờ cao điểm, tuyến Denentoshi vẫn chở tới {138%|một trăm ba mươi tám phần trăm} sức chứa.",
+    "Còn ở Tama New Town, khu đô thị vệ tinh xây từ thập niên {1970|bảy mươi}, có khu gần một phần ba cư dân đã trên {65 tuổi|sáu mươi lăm tuổi}."
+   ],
+   "cam": [
+    {
+     "k": "map",
+     "c": [
+      106.55,
+      10.9
+     ],
+     "h": 60000,
+     "tilt": 4,
+     "az": 0
+    }
+   ],
+   "els": [
+    {
+     "t": "media",
+     "img": "assets/jp_crowd.jpg",
+     "pan": [
+      0.2,
+      0.7
+     ],
+     "at": 0,
+     "out": "s2-0.05"
+    },
+    {
+     "t": "title",
+     "lines": [
+      "Mặt trái ở Nhật"
+     ],
+     "at": 0.1,
+     "y": 205,
+     "size": 150
+    },
+    {
+     "t": "stat",
+     "v": "138%",
+     "u": "",
+     "k": "Độ đông giờ cao điểm, đoạn sát Shibuya, 2025",
+     "at": "s1+0.6",
+     "y": 900,
+     "i": 0,
+     "out": "s2-0.05"
+    },
+    {
+     "t": "src",
+     "text": "Giờ cao điểm ở ga Shimbashi, Tokyo, 5/6/2025 · Ảnh: AFP / Tuổi Trẻ",
+     "at": 0.4,
+     "y": 1240,
+     "out": "s2-0.05"
+    },
+    {
+     "t": "media",
+     "img": "assets/jp_tnt.jpg",
+     "pan": [
+      0.2,
+      0.7
+     ],
+     "at": "s2-0.05"
+    },
+    {
+     "t": "stat",
+     "v": "32%",
+     "u": "",
+     "k": "Trên 65 tuổi ở khu Suwa – Nagayama",
+     "at": "s2+1.8",
+     "y": 900,
+     "i": 1
+    },
+    {
+     "t": "src",
+     "text": "Minh họa: nhà bỏ hoang ở Hiroshima · Thanh Niên 20/6/2024",
+     "at": "s2+0.3",
+     "y": 1240
+    }
+   ],
+   "note": "Số liệu: Bộ Giao thông Nhật, chính quyền Tokyo, qua kết quả tìm kiếm"
+  },
+  {
+   "id": "xemay",
+   "vo": [
+    "Vậy người Nhật khuyên gì cho TP.HCM?",
+    "Tại diễn đàn {TOD|tê ô đê} Việt Nam – Nhật Bản ngày {7/12|bảy tháng mười hai}, đại diện Bộ Đất đai Nhật lưu ý:",
+    "{TOD|tê ô đê} ở Việt Nam phải xoay quanh văn hóa xe máy, có bãi gửi xe sát ga, nối êm với xe buýt điện.",
+    "Một nghiên cứu năm {2023|hai nghìn không trăm hai mươi ba} cũng cho thấy: nếu chỉ xây thêm metro,",
+    "khả năng tiếp cận giao thông công cộng ở TP.HCM chỉ tăng khoảng {1%|một phần trăm}.",
+    "Có thêm {TOD|tê ô đê}, tăng khoảng {18%|mười tám phần trăm}."
+   ],
+   "cam": [
+    {
+     "k": "map",
+     "c": [
+      106.55,
+      10.9
+     ],
+     "h": 60000,
+     "tilt": 4,
+     "az": 0
+    }
+   ],
+   "els": [
+    {
+     "t": "media",
+     "img": "assets/dd.jpg",
+     "pan": [
+      0.25,
+      0.75
+     ],
+     "at": 0,
+     "out": "s3-0.05"
+    },
+    {
+     "t": "title",
+     "lines": [
+      "Phải tính đến *xe máy*"
+     ],
+     "at": "s2",
+     "y": 600,
+     "size": 115,
+     "out": "s3-0.05"
+    },
+    {
+     "t": "src",
+     "text": "Diễn đàn TOD Việt – Nhật, 7/12/2026 · Ảnh: Công Triệu / Tuổi Trẻ",
+     "at": 0.4,
+     "y": 1240,
+     "out": "s3-0.05"
+    },
+    {
+     "t": "media",
+     "img": "assets/metro1.jpg",
+     "pan": [
+      0.7,
+      0.2
+     ],
+     "at": "s3-0.05"
+    },
+    {
+     "t": "stat",
+     "v": "+1%",
+     "u": "",
+     "k": "Chỉ xây thêm metro",
+     "at": "s4+2.5",
+     "y": 760,
+     "i": 0
+    },
+    {
+     "t": "stat",
+     "v": "+18%",
+     "u": "",
+     "k": "Xây metro kèm TOD",
+     "at": "s5+1",
+     "y": 930,
+     "i": 1
+    },
+    {
+     "t": "src",
+     "text": "ITF/OECD 2023, dẫn theo Tuổi Trẻ 8/12/2026 · Ảnh: Châu Tuấn",
+     "at": "s3+0.3",
+     "y": 1240
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "tiemnang",
+   "vo": [
+    "Quay lại TP.HCM. Dọc metro số {1|một}, chung cư cao tầng đã bám theo nhà ga.",
+    "Trục Bến Thành – Thái Mỹ có ba lợi thế:",
+    "một trục thẳng từ trung tâm lên tây bắc,",
+    "đất còn rộng từ An Hạ trở ra,",
+    "và quốc lộ mở rộng cùng thời điểm với metro."
+   ],
+   "cam": [
+    {
+     "k": "map",
+     "c": [
+      106.55,
+      10.9
+     ],
+     "h": 60000,
+     "tilt": 4,
+     "az": 0
+    }
+   ],
+   "els": [
+    {
+     "t": "media",
+     "img": "assets/metro1.jpg",
+     "pan": [
+      0.2,
+      0.8
+     ],
+     "at": 0,
+     "out": "s1-0.05"
+    },
+    {
+     "t": "src",
+     "text": "Dọc metro số 1 · Ảnh: Châu Tuấn / Tuổi Trẻ",
+     "at": 0.4,
+     "y": 1240,
+     "out": "s1-0.05"
+    },
+    {
+     "t": "media",
+     "img": "assets/ql22b.jpg",
+     "pan": [
+      0.2,
+      0.7
+     ],
+     "at": "s1-0.05"
+    },
+    {
+     "t": "title",
+     "lines": [
+      "*Tiềm năng*"
+     ],
+     "at": 0.1,
+     "y": 205,
+     "size": 170
+    },
+    {
+     "t": "stat",
+     "v": "1",
+     "u": "",
+     "k": "Trục thẳng trung tâm – tây bắc",
+     "at": "s2",
+     "y": 620,
+     "i": 0
+    },
+    {
+     "t": "stat",
+     "v": "2",
+     "u": "",
+     "k": "Còn nhiều đất từ An Hạ trở ra",
+     "at": "s3",
+     "y": 790,
+     "i": 1
+    },
+    {
+     "t": "stat",
+     "v": "3",
+     "u": "",
+     "k": "Quốc lộ 22 mở rộng cùng lúc",
+     "at": "s4",
+     "y": 960,
+     "i": 0
+    },
+    {
+     "t": "src",
+     "text": "Quốc lộ 22 · Ảnh: Ngọc Khải / Tuổi Trẻ",
+     "at": "s1+0.3",
+     "y": 1240
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "hanche",
+   "vo": [
+    "Nhưng hạn chế cũng rõ.",
+    "Riêng đoạn Tham Lương – Thái Mỹ cần khoảng {101.000 tỷ|một trăm lẻ một nghìn tỷ} đồng.",
+    "Bồi thường, giải phóng mặt bằng có thể kéo dài.",
+    "Và nếu thiếu xe buýt gom khách, vỉa hè, bãi gửi xe, người dân vẫn sẽ đi xe máy."
+   ],
+   "cam": [
+    {
+     "k": "map",
+     "c": [
+      106.55,
+      10.9
+     ],
+     "h": 60000,
+     "tilt": 4,
+     "az": 0
+    }
+   ],
+   "els": [
+    {
+     "t": "media",
+     "img": "assets/ketxe.jpg",
+     "pan": [
+      0.2,
+      0.7
+     ],
+     "at": 0
+    },
+    {
+     "t": "title",
+     "lines": [
+      "*Hạn chế*"
+     ],
+     "at": 0.1,
+     "y": 205,
+     "size": 170
+    },
+    {
+     "t": "stat",
+     "v": "101.151",
+     "u": "tỷ",
+     "k": "Vốn sơ bộ, đoạn Tham Lương – Thái Mỹ",
+     "at": "s1",
+     "y": 620,
+     "i": 0
+    },
+    {
+     "t": "stat",
+     "v": "Mặt bằng",
+     "u": "",
+     "k": "Dễ kéo dài ở nơi đông dân",
+     "at": "s2",
+     "y": 790,
+     "i": 1
+    },
+    {
+     "t": "stat",
+     "v": "Kết nối",
+     "u": "",
+     "k": "Buýt, vỉa hè, bãi gửi xe quanh ga",
+     "at": "s3",
+     "y": 960,
+     "i": 0
+    },
+    {
+     "t": "src",
+     "text": "CafeF 14/12, Tuổi Trẻ 24/9/2026 · Ảnh: Ngọc Khải",
+     "at": 0.5,
+     "y": 1240
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "nguoidan",
+   "vo": [
+    "Người có nhà gần ga cần biết hai điều.",
+    "Một: nằm trong ranh {TOD|tê ô đê} không có nghĩa là bị thu hồi đất. Đó mới là phạm vi lập quy hoạch.",
+    "Hai: khi chuyển nhượng lần đầu, mức thu thêm là {1%|một phần trăm} giá trị trong vòng {300 m|ba trăm mét} quanh ga, và {0,5%|không phẩy năm phần trăm} ở phần còn lại của khu {TOD|tê ô đê}."
+   ],
+   "cam": [
+    {
+     "k": "ride",
+     "km": 15.39,
+     "back": 700,
+     "side": 330,
+     "up": 420,
+     "ahead": 60
+    },
+    {
+     "k": "ride",
+     "km": 15.39,
+     "back": 560,
+     "side": 270,
+     "up": 330,
+     "ahead": 60,
+     "at": "end"
+    }
+   ],
+   "els": [
+    {
+     "t": "title",
+     "lines": [
+      "Nhà gần ga",
+      "*cần biết 2 điều*"
+     ],
+     "at": 0.1,
+     "y": 205,
+     "size": 150,
+     "out": "s1-0.05"
+    },
+    {
+     "t": "title",
+     "lines": [
+      "Trong ranh TOD",
+      "*chưa phải thu hồi*"
+     ],
+     "at": "s1",
+     "y": 205,
+     "size": 150,
+     "out": "s2-0.05"
+    },
+    {
+     "t": "title",
+     "lines": [
+      "Khi *chuyển nhượng*"
+     ],
+     "at": "s2",
+     "y": 205,
+     "size": 140
+    },
+    {
+     "t": "area",
+     "km": 15.39,
+     "rad": 300,
+     "at": "s2+0.3",
+     "c": "y",
+     "fill": 0.16,
+     "dur": 0.9
+    },
+    {
+     "t": "stat",
+     "v": "1%",
+     "u": "",
+     "k": "Trong 300 m quanh ga",
+     "at": "s2+2.4",
+     "y": 800,
+     "i": 0
+    },
+    {
+     "t": "stat",
+     "v": "0,5%",
+     "u": "",
+     "k": "Phần còn lại của khu TOD",
+     "at": "s2+5.2",
+     "y": 970,
+     "i": 1
+    },
+    {
+     "t": "src",
+     "text": "Sở Quy hoạch – Kiến trúc · CafeF, 20/12/2026",
+     "at": "s1+0.5",
+     "y": 1240
+    }
+   ],
+   "note": "Mô phỏng ga S5 · nhà cửa theo dữ liệu bản đồ mở",
+   "train": {
+    "from": 14.9,
+    "to": 15.8
+   },
+   "post": 0.4
+  },
+  {
+   "id": "ket",
+   "vo": [
+    "Bài học từ Nhật: {TOD|tê ô đê} thành công nhờ làm đồng bộ, kiên trì hàng chục năm, và để người dân cùng hưởng lợi.",
+    "Đừng vội mua đất chỉ vì tin đồn có ga. Hãy chờ ranh chính thức, và hỏi tại xã, phường.",
+    "Nhà anh chị gần ga nào? Để lại tên ga ở bình luận nhé."
+   ],
+   "cam": [
+    {
+     "k": "ride",
+     "km": 23.04,
+     "back": 520,
+     "side": 330,
+     "up": 240,
+     "ahead": 60
+    },
+    {
+     "k": "ride",
+     "km": 23.04,
+     "back": 700,
+     "side": 430,
+     "up": 330,
+     "ahead": 60,
+     "at": "s2"
+    },
+    {
+     "k": "ride",
+     "km": 23.04,
+     "back": 900,
+     "side": 520,
+     "up": 430,
+     "ahead": 60,
+     "at": "end"
+    }
+   ],
+   "els": [
+    {
+     "t": "tod",
+     "st": "S11",
+     "at": 0,
+     "dur": 0
+    },
+    {
+     "t": "title",
+     "lines": [
+      "Đồng bộ",
+      "*kiên trì · cùng hưởng lợi*"
+     ],
+     "at": 0.1,
+     "y": 205,
+     "size": 140,
+     "out": "s1-0.05"
+    },
+    {
+     "t": "title",
+     "lines": [
+      "Chờ *ranh chính thức*"
+     ],
+     "at": "s1",
+     "y": 205,
+     "size": 140,
+     "out": "s2-0.05"
+    },
+    {
+     "t": "title",
+     "lines": [
+      "Nhà bạn",
+      "*gần ga nào?*"
+     ],
+     "at": "s2",
+     "y": 205,
+     "size": 180
+    }
+   ],
+   "note": "Mô phỏng 3D giả định trên quỹ đất trống · chưa có đồ án được duyệt",
+   "train": {
+    "from": 22.6,
+    "to": 23.6
+   },
+   "post": 1.0
+  }
+ ]
+}

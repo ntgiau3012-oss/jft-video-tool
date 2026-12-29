@@ -122,10 +122,12 @@ for i,(sc,g) in enumerate(zip(EP['scenes'],TL['scenes'])):
         elif T in('line','area'): put(riser(min(1.6,e.get('dur',1) or .5)),a,.13)
         elif T=='lot': put(riser(.8),a,.13); put(S['ding'],a+1.1,.22)
         elif T=='build': put(S['whoosh'],a-.1,.3); [put(thud,a+(e.get('dur') or 1.8)*k/5,.22+.06*k) for k in range(1,6) if e.get('dur')!=0]
+        elif T=='tod': put(riser(min(2,e.get('dur',3) or .3)),a,.16); [put(thud,a+e['dur']*k/6,.2+.05*k) for k in range(1,7) if e.get('dur')]
+        elif T=='bars': put(S['page-turn'],a,.4); [put(tick,a+.3+k*.035,.1) for k in range(len(e['items']))]
         elif T=='wall': put(boom,a,.5)
 fx=fx[:N]; k=int(.18*SR); d=np.convolve((np.abs(vo)>.015).astype(float),np.ones(k)/k,'same'); duck=1-.62*np.clip(d*2.5,0,1)
 m=max(np.abs(L).max(),np.abs(Rr).max()); G=EP.get('music_gain',.42)/m
-x=np.stack([L*G*duck+fx*.5+vo*1.15,Rr*G*duck+fx*.5+vo*1.15],1); x=np.tanh(x/np.abs(x).max()*1.5)
+x=np.stack([L*G*duck+fx*.5+vo*1.3,Rr*G*duck+fx*.5+vo*1.3],1); x=np.tanh(x/np.abs(x).max()*1.5)
 w=wave.open(WD+'/raw.wav','wb');w.setnchannels(2);w.setsampwidth(2);w.setframerate(SR);w.writeframes((x*30000).astype(np.int16).tobytes());w.close()
-subprocess.run(['ffmpeg','-v','error','-y','-i',WD+'/raw.wav','-af','loudnorm=I=-14.2:TP=-1.2:LRA=7','-ar','48000',WD+'/audio.wav'],check=True)
+subprocess.run(['ffmpeg','-v','error','-y','-i',WD+'/raw.wav','-af',f"loudnorm=I={EP.get('lufs',-12)}:TP=-1:LRA=7",'-ar','48000',WD+'/audio.wav'],check=True)
 print(f"tổng {t:.1f}s"); [print(i,s.get('id',''),g['start'],g['dur']) for i,(s,g) in enumerate(zip(EP['scenes'],TL['scenes']))]

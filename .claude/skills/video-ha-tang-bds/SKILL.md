@@ -10,12 +10,13 @@ Mã nguồn ở `bds/` (trong kho mã, hoặc thư mục `bds/` nằm cạnh t�
 - `vanh-dai-3`: chủ yếu là ảnh và cảnh quay thật, xen bản đồ vệ tinh mới.
 - `tam-nhin-100-nam`: đọc một đồ án quy hoạch: trích trang quyết định có tô vàng, bản đồ tô màu theo xã, ảnh và cảnh quay thật.
 - `san-bay-long-thanh`: phân tích một tin lớn, có mô hình 3D cả sân bay (máy bay cất cánh, nhà ga, ranh dự án).
+- `tod-ben-thanh-thai-my`: video dài 4–5 phút về các khu TOD, có biểu đồ, so sánh với Nhật và khối nhà giả định quanh ga.
 - `lo-dat-mau`: chào bán lô đất, mô phỏng công trình giả định.
 
 ## Phong cách
 - Nền vệ tinh tối, trời navy `#0b172b`; xanh tuyến `#3b7dff`; vàng nhấn `#ffb31a`; đỏ khoanh/ghim `#e5263b`.
 - Tiêu đề: League Gothic in hoa; chữ viết tay: Great Vibes; phụ đề và ghi chú: Montserrat. Cả ba có đủ dấu tiếng Việt.
-- Giọng mặc định (người dùng đã chốt): `vi-VN-NamMinhNeural` +16%, tự áp dụng khi tệp tập không ghi `voice`. Không tự đổi giọng nếu người dùng không yêu cầu. Khi được yêu cầu: giọng nữ `vi-VN-HoaiMyNeural`, hoặc kiểu bản tin `"voice":{"style":"tin-tuc"}` (thông số ở `STYLES` trong `bds/build.py`; nghe thử: `python3 tools/voice_test.py OUTDIR "câu đọc"`). Không sao chép (clone) giọng người khác từ video có sẵn; chỉ dùng giọng thu của chính người dùng hoặc người đã đồng ý. Kèm theo nhạc tự tạo 104 BPM, tự nhỏ khi có giọng; −14 LUFS.
+- Giọng mặc định (người dùng đã chốt): `vi-VN-NamMinhNeural` +16%, tự áp dụng khi tệp tập không ghi `voice`. Không tự đổi giọng nếu người dùng không yêu cầu. Khi được yêu cầu: giọng nữ `vi-VN-HoaiMyNeural`, hoặc kiểu bản tin `"voice":{"style":"tin-tuc"}` (thông số ở `STYLES` trong `bds/build.py`; nghe thử: `python3 tools/voice_test.py OUTDIR "câu đọc"`). Không sao chép (clone) giọng người khác từ video có sẵn; chỉ dùng giọng thu của chính người dùng hoặc người đã đồng ý. Kèm theo nhạc tự tạo 104 BPM, tự nhỏ khi có giọng; −12 LUFS (người dùng muốn to hơn; đổi bằng `lufs` trong tệp tập).
 - 65–85 giây, 10–13 cảnh. Hook 3D → tư liệu → toàn tuyến → bay dọc tuyến → số liệu → trạng thái pháp lý → câu hỏi bình luận.
 
 ## Quy trình
@@ -74,6 +75,14 @@ Mã nguồn ở `bds/` (trong kho mã, hoặc thư mục `bds/` nằm cạnh t�
 
 ## Đóng gói
 - `cd bds && python3 tools/pack_skill.py` → `output/video-ha-tang-bds.zip` (không chứa thông tin liên hệ và ảnh báo).
+
+## Khu TOD, biểu đồ, cảnh 3D chân thực
+- Khối nhà TOD giả định: khai báo `tod` trong tệp tập, chạy `python3 tools/prep_tod.py GEO data/<slug> episodes/x.json episodes/x.geo.json`. Công cụ chỉ đặt nhà trên ô đất trống (không đè nhà, đường, nước có thật). Trong cảnh: `{"t":"tod","st":"S11","at":1,"dur":3}`; `dur:0` = đã mọc sẵn. Luôn ghi "giả định, chưa có đồ án được duyệt".
+- Vòng bán kính quanh ga: `area` với `km` (hoặc `geo`) + `rad` (mét).
+- Biểu đồ cột: phần tử `bars`. Xem mẫu ở cảnh `do` của `tod-ben-thanh-thai-my`.
+- `railFrom`: km bắt đầu có cầu cạn. Ga ngầm ghi `u:1` để không dựng ga nổi.
+- Cảnh 3D nhìn từ rất cao: đặt `high` cho cảnh. `shadowMap: 4096` cho bóng đổ nét.
+- Không có ảnh thật đúng nơi được nhắc thì ghi rõ ảnh chụp ở đâu, hoặc vẽ sơ đồ và ghi "minh họa".
 
 ## Lưu ý
 - Cần mạng tới `speech.platform.bing.com`, `*.amazonaws.com` và các trang báo muốn trích.
