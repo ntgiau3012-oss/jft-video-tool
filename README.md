@@ -13,7 +13,7 @@ python3 + numpy, ffmpeg, curl, node + playwright (chromium). Mạng phải tới
    `PREVIEW=2,9,20 ./make.sh episodes/epXX.json` → ảnh ở `work/<slug>/preview_*.png`
 3. Render: `./make.sh episodes/epXX.json` → `output/<slug>.mp4` (~2 phút).
 
-4. Ảnh bìa: `node cover.js work/<slug> output/epXX_cover.png` (tập cần có trường `cover`; hình băng chuyền nằm trong `template/cover.html`).
+4. Ảnh bìa: `node cover.js work/<slug> output/epXX_cover.png` (tập cần có trường `cover`; `cover.art` là tên hình trong `template/art/`).
 5. Nội dung đăng TikTok: lưu ở `posts/epXX.md`.
 
 ## Các trường trong file tập
@@ -35,9 +35,11 @@ python3 + numpy, ffmpeg, curl, node + playwright (chromium). Mạng phải tới
 - Tập 9 – `ep09.json`: 5 câu khi ốm, mệt ở chỗ làm
 - Tập 10 – `ep10.json`: 5 câu khi máy hỏng ở xưởng
 - Tập 11 – `ep11.json`: 5 câu khi lỡ làm ra hàng lỗi
-- Tập 12 (đã hé lộ ở cuối Tập 11): 5 câu khi bàn giao ca
+- Tập 12 – `ep12.json`: 5 câu khi bàn giao ca
+- Tập 13 (đã hé lộ ở cuối Tập 12): 5 câu khi bị sếp nhắc nhở
 
 ## Mẹo
+- Âm lượng tự đưa về -11 LUFS; muốn to/nhỏ hơn: `LOUD=-9 ./make.sh …` (số càng gần 0 càng to).
 - Chữ con dấu (`hook.stamp`) tự thu nhỏ theo độ dài; vẫn nên giữ ngắn (≤ 10 ký tự) cho mạnh.
 - Lời đọc tiếng Việt (`vo_*`) nên tránh chữ Nhật/romaji; nếu cần, viết theo cách đọc tiếng Việt (vd "san" → "xan").
 - Mọi mốc hoạt hình tự khớp theo độ dài giọng đọc (file `work/<slug>/timeline.js`).

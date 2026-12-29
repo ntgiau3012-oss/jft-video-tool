@@ -1,0 +1,10 @@
+<svg id="art" class="a" viewBox="0 0 1080 890" stroke="#1B2A4A" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+ <rect x="-20" y="585" width="1120" height="60" fill="#5B6B8C"/>
+ <g fill="#fff"><circle cx="90" cy="690" r="42"/><circle cx="315" cy="690" r="42"/><circle cx="540" cy="690" r="42"/><circle cx="765" cy="690" r="42"/><circle cx="990" cy="690" r="42"/></g>
+ <g fill="#1B2A4A"><circle cx="90" cy="690" r="8"/><circle cx="315" cy="690" r="8"/><circle cx="540" cy="690" r="8"/><circle cx="765" cy="690" r="8"/><circle cx="990" cy="690" r="8"/></g>
+ <rect x="-20" y="735" width="1120" height="200" fill="#1B2A4A"/>
+ <g id="ok"><rect x="70" y="365" width="230" height="220" rx="10" fill="#E0A565"/><rect x="160" y="365" width="50" height="75" fill="#FFF0D6"/><circle cx="185" cy="512" r="42" fill="#2EC4B6"/><path d="M166 513l14 15 26-30" fill="none" stroke="#fff" stroke-width="11"/></g>
+ <use href="#ok" x="710"/>
+ <g transform="rotate(-7 400 581)"><path d="M400 325L530 325L478 262L345 262Z" fill="#FFB9C3"/><path d="M680 325L550 325L602 262L735 262Z" fill="#FFB9C3"/>
+ <rect x="400" y="325" width="280" height="260" rx="10" fill="#FF8FA0"/><path d="M455 325l28 48-24 34 36 44" fill="none"/><circle cx="555" cy="480" r="66" fill="#FF3B5C"/><path d="M530 455l50 50M580 455l-50 50" stroke="#fff" stroke-width="17"/></g>
+</svg>

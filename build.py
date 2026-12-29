@@ -84,11 +84,21 @@ for e in tl['items']:
     s=e['start']; whoosh(s); pop(s+.05); pop(s+e['wrong']); buzz(s+e['strike']); ding(s+e['right']); pop(s+e['tip'])
 c=tl['cta']; whoosh(c['start']); ding(c['start']+c['follow'])
 # ducking envelope
-lv=np.abs(vo); k=int(.25*SR); duck=np.convolve((lv>.02).astype(float),np.ones(k)/k,'same')
+lv=np.abs(vo); k=int(.25*SR); cs=np.cumsum(np.pad((lv>.02).astype(float),(k//2+1,k//2))); duck=(cs[k:]-cs[:-k])/k  # trung bình trượt, k lẻ
 musg=.55-.38*np.clip(duck*3,0,1)
 mix=music*musg+sfx*.8+vo*1.25
 mix=mix/np.max(np.abs(mix))*.92
 w=wave.open(WD+'/audio.wav','wb');w.setnchannels(2);w.setsampwidth(2);w.setframerate(SR)
 w.writeframes((np.stack([mix,mix],1)*32767).astype(np.int16).tobytes());w.close()
+# --- âm lượng: đưa về LUFS (mặc định -11), chặn đỉnh để không vỡ tiếng ---
+def lufs(f):
+    e=subprocess.run(['ffmpeg','-hide_banner','-nostats','-i',f,'-af','ebur128','-f','null','-'],capture_output=True,text=True,check=True).stderr
+    return float(e.rsplit('I:',1)[1].split()[0])
+LOUD=float(os.environ.get('LOUD','-11')); A=WD+'/audio.wav'; R=WD+'/audio_raw.wav'; os.replace(A,R)
+base=lufs(R); g=LOUD-base
+for _ in range(3):
+    subprocess.run(['ffmpeg','-v','error','-y','-i',R,'-af',f'volume={g}dB,aresample=176400,alimiter=limit=0.84:attack=5:release=60:level=disabled,aresample={SR}',A],check=True)
+    now=lufs(A); g+=LOUD-now
+print('loudness %.1f -> %.1f LUFS'%(base,now))
 open(WD+'/episode.js','w',encoding='utf-8').write('window.EP='+json.dumps(EP,ensure_ascii=False)+';')
 print('duration %.1fs'%T)

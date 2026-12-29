@@ -1,0 +1,49 @@
+{
+  "series": "NÓI ĐÚNG Ở CHỖ LÀM",
+  "episode": 12,
+  "slug": "ep12_5-cau-khi-ban-giao-ca",
+  "hook": {
+    "line1": "Bàn giao <span>nói thiếu</span>",
+    "line2": "khổ ca sau",
+    "stamp": "NÓI ĐỦ Ý!",
+    "line3": "5 câu <i>khi bàn giao ca</i>",
+    "emoji": "📋",
+    "vo1": "Bàn giao ca mà nói thiếu là khổ cả ca sau!",
+    "vo2": "Phải nói đủ ý! Năm câu khi bàn giao ca bạn nhớ học liền."
+  },
+  "cover": {
+    "line1": "BÀN GIAO CA",
+    "line2": "NÓI THIẾU",
+    "line3": "là khổ ca sau!",
+    "wrong": "あとはよろしく",
+    "badge": "5 câu<br>phải nhớ",
+    "art": "ban-giao-ca.svg"
+  },
+  "vo_wrong": "Đừng nói",
+  "vo_right": "mà hãy nói",
+  "items": [
+    {"sit":"Hết ca, muốn <em>bắt&nbsp;đầu bàn&nbsp;giao</em>","w":"あとはよろしく","wr":"ato wa yoroshiku","r":"引き継ぎをお願いします","rr":"hikitsugi wo onegai shimasu",
+     "tip":"💡 <b>よろしく</b> rồi đi luôn là phủi việc.<br>Từ cần nhớ: <b>引き継ぎ</b> (bàn giao).",
+     "vo_sit":"Tình huống một: hết ca, muốn bắt đầu bàn giao.","vo_tip":"Nói nhờ nhé rồi đi luôn thì như phủi việc, hãy mời ca sau cùng bàn giao."},
+    {"sit":"Có một máy <em>chạy&nbsp;không&nbsp;ổn</em>","w":"特にないです","wr":"toku ni nai desu","r":"3番の機械の調子が悪いです","rr":"san-ban no kikai no choushi ga warui desu",
+     "tip":"💡 Nói rõ <b>máy số mấy</b>:<br><b>〜番の機械</b> + <b>調子が悪い</b> (không ổn).",
+     "vo_sit":"Tình huống hai: có một máy chạy không ổn.","vo_tip":"Đừng bảo không có gì, hãy nói rõ máy số mấy đang chạy không ổn."},
+    {"sit":"Hết giờ mà <em>hàng&nbsp;chưa&nbsp;làm&nbsp;xong</em>","w":"終わりませんでした","wr":"owarimasen deshita","r":"あと50個残っています","rr":"ato gojukko nokotte imasu",
+     "tip":"💡 Ca sau cần biết <b>còn bao nhiêu</b>:<br><b>あと</b> + số lượng + <b>残っています</b>.",
+     "vo_sit":"Tình huống ba: hết giờ mà hàng chưa làm xong.","vo_tip":"Chỉ nói chưa xong thì chưa đủ, hãy báo con số cụ thể còn lại bao nhiêu cái."},
+    {"sit":"Bạn nhận ca, <em>nghe&nbsp;chưa&nbsp;chắc</em>","w":"はい、はい","wr":"hai, hai","r":"念のため、確認させてください","rr":"nen no tame, kakunin sasete kudasai",
+     "tip":"💡 <b>念のため</b> = để cho chắc.<br>Nói xong, nhắc lại từng ý bạn vừa nghe.",
+     "vo_sit":"Tình huống bốn: bạn nhận ca, nghe chưa chắc.","vo_tip":"Đừng dạ dạ cho qua, hãy xin xác nhận lại cho chắc rồi nhắc lại từng ý."},
+    {"sit":"Sắp về mới nhớ <em>quên&nbsp;báo&nbsp;một&nbsp;việc</em>","w":"忘れました","wr":"wasuremashita","r":"一つ伝え忘れたことがあります","rr":"hitotsu tsutaewasureta koto ga arimasu",
+     "tip":"💡 <b>伝え忘れる</b> = quên báo.<br>Nhớ ra lúc nào thì báo ngay lúc đó.",
+     "vo_sit":"Tình huống năm: sắp về mới nhớ quên báo một việc.","vo_tip":"Đừng ngại quay lại, hãy nói là còn một việc quên báo rồi kể rõ việc đó."}
+  ],
+  "cta": {
+    "title": "Bạn đúng<br>mấy câu? 🤔",
+    "sub": "Comment số câu bạn đúng 👇",
+    "button": "＋ Follow học tiếp",
+    "footer": "👉 Tập sau: 5 câu khi bị sếp nhắc nhở",
+    "vo1": "Bạn đúng mấy câu? Comment số câu ngay bên dưới nhé!",
+    "vo2": "Follow để xem tập sau: năm câu cần nói khi bị sếp nhắc nhở!"
+  }
+}

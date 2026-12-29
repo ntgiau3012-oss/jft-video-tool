@@ -16,7 +16,8 @@
     "line2": "HÀNG LỖI",
     "line3": "nói sao với sếp?",
     "wrong": "失敗しました",
-    "badge": "5 câu<br>phải nhớ"
+    "badge": "5 câu<br>phải nhớ",
+    "art": "hang-loi.svg"
   },
   "vo_wrong": "Đừng nói",
   "vo_right": "mà hãy nói",
