@@ -11,6 +11,7 @@ Mã nguồn ở `bds/` (trong kho mã, hoặc thư mục `bds/` nằm cạnh t�
 - `tam-nhin-100-nam`: đọc một đồ án quy hoạch: trích trang quyết định có tô vàng, bản đồ tô màu theo xã, ảnh và cảnh quay thật.
 - `san-bay-long-thanh`: phân tích một tin lớn, có mô hình 3D cả sân bay (máy bay cất cánh, nhà ga, ranh dự án).
 - `lo-dat-mau`: chào bán lô đất, mô phỏng công trình giả định.
+- `18-tuyen-metro`: cả mạng lưới nhiều tuyến theo mốc thời gian, biểu đồ động, ảnh và cảnh quay thật (3 phút).
 
 ## Phong cách
 - Nền vệ tinh tối, trời navy `#0b172b`; xanh tuyến `#3b7dff`; vàng nhấn `#ffb31a`; đỏ khoanh/ghim `#e5263b`.
@@ -35,6 +36,16 @@ Mã nguồn ở `bds/` (trong kho mã, hoặc thư mục `bds/` nằm cạnh t�
 - `props`: `depot`, `kcn` (km, off: + bên phải / − bên trái hướng đi, w, d). `train`: {from,to} km.
 
 - Tuyến khác trên bản đồ: `line` + `pts` [[kinh độ, vĩ độ],...] và màu `c`: b xanh, y vàng, w trắng, r đỏ, g lục, c lơ, p hồng. Hướng tuyến chưa công bố thì vẽ khái quát và ghi "minh họa". `area` nhận `a` (độ đậm viền).
+
+## Biểu đồ và mạng nhiều tuyến
+- Mẫu đủ các phần tử: `episodes/18-tuyen-metro.json`. Mã ở `template/charts.js`.
+- `routes` ở gốc tệp tập: `{"6a":[[kinh độ, vĩ độ],...]}`. Vẽ nhiều tuyến một lần bằng `net`, một tuyến bằng `line` + `"r":"6a"`; `run:true` cho chấm tàu chạy dọc tuyến; `badge` là số tuyến gắn trên bản đồ.
+- `bars` cột 3D, `donut` hai vòng phần trăm (`a`, `b`), `split` thanh chia phần, `zone` vòng bán kính quanh ga (mét), `tl` trục thời gian, `card` thẻ tên tuyến, `legend` bảng đủ tuyến. Các phần tử này tự có tiếng động và nằm trên ảnh `media`.
+- `label` nhận `px:[x,y]` để chỉ vào một điểm trên màn hình thay vì trên bản đồ.
+- Nhiều thẻ `card` thì cho thẻ cũ `out` khi thẻ mới vào, không xếp chồng che bản đồ.
+- `capMax` (số ký tự) cắt câu dài thành nhiều đoạn phụ đề; `cap` chỉnh vị trí. Vùng an toàn TikTok: nội dung trong x 36–930, y 130–1320.
+- Âm lượng: `vo_gain` (giọng), `duck` (nhạc khi có giọng), `lufs` (tổng). Người dùng muốn giọng to hơn: 1.4, 0.7, −13.
+- `.geo.json` nhận `obox` để giới hạn vùng tải nhà, đường khi `wide` rộng cả vùng.
 
 ## Ảnh và cảnh quay thật toàn khung
 - Người dùng muốn "chân thật" thì ưu tiên kiểu này thay cho cảnh 3D: `{"t":"media","img":"assets/<slug>/a.jpg","pan":[0.2,0.6]}`; `pan` là vị trí khung nhìn đầu và cuối (0 trái, 1 phải), `zoom`, `dark` (0–1, làm tối khi đặt số liệu lên trên).

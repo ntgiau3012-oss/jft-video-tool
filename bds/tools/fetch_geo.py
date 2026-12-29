@@ -15,7 +15,8 @@ CA=os.environ.get('SSL_CERT_FILE');B=C['bbox'];F=pc.field
 s3=fs.S3FileSystem(anonymous=True,region='us-west-2',**({'proxy_options':os.environ['HTTPS_PROXY']} if os.environ.get('HTTPS_PROXY') else {}),**({'tls_ca_file_path':CA} if CA else {}))
 REL=C.get('overture') or sorted(x.base_name for x in s3.get_file_info(fs.FileSelector('overturemaps-us-west-2/release')))[-1]
 def q(n,th,ty,cols,w=None):
-    f=(F('bbox','xmin')<B[2])&(F('bbox','xmax')>B[0])&(F('bbox','ymin')<B[3])&(F('bbox','ymax')>B[1])
+    Q=C.get('obox') or B  # obox: khung nhỏ hơn bbox để khỏi tải nhà, đường của cả vùng
+    f=(F('bbox','xmin')<Q[2])&(F('bbox','xmax')>Q[0])&(F('bbox','ymin')<Q[3])&(F('bbox','ymax')>Q[1])
     if w is not None: f=f&w
     t=ds.dataset(f'overturemaps-us-west-2/release/{REL}/theme={th}/type={ty}/',filesystem=s3,format='parquet').to_table(columns=cols,filter=f);pq.write_table(t,f'{G}/{n}.parquet');print(n,len(t),flush=True)
 J=[('allroads','transportation','segment',['class','names','geometry'],F('subtype')=='road'),('landuse','base','land_use',['class','names','geometry'],F('class').isin(['industrial','residential','commercial'])),
@@ -50,10 +51,14 @@ def mosaic(bb,W,res,ov):
         a=np.zeros_like(o)
         with rasterio.open(f'https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/{s}/TCI.tif',**({'overview_level':ov} if ov is not None else {})) as r:
             for i in range(3): reproject(rasterio.band(r,i+1),a[i],dst_transform=T,dst_crs=3857,resampling=res)
-        v=a.max(0)>3;o[:,v]=a[:,v]
+        v=a.max(0)>3;w=v&(o.max(0)>3)&(o.max(0)<150)&(a.max(0)<150)
+        if w.sum()>20000:  # cân màu với cảnh đã ghép để bớt lộ đường nối
+            for i in range(3): g=np.clip(np.median(o[i][w])/max(1,np.median(a[i][w])),.7,1.45);a[i]=np.clip(a[i]*g,0,255)
+            v&=~((a.min(0)>135)&(o.max(0)>3)&(o.min(0)<110))  # chỗ có mây thì giữ cảnh trước
+        o[:,v]=a[:,v]
     z=o.max(0)<8;o[:,z]=np.array([[52],[62],[44]]);return np.moveaxis(o,0,2)
 if CA: os.environ['CURL_CA_BUNDLE']=CA
-Image.fromarray(mosaic(B,5000,Resampling.cubic,None)).save(G+'/sat.png')
+if not os.path.exists(G+'/sat.png'): Image.fromarray(mosaic(B,5000,Resampling.cubic,None)).save(G+'/sat.png')
 cx,cy=(B[0]+B[2])/2,(B[1]+B[3])/2;wb=C.get('wide') or [cx-.47,cy-.5,cx+.47,cy+.5];Image.fromarray(mosaic(wb,4096,Resampling.average,0)).save(O+'/sat_w.jpg',quality=90)
 la,lo=R[len(R)//2][1],R[len(R)//2][0];Re=6378137;kk=math.cos(math.radians(la));Y=lambda t:math.log(math.tan(math.pi/4+math.radians(t)/2))*Re
 json.dump([v for p in((wb[0],wb[1]),(wb[2],wb[3])) for v in((math.radians(p[0])-math.radians(lo))*Re*kk,(Y(p[1])-Y(la))*kk)],open(O+'/sat_w.json','w'))

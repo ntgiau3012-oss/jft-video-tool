@@ -30,7 +30,7 @@ AF=V.pop('af','anull') if 'af' in V else 'anull'; GAP=V.pop('gap',.16)
 async def tts(text):
     k=hashlib.md5((text+json.dumps(V)).encode()).hexdigest()[:12]; f=f'{WD}/vo/{k}'
     if not os.path.exists(f+'.json'):
-        c=edge_tts.Communicate(text,V.get('name','vi-VN-NamMinhNeural'),rate=V.get('rate','+14%'),pitch=V.get('pitch','+0Hz'),boundary='WordBoundary'); w=[]
+        c=edge_tts.Communicate(text,V.get('name','vi-VN-NamMinhNeural'),rate=V.get('rate','+14%'),pitch=V.get('pitch','+0Hz'),boundary='WordBoundary',receive_timeout=8,connect_timeout=8); w=[]
         with open(f+'.mp3','wb') as o:
             async for x in c.stream():
                 if x['type']=='audio': o.write(x['data'])
@@ -38,14 +38,14 @@ async def tts(text):
         json.dump(w,open(f+'.json','w'),ensure_ascii=False)
     return f
 async def allt():
-    s=asyncio.Semaphore(2)
+    s=asyncio.Semaphore(4)
     async def g(x):
-        for k in range(4):
+        for k in range(14):  # dịch vụ hay treo từng câu: bỏ sớm, thử lại nhiều lần
             try:
                 async with s: return await tts(x)
-            except (edge_tts.exceptions.EdgeTTSException,OSError):
-                if k==3: raise
-                await asyncio.sleep(4*(k+1))
+            except (edge_tts.exceptions.EdgeTTSException,OSError,asyncio.TimeoutError):
+                if k==13: raise
+                await asyncio.sleep(1+k*.5)
     return await asyncio.gather(*[g(' '.join(b for _,b in toks(l))) for sc in EP['scenes'] for l in sc.get('vo',[])])
 F=iter(asyncio.run(allt())); clips=[]; TL={'scenes':[]}; t=0
 for sc in EP['scenes']:
@@ -123,9 +123,17 @@ for i,(sc,g) in enumerate(zip(EP['scenes'],TL['scenes'])):
         elif T=='lot': put(riser(.8),a,.13); put(S['ding'],a+1.1,.22)
         elif T=='build': put(S['whoosh'],a-.1,.3); [put(thud,a+(e.get('dur') or 1.8)*k/5,.22+.06*k) for k in range(1,6) if e.get('dur')!=0]
         elif T=='wall': put(boom,a,.5)
+        elif T in('card','badge'): put(pl(e.get('note',72),1),a,.30); put(pop,a,.16)
+        elif T=='tl': put(S['whoosh'],a-.05,.3); put(S['ding'],a+1.05,.22)
+        elif T in('bars','donut','split','zone'):
+            q=e.get('bars') or e.get('seg') or e.get('rs') or [e['a'],e['b']]
+            for k,b in enumerate(q):
+                c=o+tm(b.get('at'),g); put(riser(.75),c,.2); [put(tick,c+.9*(1-(1-j/14)**2),.2) for j in range(14)]; [put(pl(m_+2*k,1),c+.72+j*.07,.34) for j,m_ in enumerate((69,72,76))]; put(thud,c+.85,.8)
+            if T=='bars': put(boom,c+.9,.7); put(S['ding'],c+1.0,.35)
+        elif T=='legend': [put(tick,a+k*.07,.22) for k in range(len(e['items']))]; put(S['ding'],a+.07*len(e['items'])+.1,.35)
 fx=fx[:N]; k=int(.18*SR); d=np.convolve((np.abs(vo)>.015).astype(float),np.ones(k)/k,'same'); duck=1-.62*np.clip(d*2.5,0,1)
-m=max(np.abs(L).max(),np.abs(Rr).max()); G=EP.get('music_gain',.42)/m
-x=np.stack([L*G*duck+fx*.5+vo*1.15,Rr*G*duck+fx*.5+vo*1.15],1); x=np.tanh(x/np.abs(x).max()*1.5)
+m=max(np.abs(L).max(),np.abs(Rr).max()); G=EP.get('music_gain',.42)/m; VG=1.15*EP.get('vo_gain',1); duck=1-EP.get('duck',.62)*np.clip(d*2.5,0,1)  # vo_gain>1: lời dẫn to hơn so với nhạc
+x=np.stack([L*G*duck+fx*.5+vo*VG,Rr*G*duck+fx*.5+vo*VG],1); x=np.tanh(x/np.abs(x).max()*1.5)
 w=wave.open(WD+'/raw.wav','wb');w.setnchannels(2);w.setsampwidth(2);w.setframerate(SR);w.writeframes((x*30000).astype(np.int16).tobytes());w.close()
-subprocess.run(['ffmpeg','-v','error','-y','-i',WD+'/raw.wav','-af','loudnorm=I=-14.2:TP=-1.2:LRA=7','-ar','48000',WD+'/audio.wav'],check=True)
+subprocess.run(['ffmpeg','-v','error','-y','-i',WD+'/raw.wav','-af','loudnorm=I='+str(EP.get('lufs',-14.2))+':TP=-1.2:LRA=7','-ar','48000',WD+'/audio.wav'],check=True)
 print(f"tổng {t:.1f}s"); [print(i,s.get('id',''),g['start'],g['dur']) for i,(s,g) in enumerate(zip(EP['scenes'],TL['scenes']))]

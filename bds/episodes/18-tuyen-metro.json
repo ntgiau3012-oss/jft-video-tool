@@ -1,0 +1,2390 @@
+{
+ "slug": "18-tuyen-metro",
+ "brand": "",
+ "bpm": 104,
+ "voice": {
+  "name": "vi-VN-NamMinhNeural",
+  "rate": "+16%",
+  "af": "highpass=f=80,equalizer=f=3000:t=q:w=1:g=3,acompressor=threshold=-20dB:ratio=3:attack=6:release=120:makeup=1.8,alimiter=limit=0.95:level=false"
+ },
+ "vo_gain": 1.4,
+ "duck": 0.7,
+ "lufs": -13,
+ "note": "Sơ đồ minh họa · hướng tuyến và vị trí ga chưa phải thiết kế cuối cùng",
+ "foot": "Ảnh vệ tinh: Copernicus Sentinel-2 · Bản đồ: Overture Maps, © OpenStreetMap",
+ "capMax": 62,
+ "cap": {
+  "left": "50px",
+  "width": "880px"
+ },
+ "stations": [
+  {
+   "id": "Tân Cảng",
+   "km": 1.0
+  },
+  {
+   "id": "Thảo Điền",
+   "km": 2.14
+  },
+  {
+   "id": "An Phú",
+   "km": 3.1
+  },
+  {
+   "id": "Rạch Chiếc",
+   "km": 4.82
+  },
+  {
+   "id": "Phước Long",
+   "km": 6.3
+  },
+  {
+   "id": "Bình Thái",
+   "km": 7.7
+  },
+  {
+   "id": "Thủ Đức",
+   "km": 9.44
+  },
+  {
+   "id": "Khu Công nghệ cao",
+   "km": 11.8
+  },
+  {
+   "id": "Đại học Quốc gia",
+   "km": 13.38
+  },
+  {
+   "id": "Bến xe Suối Tiên",
+   "km": 15.3
+  }
+ ],
+ "props": [],
+ "cover": {
+  "t": 3,
+  "tag": "QUY HOẠCH ĐẾN 2050",
+  "lines": [
+   "18 tuyến metro",
+   "*đi qua đâu?*"
+  ],
+  "chips": [
+   [
+    "960",
+    "KM"
+   ],
+   [
+    "18",
+    "TUYẾN"
+   ]
+  ],
+  "q": "Tuyến nào gần nhà bạn?"
+ },
+ "scenes": [
+  {
+   "id": "hook",
+   "tr": "none",
+   "boom": true,
+   "train": {
+    "from": 1.62,
+    "to": 2.2
+   },
+   "train2": 2.6,
+   "note": "Mô phỏng 3D minh họa trên dữ liệu nhà, đường thật",
+   "vo": [
+    "Mười tám tuyến metro, dài khoảng {960 km.|chín trăm sáu mươi ki lô mét.}",
+    "Đó là {TP.HCM|thành phố Hồ Chí Minh} vào năm {2050.|hai nghìn không trăm năm mươi.}",
+    "Tuyến nào sẽ đi qua chỗ bạn?"
+   ],
+   "cam": [
+    {
+     "k": "ride",
+     "km": 1.62,
+     "back": -50,
+     "side": 46,
+     "up": 26,
+     "ahead": -40,
+     "ty": 17
+    },
+    {
+     "k": "ride",
+     "km": 1.84,
+     "back": 60,
+     "side": 64,
+     "up": 44,
+     "ahead": 60,
+     "ty": 17,
+     "at": "s1"
+    },
+    {
+     "k": "ride",
+     "km": 2.12,
+     "back": 330,
+     "side": 90,
+     "up": 190,
+     "ahead": 300,
+     "ty": 17,
+     "at": "end"
+    }
+   ],
+   "els": [
+    {
+     "t": "title",
+     "at": 0,
+     "lines": [
+      "18 tuyến metro",
+      "*TP.HCM 2050*"
+     ],
+     "y": 190,
+     "size": 168
+    },
+    {
+     "t": "count",
+     "at": 1.96,
+     "out": "s2-0.1",
+     "to": 960,
+     "unit": "KM",
+     "y": 610,
+     "sub": "Quyết định 7308/QĐ-UBND ngày 31/10/2026"
+    },
+    {
+     "t": "label",
+     "at": "s2",
+     "km": 2.35,
+     "text": "Tuyến nào gần nhà bạn?",
+     "s": "y",
+     "dy": -260
+    }
+   ]
+  },
+  {
+   "id": "toancanh",
+   "riser": true,
+   "vo": [
+    "Mạng lưới này phủ từ Bàu Bàng, Phú Giáo xuống Cần Giờ, Vũng Tàu, và nối luôn sân bay Long Thành."
+   ],
+   "post": 0.5,
+   "cam": [
+    {
+     "k": "map",
+     "c": [
+      106.76,
+      10.8
+     ],
+     "h": 60000,
+     "tilt": 38,
+     "az": -12
+    },
+    {
+     "k": "map",
+     "c": [
+      106.97,
+      10.68
+     ],
+     "h": 225000,
+     "tilt": 12,
+     "az": 0,
+     "at": "end-0.4"
+    }
+   ],
+   "els": [
+    {
+     "t": "line",
+     "r": "hcm",
+     "at": 0,
+     "dur": 2.6,
+     "a": 0.75,
+     "w": 0.006,
+     "mute": true
+    },
+    {
+     "t": "net",
+     "rs": [
+      "1a"
+     ],
+     "at": 0.1,
+     "dur": 1.9,
+     "w": 0.012,
+     "mute": false
+    },
+    {
+     "t": "net",
+     "rs": [
+      "2a"
+     ],
+     "at": 0.2,
+     "dur": 1.9,
+     "w": 0.012,
+     "mute": true
+    },
+    {
+     "t": "net",
+     "rs": [
+      "2b"
+     ],
+     "at": 0.30000000000000004,
+     "dur": 1.9,
+     "w": 0.012,
+     "mute": true
+    },
+    {
+     "t": "net",
+     "rs": [
+      "2c"
+     ],
+     "at": 0.4,
+     "dur": 1.9,
+     "w": 0.012,
+     "mute": true
+    },
+    {
+     "t": "net",
+     "rs": [
+      "2d"
+     ],
+     "at": 0.5,
+     "dur": 1.9,
+     "w": 0.012,
+     "mute": true
+    },
+    {
+     "t": "net",
+     "rs": [
+      "12a"
+     ],
+     "at": 0.6,
+     "dur": 1.9,
+     "w": 0.012,
+     "mute": false
+    },
+    {
+     "t": "net",
+     "rs": [
+      "17a"
+     ],
+     "at": 0.7000000000000001,
+     "dur": 1.9,
+     "w": 0.012,
+     "mute": true
+    },
+    {
+     "t": "net",
+     "rs": [
+      "3a"
+     ],
+     "at": 0.8,
+     "dur": 1.9,
+     "w": 0.012,
+     "mute": true
+    },
+    {
+     "t": "net",
+     "rs": [
+      "6a"
+     ],
+     "at": 0.9,
+     "dur": 1.9,
+     "w": 0.012,
+     "mute": true
+    },
+    {
+     "t": "net",
+     "rs": [
+      "6b"
+     ],
+     "at": 1.0,
+     "dur": 1.9,
+     "w": 0.012,
+     "mute": true
+    },
+    {
+     "t": "net",
+     "rs": [
+      "4a"
+     ],
+     "at": 1.1,
+     "dur": 1.9,
+     "w": 0.012,
+     "mute": false
+    },
+    {
+     "t": "net",
+     "rs": [
+      "5a"
+     ],
+     "at": 1.2000000000000002,
+     "dur": 1.9,
+     "w": 0.012,
+     "mute": true
+    },
+    {
+     "t": "net",
+     "rs": [
+      "7a"
+     ],
+     "at": 1.3000000000000003,
+     "dur": 1.9,
+     "w": 0.012,
+     "mute": true
+    },
+    {
+     "t": "net",
+     "rs": [
+      "9a"
+     ],
+     "at": 1.4000000000000001,
+     "dur": 1.9,
+     "w": 0.012,
+     "mute": true
+    },
+    {
+     "t": "net",
+     "rs": [
+      "14a"
+     ],
+     "at": 1.5000000000000002,
+     "dur": 1.9,
+     "w": 0.012,
+     "mute": true
+    },
+    {
+     "t": "net",
+     "rs": [
+      "8a"
+     ],
+     "at": 1.6,
+     "dur": 1.9,
+     "w": 0.012,
+     "mute": false
+    },
+    {
+     "t": "net",
+     "rs": [
+      "13a"
+     ],
+     "at": 1.7000000000000002,
+     "dur": 1.9,
+     "w": 0.012,
+     "mute": true
+    },
+    {
+     "t": "net",
+     "rs": [
+      "3b"
+     ],
+     "at": 1.8000000000000003,
+     "dur": 1.9,
+     "w": 0.012,
+     "mute": true
+    },
+    {
+     "t": "net",
+     "rs": [
+      "9b"
+     ],
+     "at": 1.9000000000000001,
+     "dur": 1.9,
+     "w": 0.012,
+     "mute": true
+    },
+    {
+     "t": "net",
+     "rs": [
+      "10a"
+     ],
+     "at": 2.0,
+     "dur": 1.9,
+     "w": 0.012,
+     "mute": true
+    },
+    {
+     "t": "net",
+     "rs": [
+      "11a"
+     ],
+     "at": 2.1,
+     "dur": 1.9,
+     "w": 0.012,
+     "mute": false
+    },
+    {
+     "t": "net",
+     "rs": [
+      "17b"
+     ],
+     "at": 2.2,
+     "dur": 1.9,
+     "w": 0.012,
+     "mute": true
+    },
+    {
+     "t": "net",
+     "rs": [
+      "15a"
+     ],
+     "at": 2.3000000000000003,
+     "dur": 1.9,
+     "w": 0.012,
+     "mute": true
+    },
+    {
+     "t": "net",
+     "rs": [
+      "16a"
+     ],
+     "at": 2.4000000000000004,
+     "dur": 1.9,
+     "w": 0.012,
+     "mute": true
+    },
+    {
+     "t": "net",
+     "rs": [
+      "18a"
+     ],
+     "at": 2.5000000000000004,
+     "dur": 1.9,
+     "w": 0.012,
+     "mute": true
+    },
+    {
+     "t": "label",
+     "geo": [
+      106.6227,
+      11.2875
+     ],
+     "text": "Bàu Bàng",
+     "at": 1.15,
+     "s": "w",
+     "dy": -70,
+     "dx": -120
+    },
+    {
+     "t": "label",
+     "geo": [
+      106.7955,
+      11.294
+     ],
+     "text": "Phú Giáo",
+     "at": 1.76,
+     "s": "w",
+     "dy": -90,
+     "dx": 130
+    },
+    {
+     "t": "label",
+     "geo": [
+      106.9326,
+      10.3948
+     ],
+     "text": "Cần Giờ",
+     "at": 2.45,
+     "s": "w",
+     "dy": -30,
+     "dx": -170
+    },
+    {
+     "t": "label",
+     "geo": [
+      107.092,
+      10.367
+     ],
+     "text": "Vũng Tàu",
+     "at": 3.06,
+     "s": "w",
+     "dy": -60,
+     "dx": 130
+    },
+    {
+     "t": "label",
+     "geo": [
+      107.04,
+      10.78
+     ],
+     "text": "Sân bay Long Thành",
+     "at": 4.23,
+     "s": "w",
+     "dy": -110,
+     "dx": 130
+    }
+   ]
+  },
+  {
+   "id": "hientrang",
+   "note": "",
+   "vo": [
+    "Còn hôm nay, thành phố mới có đúng một tuyến: metro số 1, Bến Thành đi Suối Tiên, {19,7 km,|mười chín phẩy bảy ki lô mét,} 14 ga.",
+    "Mười tháng đầu năm {2026,|hai nghìn không trăm hai mươi sáu,} tuyến này chở hơn {20 triệu|hai mươi triệu} lượt khách, tăng {21%.|hai mươi mốt phần trăm.}"
+   ],
+   "cam": [
+    {
+     "k": "map",
+     "c": [
+      106.76,
+      10.82
+     ],
+     "h": 40000
+    }
+   ],
+   "els": [
+    {
+     "t": "media",
+     "dir": "assets/heads",
+     "n": 139,
+     "pan": [
+      0.75,
+      0.6
+     ],
+     "at": 0,
+     "out": 3.18,
+     "rate": 1
+    },
+    {
+     "t": "media",
+     "dir": "assets/aer",
+     "n": 88,
+     "pan": [
+      0.75,
+      0.55
+     ],
+     "at": 2.98,
+     "out": "s1",
+     "rate": 0.9,
+     "mute": true
+    },
+    {
+     "t": "media",
+     "dir": "assets/cab",
+     "n": 85,
+     "pan": [
+      0.5,
+      0.5
+     ],
+     "at": "s1",
+     "out": "s1+3.2",
+     "rate": 0.85
+    },
+    {
+     "t": "media",
+     "img": "assets/khach.jpg",
+     "pan": [
+      0.35,
+      0.75
+     ],
+     "at": "s1+3",
+     "mute": true
+    },
+    {
+     "t": "title",
+     "at": 0.1,
+     "out": "s1",
+     "lines": [
+      "Hôm nay: *1 tuyến*"
+     ],
+     "y": 190,
+     "size": 130
+    },
+    {
+     "t": "stat",
+     "at": 4.43,
+     "out": "s1",
+     "y": 1000,
+     "v": "19,7",
+     "u": "km",
+     "k": "Metro số 1<br>14 nhà ga",
+     "i": 0
+    },
+    {
+     "t": "count",
+     "at": 9.86,
+     "to": "20,25",
+     "unit": "TRIỆU LƯỢT",
+     "y": 190,
+     "sub": "10 tháng đầu 2026 · tăng 21% so với cùng kỳ"
+    },
+    {
+     "t": "src",
+     "text": "Video: Tuổi Trẻ, 16/11 và 22/12/2024",
+     "y": 1240,
+     "at": 0.4,
+     "out": "s1+3"
+    },
+    {
+     "t": "src",
+     "text": "Ảnh: Nhật Thịnh / Thanh Niên",
+     "y": 1240,
+     "at": "s1+3"
+    }
+   ]
+  },
+  {
+   "id": "bieudo",
+   "riser": false,
+   "note": "Mốc 2030, 2035: Sở Xây dựng TP.HCM, 7/2026 · Mốc 2050: Quyết định 7308",
+   "vo": [
+    "Theo lộ trình, mạng lưới tăng lên {255 km|hai trăm năm mươi lăm ki lô mét} vào năm {2030,|hai nghìn không trăm ba mươi,}",
+    "{532 km|năm trăm ba mươi hai ki lô mét} năm {2035,|hai nghìn không trăm ba mươi lăm,}",
+    "và khoảng {960 km|chín trăm sáu mươi ki lô mét} năm {2050,|hai nghìn không trăm năm mươi,} gấp gần {50|năm mươi} lần hiện nay."
+   ],
+   "post": 0.5,
+   "cam": [
+    {
+     "k": "map",
+     "c": [
+      106.72,
+      10.8
+     ],
+     "h": 52000,
+     "tilt": 20,
+     "az": 0
+    },
+    {
+     "k": "map",
+     "c": [
+      106.74,
+      10.8
+     ],
+     "h": 42000,
+     "tilt": 20,
+     "az": 14,
+     "at": "end"
+    }
+   ],
+   "els": [
+    {
+     "t": "bars",
+     "at": 0,
+     "title": "CHIỀU DÀI METRO (KM)",
+     "bars": [
+      {
+       "y": "NAY",
+       "v": 19.7,
+       "d": 1,
+       "c": "#8fb4ff",
+       "at": 0.35
+      },
+      {
+       "y": "2030",
+       "v": 255,
+       "c": "#2f7bff",
+       "at": 1.59
+      },
+      {
+       "y": "2035",
+       "v": 532,
+       "c": "#19c3e0",
+       "at": 4.6
+      },
+      {
+       "y": "2050",
+       "v": 960,
+       "c": "#ffb31a",
+       "hi": true,
+       "at": 8.58
+      }
+     ],
+     "max": 960
+    },
+    {
+     "t": "label",
+     "geo": [
+      106.7,
+      10.8
+     ],
+     "at": 11.35,
+     "text": "Gấp gần 50 lần",
+     "s": "y",
+     "px": [
+      770,
+      478
+     ],
+     "dy": 80,
+     "dx": -430
+    }
+   ]
+  },
+  {
+   "id": "g2030a",
+   "note": "Sơ đồ minh họa · hướng tuyến và vị trí ga chưa phải thiết kế cuối cùng",
+   "vo": [
+    "Bắt đầu với các tuyến phải xong trước {2030.|hai nghìn không trăm ba mươi.}",
+    "Metro số 2 là trục dài nhất: từ giáp Tây Ninh qua Củ Chi, Bến Thành, Thủ Thiêm, tới sân bay Long Thành.",
+    "Metro số 12 chạy thẳng từ Bến Thành ra biển Cần Giờ."
+   ],
+   "cam": [
+    {
+     "k": "map",
+     "c": [
+      106.7,
+      10.84
+     ],
+     "h": 52000,
+     "tilt": 20,
+     "az": 0
+    },
+    {
+     "k": "map",
+     "c": [
+      106.77,
+      10.9
+     ],
+     "h": 150000,
+     "tilt": 18,
+     "az": 0,
+     "at": "s1+1.5"
+    },
+    {
+     "k": "map",
+     "c": [
+      106.8,
+      10.7
+     ],
+     "h": 125000,
+     "tilt": 32,
+     "az": 0,
+     "at": "end"
+    }
+   ],
+   "els": [
+    {
+     "t": "tl",
+     "i": 1,
+     "km": [
+      20,
+      255
+     ],
+     "at": 0
+    },
+    {
+     "t": "net",
+     "rs": [
+      "1a"
+     ],
+     "at": 0,
+     "w": 0.014,
+     "run": true
+    },
+    {
+     "t": "net",
+     "rs": [
+      "2d"
+     ],
+     "at": 4.82,
+     "dur": 1.6,
+     "w": 0.019,
+     "run": true
+    },
+    {
+     "t": "net",
+     "rs": [
+      "2a",
+      "2b"
+     ],
+     "at": 6.19,
+     "dur": 0.7,
+     "w": 0.019,
+     "mute": true
+    },
+    {
+     "t": "net",
+     "rs": [
+      "2c"
+     ],
+     "at": 6.82,
+     "dur": 1.5,
+     "w": 0.019,
+     "run": true,
+     "mute": true
+    },
+    {
+     "t": "net",
+     "rs": [
+      "12a"
+     ],
+     "at": "s2",
+     "dur": 1.8,
+     "w": 0.019,
+     "run": true
+    },
+    {
+     "t": "card",
+     "n": 1,
+     "col": "#2f7bff",
+     "text": "BẾN THÀNH – SUỐI TIÊN",
+     "y": 330,
+     "at": 0.6,
+     "note": 60,
+     "sub": "Đang chạy · 19,7 km · 14 ga"
+    },
+    {
+     "t": "card",
+     "n": 2,
+     "col": "#ff3048",
+     "text": "TÂY NINH – BẾN THÀNH – LONG THÀNH",
+     "y": 428,
+     "at": "s1",
+     "note": 62,
+     "sub": "Đoạn Tham Lương – Thủ Thiêm có 17 ga",
+     "w": 780
+    },
+    {
+     "t": "card",
+     "n": 12,
+     "col": "#59c2ff",
+     "text": "BẾN THÀNH – CẦN GIỜ",
+     "y": 526,
+     "at": "s2",
+     "note": 64,
+     "sub": "Đang thi công · khoảng 54 km"
+    },
+    {
+     "t": "label",
+     "geo": [
+      106.43,
+      11.0
+     ],
+     "text": "Củ Chi",
+     "at": 5.52,
+     "out": "s2",
+     "s": "w",
+     "dy": 100,
+     "dx": 60
+    },
+    {
+     "t": "label",
+     "geo": [
+      107.04,
+      10.78
+     ],
+     "text": "Sân bay Long Thành",
+     "at": 7.64,
+     "s": "y",
+     "dy": -80,
+     "dx": 20
+    },
+    {
+     "t": "label",
+     "geo": [
+      106.93262,
+      10.39478
+     ],
+     "text": "Cần Giờ",
+     "at": 10.86,
+     "s": "y",
+     "dy": -70,
+     "dx": 120
+    }
+   ]
+  },
+  {
+   "id": "g2030b",
+   "note": "Sơ đồ minh họa · hướng tuyến và vị trí ga chưa phải thiết kế cuối cùng",
+   "vo": [
+    "Lên phía bắc, số 17 nối Suối Tiên với thành phố mới Bình Dương.",
+    "Số 3 đưa Thủ Dầu Một về thẳng Tao Đàn, 24 ga.",
+    "Còn số 6 chui ngầm dưới sân bay Tân Sơn Nhất, rồi nối sang Phú Hữu để đi Long Thành."
+   ],
+   "cam": [
+    {
+     "k": "map",
+     "c": [
+      106.75,
+      10.975
+     ],
+     "h": 66000,
+     "tilt": 28,
+     "az": 10
+    },
+    {
+     "k": "map",
+     "c": [
+      106.73,
+      10.94
+     ],
+     "h": 64000,
+     "tilt": 28,
+     "az": 0,
+     "at": "s2-0.6"
+    },
+    {
+     "k": "map",
+     "c": [
+      106.725,
+      10.85
+     ],
+     "h": 34000,
+     "tilt": 30,
+     "az": -8,
+     "at": "s2+1.8"
+    },
+    {
+     "k": "map",
+     "c": [
+      106.735,
+      10.848
+     ],
+     "h": 32000,
+     "tilt": 30,
+     "az": -12,
+     "at": "end"
+    }
+   ],
+   "els": [
+    {
+     "t": "tl",
+     "i": 1,
+     "km": [
+      255,
+      255
+     ],
+     "at": -2
+    },
+    {
+     "t": "net",
+     "rs": [
+      "1a",
+      "2a",
+      "2b",
+      "2c",
+      "2d",
+      "12a"
+     ],
+     "at": 0,
+     "w": 0.01,
+     "a": 0.8
+    },
+    {
+     "t": "net",
+     "rs": [
+      "17a"
+     ],
+     "at": 0.3,
+     "dur": 1.6,
+     "w": 0.019,
+     "run": true
+    },
+    {
+     "t": "net",
+     "rs": [
+      "3a"
+     ],
+     "at": "s1",
+     "dur": 1.6,
+     "w": 0.019,
+     "run": true
+    },
+    {
+     "t": "net",
+     "rs": [
+      "6a"
+     ],
+     "at": "s2+0.5",
+     "dur": 2,
+     "w": 0.019,
+     "run": true
+    },
+    {
+     "t": "card",
+     "n": 17,
+     "col": "#ffe08a",
+     "text": "SUỐI TIÊN – TP MỚI BÌNH DƯƠNG",
+     "y": 330,
+     "at": 0.1,
+     "note": 67,
+     "sub": "Dự kiến khởi công 2027"
+    },
+    {
+     "t": "card",
+     "n": 3,
+     "col": "#ff9a1f",
+     "text": "THỦ DẦU MỘT – TAO ĐÀN",
+     "y": 428,
+     "at": "s1",
+     "note": 69,
+     "sub": "24 ga · dự kiến khởi công 2027"
+    },
+    {
+     "t": "card",
+     "n": 6,
+     "col": "#ffd21f",
+     "text": "TÂN SƠN NHẤT – PHÚ HỮU",
+     "y": 526,
+     "at": "s2",
+     "note": 72,
+     "sub": "17 ga · phần lớn đi ngầm"
+    },
+    {
+     "t": "label",
+     "geo": [
+      106.7055,
+      11.0665
+     ],
+     "text": "TP mới Bình Dương",
+     "at": 2.15,
+     "out": "s2+0.6",
+     "s": "w",
+     "dy": -60,
+     "dx": 40
+    },
+    {
+     "t": "label",
+     "geo": [
+      106.69022,
+      10.77318
+     ],
+     "text": "Tao Đàn",
+     "at": 4.9,
+     "out": "s2+0.6",
+     "s": "w",
+     "dy": 110,
+     "dx": -120
+    },
+    {
+     "t": "label",
+     "geo": [
+      106.662,
+      10.8165
+     ],
+     "text": "Sân bay Tân Sơn Nhất",
+     "at": 7.6,
+     "s": "y",
+     "dy": -130,
+     "dx": -10
+    },
+    {
+     "t": "label",
+     "geo": [
+      106.8055,
+      10.7932
+     ],
+     "text": "Phú Hữu",
+     "at": 9.25,
+     "s": "w",
+     "dy": 90,
+     "dx": -20
+    }
+   ]
+  },
+  {
+   "id": "congtruong",
+   "note": "",
+   "vo": [
+    "Thực tế đang tới đâu? Ở metro số 2, tường vây ga ngầm Phạm Văn Bạch vừa xong hôm {25/12.|hai mươi lăm tháng mười hai.} Máy đào hầm dự kiến xuống giếng vào tháng {6/2027.|sáu, hai nghìn không trăm hai mươi bảy.}",
+    "Trên tuyến Cần Giờ, bệ trụ cầu vượt sông Soài Rạp đã nổi lên khỏi mặt nước, mục tiêu chạy tàu năm {2029.|hai nghìn không trăm hai mươi chín.}"
+   ],
+   "cam": [
+    {
+     "k": "map",
+     "c": [
+      106.76,
+      10.82
+     ],
+     "h": 40000
+    }
+   ],
+   "els": [
+    {
+     "t": "media",
+     "img": "assets/ga2.jpg",
+     "pan": [
+      0.35,
+      0.7
+     ],
+     "at": 0,
+     "out": 6.71
+    },
+    {
+     "t": "media",
+     "img": "assets/tuyen2.jpg",
+     "pan": [
+      0.2,
+      0.55
+     ],
+     "at": 6.61,
+     "out": "s1"
+    },
+    {
+     "t": "media",
+     "img": "assets/soairap.jpg",
+     "pan": [
+      0.35,
+      0.6
+     ],
+     "at": "s1",
+     "out": "s1+3.3"
+    },
+    {
+     "t": "media",
+     "img": "assets/andong.jpg",
+     "pan": [
+      0.45,
+      0.8
+     ],
+     "at": "s1+3.2"
+    },
+    {
+     "t": "title",
+     "at": 0.1,
+     "out": "s1",
+     "lines": [
+      "Metro số 2",
+      "*đang làm ga ngầm*"
+     ],
+     "y": 190,
+     "size": 128
+    },
+    {
+     "t": "title",
+     "at": "s1",
+     "lines": [
+      "Metro số 12",
+      "*trụ cầu đã lộ diện*"
+     ],
+     "y": 190,
+     "size": 128
+    },
+    {
+     "t": "src",
+     "text": "Ảnh: Thuận Văn / Tuổi Trẻ, 28/12/2026",
+     "y": 1262,
+     "at": 0.3,
+     "out": 6.61
+    },
+    {
+     "t": "src",
+     "text": "Ảnh: Nhật Thịnh / Thanh Niên, 11/2026",
+     "y": 1262,
+     "at": 6.71,
+     "out": "s1"
+    },
+    {
+     "t": "src",
+     "text": "Ảnh: Thuận Văn / Tuổi Trẻ, 28/12/2026",
+     "y": 1262,
+     "at": "s1"
+    }
+   ]
+  },
+  {
+   "id": "trangthai",
+   "note": "Nguồn: VnExpress 29/12/2026, số liệu tính đến 26/12/2026",
+   "vo": [
+    "Nhưng trong {255 km|hai trăm năm mươi lăm ki lô mét} đó, mới {19,7 km|mười chín phẩy bảy ki lô mét} chạy, {71,5 km|bảy mươi mốt phẩy năm ki lô mét} đang thi công, còn khoảng {160 km|một trăm sáu mươi ki lô mét} chưa khởi công. Bốn năm tới sẽ rất gấp."
+   ],
+   "post": 0.3,
+   "cam": [
+    {
+     "k": "ride",
+     "km": 5.2,
+     "back": 420,
+     "side": -260,
+     "up": 210,
+     "ahead": 260,
+     "ty": 0
+    },
+    {
+     "k": "ride",
+     "km": 6.2,
+     "back": 420,
+     "side": -220,
+     "up": 190,
+     "ahead": 260,
+     "ty": 0,
+     "at": "end",
+     "ease": "lin"
+    }
+   ],
+   "train": {
+    "from": 5.3,
+    "to": 6.0
+   },
+   "els": [
+    {
+     "t": "split",
+     "at": 0,
+     "y": 330,
+     "title": "MỤC TIÊU 2030: 255 KM",
+     "seg": [
+      {
+       "v": 19.7,
+       "d": 1,
+       "a": "",
+       "l": "đang chạy",
+       "c": "#35d46a",
+       "at": 2.3
+      },
+      {
+       "v": 71.5,
+       "d": 1,
+       "a": "",
+       "l": "đang thi công",
+       "c": "#ffb31a",
+       "at": 3.9
+      },
+      {
+       "v": 160,
+       "a": "≈ ",
+       "l": "chưa khởi công",
+       "c": "#ff5a5a",
+       "at": 6.33
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g2035a",
+   "note": "Sơ đồ minh họa · hướng tuyến và vị trí ga chưa phải thiết kế cuối cùng",
+   "vo": [
+    "Đến {2035,|hai nghìn không trăm ba mươi lăm,} số 6 khép kín thành một vòng quanh nội đô.",
+    "Số 4 xuyên từ Đông Thạnh xuống Hiệp Phước. Số 5 nối Tân Cảng với Đa Phước.",
+    "Số 7 vòng phía nam, từ Tân Kiên tới Tân Cảng. Số 9 đi từ Tân Định sang Long Phước."
+   ],
+   "cam": [
+    {
+     "k": "map",
+     "c": [
+      106.725,
+      10.815
+     ],
+     "h": 40000,
+     "tilt": 26,
+     "az": -10
+    },
+    {
+     "k": "map",
+     "c": [
+      106.715,
+      10.79
+     ],
+     "h": 56000,
+     "tilt": 18,
+     "az": 0,
+     "at": "s1"
+    },
+    {
+     "k": "map",
+     "c": [
+      106.735,
+      10.79
+     ],
+     "h": 54000,
+     "tilt": 18,
+     "az": 6,
+     "at": "end"
+    }
+   ],
+   "els": [
+    {
+     "t": "tl",
+     "i": 2,
+     "km": [
+      255,
+      532
+     ],
+     "at": 0
+    },
+    {
+     "t": "net",
+     "rs": [
+      "1a",
+      "2a",
+      "2b",
+      "2c",
+      "2d",
+      "12a",
+      "17a",
+      "3a",
+      "6a"
+     ],
+     "at": 0,
+     "w": 0.009,
+     "a": 0.75
+    },
+    {
+     "t": "net",
+     "rs": [
+      "6a"
+     ],
+     "at": 0.2,
+     "w": 0.016
+    },
+    {
+     "t": "net",
+     "rs": [
+      "6b"
+     ],
+     "at": 1.67,
+     "dur": 2,
+     "w": 0.019,
+     "run": true
+    },
+    {
+     "t": "net",
+     "rs": [
+      "4a"
+     ],
+     "at": "s1",
+     "dur": 1.7,
+     "w": 0.018,
+     "run": true
+    },
+    {
+     "t": "net",
+     "rs": [
+      "5a"
+     ],
+     "at": 6.59,
+     "dur": 1.5,
+     "w": 0.018,
+     "run": true
+    },
+    {
+     "t": "net",
+     "rs": [
+      "7a"
+     ],
+     "at": "s2",
+     "dur": 1.7,
+     "w": 0.018,
+     "run": true
+    },
+    {
+     "t": "net",
+     "rs": [
+      "9a"
+     ],
+     "at": 11.86,
+     "dur": 1.3,
+     "w": 0.018,
+     "run": true
+    },
+    {
+     "t": "card",
+     "n": 6,
+     "col": "#ffd21f",
+     "text": "VÀNH ĐAI KHÉP KÍN NỘI ĐÔ",
+     "y": 330,
+     "at": 0.5,
+     "note": 60,
+     "sub": "Qua Phú Lâm, Phú Mỹ Hưng, Cát Lái",
+     "out": "s1+0.4"
+    },
+    {
+     "t": "card",
+     "n": 4,
+     "col": "#35d46a",
+     "text": "ĐÔNG THẠNH – HIỆP PHƯỚC",
+     "y": 330,
+     "at": "s1+0.5",
+     "note": 62,
+     "w": 600,
+     "h": 74
+    },
+    {
+     "t": "card",
+     "n": 5,
+     "col": "#ff4fd8",
+     "text": "TÂN CẢNG – ĐA PHƯỚC",
+     "y": 414,
+     "at": 6.59,
+     "note": 64,
+     "w": 600,
+     "h": 74
+    },
+    {
+     "t": "card",
+     "n": 7,
+     "col": "#1fe0c0",
+     "text": "TÂN KIÊN – TÂN CẢNG",
+     "y": 498,
+     "at": "s2",
+     "note": 67,
+     "w": 600,
+     "h": 74
+    },
+    {
+     "t": "card",
+     "n": 9,
+     "col": "#ff7a5c",
+     "text": "TÂN ĐỊNH – LONG PHƯỚC",
+     "y": 582,
+     "at": 11.86,
+     "note": 69,
+     "w": 600,
+     "h": 74
+    }
+   ]
+  },
+  {
+   "id": "vungtau",
+   "note": "Sơ đồ minh họa · hướng tuyến và vị trí ga chưa phải thiết kế cuối cùng",
+   "vo": [
+    "Và số 14, tuyến ra biển: từ Phú Thuận, qua Nhơn Trạch, Bà Rịa, tới Vũng Tàu."
+   ],
+   "post": 0.5,
+   "cam": [
+    {
+     "k": "map",
+     "c": [
+      106.8,
+      10.74
+     ],
+     "h": 56000,
+     "tilt": 40,
+     "az": 18
+    },
+    {
+     "k": "map",
+     "c": [
+      106.98,
+      10.56
+     ],
+     "h": 86000,
+     "tilt": 42,
+     "az": 22,
+     "at": "end-0.5"
+    }
+   ],
+   "els": [
+    {
+     "t": "tl",
+     "i": 2,
+     "km": [
+      532,
+      532
+     ],
+     "at": -2
+    },
+    {
+     "t": "net",
+     "rs": [
+      "1a",
+      "2a",
+      "2b",
+      "2c",
+      "2d",
+      "12a",
+      "17a",
+      "3a",
+      "6a",
+      "6b",
+      "4a",
+      "5a",
+      "7a",
+      "9a"
+     ],
+     "at": 0,
+     "w": 0.009,
+     "a": 0.75
+    },
+    {
+     "t": "net",
+     "rs": [
+      "14a"
+     ],
+     "at": "s0+0.2",
+     "dur": 3,
+     "w": 0.02,
+     "run": true
+    },
+    {
+     "t": "card",
+     "n": 14,
+     "col": "#a07bff",
+     "text": "PHÚ THUẬN – BÀ RỊA – VŨNG TÀU",
+     "y": 330,
+     "at": 0.1,
+     "note": 72,
+     "sub": "Qua Nhơn Trạch, Đồng Nai",
+     "w": 740
+    },
+    {
+     "t": "label",
+     "geo": [
+      107.092,
+      10.367
+     ],
+     "text": "Vũng Tàu",
+     "at": 4.61,
+     "s": "y",
+     "dy": -90,
+     "dx": 0
+    },
+    {
+     "t": "label",
+     "geo": [
+      107.17,
+      10.497
+     ],
+     "text": "Bà Rịa",
+     "at": 3.71,
+     "s": "w",
+     "dy": -80,
+     "dx": 20
+    }
+   ]
+  },
+  {
+   "id": "g2045",
+   "note": "Sơ đồ minh họa · hướng tuyến và vị trí ga chưa phải thiết kế cuối cùng",
+   "vo": [
+    "Năm {2045,|hai nghìn không trăm bốn mươi lăm,} phía tây dày lên. Số 8 chạy ngang thành phố, từ An Hạ qua Chợ Lớn, Cát Lái tới Long Bình.",
+    "Số 13 nối Tân Chánh Hiệp với Nhà Bè. Số 3 và số 9 cùng kéo dài tới An Hạ."
+   ],
+   "cam": [
+    {
+     "k": "map",
+     "c": [
+      106.68,
+      10.8
+     ],
+     "h": 62000,
+     "tilt": 20,
+     "az": 0
+    },
+    {
+     "k": "map",
+     "c": [
+      106.66,
+      10.795
+     ],
+     "h": 50000,
+     "tilt": 24,
+     "az": -10,
+     "at": "end"
+    }
+   ],
+   "els": [
+    {
+     "t": "tl",
+     "i": 3,
+     "at": 0
+    },
+    {
+     "t": "net",
+     "rs": [
+      "1a",
+      "2a",
+      "2b",
+      "2c",
+      "2d",
+      "12a",
+      "17a",
+      "3a",
+      "6a",
+      "6b",
+      "4a",
+      "5a",
+      "7a",
+      "9a",
+      "14a"
+     ],
+     "at": 0,
+     "w": 0.009,
+     "a": 0.75
+    },
+    {
+     "t": "net",
+     "rs": [
+      "8a"
+     ],
+     "at": 3.58,
+     "dur": 2.2,
+     "w": 0.019,
+     "run": true
+    },
+    {
+     "t": "net",
+     "rs": [
+      "13a"
+     ],
+     "at": "s1",
+     "dur": 1.6,
+     "w": 0.019,
+     "run": true
+    },
+    {
+     "t": "net",
+     "rs": [
+      "3b",
+      "9b"
+     ],
+     "at": 10.33,
+     "dur": 1.6,
+     "w": 0.019,
+     "run": true
+    },
+    {
+     "t": "card",
+     "n": 8,
+     "col": "#b36bff",
+     "text": "AN HẠ – CHỢ LỚN – LONG BÌNH",
+     "y": 290,
+     "at": 3.58,
+     "note": 64,
+     "w": 660,
+     "h": 74
+    },
+    {
+     "t": "card",
+     "n": 13,
+     "col": "#c8f04a",
+     "text": "TÂN CHÁNH HIỆP – NHÀ BÈ",
+     "y": 374,
+     "at": "s1",
+     "note": 67,
+     "w": 660,
+     "h": 74
+    },
+    {
+     "t": "card",
+     "n": 3,
+     "col": "#ff9a1f",
+     "text": "TAO ĐÀN – AN HẠ (KÉO DÀI)",
+     "y": 458,
+     "at": 10.33,
+     "note": 69,
+     "w": 660,
+     "h": 74
+    },
+    {
+     "t": "card",
+     "n": 9,
+     "col": "#ff7a5c",
+     "text": "TÂN ĐỊNH – AN HẠ (KÉO DÀI)",
+     "y": 542,
+     "at": 10.94,
+     "note": 72,
+     "w": 660,
+     "h": 74
+    },
+    {
+     "t": "label",
+     "geo": [
+      106.5147,
+      10.8168
+     ],
+     "text": "An Hạ",
+     "at": 5.26,
+     "s": "w",
+     "dy": 110,
+     "dx": 40
+    }
+   ]
+  },
+  {
+   "id": "g2050",
+   "note": "Sơ đồ minh họa · hướng tuyến và vị trí ga chưa phải thiết kế cuối cùng",
+   "vo": [
+    "Năm {2050|hai nghìn không trăm năm mươi} là lúc hoàn chỉnh. Số 10 đi từ Phú Giáo qua Tân Uyên, Thủ Thiêm xuống Cát Lái. Số 11 nối Tân Chánh Hiệp với Suối Tiên.",
+    "Vùng ven có số 15, Bà Rịa đi Bình Châu; số 16, Củ Chi sang Sông Mây; và số 18, Thủ Dầu Một lên Long Hòa."
+   ],
+   "post": 0.4,
+   "cam": [
+    {
+     "k": "map",
+     "c": [
+      106.76,
+      11.01
+     ],
+     "h": 112000,
+     "tilt": 18,
+     "az": 0
+    },
+    {
+     "k": "map",
+     "c": [
+      106.76,
+      11.03
+     ],
+     "h": 118000,
+     "tilt": 18,
+     "az": 0,
+     "at": "s1-0.5"
+    },
+    {
+     "k": "map",
+     "c": [
+      106.985,
+      10.85
+     ],
+     "h": 236000,
+     "tilt": 10,
+     "az": 0,
+     "at": "s1+1.6"
+    },
+    {
+     "k": "map",
+     "c": [
+      106.985,
+      10.85
+     ],
+     "h": 230000,
+     "tilt": 10,
+     "az": 0,
+     "at": "end"
+    }
+   ],
+   "els": [
+    {
+     "t": "tl",
+     "i": 4,
+     "km": [
+      532,
+      960
+     ],
+     "at": 0
+    },
+    {
+     "t": "net",
+     "rs": [
+      "1a",
+      "2a",
+      "2b",
+      "2c",
+      "2d",
+      "12a",
+      "17a",
+      "3a",
+      "6a",
+      "6b",
+      "4a",
+      "5a",
+      "7a",
+      "9a",
+      "14a",
+      "8a",
+      "13a",
+      "3b",
+      "9b"
+     ],
+     "at": 0,
+     "w": 0.008,
+     "a": 0.75
+    },
+    {
+     "t": "net",
+     "rs": [
+      "17b"
+     ],
+     "at": 0.6,
+     "dur": 1.6,
+     "w": 0.015
+    },
+    {
+     "t": "net",
+     "rs": [
+      "10a"
+     ],
+     "at": 3.17,
+     "dur": 2,
+     "w": 0.018,
+     "run": true
+    },
+    {
+     "t": "net",
+     "rs": [
+      "11a"
+     ],
+     "at": 7.02,
+     "dur": 1.4,
+     "w": 0.018,
+     "run": true
+    },
+    {
+     "t": "net",
+     "rs": [
+      "15a"
+     ],
+     "at": 9.73,
+     "dur": 1.3,
+     "w": 0.018,
+     "run": true
+    },
+    {
+     "t": "net",
+     "rs": [
+      "16a"
+     ],
+     "at": 11.62,
+     "dur": 1.5,
+     "w": 0.018,
+     "run": true
+    },
+    {
+     "t": "net",
+     "rs": [
+      "18a"
+     ],
+     "at": 13.86,
+     "dur": 1.3,
+     "w": 0.018,
+     "run": true
+    },
+    {
+     "t": "card",
+     "n": 10,
+     "col": "#7be84a",
+     "text": "PHÚ GIÁO – THỦ THIÊM – CÁT LÁI",
+     "y": 330,
+     "at": 3.17,
+     "note": 62,
+     "out": 7.02,
+     "w": 640,
+     "h": 84,
+     "fs": 46
+    },
+    {
+     "t": "card",
+     "n": 11,
+     "col": "#f0509a",
+     "text": "TÂN CHÁNH HIỆP – SUỐI TIÊN",
+     "y": 330,
+     "at": 7.02,
+     "note": 64,
+     "out": "s1",
+     "w": 640,
+     "h": 84,
+     "fs": 46
+    },
+    {
+     "t": "card",
+     "n": 15,
+     "col": "#00e0a0",
+     "text": "BÀ RỊA – BÌNH CHÂU",
+     "y": 330,
+     "at": 9.73,
+     "note": 67,
+     "out": 11.62,
+     "w": 640,
+     "h": 84,
+     "fs": 46
+    },
+    {
+     "t": "card",
+     "n": 16,
+     "col": "#ff8ad0",
+     "text": "CỦ CHI – SÔNG MÂY (ĐỒNG NAI)",
+     "y": 330,
+     "at": 11.62,
+     "note": 69,
+     "out": 13.86,
+     "w": 640,
+     "h": 84,
+     "fs": 46
+    },
+    {
+     "t": "card",
+     "n": 18,
+     "col": "#f2a36b",
+     "text": "THỦ DẦU MỘT – LONG HÒA",
+     "y": 330,
+     "at": 13.86,
+     "note": 72,
+     "w": 640,
+     "h": 84,
+     "fs": 46
+    }
+   ]
+  },
+  {
+   "id": "haitruc",
+   "note": "Sơ đồ minh họa · hướng tuyến và vị trí ga chưa phải thiết kế cuối cùng",
+   "vo": [
+    "Khi đó sẽ có hai trục xuyên suốt siêu đô thị: Bàu Bàng đi Cần Giờ, và Tân Uyên đi Vũng Tàu."
+   ],
+   "post": 0.7,
+   "cam": [
+    {
+     "k": "map",
+     "c": [
+      106.9,
+      10.64
+     ],
+     "h": 262000,
+     "tilt": 10,
+     "az": 0
+    },
+    {
+     "k": "map",
+     "c": [
+      106.9,
+      10.65
+     ],
+     "h": 250000,
+     "tilt": 12,
+     "az": 0,
+     "at": "end"
+    }
+   ],
+   "els": [
+    {
+     "t": "title",
+     "at": 0,
+     "lines": [
+      "Hai trục *xuyên thành phố*"
+     ],
+     "y": 175,
+     "size": 104
+    },
+    {
+     "t": "net",
+     "rs": [
+      "1a",
+      "2a",
+      "2b",
+      "2c",
+      "2d",
+      "12a",
+      "17a",
+      "3a",
+      "6a",
+      "6b",
+      "4a",
+      "5a",
+      "7a",
+      "9a",
+      "14a",
+      "8a",
+      "13a",
+      "3b",
+      "9b",
+      "10a",
+      "11a",
+      "17b",
+      "15a",
+      "16a",
+      "18a"
+     ],
+     "at": 0,
+     "w": 0.005,
+     "a": 0.4
+    },
+    {
+     "t": "net",
+     "rs": [
+      "17b",
+      "17a",
+      "1a",
+      "12a"
+     ],
+     "at": 2.27,
+     "dur": 1.3,
+     "w": 0.02,
+     "c": "c",
+     "run": true
+    },
+    {
+     "t": "net",
+     "rs": [
+      "10a",
+      "14a"
+     ],
+     "at": 3.64,
+     "dur": 1.3,
+     "w": 0.02,
+     "c": "y",
+     "run": true,
+     "mute": false
+    },
+    {
+     "t": "label",
+     "geo": [
+      106.6227,
+      11.2875
+     ],
+     "text": "Bàu Bàng",
+     "at": 2.27,
+     "dy": -10,
+     "dx": -155,
+     "s": "w"
+    },
+    {
+     "t": "label",
+     "geo": [
+      106.9326,
+      10.3948
+     ],
+     "text": "Cần Giờ",
+     "at": 2.81,
+     "dy": -40,
+     "dx": -190,
+     "s": "w"
+    },
+    {
+     "t": "label",
+     "geo": [
+      106.7953,
+      11.0614
+     ],
+     "text": "Tân Uyên",
+     "at": 3.64,
+     "dy": -60,
+     "dx": 170,
+     "s": "y"
+    },
+    {
+     "t": "label",
+     "geo": [
+      107.092,
+      10.367
+     ],
+     "text": "Vũng Tàu",
+     "at": 4.15,
+     "dy": -20,
+     "dx": 155,
+     "s": "y"
+    }
+   ]
+  },
+  {
+   "id": "muctieu",
+   "note": "Nguồn: Quyết định 7308/QĐ-UBND · VnExpress 29/12/2026",
+   "vo": [
+    "Tất cả để giao thông công cộng, từ chỗ gánh khoảng {7%|bảy phần trăm} nhu cầu đi lại năm {2025,|hai nghìn không trăm hai mươi lăm,} lên {65%|sáu mươi lăm phần trăm} vào năm {2050.|hai nghìn không trăm năm mươi.}"
+   ],
+   "post": 0.4,
+   "cam": [
+    {
+     "k": "map",
+     "c": [
+      106.76,
+      10.82
+     ],
+     "h": 40000
+    }
+   ],
+   "els": [
+    {
+     "t": "media",
+     "img": "assets/causg.jpg",
+     "pan": [
+      0.35,
+      0.6
+     ],
+     "at": 0
+    },
+    {
+     "t": "donut",
+     "at": 0,
+     "a": {
+      "v": 7,
+      "l": "NĂM 2025",
+      "c": "#ff7a5c",
+      "x": 250,
+      "y": 480,
+      "r": 130,
+      "at": 1.97
+     },
+     "b": {
+      "v": 65,
+      "l": "NĂM 2050",
+      "c": "#35d46a",
+      "x": 690,
+      "y": 560,
+      "r": 190,
+      "at": 5.01
+     }
+    },
+    {
+     "t": "src",
+     "text": "Ảnh: Thanh Niên",
+     "y": 1262,
+     "at": 0.3
+    }
+   ]
+  },
+  {
+   "id": "tod",
+   "note": "Mô phỏng quanh ga Thảo Điền, metro số 1 · nhà theo hiện trạng",
+   "vo": [
+    "Đô thị sẽ dồn quanh nhà ga. Trong {200 mét|hai trăm mét} là khu đi bộ và nhà cao tầng.",
+    "Trong {500 mét|năm trăm mét} là nhà ở xen văn phòng.",
+    "Xa hơn, tới {800 mét,|tám trăm mét,} có xe buýt đưa đón ra ga."
+   ],
+   "post": 0.4,
+   "train": {
+    "from": 1.6400000000000001,
+    "to": 2.44
+   },
+   "vis": 4,
+   "cam": [
+    {
+     "k": "map",
+     "km": 2.14,
+     "h": 900,
+     "tilt": 58,
+     "az": 200
+    },
+    {
+     "k": "map",
+     "km": 2.14,
+     "h": 1900,
+     "tilt": 52,
+     "az": 222,
+     "at": "s1"
+    },
+    {
+     "k": "map",
+     "km": 2.14,
+     "h": 3500,
+     "tilt": 46,
+     "az": 240,
+     "at": "end"
+    }
+   ],
+   "els": [
+    {
+     "t": "title",
+     "at": 0,
+     "lines": [
+      "Sống *quanh nhà ga*"
+     ],
+     "y": 185,
+     "size": 130
+    },
+    {
+     "t": "zone",
+     "km": 2.14,
+     "at": 0,
+     "rs": [
+      {
+       "r": 200,
+       "c": "#ffd21f",
+       "l": "200 M: ĐI BỘ, CAO TẦNG",
+       "at": 2.58,
+       "az": 2.6
+      },
+      {
+       "r": 500,
+       "c": "#19c3e0",
+       "l": "500 M: NHÀ Ở, VĂN PHÒNG",
+       "at": "s1",
+       "az": 2.8
+      },
+      {
+       "r": 800,
+       "c": "#ff5a8a",
+       "l": "800 M: XE BUÝT GOM KHÁCH",
+       "at": "s2",
+       "az": 3.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ket",
+   "note": "Tham khảo: VnExpress 29/12/2026 · Thanh Niên 23/11 · Tuổi Trẻ 28/12/2026",
+   "vo": [
+    "Lưu ý, hướng tuyến và vị trí ga còn xác định ở bước sau. Đừng vội mua đất chỉ vì một nét vẽ trên bản đồ.",
+    "Lưu lại bảng 18 tuyến này. Nhà bạn gần tuyến số mấy? Bình luận cho mọi người cùng biết nhé."
+   ],
+   "post": 1.6,
+   "cam": [
+    {
+     "k": "map",
+     "c": [
+      106.97,
+      10.86
+     ],
+     "h": 215000,
+     "tilt": 12,
+     "az": 0
+    },
+    {
+     "k": "map",
+     "c": [
+      106.97,
+      10.86
+     ],
+     "h": 240000,
+     "tilt": 10,
+     "az": 0,
+     "at": "end"
+    }
+   ],
+   "els": [
+    {
+     "t": "net",
+     "rs": [
+      "1a",
+      "2a",
+      "2b",
+      "2c",
+      "2d",
+      "12a",
+      "17a",
+      "3a",
+      "6a",
+      "6b",
+      "4a",
+      "5a",
+      "7a",
+      "9a",
+      "14a",
+      "8a",
+      "13a",
+      "3b",
+      "9b",
+      "10a",
+      "11a",
+      "17b",
+      "15a",
+      "16a",
+      "18a"
+     ],
+     "at": 0,
+     "w": 0.009,
+     "a": 0.95
+    },
+    {
+     "t": "title",
+     "at": 0.1,
+     "out": "s1-0.1",
+     "lines": [
+      "Quy hoạch",
+      "*không phải giấy phép*"
+     ],
+     "y": 190,
+     "size": 124
+    },
+    {
+     "t": "title",
+     "at": "s1-0.1",
+     "lines": [
+      "Nhà bạn gần *tuyến số mấy?*"
+     ],
+     "y": 175,
+     "size": 100
+    },
+    {
+     "t": "legend",
+     "at": "s1-0.1",
+     "y": 330,
+     "rh": 106,
+     "items": [
+      [
+       1,
+       "#2f7bff",
+       "BẾN THÀNH – SUỐI TIÊN|Đang chạy"
+      ],
+      [
+       2,
+       "#ff3048",
+       "TÂY NINH – LONG THÀNH|2030, đang làm một phần"
+      ],
+      [
+       3,
+       "#ff9a1f",
+       "THỦ DẦU MỘT – AN HẠ|2030, kéo dài 2045"
+      ],
+      [
+       4,
+       "#35d46a",
+       "ĐÔNG THẠNH – HIỆP PHƯỚC|2035"
+      ],
+      [
+       5,
+       "#ff4fd8",
+       "TÂN CẢNG – ĐA PHƯỚC|2035"
+      ],
+      [
+       6,
+       "#ffd21f",
+       "VÀNH ĐAI NỘI ĐÔ|2030, khép vòng 2035"
+      ],
+      [
+       7,
+       "#1fe0c0",
+       "TÂN KIÊN – TÂN CẢNG|2035"
+      ],
+      [
+       8,
+       "#b36bff",
+       "AN HẠ – LONG BÌNH|2045"
+      ],
+      [
+       9,
+       "#ff7a5c",
+       "AN HẠ – LONG PHƯỚC|2035, kéo dài 2045"
+      ],
+      [
+       10,
+       "#7be84a",
+       "PHÚ GIÁO – CÁT LÁI|2050"
+      ],
+      [
+       11,
+       "#f0509a",
+       "TÂN CHÁNH HIỆP – SUỐI TIÊN|2050"
+      ],
+      [
+       12,
+       "#59c2ff",
+       "BẾN THÀNH – CẦN GIỜ|Đang thi công, 2029"
+      ],
+      [
+       13,
+       "#c8f04a",
+       "TÂN CHÁNH HIỆP – NHÀ BÈ|2045"
+      ],
+      [
+       14,
+       "#a07bff",
+       "PHÚ THUẬN – VŨNG TÀU|2035"
+      ],
+      [
+       15,
+       "#00e0a0",
+       "BÀ RỊA – BÌNH CHÂU|2050"
+      ],
+      [
+       16,
+       "#ff8ad0",
+       "CỦ CHI – SÔNG MÂY|2050"
+      ],
+      [
+       17,
+       "#ffe08a",
+       "BÀU BÀNG – SUỐI TIÊN|2030, kéo dài 2050"
+      ],
+      [
+       18,
+       "#f2a36b",
+       "THỦ DẦU MỘT – LONG HÒA|2050"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "routes": {
+  "1a": {"c":"#2f7bff","pts":[[106.69757,10.77078],[106.7124,10.7863],[106.7138,10.7943],[106.7178,10.7977],[106.7483,10.8033],[106.7524,10.8053],[106.756,10.81],[106.758,10.8208],[106.7594,10.8245],[106.7732,10.8489],[106.7767,10.8518],[106.803,10.8674],[106.8142,10.8796]]},
+  "2a": {"c":"#ff3048","pts":[[106.69757,10.77078],[106.69924,10.77095],[106.69313,10.77155],[106.63721,10.8015],[106.63604,10.80305],[106.63017,10.82205],[106.62824,10.82435]]},
+  "2b": {"c":"#ff3048","pts":[[106.69757,10.77078],[106.70521,10.77025],[106.72288,10.77304],[106.73653,10.77979],[106.7459,10.78675]]},
+  "2c": {"c":"#ff3048","pts":[[106.7459,10.78675],[106.75004,10.7903],[106.76197,10.79477],[106.78529,10.79596],[106.79304,10.79538],[106.82766,10.78899],[106.83001,10.78613],[106.83132,10.77845],[106.84775,10.75601],[106.84906,10.7516],[106.85339,10.72214],[106.85543,10.71923],[106.85885,10.71818],[106.93984,10.73672],[106.95695,10.73972],[106.97519,10.74391],[106.98419,10.7418],[106.98925,10.73973],[106.99291,10.73999],[107.00425,10.74443],[107.00914,10.74711],[107.08547,10.8018],[107.092,10.80565],[107.09355,10.8061],[107.09511,10.80559],[107.09855,10.80094]]},
+  "2d": {"c":"#ff3048","pts":[[106.62824,10.82435],[106.6305,10.82152],[106.62975,10.82313],[106.62486,10.82764],[106.60615,10.85685],[106.55532,10.92909],[106.55129,10.93359],[106.52524,10.94648],[106.51024,10.95657],[106.49576,10.96439],[106.48548,10.96863],[106.48015,10.97246],[106.46374,10.98118],[106.45177,10.98909],[106.44278,10.99894],[106.44048,11.00052],[106.43485,11.00348],[106.41842,11.00876],[106.41304,11.01311]]},
+  "3a": {"c":"#ff9a1f","pts":[[106.69022,10.77318],[106.68992,10.77404],[106.68683,10.77077],[106.71035,10.79623],[106.71457,10.82408],[106.71435,10.83618],[106.71528,10.8376],[106.72089,10.84034],[106.72439,10.84365],[106.72833,10.86142],[106.71117,10.89173],[106.70941,10.89616],[106.70944,10.89768],[106.71246,10.90388],[106.71337,10.92123],[106.70604,10.95051],[106.7041,10.95313],[106.69687,10.95982],[106.67157,10.97257],[106.66727,10.98022],[106.66567,10.9857],[106.6634,10.99027],[106.66207,10.9914],[106.65848,10.99256],[106.6566,10.99497],[106.65744,10.99788],[106.66506,11.00326],[106.66913,11.00852],[106.67442,11.01246],[106.67633,11.01959]]},
+  "3b": {"c":"#ff9a1f","pts":[[106.69028,10.77328],[106.69313,10.77123],[106.68975,10.7688],[106.68829,10.76658],[106.6845,10.76833],[106.67414,10.75749],[106.6518,10.75333],[106.63814,10.75465],[106.63501,10.75426],[106.61569,10.73881],[106.61032,10.73024],[106.60138,10.72375],[106.587,10.708],[106.58099,10.71118],[106.58128,10.722],[106.58032,10.7253],[106.57778,10.72872],[106.57382,10.73102],[106.56205,10.73407],[106.55317,10.73742],[106.54488,10.74165],[106.542,10.74456],[106.54109,10.7472],[106.54126,10.75022],[106.54778,10.76434],[106.54807,10.7694],[106.54608,10.77277],[106.53844,10.77861],[106.53521,10.78337],[106.52647,10.81397]]},
+  "4a": {"c":"#35d46a","pts":[[106.64584,10.89802],[106.64688,10.89466],[106.64893,10.87854],[106.67629,10.88045],[106.67777,10.87852],[106.67682,10.87518],[106.67696,10.87066],[106.68049,10.86446],[106.67854,10.84831],[106.67633,10.84721],[106.6778,10.84541],[106.67551,10.83854],[106.67593,10.83409],[106.67973,10.82689],[106.67852,10.81441],[106.67419,10.81544],[106.66528,10.81373],[106.66454,10.80305],[106.66429,10.80225],[106.66135,10.8044],[106.66328,10.80243],[106.66221,10.80103],[106.68019,10.7992],[106.6818,10.796],[106.69314,10.78687],[106.69384,10.78655],[106.69574,10.7882],[106.70154,10.78286],[106.7011,10.78033],[106.6981,10.77693],[106.6999,10.7732],[106.69448,10.76707],[106.69482,10.76469],[106.70218,10.75984],[106.69999,10.7582],[106.70196,10.75456],[106.70238,10.75006],[106.69985,10.73399],[106.70114,10.72141],[106.70515,10.72186],[106.7185,10.729],[106.72031,10.73103],[106.73131,10.71308],[106.73226,10.70453],[106.73759,10.7052],[106.73779,10.70467],[106.73914,10.69744],[106.72981,10.6956],[106.74398,10.64818],[106.74,10.625]]},
+  "5a": {"c":"#ff4fd8","pts":[[106.72332,10.79858],[106.72304,10.79908],[106.72039,10.79854],[106.7137,10.80137],[106.69908,10.80168],[106.69819,10.80259],[106.6855,10.80397],[106.68006,10.79923],[106.66821,10.80022],[106.66338,10.80233],[106.65607,10.7957],[106.65472,10.79644],[106.65208,10.79406],[106.6533,10.79306],[106.6526,10.78986],[106.66149,10.75852],[106.65826,10.7575],[106.65832,10.75395],[106.66038,10.74741],[106.65985,10.74693],[106.65953,10.74778],[106.65878,10.74767],[106.65532,10.7455],[106.65628,10.74054],[106.65576,10.71074],[106.65422,10.7],[106.65513,10.69375],[106.6544,10.69023],[106.65041,10.68111],[106.6511,10.66847],[106.65132,10.66771],[106.66304,10.66587],[106.66107,10.66672],[106.66083,10.66804]]},
+  "6a": {"c":"#ffd21f","pts":[[106.63579,10.80289],[106.63497,10.80661],[106.63684,10.80887],[106.64735,10.81035],[106.66083,10.81508],[106.66556,10.81473],[106.66828,10.81335],[106.67185,10.81301],[106.68001,10.81431],[106.68909,10.8194],[106.70987,10.82541],[106.71995,10.82762],[106.73392,10.83837],[106.7432,10.83962],[106.74466,10.83938],[106.76109,10.82971],[106.76358,10.83028],[106.76581,10.83391],[106.76767,10.83507],[106.77003,10.83507],[106.77429,10.83355],[106.78202,10.82643],[106.78907,10.82212],[106.79133,10.81997],[106.79241,10.81388],[106.79257,10.79152]]},
+  "6b": {"c":"#ffd21f","pts":[[106.79257,10.79152],[106.79242,10.78846],[106.79095,10.78596],[106.77725,10.77322],[106.77175,10.77174],[106.75129,10.75116],[106.74917,10.75094],[106.74299,10.7531],[106.72648,10.75239],[106.72397,10.75128],[106.72039,10.74605],[106.71827,10.74483],[106.68758,10.74523],[106.66695,10.73506],[106.65494,10.73403],[106.64152,10.72908],[106.63478,10.73271],[106.63372,10.73828],[106.63538,10.74964],[106.63241,10.76137],[106.63172,10.7699],[106.63252,10.77414],[106.63575,10.78047],[106.63809,10.79526],[106.63582,10.8033]]},
+  "7a": {"c":"#1fe0c0","pts":[[106.587,10.708],[106.61649,10.68581],[106.63886,10.65872],[106.65552,10.71931],[106.65969,10.72232],[106.6684,10.7265],[106.67347,10.7276],[106.67784,10.72775],[106.67893,10.72616],[106.67465,10.72552],[106.6744,10.72748],[106.67534,10.72755],[106.67533,10.72767],[106.68509,10.72804],[106.69512,10.72827],[106.69929,10.72808],[106.69799,10.72304],[106.70339,10.70615],[106.70422,10.70633],[106.70404,10.70701],[106.71851,10.72981],[106.72057,10.73159],[106.72159,10.73408],[106.72188,10.73768],[106.72854,10.73718],[106.73087,10.73765],[106.73653,10.74062],[106.74126,10.73428],[106.742,10.73433],[106.76875,10.74715],[106.75388,10.75598],[106.7285,10.75254],[106.72109,10.77572],[106.72236,10.77562],[106.72307,10.77339],[106.72712,10.7755],[106.72689,10.77695],[106.72771,10.77735],[106.72901,10.78239],[106.73074,10.79295],[106.72332,10.79858]]},
+  "8a": {"c":"#b36bff","pts":[[106.5147,10.8168],[106.6,10.771],[106.60013,10.77199],[106.60216,10.77165],[106.60089,10.77634],[106.61311,10.77607],[106.63406,10.76953],[106.6376,10.76899],[106.65207,10.76268],[106.65329,10.76007],[106.65386,10.74858],[106.6518,10.74792],[106.66325,10.74153],[106.66405,10.74234],[106.67399,10.74429],[106.68751,10.75081],[106.68947,10.74564],[106.68824,10.75061],[106.69445,10.7517],[106.71713,10.75188],[106.72038,10.75413],[106.72199,10.75198],[106.72303,10.75295],[106.72484,10.75184],[106.72838,10.75257],[106.77469,10.76988],[106.76894,10.76372],[106.79156,10.78618],[106.79259,10.78814],[106.79277,10.7909],[106.80155,10.79155],[106.80691,10.79274],[106.80862,10.79894],[106.81264,10.80235],[106.81275,10.80096],[106.81446,10.80048],[106.81422,10.80346],[106.81708,10.80545],[106.82572,10.80712],[106.83286,10.81119],[106.8341,10.81436],[106.82938,10.82636],[106.82999,10.83643],[106.83597,10.83855],[106.8393,10.83719],[106.84073,10.84032]]},
+  "9a": {"c":"#ff7a5c","pts":[[106.69784,10.78258],[106.69981,10.78166],[106.70423,10.78589],[106.72235,10.77564],[106.72243,10.77385],[106.72307,10.77336],[106.75047,10.78776],[106.75153,10.79024],[106.75411,10.80351],[106.75516,10.80486],[106.76664,10.80194],[106.77028,10.80199],[106.77825,10.80382],[106.78161,10.79077],[106.79222,10.79081],[106.80667,10.79269],[106.8085,10.79861],[106.81252,10.80224],[106.817,10.80537],[106.8259,10.80724],[106.83224,10.81083],[106.83452,10.81441],[106.83815,10.81482],[106.84192,10.8123],[106.84636,10.81136],[106.85965,10.81199]]},
+  "9b": {"c":"#ff7a5c","pts":[[106.69784,10.78258],[106.68972,10.77399],[106.6817,10.7776],[106.67735,10.78243],[106.6588,10.77266],[106.64944,10.778],[106.64917,10.77631],[106.64234,10.76669],[106.6366,10.76933],[106.63388,10.76959],[106.62172,10.77354],[106.62128,10.77703],[106.61737,10.78813],[106.61384,10.78774],[106.60759,10.78887],[106.60555,10.79144],[106.59853,10.78756],[106.59567,10.78971],[106.60098,10.81615],[106.5856,10.81505],[106.57936,10.81365],[106.57782,10.81268],[106.57607,10.81811],[106.55602,10.81957],[106.5147,10.8168]]},
+  "10a": {"c":"#7be84a","pts":[[106.79414,11.29209],[106.79095,11.28394],[106.78656,11.27779],[106.78386,11.27509],[106.76939,11.26511],[106.76321,11.25992],[106.75469,11.24499],[106.75054,11.24239],[106.73968,11.23749],[106.73271,11.23131],[106.72396,11.21933],[106.72204,11.21456],[106.72125,11.20954],[106.72236,11.20029],[106.72489,11.19129],[106.72786,11.18554],[106.73457,11.17579],[106.74043,11.16254],[106.74271,11.15243],[106.74337,11.13498],[106.74474,11.12843],[106.74674,11.12357],[106.75047,11.11807],[106.75868,11.10908],[106.77522,11.09335],[106.79627,11.06358],[106.79502,11.06116],[106.79505,11.05844],[106.78839,11.05556],[106.78307,11.05205],[106.77893,11.04613],[106.77647,11.03939],[106.77623,11.03496],[106.77466,11.02891],[106.76129,11.03158],[106.75901,11.02567],[106.7557,11.02025],[106.75048,11.01684],[106.74344,11.00319],[106.74291,10.98873],[106.74058,10.98094],[106.74183,10.97383],[106.74232,10.9459],[106.74925,10.94269],[106.75059,10.93751],[106.74879,10.93594],[106.75347,10.92951],[106.75553,10.93022],[106.76508,10.92505],[106.76821,10.91958],[106.7704,10.90937],[106.76816,10.90464],[106.76713,10.89477],[106.76834,10.89053],[106.7683,10.88693],[106.76722,10.8807],[106.76783,10.88008],[106.76668,10.87868],[106.76638,10.8769],[106.77457,10.87166],[106.77524,10.87031],[106.7589,10.8753],[106.75348,10.87609],[106.73588,10.8713],[106.72438,10.86574],[106.72172,10.86772],[106.71721,10.86806],[106.71296,10.86974],[106.71208,10.86995],[106.71117,10.87008],[106.71027,10.87022],[106.70936,10.87036],[106.7086,10.87059],[106.70869,10.87206],[106.70868,10.87189],[106.739,10.84005],[106.72275,10.81898],[106.73365,10.80051],[106.74225,10.80207],[106.7459,10.7867],[106.74529,10.78649],[106.74538,10.78479],[106.74984,10.78716],[106.76179,10.77352],[106.77116,10.77274],[106.77476,10.76981]]},
+  "11a": {"c":"#f0509a","pts":[[106.62595,10.86735],[106.63315,10.86745],[106.63899,10.86877],[106.64721,10.86304],[106.64918,10.86325],[106.64969,10.86203],[106.65045,10.86189],[106.67605,10.8617],[106.71129,10.85873],[106.73555,10.87105],[106.74883,10.87402],[106.75132,10.87516],[106.75177,10.87575],[106.74453,10.88373],[106.75297,10.89636],[106.81565,10.88]]},
+  "12a": {"c":"#59c2ff","pts":[[106.69757,10.77078],[106.70744,10.76435],[106.70827,10.76232],[106.70844,10.7624],[106.712,10.76018],[106.71215,10.76022],[106.71215,10.76022],[106.7155,10.75826],[106.7168,10.7575],[106.71752,10.75716],[106.71901,10.75555],[106.71898,10.75503],[106.7175,10.75713],[106.71678,10.75746],[106.71549,10.75822],[106.71549,10.75822],[106.71213,10.76019],[106.71203,10.76016],[106.7172,10.75786],[106.70872,10.76297],[106.71722,10.75789],[106.71863,10.75682],[106.72233,10.74691],[106.72204,10.73726],[106.72033,10.73229],[106.72063,10.7306],[106.73165,10.71196],[106.73236,10.7043],[106.73095,10.69622],[106.73115,10.69374],[106.73713,10.67832],[106.74655,10.6641],[106.74917,10.66131],[106.75246,10.65934],[106.77476,10.65333],[106.78182,10.64971],[106.78717,10.64454],[106.80189,10.62334],[106.82663,10.56568],[106.83304,10.54816],[106.8485,10.52819],[106.85166,10.52504],[106.86431,10.50756],[106.8688,10.49724],[106.88828,10.46269],[106.89049,10.45596],[106.89348,10.42152],[106.89922,10.40594],[106.90363,10.40112],[106.92242,10.39129],[106.92345,10.39242],[106.9231,10.39284],[106.92561,10.39172],[106.93262,10.39478]]},
+  "13a": {"c":"#c8f04a","pts":[[106.62491,10.86888],[106.62226,10.86978],[106.61817,10.86882],[106.61471,10.86566],[106.61106,10.86026],[106.60999,10.85461],[106.61182,10.84557],[106.61168,10.84238],[106.6107,10.8392],[106.60609,10.83157],[106.6036,10.82545],[106.59742,10.79776],[106.59793,10.78668],[106.60293,10.76889],[106.61333,10.74472],[106.61588,10.7425],[106.61903,10.74255],[106.63146,10.75112],[106.63996,10.75378],[106.65057,10.75375],[106.66194,10.75154],[106.66451,10.74999],[106.66771,10.74632],[106.67256,10.73531],[106.67349,10.73093],[106.67112,10.72754],[106.69108,10.72812],[106.69574,10.72725],[106.70074,10.72331],[106.70641,10.71331],[106.7149,10.70187],[106.71693,10.70061],[106.71923,10.70027],[106.72223,10.70106],[106.72455,10.70274]]},
+  "14a": {"c":"#a07bff","pts":[[106.769,10.747],[106.80735,10.70366],[106.80773,10.70743],[106.80927,10.70914],[106.81221,10.7074],[106.81191,10.70674],[106.81317,10.70582],[106.81833,10.70592],[106.81818,10.70306],[106.81979,10.70012],[106.83265,10.6916],[106.83715,10.68733],[106.84743,10.68199],[106.86256,10.67631],[106.88895,10.67641],[106.89681,10.66991],[106.9031,10.66964],[106.90551,10.66653],[106.91266,10.66706],[106.9125,10.6597],[106.92124,10.65666],[106.93145,10.6807],[106.9603,10.66948],[106.96377,10.66922],[106.96679,10.67016],[106.97001,10.66194],[106.99438,10.67511],[107.00216,10.67758],[107.01195,10.67743],[107.02371,10.67443],[107.03077,10.67171],[107.04991,10.63025],[107.05529,10.62192],[107.05677,10.61671],[107.05679,10.61198],[107.05455,10.60487],[107.05436,10.59558],[107.05543,10.57578],[107.05656,10.5682],[107.05875,10.56441],[107.0633,10.56071],[107.06571,10.55476],[107.07118,10.54698],[107.07431,10.53628],[107.08113,10.52908],[107.08219,10.52355],[107.09002,10.51227],[107.09415,10.50235],[107.1061,10.49803],[107.116,10.49808],[107.12383,10.49982],[107.13329,10.50015],[107.14246,10.49939],[107.15362,10.5006],[107.1653,10.49817],[107.17335,10.49483],[107.17351,10.48815],[107.17483,10.4866],[107.17502,10.48443],[107.16835,10.47409],[107.16783,10.47229],[107.16949,10.46183],[107.17318,10.45109],[107.17332,10.4487],[107.17147,10.44526],[107.16367,10.44069],[107.16179,10.43855],[107.15924,10.43131],[107.15695,10.41255],[107.15671,10.41169],[107.15632,10.4112],[107.15733,10.41088],[107.15728,10.41155],[107.157,10.4117],[107.15656,10.41162],[107.11486,10.38336],[107.10629,10.37864],[107.10174,10.3747],[107.09841,10.37029],[107.09697,10.36471],[107.09455,10.36456],[107.09348,10.36338],[107.09082,10.36501],[107.09257,10.36729],[107.092,10.367]]},
+  "15a": {"c":"#00e0a0","pts":[[107.1508,10.50425],[107.16315,10.49831],[107.17086,10.49607],[107.17766,10.49567],[107.18118,10.49476],[107.18712,10.49046],[107.19962,10.48536],[107.20606,10.48436],[107.21513,10.48433],[107.22649,10.48665],[107.24296,10.49752],[107.2505,10.50055],[107.25841,10.50253],[107.26647,10.50323],[107.27739,10.50306],[107.30314,10.50103],[107.32369,10.50175],[107.33033,10.50277],[107.33882,10.50636],[107.34902,10.51486],[107.3556,10.51927],[107.36063,10.52084],[107.3682,10.52169],[107.37246,10.52037],[107.37592,10.51766],[107.38278,10.5027],[107.38661,10.49769],[107.39204,10.49408],[107.39751,10.4933],[107.40107,10.49422],[107.40451,10.49623],[107.4068,10.50118],[107.40646,10.50444],[107.40365,10.51376],[107.39659,10.52855],[107.39705,10.53267],[107.39982,10.53507],[107.43031,10.54625],[107.44995,10.55149],[107.45918,10.55237],[107.47093,10.55156],[107.48966,10.55211],[107.49499,10.55143],[107.505,10.54835],[107.51079,10.54803],[107.51666,10.54986],[107.53026,10.55826]]},
+  "16a": {"c":"#ff8ad0","pts":[[106.49529,10.97352],[106.50621,10.97954],[106.51738,10.98403],[106.52228,10.98706],[106.5268,10.99225],[106.53035,10.99903],[106.53441,11.01215],[106.53728,11.0169],[106.54096,11.01987],[106.55184,11.0256],[106.5588,11.02773],[106.56127,11.02715],[106.56288,11.02539],[106.56437,11.01351],[106.56614,11.0072],[106.57346,10.99124],[106.57818,10.98585],[106.58494,10.98325],[106.61073,10.98024],[106.63132,10.97397],[106.63645,10.97394],[106.64024,10.97568],[106.64248,10.979],[106.6482,10.99388],[106.64837,10.99672],[106.64654,11.00745],[106.64767,11.02023],[106.64542,11.02701],[106.63947,11.03562],[106.63602,11.04145],[106.63228,11.04868],[106.63122,11.05115],[106.63,11.05495],[106.6288,11.06015],[106.62825,11.06414],[106.62501,11.09955],[106.62842,11.06352],[106.63028,11.05436],[106.63327,11.0469],[106.63853,11.03749],[106.64073,11.03516],[106.64387,11.03414],[106.6583,11.04112],[106.67715,11.04359],[106.68202,11.04498],[106.68725,11.04814],[106.69331,11.05435],[106.69701,11.05599],[106.70212,11.05526],[106.71668,11.04578],[106.72361,11.04352],[106.72961,11.04388],[106.74501,11.04868],[106.76228,11.05123],[106.7683,11.05377],[106.78104,11.06097],[106.79969,11.06848],[106.8036,11.07268],[106.80858,11.08355],[106.81218,11.08664],[106.81559,11.08803],[106.82241,11.08755],[106.83659,11.0821],[106.85406,11.07993],[106.86699,11.07737],[106.87851,11.0794],[106.88927,11.07926],[106.8937,11.0799],[106.90215,11.08489],[106.90691,11.08922],[106.90855,11.08929],[106.92346,11.0697],[106.92496,11.06654],[106.92539,11.06364],[106.92342,11.05772],[106.9173,11.0495],[106.91117,11.03814],[106.91075,11.03535],[106.91176,11.02917],[106.91156,11.02621],[106.90987,11.0242],[106.90303,11.01937],[106.90093,11.01562],[106.90016,11.00843],[106.90039,10.99738],[106.9018,10.98717],[106.90212,10.9764],[106.90324,10.97218],[106.90579,10.96923],[106.90977,10.96748],[106.94034,10.96328],[106.94476,10.96331],[106.94772,10.96442],[106.95124,10.96727],[106.96496,10.98567]]},
+  "17a": {"c":"#ffe08a","pts":[[106.81301,10.87957],[106.81382,10.87942],[106.81352,10.88025],[106.81414,10.87987],[106.81358,10.8807],[106.82029,10.89036],[106.81976,10.89852],[106.81481,10.9011],[106.80404,10.90429],[106.78228,10.91373],[106.76554,10.92489],[106.7566,10.92938],[106.75359,10.9324],[106.74848,10.93969],[106.74003,10.94573],[106.73509,10.95135],[106.70288,10.9799],[106.69123,10.98628],[106.68314,10.99675],[106.67416,11.00338],[106.6737,11.00547],[106.67931,11.03257],[106.67621,11.04212],[106.67645,11.04386],[106.68822,11.06087],[106.69239,11.06561],[106.69602,11.06656],[106.70441,11.06604],[106.71243,11.06814]]},
+  "17b": {"c":"#ffe08a","pts":[[106.71243,11.06814],[106.72056,11.07056],[106.72143,11.07497],[106.72218,11.08403],[106.72106,11.10292],[106.7214,11.11646],[106.72891,11.17151],[106.72793,11.18486],[106.71963,11.21909],[106.71502,11.22884],[106.69158,11.26867],[106.68879,11.27621],[106.68687,11.28664],[106.68563,11.28987],[106.6833,11.29001],[106.67585,11.28777],[106.64452,11.29008],[106.63104,11.28981]]},
+  "18a": {"c":"#f2a36b","pts":[[106.65688,10.97936],[106.65304,10.98511],[106.64753,11.00071],[106.64655,11.00812],[106.64778,11.01846],[106.64667,11.02427],[106.63439,11.04446],[106.62982,11.05561],[106.62832,11.06349],[106.62571,11.09424],[106.62298,11.10307],[106.61342,11.12368],[106.60034,11.14441],[106.59695,11.14824],[106.58626,11.15561],[106.58251,11.15911],[106.57845,11.16587],[106.57247,11.18299],[106.56958,11.18552],[106.56443,11.18636],[106.56792,11.18924],[106.57005,11.1929],[106.57072,11.19752],[106.57011,11.20407],[106.56846,11.21032],[106.56431,11.2186],[106.56274,11.22337],[106.56245,11.2283],[106.56357,11.23707],[106.56271,11.24312],[106.55069,11.27154],[106.54157,11.28665],[106.53719,11.2913],[106.53177,11.29434],[106.52008,11.29706],[106.5116,11.30085],[106.48437,11.31896],[106.48184,11.32139],[106.48079,11.32351],[106.48172,11.32581],[106.48532,11.32747],[106.51261,11.33106]]},
+  "hcm": {"c":"#ffffff","pts":[[106.74213,10.56697],[106.74724,10.52802],[106.74523,10.49783],[106.75364,10.4673],[106.76116,10.45379],[106.79251,10.4184],[106.80912,10.3884],[106.85403,10.41005],[106.87237,10.40998],[106.88149,10.38854],[106.87507,10.37786],[106.89928,10.36204],[106.93135,10.35933],[106.97003,10.37616],[106.99363,10.36408],[106.9719,10.38109],[106.97557,10.41599],[106.94776,10.42617],[106.93195,10.45511],[106.94584,10.47223],[106.96633,10.46398],[106.97726,10.50509],[106.9915,10.51532],[107.02475,10.46626],[107.02616,10.47524],[107.03629,10.47681],[107.05015,10.45004],[107.07364,10.43348],[107.11361,10.43631],[107.11877,10.41652],[107.10261,10.39401],[107.09245,10.38785],[107.07764,10.39248],[107.07289,10.38018],[107.06225,10.38736],[107.05543,10.38125],[107.05997,10.35707],[107.07282,10.34689],[107.07165,10.33439],[107.08362,10.32037],[107.11057,10.35999],[107.16494,10.39913],[107.21238,10.40543],[107.23968,10.37863],[107.25658,10.38003],[107.32261,10.44714],[107.33352,10.44547],[107.36931,10.46754],[107.4422,10.46728],[107.47058,10.49782],[107.51274,10.50113],[107.5714,10.56616],[107.56785,10.58543],[107.57195,10.60018],[107.56443,10.60809],[107.5651,10.61374],[107.56346,10.61517],[107.5676,10.61561],[107.56832,10.61898],[107.56227,10.6278],[107.56264,10.63335],[107.55698,10.63915],[107.55626,10.64516],[107.55058,10.65139],[107.55131,10.65367],[107.54788,10.65998],[107.54887,10.66237],[107.54574,10.66295],[107.54642,10.66472],[107.54412,10.66702],[107.54455,10.67206],[107.53952,10.67457],[107.53818,10.67849],[107.54043,10.67992],[107.54294,10.69029],[107.54657,10.69459],[107.54318,10.69958],[107.54481,10.70122],[107.54327,10.7043],[107.54435,10.70599],[107.54009,10.70976],[107.53498,10.72143],[107.52816,10.72414],[107.52612,10.73151],[107.52398,10.73108],[107.51966,10.73542],[107.51594,10.73515],[107.51186,10.74325],[107.50612,10.7459],[107.50788,10.75658],[107.50194,10.7611],[107.50525,10.7716],[107.49574,10.76763],[107.48498,10.76855],[107.47762,10.77912],[107.47178,10.79361],[107.45749,10.79137],[107.45772,10.79621],[107.45386,10.80287],[107.44551,10.80494],[107.44229,10.80134],[107.43822,10.80012],[107.43573,10.79288],[107.43066,10.78814],[107.42619,10.78763],[107.42616,10.78445],[107.41942,10.77515],[107.41905,10.77113],[107.41533,10.7735],[107.41455,10.77118],[107.41442,10.77302],[107.41049,10.77496],[107.40452,10.7696],[107.40081,10.76908],[107.39742,10.76313],[107.39394,10.76273],[107.39167,10.75555],[107.38932,10.75664],[107.38304,10.75115],[107.38317,10.74776],[107.38046,10.74759],[107.37993,10.74126],[107.37837,10.74226],[107.37638,10.73766],[107.371,10.73435],[107.37165,10.73167],[107.36831,10.73324],[107.36109,10.72821],[107.3607,10.72469],[107.35075,10.70859],[107.35201,10.67836],[107.34398,10.67643],[107.33734,10.67767],[107.32816,10.67638],[107.32274,10.6705],[107.31794,10.66861],[107.31098,10.67282],[107.30908,10.67681],[107.29982,10.68388],[107.29946,10.68626],[107.30474,10.68852],[107.30365,10.69113],[107.30776,10.69408],[107.30563,10.69915],[107.29972,10.70392],[107.30544,10.71286],[107.30087,10.71881],[107.3047,10.72753],[107.30342,10.72751],[107.30308,10.72834],[107.30539,10.72859],[107.30287,10.73245],[107.30175,10.74559],[107.30424,10.7493],[107.29951,10.75045],[107.3005,10.75496],[107.24406,10.75614],[107.24429,10.75974],[107.24196,10.75919],[107.24036,10.76178],[107.23489,10.76136],[107.23159,10.7641],[107.2276,10.76177],[107.22734,10.75931],[107.22153,10.757],[107.21738,10.75729],[107.21578,10.75934],[107.2081,10.75952],[107.20654,10.75807],[107.20688,10.77382],[107.20523,10.77485],[107.19789,10.77174],[107.18938,10.77198],[107.18227,10.76824],[107.17921,10.76224],[107.17404,10.76057],[107.16963,10.75385],[107.16678,10.75282],[107.16651,10.7541],[107.16366,10.74964],[107.15882,10.74828],[107.15438,10.74423],[107.13843,10.74501],[107.13903,10.73254],[107.14414,10.73264],[107.1463,10.72984],[107.14345,10.72913],[107.14553,10.72535],[107.14342,10.72379],[107.13922,10.72788],[107.14073,10.71879],[107.13977,10.70962],[107.13728,10.70818],[107.13384,10.68507],[107.12505,10.68245],[107.12135,10.67323],[107.1111,10.66972],[107.10706,10.66495],[107.10142,10.66281],[107.09649,10.65196],[107.06689,10.65352],[107.06244,10.65747],[107.04446,10.65745],[107.01392,10.64365],[107.01751,10.63156],[107.0066,10.63715],[107.00261,10.63713],[106.99877,10.6342],[106.99705,10.62977],[106.99759,10.62317],[107.00829,10.61301],[107.00646,10.60994],[107.00221,10.61082],[107.00051,10.607],[106.99814,10.60779],[106.99592,10.60542],[106.99034,10.60468],[106.99056,10.60055],[106.98621,10.59572],[106.9872,10.58778],[106.98373,10.57921],[106.97493,10.58234],[106.96875,10.5893],[106.96051,10.59358],[106.94661,10.59738],[106.94138,10.59672],[106.93784,10.59991],[106.92817,10.603],[106.9215,10.60973],[106.91137,10.60816],[106.90407,10.62399],[106.89402,10.63605],[106.88575,10.6398],[106.88424,10.64594],[106.88196,10.64798],[106.87274,10.64784],[106.86987,10.64324],[106.86444,10.642],[106.86034,10.6367],[106.85253,10.6395],[106.84344,10.63841],[106.84059,10.63505],[106.83797,10.62632],[106.82793,10.62764],[106.82243,10.63048],[106.81403,10.6406],[106.80753,10.65654],[106.77342,10.6779],[106.7577,10.69299],[106.75142,10.70745],[106.7523,10.72042],[106.77085,10.74529],[106.80138,10.76041],[106.80668,10.77122],[106.81797,10.78039],[106.8222,10.78071],[106.8253,10.77722],[106.82302,10.76347],[106.82483,10.75958],[106.82892,10.76063],[106.83902,10.772],[106.84658,10.7754],[106.85364,10.77415],[106.86385,10.76507],[106.87175,10.76616],[106.87387,10.77229],[106.86499,10.78445],[106.8644,10.78918],[106.87868,10.80212],[106.88156,10.80653],[106.88155,10.81066],[106.87812,10.81854],[106.85693,10.84263],[106.85164,10.85247],[106.84682,10.8649],[106.85132,10.87531],[106.84474,10.8856],[106.83929,10.903],[106.83457,10.90367],[106.83212,10.90675],[106.82355,10.9028],[106.81644,10.9032],[106.81211,10.91753],[106.80904,10.91984],[106.80227,10.91967],[106.79447,10.9237],[106.78818,10.92215],[106.79177,10.9266],[106.79161,10.93056],[106.78863,10.93292],[106.7837,10.93275],[106.78204,10.93821],[106.7793,10.93682],[106.77832,10.93912],[106.77266,10.9412],[106.76932,10.94759],[106.77088,10.95204],[106.76282,10.95341],[106.76515,10.959],[106.76209,10.9633],[106.77133,10.96526],[106.77321,10.95946],[106.77552,10.95925],[106.7789,10.9628],[106.79622,10.9718],[106.79511,10.9752],[106.78193,10.98735],[106.77449,11.00516],[106.77612,11.00843],[106.78296,11.01293],[106.78508,11.01814],[106.7941,11.02344],[106.80866,11.02624],[106.81229,11.03023],[106.81316,11.03448],[106.81023,11.04409],[106.79886,11.05427],[106.79882,11.05727],[106.80109,11.05938],[106.823,11.06537],[106.82818,11.06426],[106.84035,11.03974],[106.84719,11.03551],[106.85858,11.03247],[106.86777,11.02257],[106.87345,11.01981],[106.89409,11.0279],[106.8989,11.02695],[106.90518,11.02246],[106.90854,11.02275],[106.91115,11.02641],[106.91279,11.04148],[106.92316,11.04764],[106.92267,11.05629],[106.93314,11.06482],[106.93674,11.06371],[106.94159,11.057],[106.94791,11.05965],[106.94893,11.06707],[106.95258,11.07187],[106.94509,11.07765],[106.94682,11.0893],[106.9526,11.09763],[106.95925,11.10031],[106.95781,11.10734],[106.96526,11.10804],[106.96576,11.10959],[106.95336,11.12907],[106.95697,11.1351],[106.95396,11.14056],[106.96541,11.14274],[106.9658,11.14831],[106.95585,11.15285],[106.95314,11.16385],[106.94144,11.16768],[106.94577,11.1766],[106.93954,11.17906],[106.93336,11.18897],[106.92761,11.18976],[106.9236,11.18679],[106.91988,11.19291],[106.90661,11.1926],[106.90725,11.20266],[106.90134,11.2089],[106.90218,11.21075],[106.9077,11.21097],[106.91095,11.21391],[106.91534,11.21439],[106.91799,11.21966],[106.91768,11.22338],[106.91408,11.22654],[106.9153,11.22996],[106.91327,11.23176],[106.91839,11.23538],[106.91178,11.23585],[106.91324,11.23726],[106.91101,11.23848],[106.9108,11.24138],[106.91473,11.24065],[106.91758,11.24279],[106.91845,11.24043],[106.91906,11.24263],[106.92213,11.24142],[106.92656,11.24493],[106.92834,11.24357],[106.93161,11.245],[106.93017,11.24748],[106.92639,11.24726],[106.92815,11.24903],[106.9252,11.25458],[106.92713,11.26072],[106.92368,11.26407],[106.92791,11.26497],[106.92546,11.26741],[106.92741,11.26896],[106.92455,11.27101],[106.93032,11.27459],[106.93013,11.27868],[106.93314,11.27882],[106.93213,11.28176],[106.93446,11.2852],[106.93326,11.28751],[106.93629,11.2871],[106.94156,11.29343],[106.93737,11.29648],[106.93994,11.29743],[106.9398,11.30178],[106.93845,11.30185],[106.93991,11.30327],[106.93724,11.30529],[106.9381,11.30803],[106.93654,11.30904],[106.93918,11.31012],[106.93771,11.31233],[106.94143,11.31234],[106.9443,11.31816],[106.94724,11.31801],[106.94765,11.32095],[106.95121,11.32167],[106.95321,11.32872],[106.95031,11.33321],[106.95112,11.33781],[106.94395,11.34808],[106.94488,11.35424],[106.94039,11.35633],[106.93145,11.35341],[106.92335,11.35431],[106.91931,11.35182],[106.91816,11.35539],[106.91607,11.35613],[106.90794,11.35365],[106.90355,11.34739],[106.90231,11.34152],[106.88413,11.33959],[106.87241,11.32734],[106.8698,11.32054],[106.87199,11.31797],[106.87545,11.30869],[106.87503,11.30736],[106.86911,11.3111],[106.86516,11.31084],[106.86633,11.31477],[106.85711,11.3145],[106.85541,11.32907],[106.85859,11.3354],[106.86148,11.33543],[106.86329,11.33965],[106.86173,11.34418],[106.8567,11.34599],[106.86049,11.3493],[106.85592,11.35276],[106.85671,11.35815],[106.85518,11.35784],[106.85439,11.36069],[106.85712,11.35995],[106.85855,11.3615],[106.85729,11.36877],[106.85552,11.36964],[106.8567,11.37492],[106.85277,11.3768],[106.84115,11.3751],[106.83552,11.3772],[106.83427,11.38055],[106.82674,11.38064],[106.82505,11.38418],[106.81779,11.37735],[106.81155,11.37583],[106.80023,11.38275],[106.79368,11.37954],[106.79361,11.383],[106.78941,11.38293],[106.78848,11.38588],[106.78904,11.40122],[106.77472,11.40207],[106.76946,11.40405],[106.77132,11.4103],[106.7707,11.42643],[106.77953,11.4269],[106.79167,11.4355],[106.80559,11.45088],[106.806,11.45736],[106.80872,11.46113],[106.8035,11.47184],[106.80151,11.4851],[106.79736,11.49103],[106.7912,11.49195],[106.78034,11.48743],[106.77473,11.48294],[106.76834,11.48267],[106.76739,11.47986],[106.76353,11.48044],[106.75387,11.47662],[106.74997,11.46739],[106.75262,11.45645],[106.75658,11.453],[106.75555,11.44926],[106.75096,11.44496],[106.74251,11.44171],[106.74071,11.43302],[106.72687,11.43237],[106.72616,11.42398],[106.71814,11.42241],[106.71871,11.41474],[106.7092,11.40604],[106.71029,11.40138],[106.70894,11.39938],[106.70406,11.39655],[106.70046,11.39846],[106.69761,11.40307],[106.69295,11.40189],[106.69286,11.39945],[106.6864,11.39553],[106.68395,11.39856],[106.67743,11.39798],[106.67583,11.4018],[106.67342,11.40126],[106.6792,11.38494],[106.67575,11.38234],[106.67893,11.37554],[106.67743,11.36405],[106.67393,11.35453],[106.66533,11.35409],[106.65564,11.35685],[106.65151,11.35999],[106.63277,11.35888],[106.61612,11.36326],[106.61324,11.38747],[106.5994,11.38644],[106.59205,11.38073],[106.58814,11.38164],[106.57614,11.37861],[106.56607,11.37091],[106.55746,11.37095],[106.55264,11.37321],[106.54684,11.38324],[106.53887,11.38764],[106.54451,11.39332],[106.54785,11.40344],[106.54701,11.41533],[106.54114,11.42382],[106.54149,11.42652],[106.54331,11.42703],[106.54759,11.4353],[106.55548,11.44014],[106.55888,11.43951],[106.57303,11.45532],[106.56027,11.47192],[106.5564,11.485],[106.55429,11.47826],[106.55142,11.47688],[106.54815,11.47078],[106.54342,11.46738],[106.54006,11.46756],[106.52427,11.48026],[106.51423,11.48238],[106.50853,11.48822],[106.50313,11.48925],[106.49736,11.49574],[106.48995,11.49777],[106.48937,11.49955],[106.48459,11.49792],[106.48179,11.49923],[106.47463,11.49535],[106.46546,11.4988],[106.44372,11.49889],[106.43401,11.5013],[106.42813,11.49676],[106.42338,11.49573],[106.41836,11.48252],[106.40713,11.46784],[106.39653,11.46082],[106.37545,11.45223],[106.36891,11.44655],[106.36604,11.43983],[106.36495,11.42499],[106.36003,11.41701],[106.36031,11.39768],[106.35268,11.39047],[106.35185,11.37976],[106.34742,11.37614],[106.34537,11.3653],[106.33602,11.36328],[106.33389,11.35455],[106.3274,11.34449],[106.32846,11.34064],[106.33663,11.33567],[106.34521,11.32416],[106.338,11.30315],[106.33548,11.30013],[106.33547,11.29529],[106.34001,11.29186],[106.33798,11.29625],[106.34012,11.29818],[106.34476,11.29423],[106.34084,11.29341],[106.34078,11.28581],[106.34377,11.28273],[106.34531,11.28269],[106.3442,11.28587],[106.34715,11.28958],[106.3517,11.28846],[106.3526,11.28571],[106.35516,11.28806],[106.35637,11.28434],[106.35332,11.28288],[106.35523,11.2799],[106.35415,11.27252],[106.35043,11.26291],[106.35893,11.26087],[106.36216,11.26307],[106.36434,11.2608],[106.36101,11.25861],[106.36081,11.25588],[106.35653,11.25523],[106.35243,11.25198],[106.35129,11.24854],[106.35541,11.24717],[106.35857,11.23995],[106.36149,11.23813],[106.37123,11.24471],[106.37754,11.23572],[106.37887,11.22864],[106.38354,11.22837],[106.37981,11.21828],[106.38919,11.21236],[106.38379,11.19395],[106.388,11.18563],[106.40036,11.18155],[106.40477,11.18392],[106.40513,11.18814],[106.40781,11.18398],[106.41069,11.18337],[106.41043,11.17235],[106.41642,11.17435],[106.42579,11.17046],[106.42939,11.17466],[106.43166,11.17358],[106.43697,11.15708],[106.42979,11.14882],[106.4365,11.14081],[106.44331,11.13631],[106.44776,11.13603],[106.44849,11.13073],[106.44481,11.12649],[106.44233,11.11556],[106.43736,11.11153],[106.43388,11.10024],[106.4316,11.09834],[106.43089,11.09209],[106.42601,11.09165],[106.42739,11.07401],[106.42578,11.06662],[106.42022,11.06338],[106.42309,11.05819],[106.42101,11.05743],[106.42034,11.05196],[106.42478,11.04738],[106.42265,11.04663],[106.42014,11.03619],[106.41327,11.03195],[106.409,11.02263],[106.40913,11.01482],[106.4129,11.0089],[106.40635,11.00627],[106.40532,11.00376],[106.39118,10.99973],[106.38071,10.9984],[106.3773,11.00039],[106.36697,10.99872],[106.36261,10.99718],[106.3567,10.9916],[106.37319,10.96962],[106.4119,10.97354],[106.45354,10.94192],[106.53262,10.90133],[106.50456,10.78892],[106.46356,10.7565],[106.48716,10.72981],[106.48899,10.73126],[106.49963,10.72499],[106.50169,10.72654],[106.50937,10.71705],[106.52023,10.7237],[106.53025,10.71728],[106.52724,10.70913],[106.53397,10.68796],[106.53566,10.68555],[106.54764,10.68717],[106.55148,10.68243],[106.55363,10.67532],[106.55207,10.67047],[106.55358,10.66858],[106.54897,10.65743],[106.55592,10.65697],[106.55521,10.65258],[106.55793,10.6486],[106.55903,10.65188],[106.5653,10.6523],[106.56627,10.65643],[106.57349,10.65413],[106.57336,10.64986],[106.57696,10.64888],[106.57937,10.65038],[106.57791,10.65324],[106.57983,10.6561],[106.58698,10.65249],[106.59053,10.65278],[106.59166,10.65011],[106.59593,10.65039],[106.59523,10.6535],[106.6015,10.65103],[106.60538,10.6587],[106.61083,10.65689],[106.61674,10.65334],[106.61896,10.64901],[106.62456,10.64745],[106.62121,10.64093],[106.62411,10.63944],[106.62718,10.6424],[106.62948,10.64203],[106.63116,10.63674],[106.62951,10.63631],[106.63077,10.6302],[106.62956,10.62759],[106.63014,10.62643],[106.63288,10.62799],[106.63494,10.62531],[106.63889,10.62747],[106.64103,10.62662],[106.6462,10.63424],[106.65284,10.6323],[106.65294,10.63789],[106.65395,10.63944],[106.6565,10.63881],[106.65694,10.64332],[106.66072,10.64199],[106.66019,10.63981],[106.66976,10.63933],[106.67418,10.6443],[106.68479,10.65022],[106.6857,10.65666],[106.69126,10.64862],[106.69627,10.64986],[106.70067,10.65387],[106.70687,10.65018],[106.71175,10.65047],[106.71869,10.64574],[106.72243,10.64563],[106.72571,10.63837],[106.73073,10.63537],[106.73324,10.62888],[106.72907,10.62829],[106.72837,10.62443],[106.73178,10.62278],[106.72754,10.61618],[106.72913,10.61205],[106.73161,10.61214],[106.73279,10.60996],[106.72837,10.60901],[106.72367,10.61172],[106.722,10.60691],[106.71894,10.60592],[106.72183,10.59981],[106.72029,10.59638],[106.72337,10.59349],[106.72324,10.58834],[106.72513,10.58543],[106.72702,10.58555],[106.7287,10.58005],[106.73275,10.58027],[106.73684,10.5864],[106.7395,10.5828],[106.73556,10.57741],[106.74123,10.57907],[106.74565,10.57636],[106.74213,10.56697]]}
+ }
+}
