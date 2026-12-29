@@ -30,6 +30,7 @@ Mẫu đầy đủ: `xaxu/episodes/mau-truoc-khi-bay.json` (chỉ dùng cảnh m
 | `num` | số đếm chạy: `{"to":190000,"pre":"≈","unit":"yên/tháng, chưa trừ","step":1000,"key":"190"}`; `plain:1` = không chấm hàng nghìn |
 | `items` | 1–4 thẻ đánh số: `"CHỮ"` hoặc `{"t":"CHỮ","s":"ghi chú nhỏ","key":"từ"}` |
 | `bubble` | bong bóng tiếng Nhật: `{"jp":"...","vn":"..."}` |
+| `vs` | hai thẻ so sánh THỰC TẬP SINH – IKUSEI SHURO: `{"h":"CHỦ ĐỀ","l":["CHỮ LỚN","ghi chú"],"r":[...],"lk":"từ","rk":"từ","hot":"r"}`; `A\|B` = hai dòng, thiếu một bên thì hiện dấu hỏi. Lặp `vs` ở câu sau để thẻ cũ giữ nguyên |
 | `tag` | nhãn dưới chữ lớn; `tagc` màu, `tagkey` |
 | `src` | dòng "Nguồn: ..." cuối khung; dùng cho mọi con số thống kê |
 | `fx: "giay"` | thêm pháo giấy |
