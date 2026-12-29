@@ -1,0 +1,39 @@
+{
+ "slug": "map02_tphcm-va-tokyo",
+ "voice": "vi-VN-NamMinhNeural", "rate": "+14%", "tail": 2.5,
+ "lines": [
+  {"id": "a1", "gap": 0.15, "vo": "Cùng khoảng mười bốn triệu dân, nhưng kinh tế Tokyo lớn gấp bảy lần Thành phố Hồ Chí Minh."},
+  {"id": "a2", "gap": 0.15, "vo": "Vậy mà có một thứ Tokyo đang rất thiếu, còn Việt Nam thì lại có."},
+  {"id": "b1", "gap": 0.3, "vo": "Để biết hai nơi cách nhau bao xa, hãy đặt ba thứ lên bàn cân: đất đai, dân số, và túi tiền."},
+  {"id": "c1", "gap": 0.3, "vo": "Sau khi hợp nhất với Bình Dương và Bà Rịa Vũng Tàu, Thành phố Hồ Chí Minh rộng gần sáu nghìn tám trăm ki lô mét vuông."},
+  {"id": "c2", "gap": 0.1, "vo": "Tokyo chỉ khoảng hai nghìn hai trăm. Nghĩa là thành phố mình rộng gấp ba lần Tokyo."},
+  {"id": "d1", "gap": 0.3, "vo": "Về dân số, cán cân gần như thăng bằng. Mỗi bên khoảng mười bốn triệu người."},
+  {"id": "e1", "gap": 0.3, "vo": "Nhưng khi mở ví ra, thế cờ lập tức đảo ngược."},
+  {"id": "e2", "gap": 0.1, "vo": "Quy mô kinh tế Thành phố Hồ Chí Minh khoảng một trăm mười sáu tỷ đô la. Còn Tokyo, hơn tám trăm sáu mươi tỷ."},
+  {"id": "e3", "gap": 0.1, "vo": "Cũng từng ấy người, mà Tokyo làm ra gấp khoảng bảy lần."},
+  {"id": "f1", "gap": 0.3, "vo": "Khoảng cách đó hiện ra ngay trong một giờ làm việc."},
+  {"id": "f2", "gap": 0.1, "vo": "Lương tối thiểu ở Thành phố Hồ Chí Minh, cao nhất là hai mươi lăm nghìn năm trăm đồng một giờ. Ở Tokyo là một nghìn hai trăm tám mươi yên, khoảng hai trăm nghìn đồng."},
+  {"id": "f3", "gap": 0.1, "vo": "Nhưng đừng vội mừng. Tiền nhà, tiền ăn ở Tokyo cũng đắt hơn rất nhiều."},
+  {"id": "g1", "gap": 0.3, "vo": "Vì sao Tokyo đi nhanh đến vậy? Một phần câu trả lời nằm dưới lòng đất."},
+  {"id": "g2", "gap": 0.1, "vo": "Tokyo có khoảng ba trăm linh bốn ki lô mét tàu điện ngầm. Còn Thành phố Hồ Chí Minh mới có tuyến metro số một, chưa tới hai mươi ki lô mét."},
+  {"id": "h1", "gap": 0.35, "vo": "Thế nhưng Tokyo, và cả nước Nhật, lại đang thiếu một thứ mà tiền không mua được. Đó là người trẻ."},
+  {"id": "h2", "gap": 0.1, "vo": "Cứ mười người ở Nhật, thì gần ba người đã từ sáu mươi lăm tuổi trở lên. Ở Việt Nam, chưa tới một người."},
+  {"id": "h3", "gap": 0.15, "vo": "Vì thế, Nhật đang có hơn hai triệu rưỡi lao động nước ngoài. Và đông nhất chính là người Việt, hơn sáu trăm nghìn người."},
+  {"id": "i1", "gap": 0.3, "vo": "Thành phố Hồ Chí Minh không cần trở thành một Tokyo thứ hai. Nhưng tay nghề, tiếng Nhật, và tác phong làm việc, là những thứ rất đáng mang về."},
+  {"id": "i2", "gap": 0.15, "vo": "Theo bạn, sang Nhật vài năm, đáng mang về nhất là tiền, tay nghề, hay tiếng Nhật? Comment cho mọi người cùng biết nhé."},
+  {"id": "j1", "gap": 0.35, "vo": "Và cơ hội không chỉ có ở Tokyo. Tại Hi rô si ma, người Việt là nhóm lao động nước ngoài đông nhất, hơn mười lăm nghìn người."},
+  {"id": "j2", "rate": "-2%", "gap": 0.2, "vo": "Công ty Vi na méc Hát rờ, đang tuyển mười bạn nữ, từ mười tám đến hai mươi tám tuổi, cho đơn hàng lắp ráp linh kiện điện tử tại Hi rô si ma."},
+  {"id": "j3", "gap": 0.3, "vo": "Muốn đăng ký, hãy gọi anh Giàu. Số điện thoại, không chín ba năm, một không không, năm tám ba."},
+  {"id": "k1", "rate": "-2%", "gap": 0.25, "vo": "Theo dõi Công ty Vi na méc Hát rờ, để xem tập tiếp theo nhé."}
+ ],
+ "sources": [
+  "Tham khảo cách kể chuyện (không dùng lại lời, hình): tiktok.com/@assetzone.app/video/7716221855283088648",
+  "TP.HCM mới: diện tích 6.797 km2 (thống kê đất 2025, dẫn lại từ mô tả video tham khảo; báo chí khi hợp nhất ghi khoảng 6.770), dân số khoảng 14 triệu, GRDP 2025 khoảng 2,97-3,03 triệu tỷ đồng, khoảng 116 tỷ USD, 8.755 USD/người (tapchicongthuong.vn, tienphong.vn)",
+  "Tokyo: 2.199,94 km2; 14.292.733 người (1/11/2026): metro.tokyo.lg.jp/information/press/2026/11/2026113009",
+  "Tokyo: tổng sản phẩm danh nghĩa năm tài khoá 2023 khoảng 125 nghìn tỷ yên (metro.tokyo.lg.jp/information/press/2026/03/2026032607), đổi theo bình quân năm đó khoảng 144,6 yên/USD = khoảng 865 tỷ USD; theo tỷ giá cuối 2026 khoảng 770 tỷ, vẫn gấp 6,6 lần",
+  "Lương tối thiểu Tokyo 1.280 yên từ 1/10/2026 (jsite.mhlw.go.jp/tokyo-hellowork); vùng I TP.HCM 25.500 đồng/giờ (NĐ 293/2025); tỷ giá Vietcombank 12/2026 khoảng 156 đồng/yên",
+  "Tàu điện ngầm Tokyo: Tokyo Metro 195,0 km + Toei 109,0 km (gotokyo.org, kotsu.metro.tokyo.jp); metro số 1 TP.HCM 19,7 km (vietnamnet.vn)",
+  "Từ 65 tuổi: Nhật 29,6% (15/9/2026, stat.go.jp topics149); Việt Nam 9,3% (2024, nso.gov.vn)",
+  "Lao động nước ngoài ở Nhật 10/2025: 2.571.037, người Việt 605.906 (23,6%) (mhlw.go.jp/content/11655000/001646128.pdf); Hiroshima: người Việt 15.468, đông nhất (hiroshima-roudoukyoku 002544262.pdf)"
+ ]
+}

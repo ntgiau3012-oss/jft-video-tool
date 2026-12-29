@@ -2,3 +2,6 @@ work/
 output/
 template/fonts.css
 __pycache__/
+
+mapvideo/cache/
+__pycache__/

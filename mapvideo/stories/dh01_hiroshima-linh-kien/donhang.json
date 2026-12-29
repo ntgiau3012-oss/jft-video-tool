@@ -1,0 +1,12 @@
+{
+ "slug": "dh01_hiroshima-linh-kien",
+ "so_luong": 10, "gioi_tinh": "Nữ", "tuoi": [18, 28],
+ "cong_viec": "Lắp ráp linh kiện điện tử", "cong_viec_ngan": "Lắp ráp điện tử",
+ "noi": {"ten": "Hiroshima", "doc": "Hi rô si ma", "lon": 132.459, "lat": 34.392, "tinh": "広島県"},
+ "canh": [
+  {"chu": "Bạn sẽ làm việc ở<br><em>Hiroshima</em>", "doc": "Nơi làm việc là Hi rô si ma, một thành phố bên biển ở miền tây nước Nhật.", "anh": [{"ten": "hiroshima", "nhan": "Lâu đài Hiroshima"}]},
+  {"chu": "Ngày nghỉ<br><em>đi đâu chơi?</em>", "doc": "Ngày nghỉ, bạn có thể ghé đảo Miyajima, nổi tiếng với chiếc cổng đỏ đứng giữa biển.", "anh": [{"ten": "miyajima", "nhan": "Đảo Miyajima"}]}
+ ],
+ "anh_viec": "elec",
+ "chi_tiet": []
+}
