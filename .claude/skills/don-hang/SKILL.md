@@ -56,6 +56,11 @@ Chạy trong `mapvideo/`.
 - `canh`: 1–3 cảnh về nơi làm việc, mỗi cảnh 1–2 ảnh, một câu ngắn. Chỉ nói điều kiểm chứng được. `<em>` là chữ vàng.
 - `chi_tiet`: tối đa 5 dòng, **chỉ khi anh Giàu cho thông tin**. Không có thì để `[]`.
 - `hook`: tuỳ chọn; bỏ trống thì máy tự viết "Cần tuyển ... đi Nhật làm ...". Vào thẳng việc, không chào hỏi.
+- Mục tuỳ chọn, xem mẫu đủ ở `stories/dh02_hiroshima-kure-dien-tu/donhang.json`:
+  - `gan`: có toạ độ nhà máy thật (tra Google Maps) thì đặt vào `noi.lon/lat`; `ga` là ga gần nhất, `den` là ga lớn. Khi đó `canh` có đúng 3 cảnh theo thứ tự: nơi làm việc, ra ga, đi ga lớn; cảnh 1–2 ghi `"ban_do": true` thay cho ảnh. Không ghi tên xí nghiệp lên phim nếu anh Giàu chưa bảo.
+  - `luong`: lương cơ bản, thực nhận, tăng ca, quy đổi. Tra tỷ giá mới, làm tròn xuống, ghi rõ tỷ giá và tháng ở `ghi_chu`.
+  - `chuong_trinh`: Ikusei hoặc chương trình khác, tối đa 2 ý. `dot`: lần tuyển thứ mấy.
+  - Ảnh nền có mặt người: chừa khoảng 480 px trên cùng để tiêu đề không che mặt.
 - `anh_viec`: ảnh công việc toàn màn hình, nên là ảnh dọc.
 - Lời tuyển dụng, số điện thoại và cảnh cuối do `donhang/kichban.py` tự viết.
 

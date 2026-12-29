@@ -1,0 +1,29 @@
+{
+ "slug": "dh02_hiroshima-kure-dien-tu",
+ "so_luong": 10, "gioi_tinh": "Nữ", "tuoi": [17, 26], "dot": 35,
+ "cong_viec": "Lắp ráp linh kiện điện tử", "cong_viec_ngan": "Lắp ráp điện tử",
+ "noi": {"ten": "Hiroshima", "doc": "Hi rô si ma", "lon": 132.5082, "lat": 34.2938, "tinh": "広島県"},
+ "gan": {"ten": "Nơi làm việc", "ga": {"ten": "Ga Kure Portopia", "phut": "≈ 10 phút đi bộ", "lon": 132.5125, "lat": 34.2921}, "den": {"ten": "Ga Hiroshima", "phut": "≈ 35 phút tàu", "lon": 132.4757, "lat": 34.3977}},
+ "hook": {"chu": "Đi Nhật, thực nhận<br><em>hơn 21 triệu/tháng</em>", "doc": "Đi Nhật làm việc, thực nhận hơn hai mươi mốt triệu đồng một tháng, chưa tính tăng ca.", "phu": "TUYỂN 10 NỮ LẮP RÁP ĐIỆN TỬ"},
+ "canh": [
+  {"ban_do": true, "chu": "Thành phố <em>Kure</em>,<br>tỉnh Hiroshima", "doc": "Nơi làm việc ở thành phố Ku rê, tỉnh Hi rô si ma, ngay bên bờ biển."},
+  {"ban_do": true, "chu": "Gần ga tàu,<br><em>đi bộ 10 phút</em>", "doc": "Từ nhà máy ra ga tàu, đi bộ chỉ khoảng mười phút."},
+  {"chu": "Ra Hiroshima<br><em>khoảng 35 phút tàu</em>", "doc": "Lên tàu, khoảng ba mươi lăm phút là tới ga Hi rô si ma.", "anh": [{"ten": "hiroshima", "nhan": "Lâu đài Hiroshima"}]}
+ ],
+ "anh_viec": "lap_rap",
+ "luong": {
+  "anh": "yen", "ty_gia": 155, "ghi_chu": "Lương dự kiến. Tỷ giá tham khảo: 1 yên ≈ 155 đồng (12/2026)",
+  "co_ban": {"yen": 189406, "vnd": "hơn 29 triệu đồng", "doc": "Lương cơ bản khoảng một trăm tám mươi chín nghìn yên một tháng, tức hơn hai mươi chín triệu đồng."},
+  "thuc_nhan": {"yen": 138757, "vnd": "hơn 21 triệu đồng", "nhan": "Đã trừ thuế, bảo hiểm, nhà ở, điện nước", "doc": "Trừ thuế, bảo hiểm, nhà ở, điện nước, còn nhận khoảng một trăm ba mươi tám nghìn yên, hơn hai mươi mốt triệu đồng."},
+  "tang_ca": {"chu": "＋ CÓ TĂNG CA", "phu": "Thu nhập rất ổn định", "doc": "Công ty có tăng ca, nên thu nhập rất ổn định."}
+ },
+ "chuong_trinh": {
+  "anh": "dao_tao", "ten": "IKUSEI", "phu": "Chương trình mới của Nhật, từ 1/4/2027",
+  "doc": "Bạn đi theo I cư xê, chương trình mới của Nhật, bắt đầu từ tháng tư năm hai nghìn không trăm hai mươi bảy.",
+  "y": [
+   {"chu": "3 NĂM: VỪA LÀM, VỪA HỌC NGHỀ", "doc": "Ba năm, vừa làm vừa học nghề."},
+   {"chu": "THI ĐẠT → KỸ NĂNG ĐẶC ĐỊNH", "doc": "Thi đạt tay nghề và tiếng Nhật, bạn có thể chuyển sang kỹ năng đặc định, để ở lại làm tiếp."}
+  ]
+ },
+ "chi_tiet": []
+}
