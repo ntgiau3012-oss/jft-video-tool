@@ -26,9 +26,11 @@ Khai báo hết rồi mới gọi `S.build(seed, nohouse, notree)`; vỉa hè, b
 
 ## Sân sát hạch: `sahinh.py`
 `S=San(SIGN)` dựng đủ 11 bài, vạch, bảng tên bài, biển, dốc, đèn, đường ray, nhà điều hành. Vạch xuất phát y=0, xe ở x=1,75 chạy lên +y; vạch dừng bài 2 ở y=20; tâm xe tới thanh cản trước 2,2 m. Xem sân: `tools/sanview.sh OUT "cao,xp do,ga"`.
+- Trên dốc: xe `pose((x,y,cao), ..., doc=góc)`, lấy cao và góc bằng `mat_doc(y)`; máy quay theo xe dùng hàm `l` đã xoay theo dốc, vật trên mặt dốc dùng `h(x,y,cao)` (xem tập 3).
+- Chuyển chân giữa hai bàn đạp: `chanP=('phanh','ga',0..1)`.
 
 ## Tiếng và chữ cho bài thi
-Cảnh `"loa": 1` trong `script.json` đọc bằng giọng `loa`, lọc như loa trên xe, phụ đề vàng. SFX: `bingbong, tach, keoday, gat, vaoso, phanhtay, role`; `ENG=[(giây, vòng tua, độ to)]` là tiếng máy; `NHAC` độ to nhạc. Lớp chữ `clock`: đồng hồ 20 giây; `table` nhận `-5`, `LOẠI` thay cho hình biển.
+Cảnh `"loa": 1` trong `script.json` đọc bằng giọng `loa`, lọc như loa trên xe, phụ đề vàng. SFX: `bingbong, tach, keoday, gat, vaoso, phanhtay, role`; `ENG=[(giây, vòng tua, độ to)]` là tiếng máy; `NHAC` độ to nhạc. Lớp chữ `clock`: đồng hồ 20 giây, đổi bằng `lim=30`; `table` nhận `-5`, `LOẠI` thay cho hình biển.
 
 ## Máy quay: `Camera([(giây, vị trí, điểm nhìn, góc mở)])`
 - Giây lấy theo lời: `T('cảnh', câu, end, d)`. Mỗi ý hai mốc gần giống nhau (đầu và cuối đoạn giảng) thì máy quay đứng gần yên; khoảng giữa hai ý chính là cú lướt.

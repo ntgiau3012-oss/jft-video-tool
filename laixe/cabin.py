@@ -181,8 +181,11 @@ class Khoang:
     def so_pos(s,k): ax,ay=s.so_ang(k); return V3(0,.17,.50)+np.array(Euler((ax,ay,0)).to_matrix()@Vector((0,0,.195)))
     pt_a=staticmethod(lambda k:math.radians(4+30*k))
     def can_tip(s,k): return np.array(s.can.location)+np.array(Euler((0,-.30*k,0)).to_matrix()@Vector((-.150,-.015,.0145)))*1.0
-    def pose(s,c,a,d=0,steer=0,pitch=0,lamps={},day=1,so=1,phanhtay=0,con=0,phanh=0,ga=0,xn=0,nhay=False,den=None,man=None,tayP='volang',tayT='volang',chanT='con',chanP='phanh',rpm=.8,kmh=0,nhin=0,rung=0):
-        s.car.pose(c,a,d,steer,pitch,**lamps); st=dict(day=day,so=so,phanhtay=phanhtay,xn=xn)
+    def _chan(s,nm,con,phanh,ga):
+        if nm=='san': return V3(-.50,.60,.355),-.30
+        k={'con':con,'phanh':phanh,'ga':ga}[nm]; e=s.bd[nm]; z=-.27 if nm!='ga' else -.285; pad=np.array(e.location)+np.array(Euler(e.rotation_euler).to_matrix()@Vector((0,-.10,z))); pi=.62-.50*k; return pad-np.array(Euler((pi,0,0)).to_matrix()@Vector((0,.105,-.078))),pi
+    def pose(s,c,a,d=0,steer=0,pitch=0,lamps={},day=1,so=1,phanhtay=0,con=0,phanh=0,ga=0,xn=0,nhay=False,den=None,man=None,tayP='volang',tayT='volang',chanT='con',chanP='phanh',rpm=.8,kmh=0,nhin=0,rung=0,doc=0):
+        s.car.pose(c,a,d,steer,pitch,doc=doc,**lamps); st=dict(day=day,so=so,phanhtay=phanhtay,xn=xn)
         s.mt.hide_render=not nhay; [setattr(o,'hide_render',on!=(1 if den==nm else 0)) for (nm,on),o in s.den.items()]; [setattr(o,'hide_render',n!=man) for n,o in s.scr.items()]
         kq=Euler((-.28,0,0)).to_matrix(); s.kv.rotation_euler=(kq@Euler((0,math.radians(-135+270*rpm/8),0)).to_matrix()).to_euler(); s.ks.rotation_euler=(kq@Euler((0,math.radians(-135+270*kmh/180),0)).to_matrix()).to_euler()
         ax,ay=s.so_ang(so); s.cs.rotation_euler=(ax,ay,0); s.pt.rotation_euler=(s.pt_a(phanhtay),0,0); s.can.rotation_euler=(0,-.30*xn,0)
@@ -201,9 +204,8 @@ class Khoang:
             x=1 if i==0 else -1; sh=V3(-.36+x*.135,-.39,.985); wr=w-R@V3(0,.035,0); e=ik(sh,wr,.31,.265,(x*.55,-.15,-.8)); fo=_unit(w-R@V3(0,.0,0)-e); h.set(R,w,cu,th,fo); s.arm[i].set([sh,e,w-fo*.012],(.060,.064,.052,.044,.035),.035)
         # chân: 0 phải, 1 trái
         for i in(0,1):
-            nm=chanP if i==0 else chanT
-            if nm=='san': f=V3(-.50,.60,.355); pi=-.30
-            else:
-                k={'con':con,'phanh':phanh,'ga':ga}[nm]; e=s.bd[nm]; z=-.27 if nm!='ga' else -.285; pad=np.array(e.location)+np.array(Euler(e.rotation_euler).to_matrix()@Vector((0,-.10,z))); pi=.62-.50*k; f=pad-np.array(Euler((pi,0,0)).to_matrix()@Vector((0,.105,-.078)))
+            nm=chanP if i==0 else chanT; f,pi=s._chan(nm,con,phanh,ga) if not isinstance(nm,tuple) else (0,0)
+            if isinstance(nm,tuple):                                   # (bàn đạp A, bàn đạp B, 0..1): nhấc chân chuyển sang bàn đạp khác
+                (fA,pA),(fB,pB),q=s._chan(nm[0],con,phanh,ga),s._chan(nm[1],con,phanh,ga),nm[2]; q=q*q*(3-2*q); f=fA*(1-q)+fB*q+V3(0,-.045,.012)*math.sin(math.pi*q); pi=pA*(1-q)+pB*q
             s.shoe[i].location=tuple(f); s.shoe[i].rotation_euler=(pi,0,0); x=.09 if i==0 else -.11; hip=V3(-.36+x,-.20,.555); kn=ik(hip,f+V3(0,-.02,.05),.44,.43,(x*1.2,.1,1)); s.leg[i].set([hip,kn,f+V3(0,-.012,.005)],(.088,.080,.066,.060,.052),.03)
         s.hd.rotation_euler=(0,0,nhin)

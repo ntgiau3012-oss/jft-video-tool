@@ -8,7 +8,7 @@ Người dùng không chuyên kỹ thuật: trả lời tiếng Việt, xưng em
 
 Mã nguồn ở `laixe/` (trong kho mã; nếu cài từ gói zip thì nằm cạnh tệp này, chép ra thư mục làm việc). Cần `pip install -r laixe/requirements.txt`, ffmpeg, Node có Playwright + Chromium, mạng tới `speech.platform.bing.com`. Không cần card đồ họa.
 
-Mỗi tập là một thư mục `laixe/episodes/<tên>/`: `script.json` (lời đọc), `scene.py` (con phố, xe, máy quay, chữ, tiếng động), `sources.md` (căn cứ). Tập mẫu: `nhan-dien-bien-bao` (biển báo, trên phố), `sa-hinh-1-xuat-phat`, `sa-hinh-2-nhuong-nguoi-di-bo` (thao tác trong xe + sân sát hạch, một cú máy liền).
+Mỗi tập là một thư mục `laixe/episodes/<tên>/`: `script.json` (lời đọc), `scene.py` (con phố, xe, máy quay, chữ, tiếng động), `sources.md` (căn cứ). Tập mẫu: `nhan-dien-bien-bao` (biển báo, trên phố), `sa-hinh-1-xuat-phat`, `sa-hinh-2-nhuong-nguoi-di-bo`, `sa-hinh-3-ngang-doc` (thao tác trong xe + sân sát hạch, một cú máy liền).
 
 Đọc trước khi làm:
 - `references/phong-cach.md`: cách kể, chuyển cảnh, chữ, âm thanh rút ra từ video mẫu người dùng chọn. Đọc khi viết kịch bản.

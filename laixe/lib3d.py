@@ -255,8 +255,8 @@ class Car:
         bm.to_mesh(me); bm.free(); o=obj(me); e=obj(E.mesh('ex')); 
         with bpy.context.temp_override(active_object=o,object=o,selected_objects=[o,e],selected_editable_objects=[o,e]): bpy.ops.object.join()
         me=o.data; me.set_sharp_from_angle(angle=math.radians(50)); bpy.data.objects.remove(o); return me
-    def pose(s,c,a,d=0,steer=0,pitch=0,**lamps):
-        s.root.location=(c[0],c[1],0); s.root.rotation_euler=(0,0,a); s.body.rotation_euler=(pitch,0,0)
+    def pose(s,c,a,d=0,steer=0,pitch=0,doc=0,**lamps):
+        s.root.location=(c[0],c[1],c[2] if len(c)>2 else 0); s.root.rotation_euler=(doc,0,a); s.body.rotation_euler=(pitch,0,0)
         for p,w,f in s.w: p.rotation_euler=(0,0,steer if f else 0); w.rotation_euler=(-d/.32,0,0)
         for k,o in s.lamps.items(): o.hide_render=not lamps.get(k,False)
 class Truck:

@@ -77,13 +77,13 @@ class San:
             for i,y in enumerate(np.arange(HILL[0]+.5,HILL[3],1)): t_=math.atan2(s.hz(y+.5)-s.hz(y-.5),1); K[i%2].box((x*3.61,y,s.hz(y)+.085),(.23,1.03,.19),mat(('#d2232a','#f3f3f0')[i%2],.6),(t_,0,0))
         [obj(k.mesh('viadoc')) for k in K]; B=Build(); P=paint(W_)
         def st(x0,y0,x1,y1): Y=np.linspace(y0,y1,max(2,int((y1-y0)/1.0)+1)); B.rings([[Vector((x1,y,s.hz(y)+.012)),Vector((x0,y,s.hz(y)+.012))] for y in Y],P,close=False)
-        st(-3.3,56,3.3,56.3); [st(x*3.3-.05,46,x*3.3+.05,86) for x in(-1,1)]; [st(-.05,y,.05,y+1.5) for y in np.arange(47,85,4)]; obj(B.mesh('vachdoc'))
+        st(-3.3,56,3.3,56.3); [st(x*3.3-.05,46,x*3.3+.05,86) for x in(-1,1)]; [st(-.05,y,.05,y+1.5) for y in np.arange(47,85,4) if not 54<y<57]; obj(B.mesh('vachdoc'))
         # ray
         B=Build(); [B.box((x,0,.02),(.24,2.5,.10),mat('#8c8a84',.9)) for x in np.arange(-62,-20,.62) if not -46.2<x<-37.8]; [B.box((-42,yy,.035 if 0 else .012),(44,.075,.06 if 0 else .05),mat('#8a7a6d',.35,.8)) for yy in(-.72,.72)]; [B.box((q,yy,.10),(18,.07,.14),mat('#8a7a6d',.35,.8)) for yy in(-.72,.72) for q in(-55.4,-28.6)]; obj(B.mesh('ray'))
         # ---- biển báo ---- góc quay: 0 hướng lên, pi/2 xe đi sang trái, pi đi xuống, -pi/2 sang phải
         g=lambda n,x,y,f=0,w=.7,**k:s.sg.setdefault((n,x,y),sign(SG(n),(x,y,.12),f,w,**k)); L_,D_,Q_=math.pi/2,math.pi,-math.pi/2
         s.b1=bang('1',['BÀI 1','XUẤT PHÁT'],(5.2,2.6,.12)); s.b2=bang('2',['BÀI 2','DỪNG VÀ NHƯỜNG ĐƯỜNG','CHO NGƯỜI ĐI BỘ'],(5.4,14.6,.12),w=2.3,h=1.15); g('P122',4.35,19.9); g('W224',4.35,17.4)
-        bang('3',['BÀI 3','DỪNG VÀ KHỞI HÀNH','XE NGANG DỐC'],(5.4,44.2,.12),w=2.3,h=1.15); g('W220',4.35,45.4); g('P122',4.5,55.8,z=2.6); 
+        bang('3',['BÀI 3','DỪNG VÀ KHỞI HÀNH','XE NGANG DỐC'],(5.4,44.2,.12),w=2.3,h=1.15); g('W220',4.35,45.4); g('P122',4.5,55.8,z=2.6); g('W219',4.5,68.5,z=3.2)
         bang('4',['BÀI 4','QUA VỆT BÁNH XE VÀ','ĐƯỜNG VUÔNG GÓC'],(-9.6,94.4,.12),D_,w=2.3,h=1.15)
         bang('5',['BÀI 5','QUA NGÃ TƯ CÓ ĐÈN','TÍN HIỆU ĐIỀU KHIỂN'],(-36.6,28.5,.12),w=2.3,h=1.15); g('W209',-37.6,25.5); g('W205a',-37.6,22.8); g('R301a' if 1 else '',-37.6,33.0)
         g('W209',-46.4,54.5,D_); g('W209',-27.8 if 0 else -21,44.4,L_); g('W209',-57 if 0 else -70,35.6,Q_)

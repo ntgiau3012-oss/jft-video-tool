@@ -1,0 +1,13 @@
+{"slug":"sa-hinh-3-ngang-doc","brand":"HỌC LÁI XE","voice":{"name":"vi-VN-NamMinhNeural","rate":"+7%"},"loa":{"name":"vi-VN-HoaiMyNeural","rate":"+4%"},"scenes":[
+{"id":"hook","vo":["Dừng ngang dốc mà xe tụt quá nửa mét là em trượt luôn.","Thầy chỉ em ba bước để xe đứng yên, không trôi."]},
+{"id":"loa1","loa":1,"pre":0.7,"vo":["Bài tiếp theo: dừng và khởi hành xe ngang dốc."],"post":0.3},
+{"id":"bien","vo":["Em thấy biển báo dốc lên.","Trên dốc có biển dừng lại và vạch dừng.","Đầu xe cách vạch không quá {50 cm|năm mươi xăng ti mét}, giống bài hai.","Nhưng bài này khác: quá vạch là bị đình chỉ, không phải trừ điểm."],"post":0.2},
+{"id":"dan","vo":["Dừng xong, em có ba mươi giây để qua vạch. Nhớ trước ba việc:","một, kéo phanh tay,","hai, nhả côn tới khi xe rung, thêm chút ga,","ba, hạ phanh tay."],"post":0.3},
+{"id":"len","vo":["Xe lên dốc nặng máy, em thêm chút ga cho khỏi chết máy."],"post":0.2},
+{"id":"dung","vo":["Vạch vừa nằm dưới gương trái, em đạp côn, đạp phanh, dừng hẳn."],"post":0.2},
+{"id":"b1","vo":["Một. Kéo phanh tay thật chặt."],"post":0.25},
+{"id":"b2","vo":["Hai. Chân phải qua ga, nhấn nhẹ. Chân trái nhả côn thật chậm.","Thấy xe rung, đầu xe hơi nhấc, giữ yên chân côn."],"post":0.25},
+{"id":"b3","vo":["Ba. Hạ phanh tay. Xe tự bò lên, không tụt.","Qua vạch rồi em mới nhả hết côn."],"post":0.9},
+{"id":"loa2","loa":1,"pre":0.7,"vo":["Kết thúc bài ba. Một trăm điểm.","Bài tiếp theo: qua vệt bánh xe và đường vuông góc."],"post":0.3},
+{"id":"loi","vo":["Bài này có mấy lỗi nặng, dính một cái là đình chỉ:","tụt dốc quá nửa mét,","không dừng, hoặc dừng quá vạch,","quá ba mươi giây chưa qua vạch.","Còn dừng sớm, chết máy thì mất năm điểm.","Lỡ thấy xe tụt, em đạp phanh chân ngay, rồi làm lại từ bước một."],"post":0.3},
+{"id":"ket","vo":["Nhớ nhé: thấy xe rung rồi mới hạ phanh tay.","Tập sau: qua vệt bánh xe và đường vuông góc.","Theo dõi để thầy chỉ tiếp nhé!"],"post":1.0}]}
