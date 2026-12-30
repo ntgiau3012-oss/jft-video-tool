@@ -1,0 +1,11 @@
+{"slug":"sa-hinh-4-vet-banh-xe","brand":"HỌC LÁI XE","voice":{"name":"vi-VN-NamMinhNeural","rate":"+7%"},"loa":{"name":"vi-VN-HoaiMyNeural","rate":"+4%"},"scenes":[
+{"id":"hook","vo":["Bánh xe trượt ra ngoài vệt này là em bị loại ngay.","Thầy chỉ em căn cho trúng, rồi qua hai góc vuông không chạm vạch."]},
+{"id":"loa1","loa":1,"pre":0.7,"vo":["Bài tiếp theo: qua vệt bánh xe và đường vòng vuông góc."],"post":0.3},
+{"id":"bien","vo":["Vệt bánh xe là hai vạch song song, nằm bên phải.","Bánh trước và bánh sau bên phụ phải lăn lọt giữa hai vạch.","Trượt ra ngoài là bị đình chỉ."],"post":0.2},
+{"id":"dan","vo":["Em nhớ trước ba việc:","một, chỉnh xe thẳng rồi mới vào vệt,","hai, góc rẽ phải thì bám sát bên trái,","ba, góc rẽ trái thì bám sát bên phải."],"post":0.3},
+{"id":"vao","vo":["Em đi số một, rà côn cho xe bò thật chậm.","Xe thẳng rồi thì giữ yên vô lăng, cho hai bánh bên phụ lăn trọn trong vệt."],"post":0.3},
+{"id":"g1","vo":["Qua hết vệt, em đưa xe sát sang trái, cách vạch chừng một gang tay.","Gương phải ngang góc vuông, em đánh hết lái sang phải.","Đầu xe thẳng với đường mới thì trả lái."],"post":0.25},
+{"id":"g2","vo":["Giờ làm ngược lại, đưa xe sát sang phải.","Gương trái ngang góc, em đánh hết lái sang trái.","Xe thẳng thì trả lái, liếc gương canh bánh sau."],"post":0.7},
+{"id":"loa2","loa":1,"pre":1.5,"vo":["Kết thúc bài bốn. Một trăm điểm.","Bài tiếp theo: qua ngã tư có tín hiệu điều khiển giao thông."],"post":0.3},
+{"id":"loi","vo":["Các lỗi ở bài này em phải nhớ:","bánh xe không qua vệt là đình chỉ,","đè vạch, mỗi lần mất năm điểm,","đè lâu thì cứ quá năm giây mất thêm năm điểm,","quá hai phút hoặc chết máy, mất năm điểm.","Hay gặp nhất là cua sớm quá, bánh sau leo lên vạch trong góc."],"post":0.3},
+{"id":"ket","vo":["Nhớ nhé: rẽ phải bám trái, rẽ trái bám phải.","Tập sau: qua ngã tư có đèn tín hiệu.","Theo dõi để thầy chỉ tiếp nhé!"],"post":1.0}]}

@@ -21,8 +21,8 @@ class San:
     def __init__(s,sign_png,houses=True):
         SG=sign_png; s.sg={}; b=1.75
         R=[R_(-H,-33.5,H,103.5),R_(-87.5,96.5,H,103.5),R_(-87.5,-33.5,-80.5,103.5),R_(-87.5,-33.5,H,-26.5),R_(-87.5,36.5,H,43.5),R_(-45.5,-33.5,-38.5,103.5)]
-        # bài 4: vệt bánh xe (đường hẹp) + đường vuông góc rộng 2,2b = 3,85 m
-        vg=LineString([(-13,98),(-13,72),(-26,72),(-26,41)]).buffer(1.925,cap_style=2,join_style=2)
+        # bài 4: vệt bánh xe (đường hẹp) + đường vòng vuông góc rộng 2,2b = 3,94 m
+        s.vg=LineString([(-13,98),(-13,72),(-21.8,72),(-21.8,41)]); vg=s.vg.buffer(1.97,cap_style=2,join_style=2)      # QCVN 40:2024 mục 2.1.15.4: rộng 2,2b, dài 2a
         # bài 6: đường quanh co hình chữ S rộng 2,2b
         q=[(-63,41),(-63,50)]+[(-63+9*(1-math.cos(a)),50+9*math.sin(a)) for a in np.linspace(.1,math.pi/2,10)]; q=[(-64,41),(-64,48)]+[(-64+8-8*math.cos(a),48+8*math.sin(a)) for a in np.linspace(.1,math.pi*.5,10)]+[(-56+3*0+0,56)]
         t=np.linspace(0,1,60); q=[(-63+7.5*math.sin(2*math.pi*u)*min(1,6*u,6*(1-u)),41+57*u) for u in t]; s.S=q; sc=LineString(q).buffer(1.925,cap_style=2)
@@ -65,8 +65,8 @@ class San:
         rc(-45.3,-6.1,-42,-5.8) if 0 else rc(-42,-6.1,-38.7,-5.8); rc(-45.3,5.8,-42,6.1)
         # bài 11: vạch kết thúc trên D
         rc(-24.15,-33.3,-23.85,-26.7); [chu_duong('KẾT THÚC',-23,y,-math.pi/2) for y in(-31.75,-28.25)]
-        # bài 4: vệt bánh xe: 2 vệt trên đường hẹp
-        [rc(-13+x-.17,85,-13+x+.17,91) for x in(-.78,.78)]
+        # bài 4: MỘT vệt bánh xe bên phải theo chiều xe chạy (xe đi về -y): 2 vạch song song, lòng rộng B1+0,2 = 0,4 m, dài bằng xe 4,4 m
+        s.vet=(-13.775,84.6,89.0); [rc(s.vet[0]+q*.2,84.6,s.vet[0]+q*.3,89.0) for q in(-1,1)]; rc(-23.45,58,-20.15,58.3)
         wh=unary_union(W); flat(wh.difference(hill.buffer(.02)),paint(W_),-.014,0,'vach')
         # dốc cầu
         B=Build(); ys=np.linspace(HILL[0],HILL[3],41); zz=[hz(y) for y in ys]; zz=[(zz[max(0,i-1)]+2*z+zz[min(40,i+1)])/4 for i,z in enumerate(zz)]; s.hz=lambda y:float(np.interp(y,ys,zz)); A=asphalt()
@@ -86,7 +86,7 @@ class San:
         bang('3',['BÀI 3','DỪNG VÀ KHỞI HÀNH','XE NGANG DỐC'],(5.4,44.2,.12),w=2.3,h=1.15); g('W220',4.35,45.4); g('P122',4.5,55.8,z=2.6); g('W219',4.5,68.5,z=3.2)
         bang('4',['BÀI 4','QUA VỆT BÁNH XE VÀ','ĐƯỜNG VUÔNG GÓC'],(-9.6,94.4,.12),D_,w=2.3,h=1.15)
         bang('5',['BÀI 5','QUA NGÃ TƯ CÓ ĐÈN','TÍN HIỆU ĐIỀU KHIỂN'],(-36.6,28.5,.12),w=2.3,h=1.15); g('W209',-37.6,25.5); g('W205a',-37.6,22.8); g('R301a' if 1 else '',-37.6,33.0)
-        g('W209',-46.4,54.5,D_); g('W209',-27.8 if 0 else -21,44.4,L_); g('W209',-57 if 0 else -70,35.6,Q_)
+        g('W209',-46.4,54.5,D_); g('W209',-17,44.4,L_); g('W209',-57 if 0 else -70,35.6,Q_)
         bang('6',['BÀI 6','QUA ĐƯỜNG VÒNG','QUANH CO'],(-59.4,44.8,.12),0,w=2.3,h=1.15)
         bang('7',['BÀI 7','GHÉP XE DỌC','VÀO NƠI ĐỖ'],(-50,17.6,.12),0,w=2.1,h=1.1); g('I408',-51.9,24.2)
         bang('8',['BÀI 8','GHÉP XE NGANG','VÀO NƠI ĐỖ'],(-49.6,-22.2,.12),0,w=2.1,h=1.1); g('I408',-49.2,-11.8)

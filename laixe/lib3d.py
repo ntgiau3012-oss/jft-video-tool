@@ -1,10 +1,16 @@
 """Thư viện đồ vật 3D cho video học lái xe (Blender/bpy). Đơn vị mét, z lên, xe hướng +Y, đi bên phải đường."""
-import bpy,bmesh,math,random,os,warnings
+import bpy,bmesh,math,random,os,json,warnings
 import numpy as np
 from mathutils import Vector,Matrix,Euler
 from PIL import Image,ImageDraw,ImageFont
 warnings.filterwarnings('ignore',category=DeprecationWarning)
 HERE=os.path.dirname(os.path.abspath(__file__)); TEX=os.environ.get('TEXDIR','/tmp/laixe_tex'); os.makedirs(TEX,exist_ok=True)
+_luu=Image.Image.save
+def _luu_gon(s,f,*a,**k):
+    """ghi ra tệp tạm rồi mới đổi tên: nhiều tiến trình dựng cùng lúc không đọc phải ảnh ghi dở (ra màu hồng)"""
+    if not isinstance(f,str): return _luu(s,f,*a,**k)
+    b,e=os.path.splitext(f); t=f'{b}.{os.getpid()}{e}'; _luu(s,t,*a,**k); os.replace(t,f)
+Image.Image.save=_luu_gon
 FONT=lambda s,w='ExtraBold':ImageFont.truetype(f'{HERE}/fonts/BeVietnamPro-{w}.ttf',s)
 lin=lambda h:tuple((c/12.92 if c<=.04045 else ((c+.055)/1.055)**2.4) for c in (int(h[i:i+2],16)/255 for i in(1,3,5)))
 _M={}
@@ -411,3 +417,5 @@ def setup(W=720,H=1280,spp=8,sun=(52,-130),strength=5.2,sky=2.6):
     l=bpy.data.lights.new('sun','SUN'); l.energy=strength; l.angle=math.radians(1.4); l.color=(1,.95,.87); o=bpy.data.objects.new('sun',l); s.collection.objects.link(o); o.rotation_euler=d.to_track_quat('Z','Y').to_euler()
     w.light_settings.distance=8; cd=bpy.data.cameras.new('cam'); cam=bpy.data.objects.new('cam',cd); s.collection.objects.link(cam); s.camera=cam; cd.sensor_fit='VERTICAL'; cd.sensor_height=36; cd.clip_end=900; return s,cam
 def look(cam,p,t,fov=48): cam.location=p; cam.rotation_euler=(Vector(t)-Vector(p)).to_track_quat('-Z','Y').to_euler(); cam.data.angle=math.radians(fov)
+from xehoi import Car,_wheel                                        # xe hơi dựng theo mặt cong thật (thay lớp Car cũ ở trên)
+from nguoi import Person                                            # người đúng giải phẫu (thay lớp Person cũ ở trên)

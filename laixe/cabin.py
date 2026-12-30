@@ -1,6 +1,7 @@
 """Khoang lái xe sát hạch số sàn + người lái thao tác được (tay có khớp ngón, chân, dây an toàn). Tọa độ theo xe: +Y đầu xe, -X bên trái (ghế lái).
 Dùng: X=Khoang(so='05'); X.pose(c,a,d,steer,**trạng thái). Trạng thái: day(0-1), so(0-1 vào số 1), phanhtay(1 kéo-0 hạ), con/phanh/ga(0-1 đạp), xn(0-1 gạt trái), nhay(bool), den('xanh'|'do'|None), man(tên ảnh màn hình), tayP/tayT = tên thế tay hoặc (a,b,k)"""
 from lib3d import *
+from nguoi import Nguoi,RX,RY,RZ,mu,quay
 SKIN='#dcab8a'
 V3=lambda *a:np.array(a,float)
 def _unit(v): return v/max(1e-9,np.linalg.norm(v))
@@ -96,11 +97,12 @@ def _dongho(d,im):
         d.text((cx,350),lab,font=FONT(28),fill='#b9c6d2',anchor='mm')
     d.rounded_rectangle([600,240,800,440],16,fill='#10263c'); d.text((700,300),'12:05',font=FONT(48),fill='#cfe6ff',anchor='mm'); d.text((700,375),'5 °km'.replace('°',''),font=FONT(32),fill='#9fc0dd',anchor='mm')
 VL=V3(-.36,.27,.84); VN=_unit(V3(0,-.90,.43)); VX=V3(1,0,0); VU=np.cross(VN,VX)*-1; VU=VU if VU[2]>0 else -VU; VR=.182    # vô lăng: tâm, pháp tuyến, ngang, dọc
+QV=1 if np.dot(np.cross(VX,VU),VN)>0 else -1                          # chiều dương của góc trên vành quanh trục VN
 rim=lambda a:VL+VR*(math.cos(a)*VX+math.sin(a)*VU)
 FLAT=((.12,.18,.12),)*4; FIST=((1.15,1.35,.75),(1.2,1.4,.8),(1.2,1.4,.8),(1.15,1.35,.8)); HOLD=((.75,1.15,.6),(.8,1.2,.6),(.85,1.2,.65),(.85,1.15,.65)); KNOB=((.55,.75,.45),(.6,.85,.5),(.6,.9,.5),(.55,.85,.5)); PINCH=((.75,.7,.35),(.8,.8,.4),(1.1,1.2,.7),(1.2,1.3,.8)); POINT=((.2,.25,.15),(.45,.55,.3),(1.1,1.2,.7),(1.2,1.3,.8))
 class Khoang:
     def __init__(s,so='05',color='#f4f5f6',ao='#5d87b8',plate='30A-000.05'):
-        sc=bpy.context.scene; sc.cycles.transparent_max_bounces=12; s.car=Car(color,plate=plate,sat_hach=so,trong=True); s.root=s.car.root; s.so=so; P=s.root; K=mat('#34373c',.62); D=mat('#85817a',.8); G=mat('#6d6f72',.85); SV=mat('#b7bbc0',.28,.85); FB=noisy('vaighe','#8d9095','#9ca0a6',60,.95,.25)
+        sc=bpy.context.scene; sc.cycles.transparent_max_bounces=12; s.car=Car(color,plate=plate,sat_hach=so,trong=True); s.root=s.car.root; s.so=so; P=s.root; K=mat('#34373c',.62); D=mat('#85817a',.8); G=mat('#6d6f72',.85); SV=mat('#b7bbc0',.28,.85); FB=noisy('vaighe','#5d6066','#6b6e74',60,.95,.3)
         # sàn, trần, ốp cửa
         B=Build(); B.box((0,-.3,.255),(1.5,2.7,.03),noisy('tham','#55565a','#66686c',40,.98,.4)); B.box((0,.98,.5),(1.5,.03,.55),D); obj(B.mesh('san'),parent=P)
         B=Build(); [B.box((x*.79,.42,.62),(.05,1.15,.62),D) for x in(-1,1)]; [B.box((x*.745,.35,.76),(.07,.5,.05),K) for x in(-1,1)]; [B.box((x*.755,.42,.83),(.02,.12,.025),SV) for x in(-1,1)]; [B.box((x*.79,-.75,.62),(.05,1.0,.62),D) for x in(-1,1)]; obj(B.mesh('cua'),parent=P,bevel=.015)
@@ -138,24 +140,24 @@ class Khoang:
         for nm,x,w,h in(('con',-.505,.062,.055),('phanh',-.355,.075,.055),('ga',-.245,.05,.115)):
             e=empty(); e.parent=P; e.location=(x,.80,.66); B=Build(); B.box((0,-.035,-.13),(.014,.012,.27),SV,(-.25,0,0)); B.box((0,-.085,-.27 if nm!='ga' else -.285),(w,.016,h),mat('#17181a',.8),(-.55,0,0)); [B.box((0,-.0935-.0,-.27+q if nm!='ga' else -.285+q),(w*.8,.006,.006),mat('#4a4d52',.6),(-.55,0,0)) for q in np.linspace(-h*.32,h*.32,4 if nm!='ga' else 6)]; obj(B.mesh('bandap'),parent=e,bevel=.004); s.bd[nm]=e
         # ghế
+        def dem(B,c,d,m,rot=0,e=.42,cong=0):                          # tấm đệm phồng bo tròn (siêu bầu dục), cong: lõm ở giữa
+            R=Euler((rot,0,0)).to_matrix(); sg=lambda v,k:math.copysign(abs(v)**k,v); rs=[]
+            for q in np.radians(np.linspace(-90,90,17)):
+                r=max(.002,abs(math.cos(q))**e); rs.append([Vector(c)+R@Vector((d[0]/2*r*sg(math.cos(a),e),d[1]/2*r*sg(math.sin(a),e)-cong*(1-min(1,abs(r*sg(math.cos(a),e)))**2)*(1 if math.sin(a)>0 else .3),d[2]/2*sg(math.sin(q),e))) for a in np.linspace(0,2*math.pi,44,endpoint=False)])
+            B.rings(rs,m)
+        DA=noisy('vienghe','#2c2e32','#34363b',70,.85,.3)
         for x in(-.36,.36):
-            B=Build(); B.box((x,-.16,.40),(.50,.52,.15),FB,(.10,0,0)); [B.box((x+q*.225,-.16,.435),(.07,.50,.12),FB,(.10,0,0)) for q in(-1,1)]; B.box((x,-.50,.78),(.46,.13,.66),FB,(-.20,0,0)); [B.box((x+q*.205,-.475,.76),(.07,.15,.52),FB,(-.20,0,0)) for q in(-1,1)]; B.box((x,-.60,1.20),(.26,.10,.17),FB,(-.15,0,0)); [B.cyl((x+q*.06,-.58,1.05),(x+q*.06,-.60,1.15),.007,SV,8) for q in(-1,1)]; B.box((x,-.16,.29),(.36,.4,.08),K); obj(B.mesh('ghe'),parent=P,bevel=.045)
-        B=Build(); B.box((0,-1.12,.42),(1.34,.48,.2),FB); B.box((0,-1.42,.72),(1.34,.14,.52),FB,(-.25,0,0)); obj(B.mesh('ghesau'),parent=P,bevel=.04); B=Build(); B.box((0,.42,1.315),(.23,.03,.062),K); B.quad([(-.105,.404,1.29),(.105,.404,1.29),(.105,.404,1.34),(-.105,.404,1.34)],mat('#aebfca',.05,1)); B.cyl((0,.43,1.33),(0,.47,1.38),.008,K); obj(B.mesh('guong'),parent=P,bevel=.006)
+            B=Build(); dem(B,(x,-.17,.405),(.40,.54,.15),FB,.10); [dem(B,(x+q*.215,-.17,.425),(.10,.52,.15),DA,.10) for q in(-1,1)]; dem(B,(x,-.51,.79),(.38,.15,.66),FB,-.20,.40,.02); [dem(B,(x+q*.195,-.485,.77),(.10,.19,.56),DA,-.20) for q in(-1,1)]; dem(B,(x,-.545,1.05),(.36,.13,.16),DA,-.20); dem(B,(x,-.615,1.235),(.25,.10,.155),DA,-.12); [B.cyl((x+q*.055,-.585,1.08),(x+q*.055,-.61,1.19),.006,SV,10) for q in(-1,1)]; B.box((x,-.16,.31),(.38,.42,.08),K); obj(B.mesh('ghe',60),parent=P)
+        B=Build(); [dem(B,(q*.33,-1.12,.42),(.66,.50,.2),FB,.05) for q in(-1,1)]; [dem(B,(q*.33,-1.42,.72),(.66,.16,.54),FB,-.25) for q in(-1,1)]; [dem(B,(q*.36,-1.50,1.03),(.24,.10,.13),DA,-.2) for q in(-1,1)]; obj(B.mesh('ghesau',60),parent=P)
+        B=Build(); B.box((0,.42,1.315),(.23,.03,.062),K); B.quad([(-.105,.404,1.29),(.105,.404,1.29),(.105,.404,1.34),(-.105,.404,1.34)],mat('#aebfca',.05,1)); B.cyl((0,.43,1.33),(0,.47,1.38),.008,K); obj(B.mesh('guong'),parent=P,bevel=.006)
         # dây an toàn
         s.belt=[]; B=Build(); B.box((-.745,-.47,1.10),(.03,.05,.09),K); obj(B.mesh('moc'),parent=P,bevel=.006); B=Build(); B.box((-.118,-.235,.50),(.032,.045,.09),K,(0,.12,0)); B.box((-.113,-.235,.546),(.024,.028,.006),mat('#e02a20',.4,emit=.25),(0,.12,0)); obj(B.mesh('khoa'),parent=P,bevel=.004); s.luoi=empty(); s.luoi.parent=P; B=Build(); B.box((0,0,.016),(.052,.010,.03),K); B.box((0,0,-.014),(.024,.003,.04),SV); obj(B.mesh('luoi'),parent=s.luoi,bevel=.002)
         m=noisy('day','#2b2d31','#383b40',250,.7,.3); s.bn=40; s.bm=[]
         for _ in range(2): B=Build(); B.rings([[Vector((0,i,0)),Vector((1,i,0))] for i in range(s.bn)],m,close=False); s.bm.append(obj(B.mesh('daiday',80),parent=P))
-        # người lái
-        S=noisy('ao'+ao,ao,ao,30,.9,.25); QD=noisy('quan','#3d4a63','#4a5975',50,.95,.3); SK=mat(SKIN,.5); H=mat('#17120f',.75); B=Build()
-        tor=[(.30,-.27,.47,.165,.125),(0,-.29,.56,.165,.125),(0,-.325,.70,.158,.115),(0,-.365,.86,.175,.12),(0,-.395,.985,.195,.115),(0,-.405,1.045,.165,.09),(0,-.40,1.085,.075,.065),(0,-.395,1.10,.06,.06)][1:]; tor=[(0,-.25,.45,.17,.14)]+tor
-        B.rings([[Vector((-.36+w*math.cos(a),y+d*math.sin(a),z+.05*math.sin(a)*(i<2))) for a in np.linspace(0,2*math.pi,28,endpoint=False)] for i,(_,y,z,w,d) in enumerate(tor)],S); obj(B.mesh('than',70),parent=P)
-        s.hd=empty(); s.hd.parent=P; s.hd.location=(-.36,-.385,1.09); B=Build(); B.cyl((0,-.005,-.02),(0,.01,.09),.050,SK,18,.047); B.ball((0,.028,.145),.088,SK,(.90,1.04,1.24),28,20); B.ball((0,.045,.085),.055,SK,(.95,1.0,.75),18,12); B.ball((0,.005,.172),.093,H,(.97,1.06,1.10),26,14,-8,90); B.ball((0,-.03,.14),.085,H,(.97,.85,1.15),22,14)
-        [B.ball((x*.083,.012,.135),.02,SK,(.4,.8,1.35),12,8) for x in(-1,1)]; B.ball((0,.122,.135),.013,SK,(.9,1.0,1.6),12,8); [B.ball((x*.033,.108,.162),.0115,mat('#f4f1ec',.2),(1.25,.6,.75),12,8) for x in(-1,1)]; [B.ball((x*.033,.1145,.162),.0058,mat('#1a100a',.1),(1,.5,1),10,8) for x in(-1,1)]; [B.box((x*.034,.112,.183),(.036,.008,.0065),H,(0,x*.08,0)) for x in(-1,1)]; B.box((0,.110,.092),(.04,.008,.008),mat('#a3584c',.5)); obj(B.mesh('dau',60),parent=s.hd)
-        s.arm=[Tube(S,parent=P) for _ in(0,1)]; s.leg=[Tube(QD,18,26,parent=P) for _ in(0,1)]; s.hand=[Hand(False,P),Hand(True,P)]; s.shoe=[]
-        for _ in(0,1):
-            e=empty(); e.parent=P; B=Build(); W=mat('#e9eaea',.6); C=mat('#22314d',.7); B.rings([[Vector((w*math.cos(a),y,z+h*math.sin(a))) for a in np.linspace(0,2*math.pi,18,endpoint=False)] for y,w,z,h in((-.075,.02,-.035,.02),(-.065,.034,-.025,.035),(-.02,.037,-.01,.05),(.03,.038,-.022,.04),(.10,.045,-.035,.028),(.155,.042,-.04,.022),(.185,.022,-.043,.014))],C); B.rings([[Vector((x*k,y,z)) for x,y in((-.03,-.078),(.03,-.078),(.04,.03),(.047,.11),(.034,.175),(0,.192),(-.034,.175),(-.047,.11),(-.04,.03))] for z,k in((-.078,1),(-.052,1.04))],W); obj(B.mesh('giay',50),parent=e); s.shoe.append(e)
+        # người lái: hông ở mặt ghế, mắt ngang gương, tay chân tự vươn tới vô lăng, cần số, bàn đạp
+        s.hd=empty(); s.hd.parent=P; s.ng=Nguoi('nam',ao,'#33405a',parent=P,dau=s.hd)
         s.li=[]
-        for loc,en,sz,rot in(((0,.05,1.36),9,.8,(0,0,0)),((-.40,.52,.575),2.0,.22,(.35,0,0)),((.02,.60,.50),2.0,.2,(.3,-1.2,0)),((.62,-.15,1.0),2.5,.3,(0,1.35,0))):
+        for loc,en,sz,rot in(((0,.05,1.36),9,.8,(0,0,0)),((-.40,.60,.60),.7,.25,(.5,0,0)),((.02,.60,.50),2.0,.2,(.3,-1.2,0)),((.62,-.15,1.0),2.5,.3,(0,1.35,0))):
             l=bpy.data.lights.new('trongxe','AREA'); l.energy=en; l.size=sz; l.color=(1,.98,.95); o=bpy.data.objects.new('trongxe',l); sc.collection.objects.link(o); o.parent=P; o.location=loc; o.rotation_euler=rot; o.visible_camera=False; o.visible_glossy=False; o.visible_transmission=False; s.li.append(o)
     def man(s,ten,*a,**k):
         B=Build(); y=.6975; R=Euler((-.12,0,0)).to_matrix(); c=Vector((0,.70,1.045)); w,h=.108,.0675; B.quad([c+R@Vector((x,-.0125,z)) for x,z in((-w,-h),(w,-h),(w,h),(-w,h))],man_hinh(ten,*a,so=s.so,**k)); s.scr[ten]=obj(B.mesh('man'),parent=s.root)
@@ -167,7 +169,7 @@ class Khoang:
         return R,w,curl,th
     def the(s,ten,tay,st):
         g=s._grip
-        if ten=='volang': a=math.radians(-8 if tay==0 else 188); return g(tay,rim(a),(-.05 if tay==0 else .05,.92,.36),(-1 if tay==0 else 1,0,0),HOLD,(.55,.55),(0,.080,-.024))
+        if ten=='volang': F=st.get('nam',0); sg=1 if tay==0 else -1; a=math.radians(-8)+F; a=a if tay==0 else math.pi-a; nh=st.get('nhac',(0,0))[tay]; Q=quay(VN,sg*F*.85*QV); c=tuple(tuple(x*(1-.35*nh) for x in y) for y in HOLD); return g(tay,rim(a)+VN*.018*nh,Q@V3(-.05*sg,.92,.36),Q@V3(-sg,0,0),c,(.55*(1-.5*nh),.55*(1-.5*nh)),(0,.080,-.024))
         if ten=='dui': return g(tay,(-.22 if tay==0 else -.50,.02,.665),(-.1 if tay==0 else .1,.95,-.15),(0,0,-1),FLAT,(.1,.2),(0,.07,-.02))
         if ten=='keo': c=s.tong(st['day']); return g(tay,c+V3(.0,0,.03),(-.80,.25,-.35) if st['day']<.5 else (-.25,.30,-.9),(-.2,-.5,-.6) if st['day']<.5 else (-.85,-.2,.0),PINCH,(.75,.35),(-.012,.118,-.040))
         if ten=='canso': k=s.so_pos(st['so']); return g(tay,k,(-.15,.80,-.52),(-.05,-.5,-.85),KNOB,(.45,.5),(-.004,.080,-.038))
@@ -184,28 +186,42 @@ class Khoang:
     def _chan(s,nm,con,phanh,ga):
         if nm=='san': return V3(-.50,.60,.355),-.30
         k={'con':con,'phanh':phanh,'ga':ga}[nm]; e=s.bd[nm]; z=-.27 if nm!='ga' else -.285; pad=np.array(e.location)+np.array(Euler(e.rotation_euler).to_matrix()@Vector((0,-.10,z))); pi=.62-.50*k; return pad-np.array(Euler((pi,0,0)).to_matrix()@Vector((0,.105,-.078))),pi
-    def pose(s,c,a,d=0,steer=0,pitch=0,lamps={},day=1,so=1,phanhtay=0,con=0,phanh=0,ga=0,xn=0,nhay=False,den=None,man=None,tayP='volang',tayT='volang',chanT='con',chanP='phanh',rpm=.8,kmh=0,nhin=0,rung=0,doc=0):
-        s.car.pose(c,a,d,steer,pitch,doc=doc,**lamps); st=dict(day=day,so=so,phanhtay=phanhtay,xn=xn)
+    bvh=None
+    def _ap(s,C):
+        """cho dây an toàn nằm sát ngoài áo: chiếu từng điểm từ phía trước-trên xuống thân người, lấy chỗ nằm ngoài cùng"""
+        C=C.copy(); e=Vector((0,.80,.60)).normalized(); n=len(C); H=np.zeros(n)
+        for i in range(1,n-1):
+            q=Vector(C[i].tolist()); p,_n,_i,d=s.bvh.ray_cast(q+e*.45,-e,.60)
+            H[i]=.45-d+.010 if p is not None else -1
+        H=np.array([H[max(0,i-1):i+2].max() for i in range(n)]); H=np.clip(H,0,None); H=np.convolve(np.r_[[H[0]]*2,H,[H[-1]]*2],[.1,.2,.4,.2,.1],'valid'); H[0]=H[-1]=0
+        return C+H[:,None]*np.array(e)
+    def pose(s,c,a,d=0,steer=0,pitch=0,lamps={},day=1,so=1,phanhtay=0,con=0,phanh=0,ga=0,xn=0,nhay=False,den=None,man=None,tayP='volang',tayT='volang',chanT='con',chanP='phanh',rpm=.8,kmh=0,nhin=0,rung=0,doc=0,vl=0):
+        # vl: góc vô lăng (rad, dương = đánh sang phải). Hai tay kéo - đẩy: mỗi nhịp 105 độ, một tay nắm quay theo vành, tay kia trượt về chỗ đón
+        s.car.pose(c,a,d,steer,pitch,doc=doc,**lamps); NH=math.radians(105); u=(abs(vl)/NH+.5)%2; tr=u if u<1 else 2-u; F0=math.radians(-44)+tr*NH; ph_=1 if u<1 else 0; mem=min(1,abs(vl)/.05); hd_=mem*min(1,min(tr,1-tr)*6)
+        giu=(1 if vl>0 else 0) if ph_ else (0 if vl>0 else 1); st=dict(day=day,so=so,phanhtay=phanhtay,xn=xn,nam=F0+math.radians(-8)*0,nhac=tuple(hd_*(i!=giu) for i in(0,1))); s.vl.rotation_euler=Matrix(quay(VN,-vl*QV).tolist()).to_euler()
         s.mt.hide_render=not nhay; [setattr(o,'hide_render',on!=(1 if den==nm else 0)) for (nm,on),o in s.den.items()]; [setattr(o,'hide_render',n!=man) for n,o in s.scr.items()]
         kq=Euler((-.28,0,0)).to_matrix(); s.kv.rotation_euler=(kq@Euler((0,math.radians(-135+270*rpm/8),0)).to_matrix()).to_euler(); s.ks.rotation_euler=(kq@Euler((0,math.radians(-135+270*kmh/180),0)).to_matrix()).to_euler()
         ax,ay=s.so_ang(so); s.cs.rotation_euler=(ax,ay,0); s.pt.rotation_euler=(s.pt_a(phanhtay),0,0); s.can.rotation_euler=(0,-.30*xn,0)
         for nm,k in(('con',con),('phanh',phanh),('ga',ga)): s.bd[nm].rotation_euler=(.34*k*(1 if nm!='phanh' else .55),0,0)
         # dây
         q=s.tong(day); top=V3(-.73,-.47,1.11); low=V3(-.60,-.30,.36); k=min(1,max(0,(day-.15)/.6)); mid=[top,V3(-.525,-.385,1.075)*k+(top*.75+q*.25)*(1-k),V3(-.455,-.285,1.0)*k+(top*.55+q*.45)*(1-k),V3(-.36,-.232,.86)*k+(top*.35+q*.65)*(1-k),V3(-.25,-.205,.72)*k+(top*.15+q*.85)*(1-k),q]; lap=[low,V3(-.53,-.10,.55)*k+(low*.6+q*.4)*(1-k),V3(-.33,-.075,.575)*k+(low*.3+q*.7)*(1-k),q]
-        for o,pts,sd in((s.bm[0],mid,V3(.75,.1,.62)),(s.bm[1],lap,V3(0,-.35,.95))):
-            pts=np.array(pts); u=np.linspace(0,1,s.bn); L=np.r_[0,np.cumsum(np.linalg.norm(np.diff(pts,axis=0),axis=1))]; L/=L[-1]; C=np.stack([[pchip(L,pts[:,i])(x) for x in u] for i in range(3)],1); T=np.gradient(C,axis=0); T/=np.linalg.norm(T,axis=1,keepdims=True); S_=sd-T*(T@sd)[:,None]; S_/=np.linalg.norm(S_,axis=1,keepdims=True); w=.023; X=np.stack([C-S_*w,C+S_*w],1); o.data.vertices.foreach_set('co',X.astype('f').ravel()); o.data.update()
         s.luoi.location=tuple(q); s.luoi.rotation_euler=(0,1.0*(1-k)+.12,0)
-        # tay
-        for i,(h,p) in enumerate(zip(s.hand,(tayP,tayT))):
-            A,B,k=p if isinstance(p,tuple) else (p,p,0); RA,wA,cA,tA=s.the(A,i,st); 
+        # người: thân ngả theo ghế, đầu thẳng và quay theo mắt nhìn
+        N=s.ng; N.G={}; N.goc=V3(-.36,-.255,.575); G=N.G; G['root']=RX(.36); G['spine05']=RX(.30); G['spine04']=RX(.20); G['spine03']=RX(.14); G['spine02']=RX(.08); G['spine01']=RX(.04); G['neck01']=RZ(.45*nhin)@RX(-.05); G['head']=RZ(nhin)@RX(.02); N.fk()
+        for i,p in enumerate((tayP,tayT)):
+            A,B,k=p if isinstance(p,tuple) else (p,p,0); RA,wA,cA,tA=s.the(A,i,st)
             if k>0 and B!=A:
                 RB,wB,cB,tB=s.the(B,i,st); k=k*k*(3-2*k); qA,qB=Matrix(RA.tolist()).to_quaternion(),Matrix(RB.tolist()).to_quaternion(); R=np.array(qA.slerp(qB,k).to_matrix()); w=wA*(1-k)+wB*k+V3(0,-.03,.05)*math.sin(math.pi*k); cu=np.array(cA)*(1-k)+np.array(cB)*k; cu=cu*(1-.45*math.sin(math.pi*k)); th=np.array(tA)*(1-k)+np.array(tB)*k
             else: R,w,cu,th=RA,wA,np.array(cA),tA
-            x=1 if i==0 else -1; sh=V3(-.36+x*.135,-.39,.985); wr=w-R@V3(0,.035,0); e=ik(sh,wr,.31,.265,(x*.55,-.15,-.8)); fo=_unit(w-R@V3(0,.0,0)-e); h.set(R,w,cu,th,fo); s.arm[i].set([sh,e,w-fo*.012],(.060,.064,.052,.044,.035),.035)
-        # chân: 0 phải, 1 trái
+            x=1 if i==0 else -1; b='RL'[i]; N.chi(b,w,(x*.55,-.15,-.8)); N.tay(b,R,cu,th)
         for i in(0,1):
             nm=chanP if i==0 else chanT; f,pi=s._chan(nm,con,phanh,ga) if not isinstance(nm,tuple) else (0,0)
             if isinstance(nm,tuple):                                   # (bàn đạp A, bàn đạp B, 0..1): nhấc chân chuyển sang bàn đạp khác
                 (fA,pA),(fB,pB),q=s._chan(nm[0],con,phanh,ga),s._chan(nm[1],con,phanh,ga),nm[2]; q=q*q*(3-2*q); f=fA*(1-q)+fB*q+V3(0,-.045,.012)*math.sin(math.pi*q); pi=pA*(1-q)+pB*q
-            s.shoe[i].location=tuple(f); s.shoe[i].rotation_euler=(pi,0,0); x=.09 if i==0 else -.11; hip=V3(-.36+x,-.20,.555); kn=ik(hip,f+V3(0,-.02,.05),.44,.43,(x*1.2,.1,1)); s.leg[i].set([hip,kn,f+V3(0,-.012,.005)],(.088,.080,.066,.060,.052),.03)
-        s.hd.rotation_euler=(0,0,nhin)
+            x=1 if i==0 else -1; N.chan('RL'[i],f,(x*.12,.1,1),pi)
+        N.ve()
+        if s.bvh is None:
+            from mathutils.bvhtree import BVHTree
+            o=next(o for o,_,_ in N.o if o.name.startswith('ng_ao')); me=o.data; s.bvh=BVHTree.FromPolygons([v.co.copy() for v in me.vertices],[tuple(f.vertices) for f in me.polygons])
+        for o,pts,sd in((s.bm[0],mid,V3(.75,.1,.62)),(s.bm[1],lap,V3(0,-.35,.95))):
+            pts=np.array(pts); u=np.linspace(0,1,s.bn); L=np.r_[0,np.cumsum(np.linalg.norm(np.diff(pts,axis=0),axis=1))]; L/=L[-1]; C=np.stack([[pchip(L,pts[:,i])(x) for x in u] for i in range(3)],1); C=s._ap(C) if day>.17 else C; T=np.gradient(C,axis=0); T/=np.linalg.norm(T,axis=1,keepdims=True); S_=sd-T*(T@sd)[:,None]; S_/=np.linalg.norm(S_,axis=1,keepdims=True); w=.023; X=np.stack([C-S_*w,C+S_*w],1); o.data.vertices.foreach_set('co',X.astype('f').ravel()); o.data.update()

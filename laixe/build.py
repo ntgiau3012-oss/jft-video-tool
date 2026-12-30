@@ -16,7 +16,7 @@ async def tts(text,V=V):
                     if x['type']=='audio': b+=x['data']
                     else: w.append([x['text'],x['offset']/1e7,(x['offset']+x['duration'])/1e7])
                 return w,b
-            w,b=await asyncio.wait_for(go(),8); assert w
+            w,b=await asyncio.wait_for(go(),45); assert w
             open(f+'.mp3','wb').write(b); json.dump(w,open(f+'.json','w'),ensure_ascii=False)
         except Exception as e: print('thử lại',type(e).__name__,file=sys.stderr); await asyncio.sleep(1+2*k)
     raise SystemExit('không gọi được giọng đọc')

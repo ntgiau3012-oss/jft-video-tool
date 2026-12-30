@@ -16,7 +16,18 @@ Khai báo hết rồi mới gọi `S.build(seed, nohouse, notree)`; vỉa hè, b
 - `Chevrons(điểm, màu, từ, tới, tắt)`: mũi tên trên mặt đường hiện dần.
 - Vật mới: ghép khối bằng `Build()` (`box`, `cyl`, `capsule`, `ball`, `rings`) rồi `obj(B.mesh('tên'), vị trí, bevel=.02)`. Thử riêng bằng `tools/test_asset.py`.
 
+## Xe và người thật: `xehoi.py`, `nguoi.py`
+`lib3d` đã nối sẵn, cứ gọi `Car(...)`, `Person(...)` như cũ.
+- Xe 4,40×1,79×1,47 m, trục cơ sở 2,68 m; `trong=True` thì kính trong, thấy nội thất. Bộ phận rời (gương, tay nắm) dùng sơn `son(màu, True)`.
+- Người lấy từ mẫu cơ thể MakeHuman (CC0) trong `nguoi/`: `nam` 1,70 m, `nam2`, `nu`, `embe`. `Person(..., nu=True)`, `ten='nam2'`. Đặt tư thế riêng: lớp `Nguoi` (`fk, chi, huong, tay, chan, dui`, rồi `ve()`). Tạo lại dữ liệu: `tools/make_people.py`.
+- Người ngồi trên `Bike` vẫn là khối kiểu cũ: cận cảnh xe máy thì làm lại trước.
+- Thử: `tools/test_xe.py OUT t,s,h`, `tools/test_nguoi.py OUT di,be,mat`, ghép xem bằng `tools/ghepanh.py`.
+
+## Đường xe trong hình hẹp: `duongxe.py`
+`LoXe(điểm bánh sau)`: `.pose(d)` trả tâm xe, góc thân, góc bánh (dương = trái). `tich(bảng đánh lái)` lăn bánh theo vô lăng, `ho(...)` đo khoảng hở 4 bánh tới vạch (âm là đè). Tính hở trước, rồi mới viết lời về khoảng cách. `lo4()` là lộ trình bài 4. Vô lăng: `X.pose(..., steer=st, vl=-st*12.3)`.
+
 ## Khoang lái: `cabin.py`
+Dây an toàn (`day=1`) tự nằm sát ngoài áo: luôn soi một khung nhìn từ ngoài vào để chắc là thấy dây. `vl` là góc vô lăng, hai tay tự kéo đẩy theo.
 `X=Khoang('05')`, mỗi khung gọi `X.pose(tâm, góc, quãng đường, ...)` với `day, so, phanhtay, con, phanh, ga, xn` từ 0 tới 1, `nhay`, `den='xanh'`, `man='tên màn hình'` (tạo bằng `X.man(...)`), `tayP`/`tayT` là thế tay `volang, keo, canso, phanhtay, xinhan` hoặc `(thế A, thế B, 0..1)` để chuyển. Xem hàm `tay()` trong tập mẫu. Góc cận đã thử (tọa độ theo xe): khóa dây (.08,.18,1.02); chân côn, phanh (−.43,.50,.61); cần số (.33,−.04,1.03); phanh tay (.36,.10,1.0); cần xi nhan (−.69,.10,1.04); màn hình + đèn (−.03,.08,1.15).
 - Thử thế tay mới: `tools/cabview.sh OUT so,pt,xn` (góc khai trong `tools/test_cabin.py`).
 - Trong xe tối hơn ngoài trời: `EXPO(t)` nâng phơi sáng khoảng +0,5 khi máy quay ở trong. `clip_start=.03`.
@@ -52,5 +63,7 @@ Nắng từ phía tây nam (`setup(sun=(52,-130))`): mặt biển quay về −y
 - Một số hiệu có nhiều hình: S.505a đổi hình xe theo loại xe được áp dụng, tệp gốc vẽ xe tải. Lời nói "ô tô con" thì dùng `S505a-oto-con`. Luôn so hình với lời.
 - Điểm neo của nhãn phải là chỗ nhìn thấy được ở mốc đó; neo xuống mặt đường sau một chiếc xe thì nhãn thành chỉ vào xe.
 - Mặc định dựng 648×1152, 24 khung/giây rồi phóng lên 1080×1920; chữ vẫn vẽ ở 1080×1920 nên nét.
+- Ảnh ra màu hồng: tiến trình khác đang ghi dở tệp ảnh. `lib3d` đã ghi tệp tạm rồi đổi tên; ảnh mới cũng lưu qua `Image.save`.
+- Cảnh góc nhìn người lái: ẩn `X.hd` tới khi máy ra HẲN ngoài cửa, không thì lướt xuyên mặt.
 - Dịch vụ giọng đọc đôi khi treo: `build.py` tự gọi lại, câu nào xong được giữ.
 - Tên trong `scene.py` không đặt trùng biến có sẵn (`T`, `S`, `SIGN`, `TOTAL`, `R_`, `W_`, `Y_`).
