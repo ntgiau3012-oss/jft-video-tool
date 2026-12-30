@@ -1,0 +1,466 @@
+{
+ "slug": "nganh-tuyen-ikusei-shuro",
+ "style": "vui",
+ "logo": "brand/vinamex-hr.png",
+ "contact": {
+  "name": "anh Giàu",
+  "phone": "0935 100 583"
+ },
+ "series": "ĐI NHẬT: HỎI THẬT – ĐÁP THẬT",
+ "note": "Nhân vật hư cấu. Quy định tra cứu tháng 12/2026.",
+ "voices": {
+  "mai": {
+   "name": "vi-VN-HoaiMyNeural",
+   "rate": "+20%",
+   "pitch": "+8Hz"
+  },
+  "huy": {
+   "name": "vi-VN-NamMinhNeural",
+   "rate": "+20%",
+   "pitch": "+14Hz"
+  }
+ },
+ "scenes": [
+  {
+   "id": "mo",
+   "title": "Ikusei shuro tuyển ngành gì?",
+   "color": "vang",
+   "vo": [
+    {
+     "v": "huy",
+     "t": "Mai ơi, *{Ikusei shuro|i cư xê su rô}* tuyển *ngành nào* vậy?"
+    },
+    {
+     "v": "mai",
+     "t": "Tới *{18|mười tám} ngành* lận! Bắt đầu từ *tháng tư {2027|hai nghìn không trăm hai mươi bảy}*."
+    }
+   ],
+   "shots": [
+    {
+     "bg": "fuji",
+     "pose": "point",
+     "big": "IKUSEI SHURO|TUYỂN NGÀNH GÌ?",
+     "key": "tuyển"
+    },
+    {
+     "pose": "joy",
+     "big": "18 NGÀNH!",
+     "key": "18",
+     "tag": "Từ 1/4/2027",
+     "tagkey": "tháng"
+    }
+   ]
+  },
+  {
+   "id": "top",
+   "title": "TOP 3",
+   "color": "xanh",
+   "vo": [
+    {
+     "v": "huy",
+     "t": "Ngành nào *cần nhiều người* nhất?"
+    },
+    {
+     "v": "mai",
+     "t": "Số một là *xây dựng*: tối đa *{123.500|một trăm hai mươi ba nghìn năm trăm}* người."
+    },
+    {
+     "v": "mai",
+     "t": "Sát nút là *nhà máy công nghiệp*: *{119.700|một trăm mười chín nghìn bảy trăm}*."
+    },
+    {
+     "v": "mai",
+     "t": "Thứ ba, *chế biến thực phẩm*: *{61.400|sáu mươi mốt nghìn bốn trăm}*."
+    }
+   ],
+   "shots": [
+    {
+     "bg": "street",
+     "pose": "point"
+    },
+    {
+     "bg": "sky",
+     "pose": "left",
+     "wear": "xuong",
+     "num": {
+      "to": 123500,
+      "step": 100,
+      "unit": "người, mức tối đa",
+      "key": "123"
+     },
+     "tag": "1. XÂY DỰNG",
+     "tagkey": "xây",
+     "tagc": "cam",
+     "src": "Chính phủ Nhật. Mức trần tới 3/2029, tính mọi nước"
+    },
+    {
+     "bg": "factory",
+     "pose": "left",
+     "wear": "xuong",
+     "num": {
+      "to": 119700,
+      "step": 100,
+      "unit": "người, mức tối đa",
+      "key": "119"
+     },
+     "tag": "2. NHÀ MÁY CÔNG NGHIỆP",
+     "tagkey": "nhà",
+     "tagc": "xanh",
+     "src": "Chính phủ Nhật. Mức trần tới 3/2029, tính mọi nước"
+    },
+    {
+     "bg": "market",
+     "pose": "left",
+     "num": {
+      "to": 61400,
+      "step": 100,
+      "unit": "người, mức tối đa",
+      "key": "61"
+     },
+     "tag": "3. CHẾ BIẾN THỰC PHẨM",
+     "tagkey": "chế",
+     "tagc": "luc",
+     "src": "Chính phủ Nhật. Mức trần tới 3/2029, tính mọi nước"
+    }
+   ],
+   "ask": 1
+  },
+  {
+   "id": "holy",
+   "title": "CHĂM SÓC NGƯỜI",
+   "color": "hong",
+   "vo": [
+    {
+     "v": "huy",
+     "t": "Mình thích *chăm sóc* người khác?"
+    },
+    {
+     "v": "mai",
+     "t": "Có ngành *hộ lý*, chăm ông bà ở viện dưỡng lão."
+    },
+    {
+     "v": "mai",
+     "t": "Chỉ tiêu mới *giảm* còn *{13.800|mười ba nghìn tám trăm}*, chuẩn bị sớm nha!"
+    }
+   ],
+   "shots": [
+    {
+     "bg": "sakura",
+     "pose": "point"
+    },
+    {
+     "bg": "vien",
+     "wear": "holy",
+     "ba": 1,
+     "pose": "hip",
+     "big": "HỘ LÝ",
+     "key": "hộ"
+    },
+    {
+     "bg": "vien",
+     "wear": "holy",
+     "pose": "left",
+     "num": {
+      "to": 13800,
+      "step": 100,
+      "unit": "người, mức tối đa",
+      "key": "13"
+     },
+     "tag": "Trước đó: 33.800",
+     "tagkey": "giảm",
+     "tagc": "hong",
+     "src": "Chính phủ Nhật. Mức trần tới 3/2029, tính mọi nước"
+    }
+   ],
+   "ask": 1
+  },
+  {
+   "id": "khach",
+   "title": "THÍCH GẶP KHÁCH",
+   "color": "cam",
+   "vo": [
+    {
+     "v": "huy",
+     "t": "Mình thích *gặp khách* thì sao?"
+    },
+    {
+     "v": "mai",
+     "t": "Có *nhà hàng*, *khách sạn*, và *vệ sinh tòa nhà*."
+    }
+   ],
+   "shots": [
+    {
+     "bg": "konbini",
+     "pose": "cheer"
+    },
+    {
+     "bg": "konbini",
+     "pose": "left",
+     "items": [
+      {
+       "t": "NHÀ HÀNG",
+       "key": "nhà"
+      },
+      {
+       "t": "KHÁCH SẠN",
+       "key": "khách"
+      },
+      {
+       "t": "VỆ SINH TÒA NHÀ",
+       "key": "vệ"
+      }
+     ]
+    }
+   ],
+   "ask": 1
+  },
+  {
+   "id": "troi",
+   "title": "NGOÀI TRỜI",
+   "color": "luc",
+   "vo": [
+    {
+     "v": "huy",
+     "t": "Còn việc *ngoài trời*?"
+    },
+    {
+     "v": "mai",
+     "t": "*Nông nghiệp*, *ngư nghiệp*, *lâm nghiệp*."
+    }
+   ],
+   "shots": [
+    {
+     "bg": "koyo",
+     "pose": "up"
+    },
+    {
+     "bg": "fuji",
+     "pose": "left",
+     "items": [
+      {
+       "t": "NÔNG NGHIỆP",
+       "s": "Trồng trọt, chăn nuôi",
+       "key": "nông"
+      },
+      {
+       "t": "NGƯ NGHIỆP",
+       "s": "Đánh bắt, nuôi trồng",
+       "key": "ngư"
+      },
+      {
+       "t": "LÂM NGHIỆP",
+       "s": "Trồng và chăm rừng",
+       "key": "lâm"
+      }
+     ]
+    }
+   ],
+   "ask": 1
+  },
+  {
+   "id": "may",
+   "title": "MÊ MÁY MÓC",
+   "color": "tim",
+   "vo": [
+    {
+     "v": "huy",
+     "t": "Ai *mê máy móc* thì sao?"
+    },
+    {
+     "v": "mai",
+     "t": "*Sửa ô tô*, *đóng tàu*, *đường sắt*, và *hàng không* mới được thêm!"
+    }
+   ],
+   "shots": [
+    {
+     "bg": "train",
+     "pose": "point"
+    },
+    {
+     "bg": "train",
+     "wear": "xuong",
+     "pose": "left",
+     "items": [
+      {
+       "t": "SỬA Ô TÔ",
+       "key": "sửa"
+      },
+      {
+       "t": "ĐÓNG TÀU",
+       "key": "đóng"
+      },
+      {
+       "t": "ĐƯỜNG SẮT",
+       "key": "đường"
+      },
+      {
+       "t": "HÀNG KHÔNG",
+       "s": "Mới thêm 12/2026",
+       "key": "hàng"
+      }
+     ]
+    }
+   ],
+   "ask": 1
+  },
+  {
+   "id": "khac",
+   "title": "ÍT AI BIẾT",
+   "color": "xanh",
+   "vo": [
+    {
+     "v": "huy",
+     "t": "Còn ngành nào *ít ai biết*?"
+    },
+    {
+     "v": "mai",
+     "t": "*Chế biến gỗ*, *giặt ủi* công nghiệp, *kho hàng*, và *tái chế*."
+    }
+   ],
+   "shots": [
+    {
+     "bg": "street",
+     "pose": "point"
+    },
+    {
+     "bg": "factory",
+     "wear": "xuong",
+     "pose": "left",
+     "items": [
+      {
+       "t": "CHẾ BIẾN GỖ",
+       "key": "chế"
+      },
+      {
+       "t": "GIẶT ỦI",
+       "s": "Đồ vải khách sạn, bệnh viện",
+       "key": "giặt"
+      },
+      {
+       "t": "KHO HÀNG",
+       "key": "kho"
+      },
+      {
+       "t": "TÁI CHẾ",
+       "key": "tái"
+      }
+     ]
+    }
+   ],
+   "ask": 1
+  },
+  {
+   "id": "laixe",
+   "title": "LÁI XE",
+   "color": "vang",
+   "vo": [
+    {
+     "v": "huy",
+     "t": "Thế *lái xe* có không?"
+    },
+    {
+     "v": "mai",
+     "t": "*Chưa có* nha! Lái xe tải, buýt, taxi phải đi diện *kỹ năng đặc định*."
+    }
+   ],
+   "shots": [
+    {
+     "bg": "street",
+     "pose": "cheer"
+    },
+    {
+     "bg": "street",
+     "pose": "hip",
+     "big": "LÁI XE:|CHƯA CÓ!",
+     "color": "hong",
+     "key": "chưa",
+     "tag": "Đi diện kỹ năng đặc định",
+     "tagkey": "kỹ"
+    }
+   ],
+   "ask": 1
+  },
+  {
+   "id": "chon",
+   "title": "CHỌN SAO?",
+   "color": "hong",
+   "vo": [
+    {
+     "v": "huy",
+     "t": "Nhiều quá, *chọn sao* giờ?"
+    },
+    {
+     "v": "mai",
+     "t": "Nói thật: xây dựng thì *nặng*, nhà hàng thì *đứng nhiều*."
+    },
+    {
+     "v": "mai",
+     "t": "Nên chọn theo *sức khỏe*, *sở thích*, và hỏi kỹ *lương*."
+    },
+    {
+     "v": "mai",
+     "t": "Ngành nào cũng cần *tiếng Nhật*, học từ *hôm nay* nhé!"
+    }
+   ],
+   "shots": [
+    {
+     "bg": "sky",
+     "pose": "oops"
+    },
+    {
+     "pose": "hip",
+     "big": "NÓI THẬT NHA!",
+     "key": "nói",
+     "tag": "Việc nào cũng có cái cực",
+     "tagkey": "nặng"
+    },
+    {
+     "bg": "room",
+     "pose": "left",
+     "items": [
+      {
+       "t": "SỨC KHỎE",
+       "key": "sức"
+      },
+      {
+       "t": "SỞ THÍCH",
+       "key": "sở"
+      },
+      {
+       "t": "LƯƠNG",
+       "s": "Hỏi rõ các khoản trừ",
+       "key": "lương"
+      }
+     ]
+    },
+    {
+     "bg": "sakura",
+     "who": "both",
+     "pose": "joy",
+     "big": "HỌC TIẾNG NHẬT|TỪ HÔM NAY",
+     "key": "tiếng"
+    }
+   ],
+   "ask": 1
+  },
+  {
+   "id": "contact",
+   "title": "ĐĂNG KÝ",
+   "vo": [
+    {
+     "v": "mai",
+     "t": "Muốn đi Nhật? *Đăng ký ngay* với *{Vinamex|Vi na mếch}* *{HR|hát rờ}*!"
+    },
+    {
+     "v": "mai",
+     "t": "Gọi *anh Giàu*: *{0935|không chín ba năm,}* *{100|một không không,}* *{583|năm tám ba}*."
+    },
+    {
+     "v": "huy",
+     "t": "Mình gọi *liền* đây!"
+    }
+   ],
+   "post": 2.2
+  }
+ ]
+}
