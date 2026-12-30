@@ -36,7 +36,8 @@ python3 + numpy, ffmpeg, curl, node + playwright (chromium). Mạng phải tới
 - Tập 10 – `ep10.json`: 5 câu khi máy hỏng ở xưởng
 - Tập 11 – `ep11.json`: 5 câu khi lỡ làm ra hàng lỗi
 - Tập 12 – `ep12.json`: 5 câu khi bàn giao ca
-- Tập 13 (đã hé lộ ở cuối Tập 12): 5 câu khi bị sếp nhắc nhở
+- Tập 13 – `ep13.json`: 5 câu khi bị sếp nhắc nhở
+- Tập 14 (đã hé lộ ở cuối Tập 13): 5 câu khi nói chuyện tăng ca
 
 ## Mẹo
 - Âm lượng tự đưa về -11 LUFS; muốn to/nhỏ hơn: `LOUD=-9 ./make.sh …` (số càng gần 0 càng to).

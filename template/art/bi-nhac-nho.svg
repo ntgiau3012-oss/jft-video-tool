@@ -1,0 +1,22 @@
+<svg id="art" class="a" viewBox="0 0 1080 890" stroke="#1B2A4A" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+<g transform="translate(119 178) scale(.78)">
+<g transform="translate(225 0)">
+ <path d="M-125 760V500Q-125 400-25 400H25Q125 400 125 500V760Z" fill="#5B6B8C"/>
+ <path d="M-40 400L0 470L40 400Z" fill="#fff"/><path d="M0 440L-16 470L0 570L16 470Z" fill="#FF3B5C"/>
+ <circle cx="0" cy="295" r="92" fill="#FFD9B8"/>
+ <path d="M-112 270Q-108 160 0 160Q108 160 112 270Z" fill="#fff"/><path d="M-112 270H150" fill="none" stroke-width="20"/>
+ <path d="M4 290L32 300M84 290L58 300" fill="none"/><circle cx="24" cy="318" r="7" fill="#1B2A4A"/><circle cx="66" cy="318" r="7" fill="#1B2A4A"/><path d="M28 356Q46 340 64 356" fill="none"/>
+ <path d="M-50 510Q0 610 120 545L190 500" fill="none" stroke-width="72"/><path d="M-50 510Q0 610 120 545L190 500" fill="none" stroke="#5B6B8C" stroke-width="56"/>
+ <path d="M215 482L285 446" fill="none" stroke-width="40"/><path d="M215 482L285 446" fill="none" stroke="#FFD9B8" stroke-width="24"/><circle cx="205" cy="490" r="36" fill="#FFD9B8"/></g>
+<g transform="translate(850 0)">
+ <path d="M-125 760V500Q-125 400-25 400H25Q125 400 125 500V760Z" fill="#2EC4B6"/>
+ <path d="M-40 400L0 455L40 400" fill="#fff"/>
+ <g transform="rotate(-16 0 400) translate(-14 14)"><circle cx="0" cy="295" r="92" fill="#FFD9B8"/>
+ <path d="M112 270Q108 160 0 160Q-108 160-112 270Z" fill="#FFD23F"/><path d="M112 270H-150" fill="none" stroke-width="20"/>
+ <path d="M-76 312Q-64 322-52 312M-34 312Q-22 322-10 312" fill="none"/><path d="M-60 354Q-44 342-28 354" fill="none"/>
+ <path d="M66 285Q42 322 66 330Q90 322 66 285Z" fill="#9AD0FF" stroke-width="6"/></g>
+ <path d="M-95 530Q-90 640-10 640M95 530Q90 640 10 640" fill="none" stroke-width="72"/><path d="M-95 530Q-90 640-10 640M95 530Q90 640 10 640" fill="none" stroke="#2EC4B6" stroke-width="56"/><circle cx="0" cy="640" r="38" fill="#FFD9B8"/></g>
+<g transform="translate(545 300)"><path d="M-60-90H60Q90-90 90-60V40Q90 70 60 70H-20L-85 112L-62 70Q-90 70-90 40V-60Q-90-90-60-90Z" fill="#fff"/><path d="M0-55V12" stroke="#FF3B5C" stroke-width="24" fill="none"/><circle cx="0" cy="44" r="6" fill="#FF3B5C" stroke="#FF3B5C" stroke-width="14"/></g>
+</g>
+<rect x="-20" y="735" width="1120" height="200" fill="#1B2A4A"/>
+</svg>

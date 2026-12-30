@@ -1,0 +1,49 @@
+{
+  "series": "NÓI ĐÚNG Ở CHỖ LÀM",
+  "episode": 13,
+  "slug": "ep13_5-cau-khi-bi-sep-nhac-nho",
+  "hook": {
+    "line1": "Bị sếp <span>nhắc nhở</span>",
+    "line2": "mà cãi lại?",
+    "stamp": "ĐỪNG CÃI!",
+    "line3": "5 câu <i>khi bị nhắc nhở</i>",
+    "emoji": "😰",
+    "vo1": "Bị sếp nhắc nhở mà lỡ miệng cãi lại?",
+    "vo2": "Đừng cãi! Năm câu khi bị nhắc nhở bạn nhớ học liền."
+  },
+  "cover": {
+    "line1": "BỊ SẾP NHẮC",
+    "line2": "ĐỪNG CÃI",
+    "line3": "hãy nói câu này!",
+    "wrong": "知っています",
+    "badge": "5 câu<br>phải nhớ",
+    "art": "bi-nhac-nho.svg"
+  },
+  "vo_wrong": "Đừng nói",
+  "vo_right": "mà hãy nói",
+  "items": [
+    {"sit":"Sếp vừa <em>chỉ&nbsp;ra&nbsp;lỗi</em> của&nbsp;bạn","w":"知っています","wr":"shitte imasu","r":"ご指摘ありがとうございます","rr":"go-shiteki arigatou gozaimasu",
+     "tip":"💡 <b>知っています</b> nghe như “biết rồi!”.<br>Từ cần nhớ: <b>ご指摘</b> (lời góp ý).",
+     "vo_sit":"Tình huống một: sếp vừa chỉ ra lỗi của bạn.","vo_tip":"Nói tôi biết rồi nghe rất khó chịu, hãy cảm ơn sếp đã góp ý."},
+    {"sit":"Bị nhắc mà <em>chưa&nbsp;hiểu sai&nbsp;ở&nbsp;đâu</em>","w":"何がだめですか","wr":"nani ga dame desu ka","r":"どこを直せばいいですか","rr":"doko wo naoseba ii desu ka",
+     "tip":"💡 <b>何がだめ</b> dễ nghe như vặn lại.<br><b>直す</b> = sửa → hỏi cần sửa chỗ nào.",
+     "vo_sit":"Tình huống hai: bị nhắc mà chưa hiểu sai ở đâu.","vo_tip":"Hỏi sai chỗ nào dễ nghe như vặn lại, hãy hỏi mình cần sửa chỗ nào."},
+    {"sit":"Bị nhắc vì <em>quên&nbsp;đội mũ&nbsp;bảo&nbsp;hộ</em>","w":"ちょっとだけです","wr":"chotto dake desu","r":"すみません、すぐにかぶります","rr":"sumimasen, sugu ni kaburimasu",
+     "tip":"💡 <b>かぶる</b> = đội (mũ).<br>An toàn thì không có “một chút thôi”.",
+     "vo_sit":"Tình huống ba: bị nhắc vì quên đội mũ bảo hộ.","vo_tip":"Đừng bảo chỉ một chút thôi, hãy xin lỗi rồi đội mũ ngay lập tức."},
+    {"sit":"Bị nhắc <em>lần&nbsp;hai</em> vì&nbsp;cùng một&nbsp;lỗi","w":"また間違えました","wr":"mata machigaemashita","r":"同じミスをして申し訳ありません","rr":"onaji misu wo shite moushiwake arimasen",
+     "tip":"💡 <b>同じミス</b> = cùng một lỗi.<br>Nói xong, ghi ra sổ để khỏi lặp lại.",
+     "vo_sit":"Tình huống bốn: bị nhắc lần hai vì cùng một lỗi.","vo_tip":"Chỉ nói lại sai rồi thì nghe hời hợt, hãy xin lỗi vì đã lặp lại lỗi cũ."},
+    {"sit":"Sửa xong, nhờ sếp <em>xem&nbsp;lại</em>","w":"これでいい？","wr":"kore de ii?","r":"直しました。確認していただけますか","rr":"naoshimashita. kakunin shite itadakemasu ka",
+     "tip":"💡 Báo <b>直しました</b> (đã sửa xong)<br>rồi mới nhờ <b>確認</b> (kiểm tra).",
+     "vo_sit":"Tình huống năm: sửa xong, nhờ sếp xem lại.","vo_tip":"Đừng hỏi trống không, hãy báo đã sửa xong rồi nhờ sếp kiểm tra giúp."}
+  ],
+  "cta": {
+    "title": "Bạn đúng<br>mấy câu? 🤔",
+    "sub": "Comment số câu bạn đúng 👇",
+    "button": "＋ Follow học tiếp",
+    "footer": "👉 Tập sau: 5 câu khi nói chuyện tăng ca",
+    "vo1": "Bạn đúng mấy câu? Comment số câu ngay bên dưới nhé!",
+    "vo2": "Follow để xem tập sau: năm câu cần nói về chuyện tăng ca!"
+  }
+}
