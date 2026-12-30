@@ -53,7 +53,17 @@ def mosaic(bb,W,res,ov):
         v=a.max(0)>3;o[:,v]=a[:,v]
     z=o.max(0)<8;o[:,z]=np.array([[52],[62],[44]]);return np.moveaxis(o,0,2)
 if CA: os.environ['CURL_CA_BUNDLE']=CA
-Image.fromarray(mosaic(B,5000,Resampling.cubic,None)).save(G+'/sat.png')
-cx,cy=(B[0]+B[2])/2,(B[1]+B[3])/2;wb=C.get('wide') or [cx-.47,cy-.5,cx+.47,cy+.5];Image.fromarray(mosaic(wb,4096,Resampling.average,0)).save(O+'/sat_w.jpg',quality=90)
+# "clean":{"box":[...],"sat":[...]}: vùng hay có mây thì lấy trung vị của nhiều cảnh, mép vùng hòa dần
+def clean(im,bb,res,ov):
+    q=C.get('clean')
+    if not q: return im
+    from PIL import ImageDraw,ImageFilter
+    b=transform_bounds(4326,3857,*bb);h,w=im.shape[:2];z=transform_bounds(4326,3857,*q['box']);px=[(z[0]-b[0])/(b[2]-b[0])*w,(b[3]-z[3])/(b[3]-b[1])*h,(z[2]-b[0])/(b[2]-b[0])*w,(b[3]-z[1])/(b[3]-b[1])*h]
+    m=Image.new('L',(w,h));ImageDraw.Draw(m).rectangle(px,fill=255);f=(px[2]-px[0])*.05;m=np.asarray(m.filter(ImageFilter.GaussianBlur(f)))[...,None]/255.
+    old=C['sat'];S=[]
+    for s in q['sat']: C['sat']=[s];S.append(mosaic(bb,w,res,ov))
+    C['sat']=old;return np.uint8(im*(1-m)+np.median(np.stack(S),0)*m)
+Image.fromarray(clean(mosaic(B,5000,Resampling.cubic,None),B,Resampling.cubic,None)).save(G+'/sat.png')
+cx,cy=(B[0]+B[2])/2,(B[1]+B[3])/2;wb=C.get('wide') or [cx-.47,cy-.5,cx+.47,cy+.5];Image.fromarray(clean(mosaic(wb,4096,Resampling.average,0),wb,Resampling.average,0)).save(O+'/sat_w.jpg',quality=90)
 la,lo=R[len(R)//2][1],R[len(R)//2][0];Re=6378137;kk=math.cos(math.radians(la));Y=lambda t:math.log(math.tan(math.pi/4+math.radians(t)/2))*Re
 json.dump([v for p in((wb[0],wb[1]),(wb[2],wb[3])) for v in((math.radians(p[0])-math.radians(lo))*Re*kk,(Y(p[1])-Y(la))*kk)],open(O+'/sat_w.json','w'))

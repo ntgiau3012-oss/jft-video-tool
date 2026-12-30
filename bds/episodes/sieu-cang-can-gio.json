@@ -1,0 +1,2574 @@
+{
+ "slug": "sieu-cang-can-gio",
+ "port": true,
+ "brand": "",
+ "bpm": 104,
+ "rail": false,
+ "shadowMap": 4096,
+ "note": "",
+ "foot": "Ảnh vệ tinh: Copernicus Sentinel-2 (2026) · Bản đồ: Overture Maps, © OpenStreetMap",
+ "stations": [],
+ "props": [],
+ "cover": {
+  "t": 1.2,
+  "x": 0.5,
+  "tag": "CẢNG TRUNG CHUYỂN QUỐC TẾ · 12/2026",
+  "lines": [
+   "Siêu cảng",
+   "*Cần Giờ*"
+  ],
+  "chips": [
+   [
+    "129.000 TỶ",
+    "VỐN ĐẦU TƯ"
+   ],
+   [
+    "7 KM",
+    "CẦU CẢNG"
+   ]
+  ],
+  "q": "Vì sao chọn nơi này? Ai bỏ tiền?"
+ },
+ "scenes": [
+  {
+   "id": "hook",
+   "vo": [
+    "Một siêu cảng gần {129.000 tỷ|một trăm hai mươi chín nghìn tỷ} đồng, ngay cửa biển Cần Giờ.",
+    "Vì sao chọn chỗ này? Ai bỏ tiền? Và đường nào nối tới cảng?"
+   ],
+   "post": 0.4,
+   "cam": [
+    {
+     "k": "air",
+     "x": 60,
+     "z": 900,
+     "r": 1500,
+     "up": 330,
+     "az": 28,
+     "ty": 40
+    },
+    {
+     "k": "air",
+     "x": -150,
+     "z": 2100,
+     "r": 3300,
+     "up": 1350,
+     "az": -24,
+     "ty": 0,
+     "at": "end"
+    }
+   ],
+   "els": [
+    {
+     "t": "title",
+     "at": 0,
+     "lines": [
+      "Siêu cảng *Cần Giờ*",
+      "129.000 tỷ đồng"
+     ],
+     "y": 200,
+     "size": 150
+    },
+    {
+     "t": "src",
+     "text": "Mô phỏng 3D theo phối cảnh của VIMC",
+     "y": 1180,
+     "at": 0.3
+    }
+   ],
+   "shadow": 1700,
+   "sunAt": [
+    -100,
+    1500
+   ],
+   "tr": "none",
+   "boom": true,
+   "sail": [
+    {
+     "x": 560,
+     "z": -900,
+     "az": 0,
+     "v": 26
+    },
+    {
+     "x": 760,
+     "z": 5200,
+     "az": 180,
+     "v": 22
+    }
+   ]
+  },
+  {
+   "id": "that",
+   "vo": [
+    "Nói rõ ngay: cảng chưa khởi công.",
+    "Đây là cù lao Phú Lợi, nơi sẽ xây cảng. Bây giờ vẫn là rừng ngập mặn và mặt nước.",
+    "Nhà đầu tư đang phấn đấu khởi công trong năm {2027.|hai nghìn không trăm hai mươi bảy.}"
+   ],
+   "post": 0.4,
+   "cam": [
+    {
+     "k": "map",
+     "c": [
+      106.99,
+      10.5
+     ],
+     "h": 60000,
+     "tilt": 2,
+     "az": 0
+    }
+   ],
+   "els": [
+    {
+     "t": "media",
+     "at": 0,
+     "img": "assets/culao.jpg",
+     "pan": [
+      0.15,
+      0.8
+     ]
+    },
+    {
+     "t": "title",
+     "at": 0.1,
+     "lines": [
+      "Hiện trạng: *chưa khởi công*"
+     ],
+     "y": 200,
+     "size": 140,
+     "out": "s2-0.1"
+    },
+    {
+     "t": "title",
+     "at": "s2",
+     "lines": [
+      "Mục tiêu khởi công *2027*"
+     ],
+     "y": 200,
+     "size": 140
+    },
+    {
+     "t": "src",
+     "text": "Cửa sông Cái Mép, 2026 · Ảnh: Châu Tuấn / Tuổi Trẻ",
+     "y": 1180,
+     "at": 0.3
+    }
+   ]
+  },
+  {
+   "id": "phaply",
+   "vo": [
+    "Tháng {1/2025,|một năm hai nghìn không trăm hai mươi lăm,} Thủ tướng duyệt chủ trương đầu tư.",
+    "Ngày {29/4/2026,|hai mươi chín tháng tư năm hai nghìn không trăm hai mươi sáu,} thành phố Hồ Chí Minh trao quyết định cho liên danh nhà đầu tư."
+   ],
+   "post": 0.4,
+   "cam": [
+    {
+     "k": "map",
+     "c": [
+      106.99,
+      10.5
+     ],
+     "h": 60000,
+     "tilt": 2,
+     "az": 0
+    }
+   ],
+   "els": [
+    {
+     "t": "media",
+     "at": 0,
+     "img": "assets/trao.jpg",
+     "pan": [
+      0.35,
+      0.65
+     ]
+    },
+    {
+     "t": "title",
+     "at": 0.1,
+     "lines": [
+      "Pháp lý: *đã có nhà đầu tư*"
+     ],
+     "y": 200,
+     "size": 140
+    },
+    {
+     "t": "stat",
+     "at": "s0+0.6",
+     "y": 800,
+     "i": 0,
+     "v": "16/1/2025",
+     "u": "",
+     "k": "&nbsp;&nbsp;&nbsp;duyệt chủ trương<br>&nbsp;&nbsp;&nbsp;QĐ 148/QĐ-TTg"
+    },
+    {
+     "t": "stat",
+     "at": "s1+0.4",
+     "y": 1000,
+     "i": 1,
+     "v": "29/4/2026",
+     "u": "",
+     "k": "&nbsp;&nbsp;&nbsp;trao quyết định<br>&nbsp;&nbsp;&nbsp;cho nhà đầu tư"
+    },
+    {
+     "t": "src",
+     "text": "Lễ trao quyết định 29/4/2026 · Ảnh: Thanh Niên",
+     "y": 1180,
+     "at": 0.3
+    }
+   ]
+  },
+  {
+   "id": "quymo",
+   "vo": [
+    "Cảng rộng {571 héc ta,|năm trăm bảy mươi mốt héc ta,} trong đó gần {478 héc ta|bốn trăm bảy mươi tám héc ta} hiện là mặt nước.",
+    "Cầu cảng chính dài hơn {7 km,|bảy ki lô mét,} đủ chỗ cho {13|mười ba} tàu mẹ cập bến cùng lúc."
+   ],
+   "post": 0.6,
+   "cam": [
+    {
+     "k": "air",
+     "x": -300,
+     "z": 3300,
+     "r": 5200,
+     "up": 4700,
+     "az": -30,
+     "ty": 0
+    },
+    {
+     "k": "air",
+     "x": -250,
+     "z": 3700,
+     "r": 3600,
+     "up": 9200,
+     "az": -34,
+     "ty": 0,
+     "at": "s1+0.8"
+    },
+    {
+     "k": "air",
+     "x": -250,
+     "z": 3700,
+     "r": 3400,
+     "up": 8900,
+     "az": -40,
+     "ty": 0,
+     "at": "end"
+    }
+   ],
+   "els": [
+    {
+     "t": "count",
+     "at": 0.5,
+     "to": "571",
+     "unit": "HA",
+     "y": 255,
+     "out": "s1-0.1"
+    },
+    {
+     "t": "title",
+     "at": "s1",
+     "lines": [
+      "*13 bến* cho tàu mẹ"
+     ],
+     "y": 200,
+     "size": 140
+    },
+    {
+     "t": "label",
+     "at": "s1+0.5",
+     "text": "Cầu cảng hơn 7 km",
+     "dx": 0,
+     "dy": -130,
+     "s": "y",
+     "air": [
+      0,
+      10,
+      3300
+     ]
+    },
+    {
+     "t": "src",
+     "text": "Mô phỏng 3D theo phối cảnh của VIMC",
+     "y": 1180,
+     "at": 0.3
+    }
+   ],
+   "shadow": 4200,
+   "sunAt": [
+    -200,
+    3500
+   ],
+   "wipe": {
+    "at": 0.4,
+    "dur": 4.2
+   }
+  },
+  {
+   "id": "vitri",
+   "vo": [
+    "Vị trí ở xã Thạnh An, ngay cửa sông Cái Mép.",
+    "Cách trung tâm thành phố khoảng {45 km|bốn mươi lăm ki lô mét} đường chim bay."
+   ],
+   "post": 0.4,
+   "cam": [
+    {
+     "k": "map",
+     "c": [
+      106.85,
+      10.585
+     ],
+     "h": 127000,
+     "tilt": 2,
+     "az": 0
+    },
+    {
+     "k": "map",
+     "c": [
+      106.85,
+      10.585
+     ],
+     "h": 121000,
+     "tilt": 2,
+     "az": 0,
+     "at": "end"
+    }
+   ],
+   "els": [
+    {
+     "t": "title",
+     "at": 0,
+     "lines": [
+      "Cảng nằm *ở đâu?*"
+     ],
+     "y": 200,
+     "size": 140
+    },
+    {
+     "t": "pin",
+     "at": 0.4,
+     "geo": [
+      106.99,
+      10.478
+     ]
+    },
+    {
+     "t": "label",
+     "at": 0.8,
+     "text": "Cảng Cần Giờ",
+     "dx": -235,
+     "dy": -25,
+     "s": "y",
+     "geo": [
+      106.99,
+      10.478
+     ]
+    },
+    {
+     "t": "label",
+     "at": 1.2,
+     "text": "Trung tâm TP.HCM",
+     "dx": 240,
+     "dy": 70,
+     "geo": [
+      106.7,
+      10.776
+     ]
+    },
+    {
+     "t": "line",
+     "at": "s1",
+     "pts": [
+      [
+       106.7,
+       10.776
+      ],
+      [
+       106.99,
+       10.478
+      ]
+     ],
+     "c": "y",
+     "w": 0.012,
+     "dur": 1
+    },
+    {
+     "t": "src",
+     "text": "Ảnh vệ tinh Sentinel-2, 2026",
+     "y": 1180,
+     "at": 0.3
+    }
+   ]
+  },
+  {
+   "id": "lydo1",
+   "vo": [
+    "Lý do thứ nhất: cảng nằm sát tuyến hàng hải Biển Đông.",
+    "Gần {60%|sáu mươi phần trăm} khối lượng vận tải container thế giới đi qua đây.",
+    "Tàu ghé Cần Giờ không phải đi vòng xa."
+   ],
+   "post": 0.4,
+   "cam": [
+    {
+     "k": "map",
+     "c": [
+      106.99,
+      10.5
+     ],
+     "h": 60000,
+     "tilt": 2,
+     "az": 0
+    }
+   ],
+   "els": [
+    {
+     "t": "media",
+     "at": 0,
+     "dir": "assets/lane",
+     "n": 330,
+     "ar": 0.75,
+     "zoom": 0,
+     "pan": [
+      0.5,
+      0.5
+     ]
+    },
+    {
+     "t": "title",
+     "at": 0,
+     "lines": [
+      "Lý do 1: *sát tuyến biển*"
+     ],
+     "y": 200,
+     "size": 120,
+     "out": "s1-0.1"
+    },
+    {
+     "t": "title",
+     "at": "s1",
+     "lines": [
+      "*~60% container* qua Biển Đông"
+     ],
+     "y": 200,
+     "size": 120
+    },
+    {
+     "t": "src",
+     "text": "Số liệu: đề án cảng, Thanh Niên 2023 · Bản đồ minh họa",
+     "y": 1180,
+     "at": 0.3
+    }
+   ]
+  },
+  {
+   "id": "lydo2",
+   "vo": [
+    "Lý do thứ hai: kề ngay luồng tàu lớn.",
+    "Đối diện, cách chưa tới {2 km,|hai ki lô mét,} là cụm cảng Cái Mép – Thị Vải, đã đón tàu tới {250.000 tấn.|hai trăm năm mươi nghìn tấn.}",
+    "Hai bờ gộp lại sẽ thành một cụm cảng cỡ lớn."
+   ],
+   "post": 0.4,
+   "cam": [
+    {
+     "k": "air",
+     "x": 500,
+     "z": 900,
+     "r": 2600,
+     "up": 900,
+     "az": -62,
+     "ty": 0
+    },
+    {
+     "k": "air",
+     "x": 700,
+     "z": 700,
+     "r": 2100,
+     "up": 760,
+     "az": -128,
+     "ty": 0,
+     "at": "end"
+    }
+   ],
+   "els": [
+    {
+     "t": "title",
+     "at": 0,
+     "lines": [
+      "Lý do 2: *kề luồng tàu lớn*"
+     ],
+     "y": 200,
+     "size": 130
+    },
+    {
+     "t": "label",
+     "at": "s1+0.3",
+     "text": "Cái Mép – Thị Vải *đang chạy*",
+     "dx": 0,
+     "dy": -190,
+     "air": [
+      1500,
+      60,
+      300
+     ]
+    },
+    {
+     "t": "label",
+     "at": "s1+1.2",
+     "text": "Cảng Cần Giờ",
+     "dx": -80,
+     "dy": -110,
+     "s": "y",
+     "air": [
+      -300,
+      30,
+      1500
+     ]
+    },
+    {
+     "t": "src",
+     "text": "Mô phỏng 3D theo phối cảnh của VIMC · Vị trí bến: OpenStreetMap",
+     "y": 1180,
+     "at": 0.3
+    }
+   ],
+   "shadow": 2400,
+   "sunAt": [
+    500,
+    900
+   ],
+   "sail": [
+    {
+     "x": 430,
+     "z": 2600,
+     "az": 180,
+     "v": 20
+    }
+   ]
+  },
+  {
+   "id": "lydo3",
+   "vo": [
+    "Lý do thứ ba: khu đất biệt lập, không có dân cư, và nằm ngoài vùng lõi khu dự trữ sinh quyển.",
+    "Nhưng vẫn phải chuyển mục đích gần {83 héc ta|tám mươi ba héc ta} rừng, và phải trồng rừng thay thế."
+   ],
+   "post": 0.5,
+   "cam": [
+    {
+     "k": "map",
+     "c": [
+      106.925,
+      10.515
+     ],
+     "h": 64000,
+     "tilt": 2,
+     "az": 0
+    },
+    {
+     "k": "map",
+     "c": [
+      106.935,
+      10.5
+     ],
+     "h": 54000,
+     "tilt": 2,
+     "az": 0,
+     "at": "end"
+    }
+   ],
+   "els": [
+    {
+     "t": "title",
+     "at": 0,
+     "lines": [
+      "Lý do 3: *không phải dời dân*"
+     ],
+     "y": 200,
+     "size": 125
+    },
+    {
+     "t": "area",
+     "at": 0.6,
+     "c": "g",
+     "fill": 0.34,
+     "pts": [
+      [
+       106.8462,
+       10.564
+      ],
+      [
+       106.8883,
+       10.578
+      ],
+      [
+       106.9077,
+       10.555
+      ],
+      [
+       106.9148,
+       10.5333
+      ],
+      [
+       106.9077,
+       10.521
+      ],
+      [
+       106.8786,
+       10.524
+      ],
+      [
+       106.8657,
+       10.535
+      ],
+      [
+       106.8543,
+       10.544
+      ]
+     ]
+    },
+    {
+     "t": "area",
+     "at": 0.9,
+     "c": "g",
+     "fill": 0.34,
+     "pts": [
+      [
+       106.8753,
+       10.5212
+      ],
+      [
+       106.9109,
+       10.518
+      ],
+      [
+       106.9238,
+       10.5303
+      ],
+      [
+       106.9497,
+       10.5212
+      ],
+      [
+       106.9523,
+       10.4845
+      ],
+      [
+       106.9335,
+       10.486
+      ],
+      [
+       106.9077,
+       10.4808
+      ],
+      [
+       106.898,
+       10.4906
+      ],
+      [
+       106.8802,
+       10.4998
+      ],
+      [
+       106.8737,
+       10.509
+      ]
+     ]
+    },
+    {
+     "t": "label",
+     "at": "s0+2.6",
+     "text": "Vùng lõi *sinh quyển*",
+     "dx": 0,
+     "dy": -170,
+     "out": "s1",
+     "geo": [
+      106.905,
+      10.535
+     ]
+    },
+    {
+     "t": "pin",
+     "at": 0.3,
+     "geo": [
+      106.99,
+      10.478
+     ]
+    },
+    {
+     "t": "label",
+     "at": 0.7,
+     "text": "Cảng Cần Giờ",
+     "dx": -60,
+     "dy": -150,
+     "s": "y",
+     "geo": [
+      106.99,
+      10.478
+     ]
+    },
+    {
+     "t": "stat",
+     "at": "s1+0.5",
+     "y": 430,
+     "i": 1,
+     "v": "82,96",
+     "u": "ha",
+     "k": "rừng chuyển đổi,<br>phải trồng bù"
+    },
+    {
+     "t": "src",
+     "text": "Vùng lõi vẽ theo sơ đồ Portcoast, minh họa",
+     "y": 1180,
+     "at": 0.3
+    }
+   ]
+  },
+  {
+   "id": "phoicanh",
+   "vo": [
+    "Giờ bay vào bên trong. Đây là phối cảnh của VIMC,",
+    "và đây là mô hình 3D bám theo phối cảnh đó."
+   ],
+   "post": 0.4,
+   "cam": [
+    {
+     "k": "air",
+     "x": -300,
+     "z": 900,
+     "r": 2100,
+     "up": 560,
+     "az": 190,
+     "ty": 0
+    },
+    {
+     "k": "air",
+     "x": -300,
+     "z": 1000,
+     "r": 1750,
+     "up": 430,
+     "az": 184,
+     "ty": 0,
+     "at": "end"
+    }
+   ],
+   "els": [
+    {
+     "t": "title",
+     "at": 0,
+     "lines": [
+      "Bên trong *siêu cảng*"
+     ],
+     "y": 200,
+     "size": 140
+    },
+    {
+     "t": "doc",
+     "at": 0.2,
+     "img": "assets/pc07.jpg",
+     "x": 90,
+     "y": 430,
+     "w": 880,
+     "rot": -1,
+     "out": "s1+0.1"
+    },
+    {
+     "t": "src",
+     "text": "Phối cảnh: VIMC, CafeF đăng 9/2026",
+     "y": 1180,
+     "at": 0.3,
+     "out": "s1"
+    },
+    {
+     "t": "src",
+     "text": "Mô phỏng 3D theo phối cảnh của VIMC",
+     "y": 1180,
+     "at": "s1+0.05"
+    }
+   ],
+   "shadow": 1500,
+   "sunAt": [
+    -300,
+    900
+   ]
+  },
+  {
+   "id": "cau",
+   "vo": [
+    "Phía sông là cầu cảng tách bờ, nối vào bãi bằng các cầu dẫn.",
+    "Cảng tính cho tàu {24.000 TEU,|hai mươi bốn nghìn ti i u,} tức một chuyến chở {24.000|hai mươi bốn nghìn} container loại {20 feet.|hai mươi phít.}",
+    "Tàu cỡ này dài khoảng {400 m.|bốn trăm mét.}"
+   ],
+   "post": 0.4,
+   "cam": [
+    {
+     "k": "air",
+     "x": -10,
+     "z": 650,
+     "r": 900,
+     "up": 250,
+     "az": 150,
+     "ty": 25
+    },
+    {
+     "k": "air",
+     "x": 0,
+     "z": 1150,
+     "r": 820,
+     "up": 170,
+     "az": 62,
+     "ty": 25,
+     "at": "s1+1.5"
+    },
+    {
+     "k": "air",
+     "x": 30,
+     "z": 1290,
+     "r": 760,
+     "up": 120,
+     "az": 48,
+     "ty": 22,
+     "at": "end"
+    }
+   ],
+   "els": [
+    {
+     "t": "title",
+     "at": "s1",
+     "lines": [
+      "Tàu *24.000 TEU*"
+     ],
+     "y": 200,
+     "size": 140
+    },
+    {
+     "t": "label",
+     "at": 0.5,
+     "text": "Cầu dẫn",
+     "dx": 60,
+     "dy": -150,
+     "out": "s1-0.1",
+     "air": [
+      -115,
+      8,
+      780
+     ]
+    },
+    {
+     "t": "label",
+     "at": 1.2,
+     "text": "Cẩu bờ",
+     "dx": -120,
+     "dy": -90,
+     "out": "s1-0.1",
+     "air": [
+      0,
+      92,
+      560
+     ]
+    },
+    {
+     "t": "label",
+     "at": "s2",
+     "text": "Dài ~400 m",
+     "dx": 0,
+     "dy": -150,
+     "s": "y",
+     "air": [
+      34,
+      48,
+      1290
+     ]
+    },
+    {
+     "t": "src",
+     "text": "Mô phỏng 3D theo phối cảnh của VIMC",
+     "y": 1180,
+     "at": 0.3
+    }
+   ],
+   "shadow": 750,
+   "sunAt": [
+    -20,
+    1000
+   ],
+   "shake": 0.4
+  },
+  {
+   "id": "bai",
+   "vo": [
+    "Sau hàng cây là bãi container, với các hàng cẩu chạy dọc từng dãy.",
+    "Phía trong là nhà kho, khu điều hành và bãi đỗ xe."
+   ],
+   "post": 0.4,
+   "cam": [
+    {
+     "k": "air",
+     "x": -330,
+     "z": 520,
+     "r": 420,
+     "up": 70,
+     "az": 172,
+     "ty": 12
+    },
+    {
+     "k": "air",
+     "x": -420,
+     "z": 1000,
+     "r": 520,
+     "up": 120,
+     "az": 196,
+     "ty": 8,
+     "at": "s1"
+    },
+    {
+     "k": "air",
+     "x": -560,
+     "z": 1060,
+     "r": 420,
+     "up": 130,
+     "az": 190,
+     "ty": 8,
+     "at": "end"
+    }
+   ],
+   "els": [
+    {
+     "t": "title",
+     "at": 0,
+     "lines": [
+      "Bãi *container*"
+     ],
+     "y": 200,
+     "size": 140
+    },
+    {
+     "t": "label",
+     "at": "s1+0.3",
+     "text": "Nhà kho",
+     "dx": 60,
+     "dy": -130,
+     "air": [
+      -655,
+      20,
+      930
+     ]
+    },
+    {
+     "t": "label",
+     "at": "s1+0.9",
+     "text": "Khu điều hành",
+     "dx": -40,
+     "dy": -140,
+     "air": [
+      -640,
+      45,
+      380
+     ]
+    },
+    {
+     "t": "src",
+     "text": "Mô phỏng 3D theo phối cảnh của VIMC",
+     "y": 1180,
+     "at": 0.3
+    }
+   ],
+   "shadow": 700,
+   "sunAt": [
+    -400,
+    800
+   ]
+  },
+  {
+   "id": "salan",
+   "vo": [
+    "Đầu bắc là bến sà lan: hàng từ tàu mẹ được san sang tàu nhỏ, đi tiếp bằng đường sông.",
+    "Phía tây có cây cầu cong nối ra đường Rừng Sác."
+   ],
+   "post": 0.4,
+   "cam": [
+    {
+     "k": "air",
+     "x": -380,
+     "z": -90,
+     "r": 620,
+     "up": 130,
+     "az": 200,
+     "ty": 5
+    },
+    {
+     "k": "air",
+     "x": -360,
+     "z": -60,
+     "r": 560,
+     "up": 120,
+     "az": 162,
+     "ty": 5,
+     "at": "s1-0.3"
+    },
+    {
+     "k": "air",
+     "x": -1100,
+     "z": 2250,
+     "r": 1500,
+     "up": 420,
+     "az": -60,
+     "ty": 0,
+     "at": "s1+1.2"
+    },
+    {
+     "k": "air",
+     "x": -1050,
+     "z": 2250,
+     "r": 1300,
+     "up": 360,
+     "az": -42,
+     "ty": 0,
+     "at": "end"
+    }
+   ],
+   "els": [
+    {
+     "t": "title",
+     "at": 0,
+     "lines": [
+      "Bến *sà lan*"
+     ],
+     "y": 200,
+     "size": 140,
+     "out": "s1-0.2"
+    },
+    {
+     "t": "title",
+     "at": "s1+0.6",
+     "lines": [
+      "Cầu nối *đường bộ*"
+     ],
+     "y": 200,
+     "size": 140
+    },
+    {
+     "t": "src",
+     "text": "Mô phỏng 3D theo phối cảnh của VIMC",
+     "y": 1180,
+     "at": 0.3
+    }
+   ],
+   "shadow": 1000,
+   "sunAt": [
+    -600,
+    900
+   ]
+  },
+  {
+   "id": "ai",
+   "vo": [
+    "Ai bỏ tiền? Ba nhà đầu tư, vốn góp khoảng {19.300 tỷ|mười chín nghìn ba trăm tỷ} đồng.",
+    "TIL, thuộc tập đoàn MSC, nắm {49%.|bốn mươi chín phần trăm.}",
+    "Tổng công ty Hàng hải Việt Nam, VIMC, {36%.|ba mươi sáu phần trăm.}",
+    "Cảng Sài Gòn {15%.|mười lăm phần trăm.}"
+   ],
+   "post": 0.4,
+   "cam": [
+    {
+     "k": "air",
+     "x": -300,
+     "z": 2700,
+     "r": 3000,
+     "up": 1500,
+     "az": 215,
+     "ty": 0
+    },
+    {
+     "k": "air",
+     "x": -300,
+     "z": 3000,
+     "r": 2900,
+     "up": 1500,
+     "az": 232,
+     "ty": 0,
+     "at": "end"
+    }
+   ],
+   "els": [
+    {
+     "t": "title",
+     "at": 0,
+     "lines": [
+      "Ai *bỏ tiền?*"
+     ],
+     "y": 200,
+     "size": 140
+    },
+    {
+     "t": "hbars",
+     "at": "s0+0.8",
+     "y": 390,
+     "title": "Tỷ lệ góp vốn điều lệ",
+     "sub": "Tổng khoảng 19.331 tỷ đồng",
+     "max": 49,
+     "items": [
+      [
+       "TIL (tập đoàn MSC)",
+       49,
+       "49% · 9.472 tỷ",
+       1
+      ],
+      [
+       "VIMC",
+       36,
+       "36% · 6.959 tỷ",
+       0
+      ],
+      [
+       "Cảng Sài Gòn",
+       15,
+       "15% · 2.900 tỷ",
+       0
+      ]
+     ],
+     "ats": [
+      "s1",
+      "s2",
+      "s3"
+     ],
+     "foot": "Phần còn lại của tổng vốn: huy động"
+    },
+    {
+     "t": "src",
+     "text": "Số liệu: CafeF, 4/2026",
+     "y": 1180,
+     "at": 0.3
+    }
+   ],
+   "shadow": 2200,
+   "sunAt": [
+    -300,
+    2900
+   ],
+   "capY": 1290
+  },
+  {
+   "id": "msc",
+   "vo": [
+    "MSC là hãng tàu container lớn nhất thế giới, nắm khoảng {21,5%|hai mươi mốt phẩy năm phần trăm} công suất toàn cầu.",
+    "Công ty TIL của họ khai thác hơn {70|bảy mươi} bến cảng ở {31|ba mươi mốt} quốc gia.",
+    "Nói dễ hiểu: người góp vốn lớn nhất có sẵn tàu và có sẵn hàng."
+   ],
+   "post": 0.4,
+   "cam": [
+    {
+     "k": "map",
+     "c": [
+      106.99,
+      10.5
+     ],
+     "h": 60000,
+     "tilt": 2,
+     "az": 0
+    }
+   ],
+   "els": [
+    {
+     "t": "media",
+     "at": 0,
+     "img": "assets/oscar.jpg",
+     "pan": [
+      0.02,
+      0.75
+     ]
+    },
+    {
+     "t": "title",
+     "at": 0,
+     "lines": [
+      "MSC: *số 1 thế giới*"
+     ],
+     "y": 200,
+     "size": 140
+    },
+    {
+     "t": "stat",
+     "at": "s0+2.2",
+     "y": 800,
+     "i": 0,
+     "v": "~21,5%",
+     "u": "",
+     "k": "công suất đội tàu<br>container toàn cầu"
+    },
+    {
+     "t": "stat",
+     "at": "s1+0.5",
+     "y": 1000,
+     "i": 1,
+     "v": "70+",
+     "u": "bến",
+     "k": "ở 31 quốc gia"
+    },
+    {
+     "t": "src",
+     "text": "Ảnh: Thanh Niên · Số liệu: Alphaliner, Thanh Niên 2026",
+     "y": 1180,
+     "at": 0.3
+    }
+   ]
+  },
+  {
+   "id": "congsuat",
+   "vo": [
+    "Tiềm năng tới đâu? Đến năm {2030:|hai nghìn không trăm ba mươi:} hai đến bốn bến, công suất {2,4|hai phẩy bốn} đến {4,8 triệu TEU.|bốn phẩy tám triệu ti i u.}",
+    "Đến năm {2047:|hai nghìn không trăm bốn mươi bảy:} {16,9 triệu TEU|mười sáu phẩy chín triệu ti i u} mỗi năm."
+   ],
+   "post": 0.6,
+   "cam": [
+    {
+     "k": "air",
+     "x": -250,
+     "z": 1500,
+     "r": 3000,
+     "up": 2500,
+     "az": -60,
+     "ty": 0
+    },
+    {
+     "k": "air",
+     "x": -250,
+     "z": 3300,
+     "r": 3600,
+     "up": 9400,
+     "az": -36,
+     "ty": 0,
+     "at": "s1+0.6"
+    },
+    {
+     "k": "air",
+     "x": -250,
+     "z": 3300,
+     "r": 3400,
+     "up": 9100,
+     "az": -42,
+     "ty": 0,
+     "at": "end"
+    }
+   ],
+   "els": [
+    {
+     "t": "title",
+     "at": 0,
+     "lines": [
+      "Công suất *từng giai đoạn*"
+     ],
+     "y": 200,
+     "size": 130
+    },
+    {
+     "t": "stat",
+     "at": "s0+2",
+     "y": 430,
+     "i": 0,
+     "v": "2,4–4,8",
+     "u": "triệu",
+     "k": "TEU đến 2030<br>2–4 bến"
+    },
+    {
+     "t": "stat",
+     "at": "s1+0.8",
+     "y": 625,
+     "i": 1,
+     "v": "16,9",
+     "u": "triệu",
+     "k": "TEU mỗi năm<br>đến 2047"
+    },
+    {
+     "t": "src",
+     "text": "Số liệu: hồ sơ dự án · Vùng tô: minh họa",
+     "y": 1180,
+     "at": 0.3
+    }
+   ],
+   "shadow": 4200,
+   "sunAt": [
+    -200,
+    3400
+   ],
+   "zones": [
+    {
+     "r": [
+      -575,
+      66,
+      0,
+      2070
+     ],
+     "t0": 1.6,
+     "c": "y",
+     "a": 0.38
+    },
+    {
+     "r": [
+      -575,
+      66,
+      2240,
+      4380
+     ],
+     "t0": 9.4,
+     "c": "b",
+     "a": 0.34
+    },
+    {
+     "r": [
+      -575,
+      66,
+      4550,
+      7270
+     ],
+     "t0": 9.8,
+     "c": "b",
+     "a": 0.34
+    }
+   ]
+  },
+  {
+   "id": "sosanh",
+   "vo": [
+    "So cho dễ hình dung: con số đó gấp gần {3|ba} lần cảng Cát Lái hiện nay,",
+    "và bằng khoảng {38%|ba mươi tám phần trăm} sản lượng của Singapore năm {2025.|hai nghìn không trăm hai mươi lăm.}"
+   ],
+   "post": 0.6,
+   "cam": [
+    {
+     "k": "air",
+     "x": -100,
+     "z": 2600,
+     "r": 1500,
+     "up": 500,
+     "az": 60,
+     "ty": 0
+    },
+    {
+     "k": "air",
+     "x": -100,
+     "z": 3300,
+     "r": 1500,
+     "up": 500,
+     "az": 60,
+     "ty": 0,
+     "at": "end"
+    }
+   ],
+   "els": [
+    {
+     "t": "title",
+     "at": 0,
+     "lines": [
+      "16,9 triệu TEU *lớn cỡ nào?*"
+     ],
+     "y": 200,
+     "size": 125
+    },
+    {
+     "t": "hbars",
+     "at": 0.5,
+     "y": 390,
+     "title": "Container qua cảng mỗi năm",
+     "sub": "Đơn vị: triệu TEU",
+     "max": 44.66,
+     "items": [
+      [
+       "Cát Lái (2024)",
+       5.8,
+       "5,8",
+       0
+      ],
+      [
+       "Cần Giờ (thiết kế, 2047)",
+       16.9,
+       "16,9",
+       1
+      ],
+      [
+       "Singapore (2025)",
+       44.66,
+       "44,7",
+       0
+      ]
+     ],
+     "ats": [
+      0.9,
+      1.6,
+      "s1"
+     ],
+     "foot": "Cần Giờ là công suất thiết kế, chưa phải thực tế"
+    },
+    {
+     "t": "src",
+     "text": "Số liệu: CafeF, MPA Singapore",
+     "y": 1180,
+     "at": 0.3
+    }
+   ],
+   "shadow": 1600,
+   "sunAt": [
+    -100,
+    2900
+   ],
+   "capY": 1290
+  },
+  {
+   "id": "tien",
+   "vo": [
+    "Khi chạy hết công suất, dự án ước nộp ngân sách {34.000|ba mươi bốn nghìn} đến {40.000 tỷ|bốn mươi nghìn tỷ} đồng mỗi năm,",
+    "cần {6.000|sáu nghìn} đến {8.000|tám nghìn} lao động trực tiếp.",
+    "Nhưng thời gian hoàn vốn dài: khoảng {24|hai mươi bốn} đến {26,5 năm.|hai mươi sáu năm rưỡi.}"
+   ],
+   "post": 0.4,
+   "cam": [
+    {
+     "k": "air",
+     "x": 0,
+     "z": 1500,
+     "r": 1100,
+     "up": 300,
+     "az": -35,
+     "ty": 20
+    },
+    {
+     "k": "air",
+     "x": 0,
+     "z": 2300,
+     "r": 1000,
+     "up": 260,
+     "az": -52,
+     "ty": 20,
+     "at": "end"
+    }
+   ],
+   "els": [
+    {
+     "t": "title",
+     "at": 0,
+     "lines": [
+      "Lợi ích *ước tính*"
+     ],
+     "y": 200,
+     "size": 140
+    },
+    {
+     "t": "stat",
+     "at": "s0+1.2",
+     "y": 430,
+     "i": 0,
+     "v": "34–40",
+     "u": "nghìn",
+     "k": "tỷ đồng/năm<br>nộp ngân sách"
+    },
+    {
+     "t": "stat",
+     "at": "s1+0.2",
+     "y": 625,
+     "i": 1,
+     "v": "6–8",
+     "u": "nghìn",
+     "k": "lao động<br>trực tiếp"
+    },
+    {
+     "t": "stat",
+     "at": "s2+0.5",
+     "y": 820,
+     "i": 0,
+     "v": "24–26,5",
+     "u": "năm",
+     "k": "hoàn vốn"
+    },
+    {
+     "t": "src",
+     "text": "Ước tính trong hồ sơ dự án · Mô phỏng 3D theo phối cảnh của VIMC",
+     "y": 1180,
+     "at": 0.3
+    }
+   ],
+   "shadow": 1300,
+   "sunAt": [
+    -50,
+    2000
+   ],
+   "capY": 1290
+  },
+  {
+   "id": "duong",
+   "vo": [
+    "Phần quan trọng: hạ tầng kết nối.",
+    "Đến năm {2030,|hai nghìn không trăm ba mươi,} cảng dựa vào đường thủy là chính.",
+    "Sau đó mới tới đường bộ riêng: từ Rừng Sác, làm cầu vượt sông Lòng Tàu, rồi cầu cạn ra cảng. Phần này mới ở mức quy hoạch."
+   ],
+   "post": 0.4,
+   "cam": [
+    {
+     "k": "map",
+     "c": [
+      106.915,
+      10.5
+     ],
+     "h": 70000,
+     "tilt": 2,
+     "az": 0
+    },
+    {
+     "k": "map",
+     "c": [
+      106.935,
+      10.485
+     ],
+     "h": 46000,
+     "tilt": 2,
+     "az": 0,
+     "at": "s2+1"
+    },
+    {
+     "k": "map",
+     "c": [
+      106.935,
+      10.485
+     ],
+     "h": 44000,
+     "tilt": 2,
+     "az": 0,
+     "at": "end"
+    }
+   ],
+   "els": [
+    {
+     "t": "title",
+     "at": 0,
+     "lines": [
+      "Hạ tầng *kết nối*"
+     ],
+     "y": 200,
+     "size": 140,
+     "out": "s2-0.1"
+    },
+    {
+     "t": "title",
+     "at": "s2",
+     "lines": [
+      "Đường riêng: *mới quy hoạch*"
+     ],
+     "y": 200,
+     "size": 130
+    },
+    {
+     "t": "pin",
+     "at": 0,
+     "geo": [
+      106.99,
+      10.478
+     ],
+     "hold": 1
+    },
+    {
+     "t": "line",
+     "at": "s2+0.4",
+     "pts": [
+      [
+       106.8893,
+       10.4665
+      ],
+      [
+       106.898,
+       10.4685
+      ],
+      [
+       106.9174,
+       10.4707
+      ],
+      [
+       106.9368,
+       10.4753
+      ],
+      [
+       106.9513,
+       10.4762
+      ],
+      [
+       106.964,
+       10.479
+      ],
+      [
+       106.974,
+       10.4835
+      ],
+      [
+       106.982,
+       10.488
+      ],
+      [
+       106.987,
+       10.4905
+      ]
+     ],
+     "c": "y",
+     "w": 0.016,
+     "dur": 2.4
+    },
+    {
+     "t": "label",
+     "at": "s1",
+     "text": "Sông *Lòng Tàu*",
+     "dx": -120,
+     "dy": -90,
+     "out": "s2-0.1",
+     "geo": [
+      106.95,
+      10.499
+     ]
+    },
+    {
+     "t": "label",
+     "at": "s1+0.5",
+     "text": "Sông *Cái Mép*",
+     "dx": -20,
+     "dy": -170,
+     "out": "s2-0.1",
+     "geo": [
+      107.004,
+      10.53
+     ]
+    },
+    {
+     "t": "label",
+     "at": "s2+0.8",
+     "text": "Đường *Rừng Sác*",
+     "dx": 20,
+     "dy": -170,
+     "geo": [
+      106.8893,
+      10.4665
+     ]
+    },
+    {
+     "t": "label",
+     "at": "s2+2.4",
+     "text": "Cầu vượt sông Lòng Tàu",
+     "dx": -30,
+     "dy": -300,
+     "s": "y",
+     "geo": [
+      106.944,
+      10.4757
+     ]
+    },
+    {
+     "t": "src",
+     "text": "Hướng tuyến vẽ theo sơ đồ Portcoast, minh họa",
+     "y": 1180,
+     "at": 0.3
+    }
+   ]
+  },
+  {
+   "id": "rungsac",
+   "vo": [
+    "Gần nhất về đích là nút giao Rừng Sác với cao tốc Bến Lức – Long Thành.",
+    "Hai nhánh đầu dự kiến thông xe {15/1/2027,|mười lăm tháng một năm hai nghìn không trăm hai mươi bảy,} toàn nút xong trong tháng {5/2027.|năm.}"
+   ],
+   "post": 0.4,
+   "cam": [
+    {
+     "k": "map",
+     "c": [
+      106.9,
+      10.55
+     ],
+     "h": 60000,
+     "tilt": 2,
+     "az": 0
+    }
+   ],
+   "els": [
+    {
+     "t": "media",
+     "at": 0,
+     "img": "assets/rs1.jpg",
+     "pan": [
+      0.2,
+      0.75
+     ],
+     "out": "s1-0.02"
+    },
+    {
+     "t": "media",
+     "at": "s1-0.05",
+     "img": "assets/rs2.jpg",
+     "pan": [
+      0.1,
+      0.8
+     ]
+    },
+    {
+     "t": "title",
+     "at": 0,
+     "lines": [
+      "Nút giao *Rừng Sác*"
+     ],
+     "y": 200,
+     "size": 140
+    },
+    {
+     "t": "stat",
+     "at": "s1+0.4",
+     "y": 800,
+     "i": 0,
+     "v": "15/1/2027",
+     "u": "",
+     "k": "&nbsp;&nbsp;&nbsp;thông xe<br>&nbsp;&nbsp;&nbsp;hai nhánh đầu"
+    },
+    {
+     "t": "stat",
+     "at": "s1+2.6",
+     "y": 1000,
+     "i": 1,
+     "v": "5/2027",
+     "u": "",
+     "k": "xong toàn nút"
+    },
+    {
+     "t": "src",
+     "text": "Công trường 25/12/2026 · Ảnh: Thuận Văn / Tuổi Trẻ",
+     "y": 1180,
+     "at": 0.3
+    }
+   ]
+  },
+  {
+   "id": "caucg",
+   "vo": [
+    "Tiếp theo là cầu Cần Giờ, thay phà Bình Khánh.",
+    "Toàn tuyến {7,3 km,|bảy phẩy ba ki lô mét,} riêng cầu khoảng {3 km,|ba ki lô mét,} sáu làn xe.",
+    "Mục tiêu hoàn thành giữa năm {2029.|hai nghìn không trăm hai mươi chín.} Hồi tháng chín, dự án còn đang hoàn thiện thủ tục."
+   ],
+   "post": 0.4,
+   "cam": [
+    {
+     "k": "map",
+     "c": [
+      106.775,
+      10.655
+     ],
+     "h": 34000,
+     "tilt": 2,
+     "az": 0
+    },
+    {
+     "k": "map",
+     "c": [
+      106.767,
+      10.663
+     ],
+     "h": 25500,
+     "tilt": 2,
+     "az": 0,
+     "at": "end"
+    }
+   ],
+   "els": [
+    {
+     "t": "title",
+     "at": 0,
+     "lines": [
+      "Cầu *Cần Giờ*"
+     ],
+     "y": 200,
+     "size": 140
+    },
+    {
+     "t": "line",
+     "at": 0.6,
+     "pts": [
+      [
+       106.738,
+       10.687
+      ],
+      [
+       106.75,
+       10.676
+      ],
+      [
+       106.763,
+       10.6665
+      ],
+      [
+       106.776,
+       10.657
+      ],
+      [
+       106.7855,
+       10.65
+      ]
+     ],
+     "c": "y",
+     "w": 0.02,
+     "dur": 2
+    },
+    {
+     "t": "label",
+     "at": "s0+1.6",
+     "text": "Thay phà Bình Khánh",
+     "dx": 150,
+     "dy": -70,
+     "s": "y",
+     "geo": [
+      106.769,
+      10.662
+     ]
+    },
+    {
+     "t": "stat",
+     "at": "s1+0.2",
+     "y": 430,
+     "i": 0,
+     "v": "7,3",
+     "u": "km",
+     "k": "toàn tuyến<br>6 làn xe"
+    },
+    {
+     "t": "stat",
+     "at": "s2+0.6",
+     "y": 1010,
+     "i": 1,
+     "v": "30/6/2029",
+     "u": "",
+     "k": "&nbsp;&nbsp;&nbsp;mục tiêu<br>&nbsp;&nbsp;&nbsp;hoàn thành"
+    },
+    {
+     "t": "src",
+     "text": "Tuổi Trẻ, CafeF 9/2026 · Tuyến minh họa",
+     "y": 1180,
+     "at": 0.3
+    }
+   ]
+  },
+  {
+   "id": "duongsat",
+   "vo": [
+    "Đường sắt tốc độ cao Bến Thành – Cần Giờ dài {54 km,|năm mươi tư ki lô mét,} đang thi công.",
+    "Dự kiến khai thác năm {2029,|hai nghìn không trăm hai mươi chín,} chạy khoảng {13 phút.|mười ba phút.}",
+    "Lưu ý: tuyến này chở khách, không giải bài toán container."
+   ],
+   "post": 0.4,
+   "cam": [
+    {
+     "k": "map",
+     "c": [
+      106.9,
+      10.55
+     ],
+     "h": 60000,
+     "tilt": 2,
+     "az": 0
+    }
+   ],
+   "els": [
+    {
+     "t": "media",
+     "at": 0,
+     "img": "assets/soairap.jpg",
+     "pan": [
+      0.15,
+      0.85
+     ]
+    },
+    {
+     "t": "title",
+     "at": 0,
+     "lines": [
+      "Đường sắt *Bến Thành – Cần Giờ*"
+     ],
+     "y": 200,
+     "size": 120
+    },
+    {
+     "t": "stat",
+     "at": "s0+1",
+     "y": 800,
+     "i": 0,
+     "v": "54",
+     "u": "km",
+     "k": "350 km/h"
+    },
+    {
+     "t": "stat",
+     "at": "s1+0.8",
+     "y": 1000,
+     "i": 1,
+     "v": "~13",
+     "u": "phút",
+     "k": "dự kiến chạy<br>từ 2029"
+    },
+    {
+     "t": "src",
+     "text": "Cầu Soài Rạp 1/12/2026 · Thuận Văn, Tuổi Trẻ",
+     "y": 1180,
+     "at": 0.3
+    }
+   ]
+  },
+  {
+   "id": "vuotbien",
+   "vo": [
+    "Phía đông nam là đường vượt biển Cần Giờ – Vũng Tàu.",
+    "Vốn vừa được đề xuất tăng lên hơn {110.000 tỷ|một trăm mười nghìn tỷ} đồng, mục tiêu xong trước {30/6/2030.|ba mươi tháng sáu năm hai nghìn không trăm ba mươi.}"
+   ],
+   "post": 0.4,
+   "cam": [
+    {
+     "k": "map",
+     "c": [
+      107.013,
+      10.405
+     ],
+     "h": 62000,
+     "tilt": 2,
+     "az": 0
+    },
+    {
+     "k": "map",
+     "c": [
+      107.015,
+      10.4
+     ],
+     "h": 56000,
+     "tilt": 2,
+     "az": 0,
+     "at": "end"
+    }
+   ],
+   "els": [
+    {
+     "t": "title",
+     "at": 0,
+     "lines": [
+      "Đường vượt biển *Cần Giờ – Vũng Tàu*"
+     ],
+     "y": 200,
+     "size": 120
+    },
+    {
+     "t": "line",
+     "at": 0.5,
+     "pts": [
+      [
+       106.9163,
+       10.3827
+      ],
+      [
+       106.9353,
+       10.3918
+      ],
+      [
+       106.9681,
+       10.4049
+      ],
+      [
+       106.9763,
+       10.4077
+      ],
+      [
+       106.9825,
+       10.4081
+      ],
+      [
+       106.994,
+       10.4072
+      ],
+      [
+       107.0582,
+       10.3915
+      ],
+      [
+       107.0918,
+       10.3784
+      ]
+     ],
+     "c": "c",
+     "w": 0.016,
+     "dur": 2.4
+    },
+    {
+     "t": "pin",
+     "at": 0,
+     "geo": [
+      106.99,
+      10.478
+     ],
+     "hold": 1
+    },
+    {
+     "t": "label",
+     "at": 0.6,
+     "text": "Cảng Cần Giờ",
+     "dx": 230,
+     "dy": 0,
+     "s": "y",
+     "geo": [
+      106.99,
+      10.478
+     ]
+    },
+    {
+     "t": "label",
+     "at": "s0+1.6",
+     "text": "Vũng Tàu",
+     "dx": -100,
+     "dy": -50,
+     "geo": [
+      107.0918,
+      10.3784
+     ]
+    },
+    {
+     "t": "stat",
+     "at": "s1+0.4",
+     "y": 690,
+     "i": 0,
+     "v": "110.217",
+     "u": "tỷ",
+     "k": "đề xuất mới<br>từ 93.159 tỷ"
+    },
+    {
+     "t": "src",
+     "text": "Số liệu: Tuổi Trẻ 12/2026 · Hướng tuyến: OpenStreetMap",
+     "y": 1180,
+     "at": 0.3
+    }
+   ]
+  },
+  {
+   "id": "phuocan",
+   "vo": [
+    "Phía bắc có cầu Phước An, nối cụm cảng Cái Mép sang Nhơn Trạch và cao tốc.",
+    "Cầu dài {4,38 km,|bốn phẩy ba tám ki lô mét,} đã đạt khoảng {73%|bảy mươi ba phần trăm} giá trị, dự kiến xong trong năm {2027.|hai nghìn không trăm hai mươi bảy.}"
+   ],
+   "post": 0.4,
+   "cam": [
+    {
+     "k": "map",
+     "c": [
+      106.97,
+      10.525
+     ],
+     "h": 87000,
+     "tilt": 2,
+     "az": 0
+    },
+    {
+     "k": "map",
+     "c": [
+      106.97,
+      10.525
+     ],
+     "h": 82000,
+     "tilt": 2,
+     "az": 0,
+     "at": "end"
+    }
+   ],
+   "els": [
+    {
+     "t": "title",
+     "at": 0,
+     "lines": [
+      "Cầu *Phước An*"
+     ],
+     "y": 200,
+     "size": 140
+    },
+    {
+     "t": "line",
+     "at": 0,
+     "pts": [
+      [
+       106.8581,
+       10.6733
+      ],
+      [
+       106.8743,
+       10.6727
+      ],
+      [
+       106.8802,
+       10.6715
+      ],
+      [
+       106.9307,
+       10.6541
+      ],
+      [
+       106.9373,
+       10.6537
+      ],
+      [
+       106.9512,
+       10.6547
+      ],
+      [
+       106.9588,
+       10.6568
+      ],
+      [
+       106.9648,
+       10.6596
+      ]
+     ],
+     "c": "b",
+     "w": 0.012,
+     "dur": 0.01
+    },
+    {
+     "t": "line",
+     "at": 0.5,
+     "pts": [
+      [
+       106.9745,
+       10.653
+      ],
+      [
+       106.9824,
+       10.6377
+      ],
+      [
+       107.0106,
+       10.6213
+      ]
+     ],
+     "c": "y",
+     "w": 0.02,
+     "dur": 1.6
+    },
+    {
+     "t": "pin",
+     "at": 0,
+     "geo": [
+      106.99,
+      10.478
+     ],
+     "hold": 1
+    },
+    {
+     "t": "label",
+     "at": 0.4,
+     "text": "Cảng *Cần Giờ*",
+     "dx": -215,
+     "dy": 0,
+     "geo": [
+      106.99,
+      10.478
+     ]
+    },
+    {
+     "t": "label",
+     "at": 0.8,
+     "text": "Cao tốc Bến Lức – Long Thành",
+     "dx": 0,
+     "dy": -36,
+     "geo": [
+      106.915,
+      10.666
+     ]
+    },
+    {
+     "t": "label",
+     "at": 1.4,
+     "text": "Cầu Phước An",
+     "dx": -190,
+     "dy": 110,
+     "s": "y",
+     "geo": [
+      106.9965,
+      10.6295
+     ]
+    },
+    {
+     "t": "stat",
+     "at": "s1+1.6",
+     "y": 800,
+     "i": 1,
+     "v": "73%",
+     "u": "",
+     "k": "giá trị<br>đã thực hiện"
+    },
+    {
+     "t": "src",
+     "text": "Số liệu: CafeF, 12/2026 · Tuyến: OpenStreetMap",
+     "y": 1180,
+     "at": 0.3
+    }
+   ]
+  },
+  {
+   "id": "sathang",
+   "vo": [
+    "Còn đường sắt chở hàng về Cái Mép – Cần Giờ mới ở bước nghiên cứu.",
+    "Đây là mảnh ghép cần theo dõi, vì cảng lớn cần cả đường sắt."
+   ],
+   "post": 0.4,
+   "cam": [
+    {
+     "k": "map",
+     "c": [
+      106.99,
+      10.56
+     ],
+     "h": 62000,
+     "tilt": 2,
+     "az": 0
+    },
+    {
+     "k": "map",
+     "c": [
+      106.99,
+      10.55
+     ],
+     "h": 58000,
+     "tilt": 2,
+     "az": 0,
+     "at": "end"
+    }
+   ],
+   "els": [
+    {
+     "t": "title",
+     "at": 0,
+     "lines": [
+      "Đường sắt hàng: *đang nghiên cứu*"
+     ],
+     "y": 200,
+     "size": 120
+    },
+    {
+     "t": "doc",
+     "at": 0.2,
+     "img": "assets/tauhang.jpg",
+     "x": 130,
+     "y": 420,
+     "w": 800,
+     "rot": -1.2
+    },
+    {
+     "t": "src",
+     "text": "Ảnh minh họa: Becamex / Tuổi Trẻ, 9/2026",
+     "y": 1180,
+     "at": 0.3
+    }
+   ]
+  },
+  {
+   "id": "luong",
+   "vo": [
+    "Rào cản lớn nhất là luồng tàu.",
+    "Luồng hiện nay sâu {15,5 m,|mười lăm phẩy năm mét,} dự án cần {18,5 m,|mười tám phẩy năm mét,} và chạy được hai chiều suốt ngày đêm.",
+    "Bây giờ tàu mẹ còn phải canh thủy triều."
+   ],
+   "post": 0.4,
+   "cam": [
+    {
+     "k": "air",
+     "x": 520,
+     "z": 4100,
+     "r": 900,
+     "up": 170,
+     "az": 22,
+     "ty": 25
+    },
+    {
+     "k": "air",
+     "x": 520,
+     "z": 4450,
+     "r": 760,
+     "up": 95,
+     "az": 38,
+     "ty": 22,
+     "at": "end"
+    }
+   ],
+   "els": [
+    {
+     "t": "title",
+     "at": 0,
+     "lines": [
+      "Rào cản: *luồng tàu*"
+     ],
+     "y": 200,
+     "size": 140
+    },
+    {
+     "t": "stat",
+     "at": "s1+0.2",
+     "y": 430,
+     "i": 0,
+     "v": "−15,5",
+     "u": "m",
+     "k": "độ sâu luồng<br>hiện nay"
+    },
+    {
+     "t": "stat",
+     "at": "s1+2.2",
+     "y": 625,
+     "i": 1,
+     "v": "−18,5",
+     "u": "m",
+     "k": "độ sâu<br>dự án cần"
+    },
+    {
+     "t": "src",
+     "text": "Số liệu: CafeF, Tuổi Trẻ 2026 · Mô phỏng 3D theo phối cảnh của VIMC",
+     "y": 1180,
+     "at": 0.3
+    }
+   ],
+   "shadow": 800,
+   "sunAt": [
+    400,
+    4000
+   ],
+   "sail": [
+    {
+     "x": 560,
+     "z": 4150,
+     "az": 0,
+     "v": 14
+    },
+    {
+     "x": 860,
+     "z": 2300,
+     "az": 180,
+     "v": 16
+    }
+   ],
+   "capY": 1290
+  },
+  {
+   "id": "rao",
+   "vo": [
+    "Ngoài ra: phải kéo được hàng trung chuyển từ Singapore, Malaysia,",
+    "phải giữ được rừng Cần Giờ,",
+    "và tiến độ đã chậm: mốc khởi công tháng {4,|tư,} rồi tháng {10/2026|mười năm nay} đều trôi qua."
+   ],
+   "post": 0.4,
+   "cam": [
+    {
+     "k": "air",
+     "x": -500,
+     "z": 1500,
+     "r": 1500,
+     "up": 520,
+     "az": -112,
+     "ty": 0
+    },
+    {
+     "k": "air",
+     "x": -450,
+     "z": 1500,
+     "r": 1350,
+     "up": 430,
+     "az": -88,
+     "ty": 0,
+     "at": "end"
+    }
+   ],
+   "els": [
+    {
+     "t": "title",
+     "at": 0,
+     "lines": [
+      "Ba điều *cần theo dõi*"
+     ],
+     "y": 200,
+     "size": 140
+    },
+    {
+     "t": "stat",
+     "at": "s0+0.4",
+     "y": 430,
+     "i": 0,
+     "v": "1",
+     "u": "",
+     "k": "kéo hàng<br>trung chuyển"
+    },
+    {
+     "t": "stat",
+     "at": "s1",
+     "y": 625,
+     "i": 1,
+     "v": "2",
+     "u": "",
+     "k": "giữ rừng<br>ngập mặn"
+    },
+    {
+     "t": "stat",
+     "at": "s2+0.2",
+     "y": 820,
+     "i": 0,
+     "v": "3",
+     "u": "",
+     "k": "tiến độ<br>đã chậm"
+    },
+    {
+     "t": "src",
+     "text": "Mô phỏng 3D theo phối cảnh của VIMC",
+     "y": 1180,
+     "at": 0.3
+    }
+   ],
+   "shadow": 1800,
+   "sunAt": [
+    -600,
+    1500
+   ],
+   "capY": 1290
+  },
+  {
+   "id": "moc",
+   "vo": [
+    "Tóm lại các mốc: năm {2027|hai nghìn không trăm hai mươi bảy} phấn đấu khởi công,",
+    "năm {2030|hai nghìn không trăm ba mươi} có ít nhất hai bến,",
+    "và năm {2047|hai nghìn không trăm bốn mươi bảy} đạt công suất thiết kế."
+   ],
+   "post": 0.4,
+   "cam": [
+    {
+     "k": "air",
+     "x": -250,
+     "z": 3000,
+     "r": 4000,
+     "up": 1300,
+     "az": -150,
+     "ty": 0
+    },
+    {
+     "k": "air",
+     "x": -250,
+     "z": 3400,
+     "r": 3800,
+     "up": 1500,
+     "az": -170,
+     "ty": 0,
+     "at": "end"
+    }
+   ],
+   "els": [
+    {
+     "t": "title",
+     "at": 0,
+     "lines": [
+      "Các mốc *mục tiêu*"
+     ],
+     "y": 200,
+     "size": 140
+    },
+    {
+     "t": "stat",
+     "at": "s0+0.8",
+     "y": 430,
+     "i": 0,
+     "v": "2027",
+     "u": "",
+     "k": "khởi công"
+    },
+    {
+     "t": "stat",
+     "at": "s1",
+     "y": 625,
+     "i": 1,
+     "v": "2030",
+     "u": "",
+     "k": "ít nhất 2 bến"
+    },
+    {
+     "t": "stat",
+     "at": "s2",
+     "y": 820,
+     "i": 0,
+     "v": "2047",
+     "u": "",
+     "k": "16,9 triệu TEU"
+    },
+    {
+     "t": "src",
+     "text": "Mốc mục tiêu, có thể thay đổi · Mô phỏng 3D theo phối cảnh của VIMC",
+     "y": 1180,
+     "at": 0.3
+    }
+   ],
+   "shadow": 3000,
+   "sunAt": [
+    -250,
+    3000
+   ],
+   "capY": 1290
+  },
+  {
+   "id": "hoi",
+   "vo": [
+    "Theo bạn, Cần Giờ có giành được hàng của Singapore không?",
+    "Bình luận cho mình biết nhé."
+   ],
+   "post": 1.1,
+   "cam": [
+    {
+     "k": "air",
+     "x": -100,
+     "z": 1700,
+     "r": 3000,
+     "up": 1000,
+     "az": -28,
+     "ty": 0
+    },
+    {
+     "k": "air",
+     "x": 60,
+     "z": 700,
+     "r": 1300,
+     "up": 260,
+     "az": 22,
+     "ty": 40,
+     "at": "end"
+    }
+   ],
+   "els": [
+    {
+     "t": "title",
+     "at": 0,
+     "lines": [
+      "Cần Giờ có *vượt lên?*",
+      "Bạn nghĩ sao?"
+     ],
+     "y": 200,
+     "size": 140
+    },
+    {
+     "t": "src",
+     "text": "Mô phỏng 3D theo phối cảnh của VIMC",
+     "y": 1180,
+     "at": 0.3
+    }
+   ],
+   "shadow": 1700,
+   "sunAt": [
+    -100,
+    1300
+   ],
+   "sail": [
+    {
+     "x": 560,
+     "z": -600,
+     "az": 0,
+     "v": 26
+    },
+    {
+     "x": 800,
+     "z": 3500,
+     "az": 180,
+     "v": 22
+    }
+   ]
+  }
+ ]
+}

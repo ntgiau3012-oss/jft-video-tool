@@ -11,6 +11,7 @@ Mã nguồn ở `bds/` (trong kho mã, hoặc thư mục `bds/` nằm cạnh t�
 - `tam-nhin-100-nam`: đọc một đồ án quy hoạch: trích trang quyết định có tô vàng, bản đồ tô màu theo xã, ảnh và cảnh quay thật.
 - `san-bay-long-thanh`: phân tích một tin lớn, có mô hình 3D cả sân bay (máy bay cất cánh, nhà ga, ranh dự án).
 - `tod-ben-thanh-thai-my`: video dài 4–5 phút về các khu TOD, có biểu đồ, so sánh với Nhật và khối nhà giả định quanh ga.
+- `sieu-cang-can-gio`: video 4–5 phút về một cảng biển, có mô hình 3D theo phối cảnh chủ đầu tư, biểu đồ, bản đồ hạ tầng kết nối.
 - `lo-dat-mau`: chào bán lô đất, mô phỏng công trình giả định.
 
 ## Phong cách
@@ -105,3 +106,12 @@ Mã nguồn ở `bds/` (trong kho mã, hoặc thư mục `bds/` nằm cạnh t�
 - Camera: `{"k":"air","x":0,"z":-60,"r":720,"up":260,"az":25,"ty":15}`, mét. Gốc ở giữa mặt trước nhà ga; x dọc nhà ga, z âm ra đường băng. az 0 nhìn từ phía đường vào, 180 nhìn từ phía đường băng, 270 nhìn dọc đường băng.
 - Trong cảnh: `"fly":[{"kind":"takeoff|land|taxi|cruise",...}]` máy bay chuyển động; `"border":{"at":1.6,"dur":2.4}` vẽ ranh dự án; `"shadow"`, `"sunAt":[x,z]` chỉnh vùng đổ bóng. Nhãn gắn vào mô hình: `"air":[x,y,z]`.
 - Luôn ghi "Mô phỏng 3D" trên cảnh dựng, và nói rõ phần nào là minh họa.
+
+## Cảnh cảng biển 3D
+- Tập mẫu: `sieu-cang-can-gio`. Đặt `"port": true`; dữ liệu: `python3 tools/fetch_port.py PORT_DIR episodes/x.geo.json` → `python3 tools/prep_port.py PORT_DIR data/<slug>`. `template/port.js` và gốc tọa độ trong `prep_port.py` đang dựng riêng theo phối cảnh VIMC của cảng Cần Giờ.
+- Camera `air`, nhãn `"air":[x,y,z]` như sân bay. Gốc ở đầu bắc mép bến; x dương ra luồng tàu, x âm vào bãi; z dương về nam (dài 7.270 m). az 0 nhìn từ phía nam, 90 từ phía đông.
+- Trong cảnh: `"sail":[{x,z,az,v}]` tối đa 2 tàu chạy; `"zones":[{r:[x0,x1,z0,z1],t0,c,a}]` tô vùng; `"wipe":{at,dur}` cảng mọc dần; `"refl"` bật/tắt phản chiếu nước; `"sunDir"`, `"shadow"`, `"sunAt"`.
+- `hbars`: biểu đồ thanh ngang, `items` [tên, giá trị, chữ hiện, nổi bật], `ats` mốc hiện từng thanh. `area` nhận thêm `pts`.
+- `clean` trong tệp geo: lấy trung vị nhiều cảnh Sentinel-2 cho vùng hay có mây.
+- `tools/lane_map.py`: bản đồ tuyến hàng hải Biển Đông dạng khung động (có nhãn Hoàng Sa, Trường Sa).
+- Có `title` cỡ 140 thì thẻ `stat` bắt đầu từ y 430. Nhãn `"s":"y"` không dùng dấu * (chữ vàng trên nền vàng).
