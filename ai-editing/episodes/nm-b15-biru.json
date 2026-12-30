@@ -1,0 +1,357 @@
+{
+ "slug": "nm-b15-biru",
+ "format": "story",
+ "no": 15,
+ "style": "mixup",
+ "source": {
+  "book": "Nhập môn",
+  "lesson": 15,
+  "topic": "Hỏi chỗ mua món mình cần",
+  "kaiwa": "Hỏi người quen món mình đang cần thì mua ở đâu, người kia chỉ cho loại cửa hàng có bán",
+  "pattern": "Nがほしいんですが、どこで買えますか？"
+ },
+ "answer": {
+  "ja": "〜がほしいんですが、どこで買[か]えますか？",
+  "romaji": "~ ga hoshii n desu ga, doko de kaemasu ka?",
+  "vi": "Em cần …, mua ở đâu ạ?"
+ },
+ "scenes": [
+  {
+   "place": "shop",
+   "music": "travel",
+   "beats": [
+    {
+     "who": "bot",
+     "ja": "あのう、ビルがほしいんですが！",
+     "bot": "shock",
+     "botHold": "emoji:🏢",
+     "card": {
+      "tone": "hook",
+      "lines": [
+       "Đọc thiếu một nhịp,",
+       "lon bia thành {TÒA NHÀ}??"
+      ]
+     },
+     "sounds": [
+      {
+       "name": "huh",
+       "delay": 56,
+       "volume": 0.6
+      }
+     ]
+    },
+    {
+     "say": "Đi mua bia uống thôi, mà người ta báo giá một tỷ yên!",
+     "keep": true,
+     "bot": "front"
+    }
+   ]
+  },
+  {
+   "place": "dorm",
+   "partner": "friend",
+   "label": "Tối nay liên hoan:",
+   "music": "bouncy",
+   "beats": [
+    {
+     "who": "partner",
+     "ja": "あれ？もうビールがないですよ！",
+     "vi": "Ủa? Hết bia rồi kìa!",
+     "partner": "talk",
+     "botHold": null
+    },
+    {
+     "who": "bot",
+     "ja": "わたし、買[か]ってきます！",
+     "vi": "Để mình đi mua cho!",
+     "bot": "shout",
+     "partner": "nod"
+    }
+   ]
+  },
+  {
+   "place": "sightseeing",
+   "partner": "neighbor",
+   "label": "Gặp cô hàng xóm, hỏi luôn:",
+   "music": "calm",
+   "beats": [
+    {
+     "who": "bot",
+     "ja": "あのう、ビルがほしいんですが…",
+     "vi": "Em muốn mua … ạ…",
+     "bot": "shy"
+    },
+    {
+     "who": "partner",
+     "ja": "え！ビル？すごいですね！",
+     "vi": "Hả! Mua tòa nhà? Ghê vậy!",
+     "partner": "shock",
+     "bot": "idle"
+    },
+    {
+     "who": "bot",
+     "ja": "どこで買[か]えますか？",
+     "vi": "Mua ở đâu được ạ?",
+     "bot": "joy",
+     "partner": "idle"
+    },
+    {
+     "who": "partner",
+     "ja": "駅前[えきまえ]の不動産屋[ふどうさんや]ですよ！",
+     "vi": "Văn phòng nhà đất trước ga đó!",
+     "partner": "offer",
+     "bot": "nod"
+    }
+   ]
+  },
+  {
+   "place": "office",
+   "sign": "不動産",
+   "partner": "staff",
+   "label": "Vina ngoan ngoãn đi theo:",
+   "music": "sneaky",
+   "beats": [
+    {
+     "who": "partner",
+     "ja": "このビル、十億円[じゅうおくえん]です！",
+     "vi": "Tòa nhà này một tỷ yên ạ!",
+     "partner": "offer",
+     "bot": "idle",
+     "table": {
+      "kind": "emoji:🏢"
+     }
+    },
+    {
+     "pause": 84,
+     "hush": true,
+     "shot": "bot",
+     "bot": "shock",
+     "partner": "offer",
+     "stamp": {
+      "text": "MỘT TỶ YÊN??",
+      "ok": false
+     },
+     "sounds": [
+      {
+       "name": "gasp"
+      },
+      {
+       "name": "laugh-party",
+       "delay": 28
+      }
+     ]
+    },
+    {
+     "say": "Em đọc quên kéo dài, nên bia biến thành tòa nhà luôn!",
+     "bot": "shy",
+     "partner": "idle",
+     "card": {
+      "tone": "bad",
+      "lines": [
+       "{「ビル」} = TÒA NHÀ",
+       "「ビール」 = BIA"
+      ]
+     }
+    },
+    {
+     "who": "bot",
+     "ja": "これは、ビル。これは、ビール。",
+     "keep": true,
+     "bot": "point",
+     "partner": "idle"
+    }
+   ]
+  },
+  {
+   "place": "canteen",
+   "music": "bouncy",
+   "beats": [
+    {
+     "say": "Ở Nhật cần mua món gì, thì cứ hỏi như vầy nè:",
+     "bot": "point",
+     "card": {
+      "tone": "good",
+      "answer": true
+     }
+    },
+    {
+     "who": "bot",
+     "ja": "ビールがほしいんですが、どこで買[か]えますか？",
+     "keep": true,
+     "bot": "offer"
+    },
+    {
+     "say": "Chữ có âm dài thì phải đọc dài hơn một chút nha!",
+     "keep": true,
+     "bot": "point"
+    }
+   ]
+  },
+  {
+   "place": "sightseeing",
+   "partner": "neighbor",
+   "label": "Quay lại, hỏi cho đúng:",
+   "music": "travel",
+   "beats": [
+    {
+     "who": "bot",
+     "ja": "あのう、ビールがほしいんですが！",
+     "vi": "Em muốn mua bia ạ!",
+     "bot": "talk",
+     "partner": "idle"
+    },
+    {
+     "who": "partner",
+     "ja": "ああ、ビール！コンビニですよ！",
+     "vi": "À, bia! Cửa hàng tiện lợi đó!",
+     "partner": "joy",
+     "bot": "joy",
+     "table": {
+      "kind": "emoji:🍺"
+     },
+     "stamp": {
+      "text": "ĐÚNG RỒI!",
+      "ok": true
+     },
+     "sounds": [
+      {
+       "name": "sparkle",
+       "delay": 40,
+       "volume": 0.7
+      }
+     ]
+    },
+    {
+     "laugh": {
+      "who": "partner",
+      "sound": "laugh-woman"
+     },
+     "keep": true,
+     "bot": "laugh"
+    }
+   ]
+  },
+  {
+   "place": "shop",
+   "music": "bouncy",
+   "beats": [
+    {
+     "say": "Còn nhiều cặp dễ nhầm lắm, nghe thử ba cặp này!",
+     "bot": "point",
+     "card": {
+      "tone": "good",
+      "lines": [
+       "Kéo dài là khác nghĩa!"
+      ]
+     }
+    },
+    {
+     "who": "bot",
+     "ja": "おばさん、おばあさん！",
+     "keep": true,
+     "bot": "shy",
+     "row": {
+      "icon": "👵",
+      "ja": "おばさん、おばあさん",
+      "text": "Cô, dì → Bà"
+     }
+    },
+    {
+     "who": "bot",
+     "ja": "地図[ちず]、チーズ！",
+     "keep": true,
+     "bot": "offer",
+     "row": {
+      "icon": "🧀",
+      "ja": "地図[ちず]、チーズ",
+      "text": "Bản đồ → Phô mai"
+     }
+    },
+    {
+     "who": "bot",
+     "ja": "雪[ゆき]、勇気[ゆうき]！",
+     "keep": true,
+     "bot": "nod",
+     "row": {
+      "icon": "⛄",
+      "ja": "雪[ゆき]、勇気[ゆうき]",
+      "text": "Tuyết → Lòng dũng cảm"
+     }
+    }
+   ]
+  },
+  {
+   "place": "dorm",
+   "partner": "friend",
+   "label": "Về tới ký túc xá:",
+   "music": "calm",
+   "beats": [
+    {
+     "who": "partner",
+     "ja": "ありがとう！チーズは？",
+     "vi": "Cảm ơn nha! Phô mai đâu?",
+     "partner": "joy",
+     "bot": "joy",
+     "table": {
+      "kind": "emoji:🍺",
+      "count": 3
+     }
+    },
+    {
+     "who": "bot",
+     "ja": "地図[ちず]？はい、どうぞ！",
+     "vi": "Bản đồ hả? Đây nè!",
+     "bot": "offer",
+     "partner": "idle",
+     "table": null,
+     "botHold": "emoji:🗺️"
+    },
+    {
+     "pause": 62,
+     "hush": true,
+     "shot": "partner",
+     "partner": "freeze",
+     "bot": "offer",
+     "stamp": {
+      "text": "PHÔ MAI CƠ MÀ!",
+      "ok": false
+     },
+     "sounds": [
+      {
+       "name": "fail"
+      }
+     ]
+    },
+    {
+     "say": "Lần này tới lượt tai em nghe nhầm! Bạn từng nhầm chữ nào?",
+     "shot": "bot",
+     "bot": "front",
+     "partner": "idle",
+     "card": {
+      "tone": "hook",
+      "lines": [
+       "Bạn từng nhầm chữ nào?"
+      ],
+      "credit": true
+     }
+    },
+    {
+     "laugh": {
+      "who": "bot",
+      "sound": "laugh-vina"
+     },
+     "keep": true,
+     "shot": "bot",
+     "partner": "idle",
+     "sounds": [
+      {
+       "name": "chuckle-crowd",
+       "delay": 8,
+       "volume": 0.8
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
