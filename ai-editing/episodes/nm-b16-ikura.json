@@ -1,0 +1,363 @@
+{
+ "slug": "nm-b16-ikura",
+ "format": "story",
+ "no": 16,
+ "style": "mission",
+ "source": {
+  "book": "Nhập môn",
+  "lesson": 16,
+  "topic": "Hỏi giá món đồ ở cửa hàng",
+  "kaiwa": "Khách chỉ vào món đồ ở gần hoặc ở xa để hỏi giá, nhân viên báo giá, khách quyết định mua hay thôi",
+  "pattern": "これ・それ・あれ、いくらですか？"
+ },
+ "answer": {
+  "ja": "あれ、いくらですか？",
+  "romaji": "are, ikura desu ka?",
+  "vi": "Cái kia bao nhiêu tiền ạ?"
+ },
+ "scenes": [
+  {
+   "place": "supermarket",
+   "sign": "初売り",
+   "music": "festival",
+   "beats": [
+    {
+     "who": "bot",
+     "ja": "テレビが、三百円[さんびゃくえん]！",
+     "bot": "joy",
+     "botHold": "emoji:📺",
+     "card": {
+      "tone": "hook",
+      "lines": [
+       "Tivi xịn giá {300 YÊN},",
+       "chốt liền mà ra món khác??"
+      ]
+     },
+     "sounds": [
+      {
+       "name": "huh",
+       "delay": 50,
+       "volume": 0.6
+      }
+     ]
+    },
+    {
+     "say": "Tưởng vớ được món hời đầu năm, nào ngờ hỏi sai một chữ!",
+     "keep": true,
+     "bot": "front"
+    }
+   ]
+  },
+  {
+   "place": "supermarket",
+   "sign": "初売り",
+   "partner": "staff",
+   "label": "NHIỆM VỤ: săn sale đầu năm",
+   "music": "work",
+   "beats": [
+    {
+     "say": "Oa, cái tivi trên kệ đằng kia đẹp quá, hỏi giá liền!",
+     "bot": "joy",
+     "botHold": "cup",
+     "partner": "idle",
+     "card": {
+      "tone": "thought",
+      "lines": [
+       "📺 Tivi ở kệ đằng xa",
+       "☕ Tay đang cầm cái ly"
+      ]
+     }
+    },
+    {
+     "who": "bot",
+     "ja": "すみません、これ、いくらですか？",
+     "vi": "Chị ơi, cái này bao nhiêu ạ?",
+     "bot": "offer"
+    },
+    {
+     "who": "partner",
+     "ja": "三百円[さんびゃくえん]です！",
+     "vi": "Dạ, ba trăm yên ạ!",
+     "partner": "talk",
+     "bot": "idle"
+    },
+    {
+     "who": "bot",
+     "ja": "やすい！三[みっ]つ、ください！",
+     "vi": "Rẻ quá! Bán em ba cái!",
+     "bot": "joy",
+     "partner": "nod"
+    },
+    {
+     "who": "partner",
+     "ja": "はい、カップ三[みっ]つですね！",
+     "vi": "Dạ, ba cái ly đây ạ!",
+     "partner": "offer",
+     "bot": "idle",
+     "botHold": null,
+     "table": {
+      "kind": "cup",
+      "count": 3
+     }
+    },
+    {
+     "pause": 80,
+     "hush": true,
+     "shot": "bot",
+     "bot": "shock",
+     "partner": "offer",
+     "stamp": {
+      "text": "SAO LẠI RA LY?!",
+      "ok": false
+     },
+     "sounds": [
+      {
+       "name": "drop"
+      },
+      {
+       "name": "laugh-crowd",
+       "delay": 24
+      }
+     ]
+    },
+    {
+     "say": "Muốn hỏi tivi mà em nói cái này, nên chị ấy tính cái ly!",
+     "bot": "shy",
+     "partner": "idle",
+     "card": {
+      "tone": "bad",
+      "lines": [
+       "{「これ」} = món GẦN MÌNH",
+       "không phải món ở xa"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "place": "home",
+   "music": "bouncy",
+   "beats": [
+    {
+     "say": "Món đồ nằm ở đằng xa thì phải hỏi thế này:",
+     "bot": "point",
+     "card": {
+      "tone": "good",
+      "answer": true
+     }
+    },
+    {
+     "who": "bot",
+     "ja": "あれ、いくらですか？",
+     "keep": true,
+     "bot": "offer"
+    },
+    {
+     "say": "Vừa hỏi vừa chỉ tay vào món đó là chắc ăn nhất.",
+     "keep": true,
+     "bot": "point"
+    }
+   ]
+  },
+  {
+   "place": "supermarket",
+   "sign": "初売り",
+   "partner": "staff",
+   "label": "Quay lại, hỏi cho đúng:",
+   "music": "work",
+   "beats": [
+    {
+     "who": "bot",
+     "ja": "すみません、あれ、いくらですか？",
+     "vi": "Chị ơi, cái kia bao nhiêu ạ?",
+     "bot": "talk",
+     "partner": "idle"
+    },
+    {
+     "who": "partner",
+     "ja": "テレビは、九万円[きゅうまんえん]です！",
+     "vi": "Tivi là chín mươi ngàn yên ạ!",
+     "partner": "offer",
+     "bot": "idle",
+     "table": {
+      "kind": "emoji:📺"
+     },
+     "sounds": [
+      {
+       "name": "ding"
+      }
+     ]
+    },
+    {
+     "who": "bot",
+     "ja": "じゃ、カップで…",
+     "vi": "Thôi… cho em mua ly…",
+     "bot": "shy",
+     "partner": "idle"
+    },
+    {
+     "laugh": {
+      "who": "partner",
+      "sound": "laugh-woman-2"
+     },
+     "bot": "laugh",
+     "stamp": {
+      "text": "HỎI ĐÚNG RỒI!",
+      "ok": true
+     }
+    }
+   ]
+  },
+  {
+   "place": "festival",
+   "partner": "staff",
+   "label": "Ra hội đầu năm ăn vặt:",
+   "music": "festival",
+   "beats": [
+    {
+     "who": "bot",
+     "ja": "それ、いくらですか？",
+     "vi": "Cái chị cầm bao nhiêu ạ?",
+     "bot": "talk",
+     "partnerHold": "emoji:🍡"
+    },
+    {
+     "who": "partner",
+     "ja": "二百円[にひゃくえん]です！",
+     "vi": "Dạ, hai trăm yên ạ!",
+     "partner": "offer",
+     "bot": "joy",
+     "sounds": [
+      {
+       "name": "sparkle",
+       "volume": 0.6
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "place": "station",
+   "music": "bouncy",
+   "beats": [
+    {
+     "say": "Nhìn xem món đồ nằm ở đâu, rồi chọn đúng chữ!",
+     "bot": "point",
+     "card": {
+      "tone": "good",
+      "lines": [
+       "Gần hay xa?"
+      ]
+     }
+    },
+    {
+     "who": "bot",
+     "ja": "これ！",
+     "keep": true,
+     "bot": "offer",
+     "row": {
+      "icon": "✋",
+      "ja": "これ",
+      "text": "Ở gần mình"
+     }
+    },
+    {
+     "who": "bot",
+     "ja": "それ！",
+     "keep": true,
+     "bot": "talk",
+     "row": {
+      "icon": "👉",
+      "ja": "それ",
+      "text": "Ở gần người đang nghe"
+     }
+    },
+    {
+     "who": "bot",
+     "ja": "あれ！",
+     "keep": true,
+     "bot": "shout",
+     "row": {
+      "icon": "👀",
+      "ja": "あれ",
+      "text": "Ở xa cả hai người"
+     }
+    }
+   ]
+  },
+  {
+   "place": "restaurant",
+   "sign": "おすし",
+   "partner": "staff",
+   "label": "Tối, tự thưởng sushi:",
+   "music": "izakaya",
+   "beats": [
+    {
+     "who": "bot",
+     "ja": "これ、いくらですか？",
+     "vi": "Cái này bao nhiêu ạ?",
+     "bot": "talk",
+     "table": {
+      "kind": "emoji:🍣"
+     }
+    },
+    {
+     "who": "partner",
+     "ja": "はい、いくらです！",
+     "vi": "Dạ đúng, trứng cá hồi ạ!",
+     "partner": "joy",
+     "bot": "idle"
+    },
+    {
+     "pause": 72,
+     "hush": true,
+     "shot": "bot",
+     "bot": "shock",
+     "partner": "joy",
+     "stamp": {
+      "text": "EM HỎI GIÁ MÀ!",
+      "ok": false
+     },
+     "sounds": [
+      {
+       "name": "fail"
+      },
+      {
+       "name": "laugh-group",
+       "delay": 26
+      }
+     ]
+    },
+    {
+     "say": "Bao nhiêu tiền với trứng cá hồi đọc y như nhau! Bạn từng mua nhầm chưa?",
+     "shot": "bot",
+     "bot": "front",
+     "partner": "idle",
+     "card": {
+      "tone": "hook",
+      "lines": [
+       "Bạn từng mua nhầm món gì?"
+      ],
+      "credit": true
+     }
+    },
+    {
+     "laugh": {
+      "who": "bot",
+      "sound": "giggle-vina"
+     },
+     "keep": true,
+     "shot": "bot",
+     "partner": "idle",
+     "sounds": [
+      {
+       "name": "chuckle-soft",
+       "delay": 8,
+       "volume": 0.8
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
