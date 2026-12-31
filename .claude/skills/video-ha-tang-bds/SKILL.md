@@ -11,12 +11,13 @@ Mã nguồn ở `bds/` (trong kho mã, hoặc thư mục `bds/` nằm cạnh t�
 - `tam-nhin-100-nam`: đọc một đồ án quy hoạch: trích trang quyết định có tô vàng, bản đồ tô màu theo xã, ảnh và cảnh quay thật.
 - `san-bay-long-thanh`: phân tích một tin lớn, có mô hình 3D cả sân bay (máy bay cất cánh, nhà ga, ranh dự án).
 - `tod-ben-thanh-thai-my`: video dài 4–5 phút về các khu TOD, có biểu đồ, so sánh với Nhật và khối nhà giả định quanh ga.
+- `ben-thanh-can-gio`: video 6 phút về đường sắt tốc độ cao, có tàu, cầu dây văng, đào hầm TBM, đúc và lao dầm bằng 3D.
 - `lo-dat-mau`: chào bán lô đất, mô phỏng công trình giả định.
 
 ## Phong cách
 - Nền vệ tinh sáng ban ngày, trời xanh có mây; xanh tuyến `#3b7dff`; vàng nhấn `#ffb31a`; đỏ khoanh/ghim `#e5263b`.
 - Tiêu đề: League Gothic in hoa; chữ viết tay: Great Vibes; phụ đề và ghi chú: Montserrat. Cả ba có đủ dấu tiếng Việt.
-- Giọng mặc định (người dùng đã chốt): `vi-VN-NamMinhNeural` +16%, tự áp dụng khi tệp tập không ghi `voice`. Không tự đổi giọng nếu người dùng không yêu cầu. Khi được yêu cầu: giọng nữ `vi-VN-HoaiMyNeural`, hoặc kiểu bản tin `"voice":{"style":"tin-tuc"}` (thông số ở `STYLES` trong `bds/build.py`; nghe thử: `python3 tools/voice_test.py OUTDIR "câu đọc"`). Không sao chép (clone) giọng người khác từ video có sẵn; chỉ dùng giọng thu của chính người dùng hoặc người đã đồng ý. Kèm theo nhạc tự tạo 104 BPM, tự nhỏ khi có giọng; −12 LUFS (người dùng muốn to hơn; đổi bằng `lufs` trong tệp tập).
+- Giọng mặc định (người dùng đã chốt): `vi-VN-NamMinhNeural` +16%, tự áp dụng khi tệp tập không ghi `voice`. Không tự đổi giọng nếu người dùng không yêu cầu. Khi được yêu cầu: giọng nữ `vi-VN-HoaiMyNeural`, hoặc kiểu bản tin `"voice":{"style":"tin-tuc"}` (thông số ở `STYLES` trong `bds/build.py`; nghe thử: `python3 tools/voice_test.py OUTDIR "câu đọc"`). Không sao chép (clone) giọng người khác từ video có sẵn; chỉ dùng giọng thu của chính người dùng hoặc người đã đồng ý. Kèm theo nhạc tự tạo 104 BPM, tự nhỏ khi có giọng; −12 LUFS (người dùng đã hai lần yêu cầu giọng to hơn: tập mới đặt `"lufs":-10`, `"music_gain":0.24`, `"vo_gain":2.0` và chuỗi `af` như `ben-thanh-can-gio.json`).
 - Mặc định 65–85 giây, 10–13 cảnh; người dùng muốn "càng chi tiết càng tốt" thì 4–5 phút, khoảng 22 cảnh. Hook 3D → tư liệu → toàn tuyến → bay dọc tuyến → số liệu → trạng thái pháp lý → câu hỏi bình luận.
 
 ## Quy trình
@@ -105,3 +106,10 @@ Mã nguồn ở `bds/` (trong kho mã, hoặc thư mục `bds/` nằm cạnh t�
 - Camera: `{"k":"air","x":0,"z":-60,"r":720,"up":260,"az":25,"ty":15}`, mét. Gốc ở giữa mặt trước nhà ga; x dọc nhà ga, z âm ra đường băng. az 0 nhìn từ phía đường vào, 180 nhìn từ phía đường băng, 270 nhìn dọc đường băng.
 - Trong cảnh: `"fly":[{"kind":"takeoff|land|taxi|cruise",...}]` máy bay chuyển động; `"border":{"at":1.6,"dur":2.4}` vẽ ranh dự án; `"shadow"`, `"sunAt":[x,z]` chỉnh vùng đổ bóng. Nhãn gắn vào mô hình: `"air":[x,y,z]`.
 - Luôn ghi "Mô phỏng 3D" trên cảnh dựng, và nói rõ phần nào là minh họa.
+
+## Đường sắt tốc độ cao 3D (`template/hsr.js`)
+- Bật bằng khóa `hsr` trong tệp tập (xem `ben-thanh-can-gio.json`): `portal`, `deck`, `bridge`, `station`, `depot`, `sets`. Cầu cạn, cột điện, cầu dây văng, ga mái vòm, depot và tàu 7 toa tự dựng theo tuyến.
+- Tuyến không trùng đường có sẵn: trong `.geo.json` khai báo `path` (các điểm kinh độ, vĩ độ) và `smooth` thay cho `roads`.
+- Sân khấu cắt lớp: `"set":{"n":"tbm|ga|dam|lao",...}` trong cảnh; `stage` nhận mốc như `"s1+0.5"`. Camera: `{"k":"set","x","z","r","up","az","ty"}`; đi theo tàu: `{"k":"tr","back","side","up","tb","ty"}` (back âm là đứng phía trước đầu tàu).
+- Phần tử mới: `rows` (danh sách hai dòng, màu g/o/b/r), `profile` (cắt dọc tuyến, số liệu của tuyến này nằm trong mã), `dim3` (đường kích thước gắn vào mô hình; `on:"tr"` để gắn vào tàu), `auth` (quãng đường tàu được phép chạy).
+- Trang báo nén brotli (znews.vn): tải bằng `curl --compressed -H 'Accept-Encoding: gzip'`.

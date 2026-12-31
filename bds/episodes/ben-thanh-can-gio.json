@@ -1,0 +1,2015 @@
+{
+ "slug": "ben-thanh-can-gio",
+ "brand": "",
+ "bpm": 100,
+ "lufs": -10,
+ "music_gain": 0.24,
+ "vo_gain": 2.0,
+ "voice": {
+  "name": "vi-VN-NamMinhNeural",
+  "rate": "+16%",
+  "af": "highpass=f=75,equalizer=f=2600:t=q:w=1:g=3,acompressor=threshold=-20dB:ratio=3:attack=5:release=90:makeup=2.5,alimiter=limit=0.95:level=false"
+ },
+ "shadowMap": 4096,
+ "trees": 52000,
+ "note": "Mô phỏng 3D minh họa",
+ "foot": "",
+ "stations": [
+  {
+   "id": "Bến Thành",
+   "km": 0.3,
+   "u": 1
+  },
+  {
+   "id": "Cần Giờ",
+   "km": 51.5
+  }
+ ],
+ "hsr": {
+  "portal": 3.17,
+  "deck": 12,
+  "bridge": {
+   "km": 14.06,
+   "len": 920,
+   "main": 360,
+   "h": 66,
+   "top": 152,
+   "appr": 2.2
+  },
+  "station": {
+   "km": 51.5,
+   "len": 250,
+   "r": 27,
+   "side": -1
+  },
+  "depot": {
+   "km": 52.05,
+   "off": 250,
+   "w": 380,
+   "d": 620
+  },
+  "sets": [
+   "tbm",
+   "ga",
+   "dam",
+   "lao"
+  ]
+ },
+ "props": [
+  {
+   "type": "clear",
+   "km": 51.5,
+   "off": 60,
+   "w": 330,
+   "d": 290
+  },
+  {
+   "type": "clear",
+   "km": 52.05,
+   "off": -250,
+   "w": 390,
+   "d": 630
+  }
+ ],
+ "scenes": [
+  {
+   "id": "hook",
+   "vo": [
+    "Tàu cao tốc {350 km/h|ba trăm năm mươi ki lô mét một giờ}, chạy giữa rừng ngập mặn Cần Giờ.",
+    "Từ Bến Thành ra biển, dự kiến chỉ {13|mười ba} phút.",
+    "Công trường đang làm thật rồi. Mình đi từng chặng, từ đường hầm tới đoàn tàu nhé."
+   ],
+   "cam": [
+    {
+     "k": "tr",
+     "back": -120,
+     "side": 30,
+     "up": 9,
+     "tb": 10
+    },
+    {
+     "k": "tr",
+     "at": "s1",
+     "back": -40,
+     "side": 24,
+     "up": 12,
+     "tb": 60
+    },
+    {
+     "k": "tr",
+     "at": "end",
+     "back": 150,
+     "side": 75,
+     "up": 42,
+     "tb": 20
+    }
+   ],
+   "els": [
+    {
+     "t": "title",
+     "script": "Bến Thành – Cần Giờ",
+     "lines": [
+      "RA BIỂN",
+      "*13 PHÚT*"
+     ],
+     "size": 170,
+     "at": 0.1,
+     "out": "s2"
+    },
+    {
+     "t": "title",
+     "lines": [
+      "TÀU CAO TỐC",
+      "ĐANG XÂY *THẬT*"
+     ],
+     "size": 120,
+     "at": "s2",
+     "y": 240
+    }
+   ],
+   "train": {
+    "from": 33.0,
+    "to": 34.1
+   },
+   "train2": 0,
+   "note": "Mô phỏng 3D theo phối cảnh nhà đầu tư công bố",
+   "tr": "none",
+   "boom": 1,
+   "riser": 1,
+   "foot": "Bản đồ: Copernicus Sentinel-2 · Overture Maps · © OpenStreetMap"
+  },
+  {
+   "id": "tuyen",
+   "vo": [
+    "Tuyến dài khoảng {54 km|năm mươi bốn ki lô mét}. Điểm đầu ở Công viên {23/9|hai mươi ba tháng chín}.",
+    "Điểm cuối là khu đất {39|ba mươi chín} héc ta, cạnh khu đô thị lấn biển Cần Giờ.",
+    "Tuyến qua chín phường, xã, vượt năm con sông lớn.",
+    "Giai đoạn một có hai ga: Bến Thành và Cần Giờ.",
+    "Bốn ga để dành cho giai đoạn sau là Tân Thuận, Tân Mỹ, Nhà Bè và Bình Khánh."
+   ],
+   "cam": [
+    {
+     "k": "map",
+     "c": [
+      106.705,
+      10.75
+     ],
+     "h": 9000,
+     "tilt": 32,
+     "az": 8
+    },
+    {
+     "k": "map",
+     "at": "s1",
+     "c": [
+      106.825,
+      10.525
+     ],
+     "h": 90000,
+     "tilt": 2,
+     "az": 0
+    },
+    {
+     "k": "map",
+     "at": "end",
+     "c": [
+      106.825,
+      10.52
+     ],
+     "h": 88000,
+     "tilt": 2,
+     "az": 0
+    }
+   ],
+   "els": [
+    {
+     "t": "line",
+     "c": "b",
+     "at": 0.3,
+     "dur": 4.2,
+     "w": 0.017
+    },
+    {
+     "t": "label",
+     "km": 0.1,
+     "text": "Bến Thành",
+     "sub": "Công viên 23/9",
+     "at": "s1+0.9",
+     "dy": 95,
+     "dx": 330
+    },
+    {
+     "t": "label",
+     "km": 52,
+     "text": "Cần Giờ",
+     "s": "y",
+     "sub": "cạnh khu lấn biển",
+     "at": "s1+0.8",
+     "dy": -110,
+     "dx": 40
+    },
+    {
+     "t": "label",
+     "km": 4.6,
+     "text": "Tân Thuận",
+     "s": "w",
+     "at": "s4+1.6",
+     "dy": 125,
+     "dx": 330
+    },
+    {
+     "t": "label",
+     "km": 7.6,
+     "text": "Tân Mỹ",
+     "s": "w",
+     "at": "s4+2.1",
+     "dy": 170,
+     "dx": 330
+    },
+    {
+     "t": "label",
+     "km": 11.4,
+     "text": "Nhà Bè",
+     "s": "w",
+     "at": "s4+2.6",
+     "dy": 200,
+     "dx": 340
+    },
+    {
+     "t": "label",
+     "km": 18.2,
+     "text": "Bình Khánh",
+     "s": "w",
+     "at": "s4+3.2",
+     "dy": 90,
+     "dx": -260
+    },
+    {
+     "t": "count",
+     "to": "54",
+     "unit": "KM",
+     "y": 300,
+     "at": 0.6,
+     "out": "s1+0.6"
+    }
+   ],
+   "note": "Hướng tuyến vẽ khái quát · vị trí bốn ga sau chỉ là tương đối",
+   "foot": "Bản đồ: Copernicus Sentinel-2 · Overture Maps · © OpenStreetMap",
+   "high": 1
+  },
+  {
+   "id": "tiendo",
+   "vo": [
+    "Dự án động thổ ngày {19/12/2025|mười chín tháng mười hai, năm hai không hai lăm}.",
+    "Tới {30/10/2026|ba mươi tháng mười, năm hai không hai sáu}, VinSpeed bung ra thi công đồng loạt cả tuyến.",
+    "Lúc cao điểm, dự kiến có {10.000|mười ngàn} người cùng làm."
+   ],
+   "cam": [
+    {
+     "k": "map",
+     "km": 14,
+     "h": 6000
+    }
+   ],
+   "els": [
+    {
+     "t": "media",
+     "img": "assets/bai-duc-2.jpg",
+     "pan": [
+      0.35,
+      0.62
+     ],
+     "out": "s1"
+    },
+    {
+     "t": "media",
+     "img": "assets/tru-cau.jpg",
+     "at": "s1",
+     "pan": [
+      0.35,
+      0.55
+     ]
+    },
+    {
+     "t": "title",
+     "lines": [
+      "CÔNG TRƯỜNG",
+      "*ĐỒNG LOẠT*"
+     ],
+     "size": 128,
+     "at": 0.1,
+     "out": "s2-0.2"
+    },
+    {
+     "t": "stat",
+     "y": 1020,
+     "v": "10.000",
+     "u": "",
+     "k": "người lúc cao điểm, theo VinSpeed",
+     "at": "s2+0.6"
+    },
+    {
+     "t": "src",
+     "text": "Ảnh: Báo Xây dựng, 29/12/2026",
+     "mute": 1,
+     "out": "s2+0.3"
+    },
+    {
+     "t": "src",
+     "text": "Ảnh: Báo Xây dựng, 29/12/2026",
+     "mute": 1,
+     "at": "s2+0.5",
+     "y": 300
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "von",
+   "vo": [
+    "Tổng vốn khoảng {102.430|một trăm lẻ hai ngàn, bốn trăm ba mươi} tỷ đồng, do nhà đầu tư bỏ ra và huy động.",
+    "Hình thức là xây dựng, sở hữu, kinh doanh. Nghĩa là họ làm, họ giữ, họ khai thác.",
+    "Riêng giải phóng mặt bằng, khoảng {9.834|chín ngàn, tám trăm ba mươi bốn} tỷ, là tiền ngân sách thành phố."
+   ],
+   "cam": [
+    {
+     "k": "ride",
+     "km": 6.2,
+     "back": 300,
+     "side": 120,
+     "up": 130,
+     "ahead": 350,
+     "ty": 0
+    },
+    {
+     "k": "ride",
+     "at": "end",
+     "km": 7.4,
+     "back": 300,
+     "side": 120,
+     "up": 130,
+     "ahead": 350,
+     "ty": 0,
+     "ease": "lin"
+    }
+   ],
+   "els": [
+    {
+     "t": "title",
+     "lines": [
+      "TIỀN Ở ĐÂU?"
+     ],
+     "size": 130,
+     "at": 0.1
+    },
+    {
+     "t": "stat",
+     "y": 470,
+     "i": 0,
+     "v": "102.430",
+     "u": "tỷ",
+     "k": "nhà đầu tư lo",
+     "at": "s0+1"
+    },
+    {
+     "t": "stat",
+     "y": 660,
+     "i": 1,
+     "v": "BOO",
+     "u": "",
+     "k": "xây dựng, sở hữu, kinh doanh",
+     "at": "s1"
+    },
+    {
+     "t": "stat",
+     "y": 850,
+     "i": 0,
+     "v": "9.834",
+     "u": "tỷ",
+     "k": "mặt bằng, ngân sách trả",
+     "at": "s2+0.5"
+    }
+   ],
+   "train": {
+    "from": 6.35,
+    "to": 7.2
+   },
+   "train2": 0,
+   "note": "Mô phỏng 3D · hướng tuyến vẽ khái quát theo quyết định duyệt tuyến và ảnh vệ tinh 12/12/2026",
+   "foot": "Bản đồ: Copernicus Sentinel-2 · Overture Maps · © OpenStreetMap",
+   "vis": 4
+  },
+  {
+   "id": "catdoc",
+   "vo": [
+    "Nhìn cắt dọc cho dễ hiểu. Khoảng {3,3 km|ba phẩy ba ki lô mét} đầu là ga ngầm và hầm.",
+    "Phần còn lại gần như chạy hết trên cầu cạn, để khỏi giao cắt với đường bộ.",
+    "Tốc độ cũng chia hai mức. {12 km|Mười hai ki lô mét} đầu trong phố, thiết kế tối đa {120 km/h|một trăm hai mươi ki lô mét giờ}.",
+    "Qua sông Soài Rạp trở đi, mới lên tới {350|ba trăm năm mươi}."
+   ],
+   "cam": [
+    {
+     "k": "ride",
+     "km": 22,
+     "back": 350,
+     "side": 140,
+     "up": 120,
+     "ahead": 500
+    },
+    {
+     "k": "ride",
+     "at": "end",
+     "km": 23.6,
+     "back": 350,
+     "side": 140,
+     "up": 120,
+     "ahead": 500,
+     "ease": "lin"
+    }
+   ],
+   "els": [
+    {
+     "t": "title",
+     "lines": [
+      "NGẦM TRƯỚC,",
+      "*CẦU CẠN* SAU"
+     ],
+     "size": 112,
+     "at": 0.05,
+     "y": 240
+    },
+    {
+     "t": "profile",
+     "y": 520,
+     "at": 0.3,
+     "marks": [
+      "s0+1.5",
+      "s1",
+      "s2+1",
+      "s3+0.5"
+     ]
+    }
+   ],
+   "train": {
+    "from": 22.3,
+    "to": 24
+   },
+   "train2": 0,
+   "note": "Sơ đồ minh họa · số liệu: VinSpeed, VTC News, CafeF",
+   "foot": "Bản đồ: Copernicus Sentinel-2 · Overture Maps · © OpenStreetMap",
+   "vis": 4
+  },
+  {
+   "id": "ga",
+   "vo": [
+    "Ga ngầm Bến Thành dài gần {566 m|năm trăm sáu mươi sáu mét}, bằng khoảng năm sân bóng đá xếp dọc.",
+    "Hố móng sâu cỡ {34 m|ba mươi bốn mét}.",
+    "Ga nối với metro số một, nên khách đổi tàu ngay tại đây, khỏi ra đường."
+   ],
+   "cam": [
+    {
+     "k": "set",
+     "x": -10,
+     "z": -120,
+     "r": 120,
+     "up": 18,
+     "az": 62,
+     "ty": -14
+    },
+    {
+     "k": "set",
+     "at": "s1",
+     "x": -10,
+     "z": -20,
+     "r": 150,
+     "up": 22,
+     "az": 72,
+     "ty": -16
+    },
+    {
+     "k": "set",
+     "at": "end",
+     "x": -10,
+     "z": 110,
+     "r": 125,
+     "up": 10,
+     "az": 100,
+     "ty": -17
+    }
+   ],
+   "els": [
+    {
+     "t": "title",
+     "script": "Chặng 1",
+     "lines": [
+      "GA NGẦM *BẾN THÀNH*"
+     ],
+     "size": 118,
+     "at": 0.1
+    },
+    {
+     "t": "stat",
+     "y": 1130,
+     "v": "566",
+     "u": "m",
+     "k": "chiều dài ga ngầm",
+     "at": "s0+1",
+     "out": "s1-0.1"
+    },
+    {
+     "t": "dim3",
+     "a": [
+      2,
+      0,
+      12
+     ],
+     "b": [
+      2,
+      -34,
+      12
+     ],
+     "text": "SÂU 34 M",
+     "dx": -150,
+     "at": "s1",
+     "out": "s2+0.4"
+    },
+    {
+     "t": "label",
+     "set": [
+      -10,
+      -13,
+      172
+     ],
+     "text": "Nối metro số 1",
+     "s": "y",
+     "at": "s2+0.6",
+     "dy": -150
+    }
+   ],
+   "set": {
+    "n": "ga"
+   },
+   "shadow": 230,
+   "note": "Mặt cắt minh họa · số tầng và bố trí bên trong chưa phải thiết kế được công bố"
+  },
+  {
+   "id": "tbm",
+   "vo": [
+    "Ra khỏi ga, tàu vào đoạn hầm hơn {2.019 m|hai ngàn không trăm mười chín mét}, ở khu cảng Sài Gòn.",
+    "Hầm đào bằng máy TBM, đường kính khoảng {13,6 m|mười ba phẩy sáu mét}, cao hơn một căn nhà ba tầng.",
+    "Mâm cắt phía trước xoay để bào đất. Ngay phía sau, máy lắp từng vòng vỏ bê tông.",
+    "Làm kiểu này thì phố xá bên trên vẫn sinh hoạt được, không phải đào toang mặt đường. Dự kiến giữa năm {2027|hai không hai bảy} bắt đầu khoan.",
+    "Hết đoạn này là {322 m|ba trăm hai mươi hai mét} hầm đào hở, rồi {266 m|hai trăm sáu mươi sáu mét} hầm chữ U, để tàu chui lên cầu cạn."
+   ],
+   "cam": [
+    {
+     "k": "set",
+     "x": 0,
+     "z": -14,
+     "r": 95,
+     "up": 6,
+     "az": 58,
+     "ty": -17
+    },
+    {
+     "k": "set",
+     "at": "s1",
+     "x": 0,
+     "z": -7,
+     "r": 60,
+     "up": -11,
+     "az": 36,
+     "ty": -21
+    },
+    {
+     "k": "set",
+     "at": "s2+0.5",
+     "x": 0,
+     "z": 0,
+     "r": 56,
+     "up": -13,
+     "az": 48,
+     "ty": -22
+    },
+    {
+     "k": "set",
+     "at": "s3",
+     "x": 0,
+     "z": 2,
+     "r": 66,
+     "up": -9,
+     "az": 92,
+     "ty": -20
+    },
+    {
+     "k": "set",
+     "at": "end",
+     "x": 0,
+     "z": -25,
+     "r": 100,
+     "up": 6,
+     "az": 106,
+     "ty": -17
+    }
+   ],
+   "els": [
+    {
+     "t": "title",
+     "script": "Chặng 2",
+     "lines": [
+      "ĐÀO HẦM *BẰNG TBM*"
+     ],
+     "size": 118,
+     "at": 0.1
+    },
+    {
+     "t": "stat",
+     "y": 1130,
+     "v": "2.019",
+     "u": "m",
+     "k": "hầm đào bằng máy",
+     "at": "s0+1.4",
+     "out": "s1-0.1"
+    },
+    {
+     "t": "stat",
+     "y": 1130,
+     "v": "13,6",
+     "u": "m",
+     "k": "đường kính máy đào hầm",
+     "at": "s1+1",
+     "out": "s2-0.1"
+    },
+    {
+     "t": "stat",
+     "y": 930,
+     "v": "322",
+     "u": "m",
+     "k": "hầm đào hở",
+     "at": "s4+0.8"
+    },
+    {
+     "t": "stat",
+     "y": 1120,
+     "i": 1,
+     "v": "266",
+     "u": "m",
+     "k": "hầm hở chữ U",
+     "at": "s4+2.6"
+    }
+   ],
+   "set": {
+    "n": "tbm",
+    "z0": -6,
+    "z1": 26
+   },
+   "shadow": 130,
+   "sun": [
+    420,
+    300,
+    200
+   ],
+   "note": "Mô phỏng minh họa · độ sâu, địa tầng và hình dáng máy là giả định"
+  },
+  {
+   "id": "noithanh",
+   "vo": [
+    "Lên khỏi mặt đất, tuyến đi theo Nguyễn Văn Linh, Nguyễn Lương Bằng, đường {15B|mười lăm bê}, rồi qua Nhà Bè.",
+    "Đoạn này nhà cửa dày nên tàu chạy chậm hơn."
+   ],
+   "cam": [
+    {
+     "k": "ride",
+     "km": 4.2,
+     "back": 160,
+     "side": 46,
+     "up": 48,
+     "ahead": 260,
+     "ty": 10
+    },
+    {
+     "k": "ride",
+     "at": "end",
+     "km": 6.3,
+     "back": 160,
+     "side": 46,
+     "up": 48,
+     "ahead": 260,
+     "ty": 10,
+     "ease": "lin"
+    }
+   ],
+   "els": [
+    {
+     "t": "title",
+     "lines": [
+      "QUA *KHU NAM*"
+     ],
+     "size": 128,
+     "at": 0.1,
+     "y": 560,
+     "out": "s1-0.1"
+    },
+    {
+     "t": "mini",
+     "text": "BẾN THÀNH — CẦN GIỜ",
+     "fs": 25,
+     "mute": 1
+    },
+    {
+     "t": "label",
+     "km": 6.5,
+     "dk": 4,
+     "text": "Tối đa 120 km/h",
+     "s": "y",
+     "at": "s1",
+     "dy": -150
+    }
+   ],
+   "train": {
+    "from": 4.3,
+    "to": 6.45
+   },
+   "note": "Mô phỏng 3D · hướng tuyến vẽ khái quát theo quyết định duyệt tuyến và ảnh vệ tinh 12/12/2026",
+   "foot": "Bản đồ: Copernicus Sentinel-2 · Overture Maps · © OpenStreetMap",
+   "vis": 3
+  },
+  {
+   "id": "cau",
+   "vo": [
+    "Khó nhất là chỗ vượt sông Soài Rạp.",
+    "Đây là cầu dây văng, dầm giàn thép, hai trụ tháp chữ A.",
+    "Nhịp chính {360 m|ba trăm sáu mươi mét}. Riêng cầu chính dài khoảng {920 m|chín trăm hai mươi mét}.",
+    "Khoảng thông thuyền cao {55 m|năm mươi lăm mét}, để tàu biển lớn đi lọt bên dưới.",
+    "Cộng thêm chừng {4,4 km|bốn phẩy bốn ki lô mét} cầu dẫn ở hai đầu."
+   ],
+   "cam": [
+    {
+     "k": "map",
+     "km": 14.06,
+     "h": 1250,
+     "tilt": 77,
+     "az": 222,
+     "ty": 10
+    },
+    {
+     "k": "map",
+     "at": "s1",
+     "km": 14.06,
+     "h": 1120,
+     "tilt": 80,
+     "az": 236,
+     "ty": 20
+    },
+    {
+     "k": "map",
+     "at": "s3",
+     "km": 14.06,
+     "h": 950,
+     "tilt": 87,
+     "az": 248,
+     "ty": 30
+    },
+    {
+     "k": "map",
+     "at": "end",
+     "km": 14.06,
+     "h": 2300,
+     "tilt": 68,
+     "az": 232,
+     "ty": -60
+    }
+   ],
+   "els": [
+    {
+     "t": "title",
+     "script": "Chặng 3",
+     "lines": [
+      "CẦU *SOÀI RẠP*"
+     ],
+     "size": 136,
+     "at": 0.1
+    },
+    {
+     "t": "stat",
+     "y": 1130,
+     "v": "360",
+     "u": "m",
+     "k": "nhịp chính",
+     "at": "s2+0.3",
+     "out": "s3-0.1"
+    },
+    {
+     "t": "stat",
+     "y": 1130,
+     "v": "55",
+     "u": "m",
+     "k": "tĩnh không thông thuyền",
+     "at": "s3+0.6",
+     "out": "s4-0.1"
+    },
+    {
+     "t": "stat",
+     "y": 1130,
+     "v": "4,4",
+     "u": "km",
+     "k": "cầu dẫn hai đầu",
+     "at": "s4+0.5"
+    }
+   ],
+   "train": {
+    "from": 13.6,
+    "to": 14.9
+   },
+   "shadow": 900,
+   "note": "Mô phỏng 3D theo thông số công bố · chi tiết kiến trúc cầu là minh họa",
+   "foot": "Bản đồ: Copernicus Sentinel-2 · Overture Maps · © OpenStreetMap",
+   "vis": 3
+  },
+  {
+   "id": "cocnhoi",
+   "vo": [
+    "Hiện giờ, móng trụ đang được làm ngay dưới lòng sông. Nước thủy triều lên xuống mạnh, nên giữ sà lan đứng yên cũng là chuyện khó.",
+    "Còn dọc đường Rừng Sác, mũi khoan thăm dò địa chất xuống sâu {75|bảy mươi lăm} tới {80 m|tám mươi mét}."
+   ],
+   "cam": [
+    {
+     "k": "map",
+     "km": 14,
+     "h": 6000
+    }
+   ],
+   "els": [
+    {
+     "t": "media",
+     "img": "assets/soai-rap-cau.jpg",
+     "pan": [
+      0.35,
+      0.6
+     ],
+     "out": "s1"
+    },
+    {
+     "t": "media",
+     "img": "assets/coc-tren-khong.jpg",
+     "at": "s1",
+     "pan": [
+      0.4,
+      0.6
+     ]
+    },
+    {
+     "t": "title",
+     "lines": [
+      "KHOAN CỌC",
+      "*GIỮA SÔNG*"
+     ],
+     "size": 124,
+     "at": 0.1
+    },
+    {
+     "t": "stat",
+     "y": 1040,
+     "v": "75–80",
+     "u": "m",
+     "k": "độ sâu khoan thăm dò địa chất",
+     "at": "s1+1.4"
+    },
+    {
+     "t": "src",
+     "text": "Sông Soài Rạp. Ảnh: Báo Xây dựng, đăng 20/12/2026",
+     "mute": 1,
+     "out": "s1+1.2"
+    },
+    {
+     "t": "src",
+     "text": "Sông Soài Rạp. Ảnh: Báo Xây dựng, đăng 20/12/2026",
+     "mute": 1,
+     "at": "s1+1.4",
+     "y": 560
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "ducdam",
+   "vo": [
+    "Giờ tới phần hay nhất: cách làm cầu cạn. Họ đúc sẵn nguyên một nhịp, rồi chở ra lắp như xếp hình.",
+    "Cả tuyến cần khoảng {1.300|một ngàn ba trăm} phiến dầm hộp, đúc ở ba bãi, trong chừng {15|mười lăm} tháng.",
+    "Đầu tiên, cẩu lồng thép vào khuôn. Rồi bơm bê tông liền một mạch. Đủ cứng thì mở khuôn, nhấc dầm ra."
+   ],
+   "cam": [
+    {
+     "k": "set",
+     "x": 0,
+     "z": 0,
+     "r": 88,
+     "up": 46,
+     "az": 48,
+     "ty": 8
+    },
+    {
+     "k": "set",
+     "at": "s2",
+     "x": 0,
+     "z": 0,
+     "r": 82,
+     "up": 42,
+     "az": 40,
+     "ty": 6
+    },
+    {
+     "k": "set",
+     "at": "end",
+     "x": 0,
+     "z": 0,
+     "r": 78,
+     "up": 42,
+     "az": 52,
+     "ty": 7
+    }
+   ],
+   "els": [
+    {
+     "t": "title",
+     "script": "Chặng 4",
+     "lines": [
+      "ĐÚC DẦM *NGUYÊN NHỊP*"
+     ],
+     "size": 116,
+     "at": 0.1
+    },
+    {
+     "t": "stat",
+     "y": 1130,
+     "v": "1.300",
+     "u": "",
+     "k": "phiến dầm hộp, 3 bãi đúc, khoảng 15 tháng",
+     "at": "s1+0.5",
+     "out": "s2-0.1"
+    }
+   ],
+   "set": {
+    "n": "dam",
+    "stage": [
+     "s1+0.5",
+     "s2+2",
+     "s2+4.6",
+     "end"
+    ]
+   },
+   "shadow": 95,
+   "note": "Mô phỏng 3D dựa trên ảnh bãi đúc số 3"
+  },
+  {
+   "id": "damthat",
+   "vo": [
+    "Đây là hình thật. Ngày {21/12/2026|hai mươi mốt tháng mười hai vừa rồi}, bãi đúc số ba đổ xong phiến đầu tiên.",
+    "Đổ liên tục sáu tiếng, hết {270|hai trăm bảy mươi} mét khối bê tông."
+   ],
+   "cam": [
+    {
+     "k": "map",
+     "km": 26,
+     "h": 6000
+    }
+   ],
+   "els": [
+    {
+     "t": "media",
+     "img": "assets/long-thep.jpg",
+     "pan": [
+      0.5,
+      0.5
+     ],
+     "out": "s1"
+    },
+    {
+     "t": "media",
+     "img": "assets/dam-dau-tien.jpg",
+     "at": "s1",
+     "pan": [
+      0.35,
+      0.6
+     ]
+    },
+    {
+     "t": "title",
+     "lines": [
+      "PHIẾN DẦM",
+      "*ĐẦU TIÊN*"
+     ],
+     "size": 128,
+     "at": 0.1,
+     "out": "s1"
+    },
+    {
+     "t": "stat",
+     "y": 1010,
+     "v": "270",
+     "u": "m³",
+     "k": "bê tông, đổ liền trong 6 giờ",
+     "at": "s1+0.6"
+    },
+    {
+     "t": "src",
+     "text": "Ảnh: nhà thầu Central, 21/12/2026 (CafeF)",
+     "mute": 1,
+     "out": "s1+0.3"
+    },
+    {
+     "t": "src",
+     "text": "Ảnh: nhà thầu Central, 21/12/2026 (CafeF)",
+     "mute": 1,
+     "at": "s1+0.5",
+     "y": 300
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "kichthuoc",
+   "vo": [
+    "Mỗi phiến dài {32,6 m|ba mươi hai phẩy sáu mét}, rộng {12,6 m|mười hai phẩy sáu mét}.",
+    "Nặng gần {750|bảy trăm năm mươi} tấn, ngang khoảng năm trăm chiếc ô tô con."
+   ],
+   "cam": [
+    {
+     "k": "set",
+     "x": 0,
+     "z": 0,
+     "r": 84,
+     "up": 46,
+     "az": 44,
+     "ty": 6
+    },
+    {
+     "k": "set",
+     "at": "end",
+     "x": 0,
+     "z": 0,
+     "r": 78,
+     "up": 42,
+     "az": 50,
+     "ty": 6
+    }
+   ],
+   "els": [
+    {
+     "t": "title",
+     "lines": [
+      "*750 TẤN*",
+      "MỘT PHIẾN"
+     ],
+     "size": 140,
+     "at": 0.1
+    },
+    {
+     "t": "dim3",
+     "a": [
+      6.6,
+      10.6,
+      -16.3
+     ],
+     "b": [
+      6.6,
+      10.6,
+      16.3
+     ],
+     "text": "DÀI 32,6 M",
+     "dy": -75,
+     "at": 0.4
+    },
+    {
+     "t": "dim3",
+     "a": [
+      -6.3,
+      11.2,
+      16.6
+     ],
+     "b": [
+      6.3,
+      11.2,
+      16.6
+     ],
+     "text": "RỘNG 12,6 M",
+     "dy": 70,
+     "dx": -90,
+     "at": "s0+2.2"
+    },
+    {
+     "t": "stat",
+     "y": 1130,
+     "v": "≈ 750",
+     "u": "tấn",
+     "k": "gần bằng 500 xe con",
+     "at": "s1"
+    }
+   ],
+   "set": {
+    "n": "dam",
+    "done": 1
+   },
+   "shadow": 95,
+   "note": "Mô phỏng 3D · so sánh lấy xe con khoảng 1,5 tấn"
+  },
+  {
+   "id": "laodam",
+   "vo": [
+    "Ngoài tuyến, thợ khoan cọc, rồi dựng trụ.",
+    "Sau đó tới lượt thiết bị lao lắp {900|chín trăm} tấn. Nó nhấc từng phiến, đưa ra đúng nhịp, rồi hạ xuống đầu trụ.",
+    "Xong một nhịp, nó tự tiến sang nhịp kế.",
+    "Theo kế hoạch, ngày {1/3/2027|mùng một tháng ba, năm hai không hai bảy} bắt đầu lao những nhịp đầu tiên."
+   ],
+   "cam": [
+    {
+     "k": "set",
+     "x": -3,
+     "z": -40,
+     "r": 135,
+     "up": 34,
+     "az": 60,
+     "ty": -2
+    },
+    {
+     "k": "set",
+     "at": "s1",
+     "x": -3,
+     "z": -84,
+     "r": 130,
+     "up": 44,
+     "az": 50,
+     "ty": 8
+    },
+    {
+     "k": "set",
+     "at": "end",
+     "x": -3,
+     "z": -50,
+     "r": 135,
+     "up": 48,
+     "az": 64,
+     "ty": 8
+    }
+   ],
+   "els": [
+    {
+     "t": "title",
+     "script": "Chặng 5",
+     "lines": [
+      "LAO DẦM *RA TRỤ*"
+     ],
+     "size": 128,
+     "at": 0.1
+    },
+    {
+     "t": "stat",
+     "y": 1130,
+     "v": "900",
+     "u": "tấn",
+     "k": "sức nâng thiết bị lao lắp đã đặt mua",
+     "at": "s1+0.8",
+     "out": "s2"
+    },
+    {
+     "t": "stat",
+     "y": 1130,
+     "v": "1/3/2027",
+     "u": "",
+     "k": "dự kiến bắt đầu lao dầm",
+     "at": "s3+0.6"
+    }
+   ],
+   "set": {
+    "n": "lao",
+    "cnt": 3,
+    "stage": [
+     0,
+     "s0+1.7",
+     "s1+0.2",
+     "end+1"
+    ]
+   },
+   "shadow": 170,
+   "note": "Mô phỏng minh họa · kiểu máy lao dầm và số cọc là giả định"
+  },
+  {
+   "id": "rung",
+   "vo": [
+    "Đoạn dài nhất đi dọc đường Rừng Sác.",
+    "Theo quyết định duyệt tuyến, tàu đi qua vùng đệm khu dự trữ sinh quyển, không vào vùng lõi.",
+    "Ảnh cuối tháng mười hai đây: một vệt thẳng tắp giữa rừng, máy khoan đã vào chỗ."
+   ],
+   "cam": [
+    {
+     "k": "map",
+     "km": 36,
+     "h": 9000
+    }
+   ],
+   "els": [
+    {
+     "t": "media",
+     "img": "assets/rung-sac.jpg",
+     "pan": [
+      0.25,
+      0.6
+     ],
+     "out": "s1"
+    },
+    {
+     "t": "media",
+     "img": "assets/vet-rung.jpg",
+     "at": "s1",
+     "pan": [
+      0.3,
+      0.42
+     ],
+     "out": "s2+1.6"
+    },
+    {
+     "t": "title",
+     "lines": [
+      "XUYÊN *RỪNG SÁC*"
+     ],
+     "size": 124,
+     "at": 0.1,
+     "out": "s2"
+    },
+    {
+     "t": "title",
+     "lines": [
+      "VỆT TUYẾN",
+      "*ĐÃ HIỆN RA*"
+     ],
+     "size": 120,
+     "at": "s2"
+    },
+    {
+     "t": "media",
+     "img": "assets/may-khoan.jpg",
+     "at": "s2+1.6",
+     "pan": [
+      0.35,
+      0.5
+     ]
+    },
+    {
+     "t": "src",
+     "text": "Ảnh: Báo Thanh Niên, tháng 10/2026",
+     "mute": 1,
+     "out": "s1"
+    },
+    {
+     "t": "src",
+     "text": "Ảnh: Báo Xây dựng, 29/12/2026",
+     "mute": 1,
+     "at": "s1+0.4"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "tau",
+   "vo": [
+    "Giờ nói tới đoàn tàu. Đây là Velaro Novo, của hãng Siemens, Đức.",
+    "Hợp đồng ký ngày {22/9/2026|hai mươi hai tháng chín, năm hai không hai sáu}, giá trị tới {1|một} tỷ euro, gồm mười đoàn tàu và cả tín hiệu, điện, thông tin.",
+    "Mười đoàn này dùng chung cho hai tuyến: Hà Nội – Quảng Ninh, và Bến Thành – Cần Giờ."
+   ],
+   "cam": [
+    {
+     "k": "tr",
+     "back": -34,
+     "side": 15,
+     "up": 4,
+     "tb": 6,
+     "ty": 1.5
+    },
+    {
+     "k": "tr",
+     "at": "s1",
+     "back": -26,
+     "side": 19,
+     "up": 7,
+     "tb": 28,
+     "ty": -1
+    },
+    {
+     "k": "tr",
+     "at": "end",
+     "back": 70,
+     "side": 34,
+     "up": 10,
+     "tb": 60,
+     "ty": 0
+    }
+   ],
+   "els": [
+    {
+     "t": "title",
+     "script": "Đoàn tàu",
+     "lines": [
+      "VELARO *NOVO*"
+     ],
+     "size": 140,
+     "at": 0.1,
+     "out": "s1"
+    },
+    {
+     "t": "doc",
+     "img": "assets/tau-phoi-canh.jpg",
+     "y": 300,
+     "h": 506,
+     "at": "s1",
+     "out": "s2",
+     "rot": -1
+    },
+    {
+     "t": "src",
+     "text": "Phối cảnh: VinSpeed công bố",
+     "mute": 1,
+     "at": "s1+0.4",
+     "out": "s2",
+     "y": 850
+    },
+    {
+     "t": "title",
+     "lines": [
+      "*10 ĐOÀN TÀU*",
+      "CHO HAI TUYẾN"
+     ],
+     "size": 120,
+     "at": "s2"
+    }
+   ],
+   "train": {
+    "from": 36.2,
+    "to": 37.5
+   },
+   "train2": 0,
+   "note": "Mô phỏng 3D theo phối cảnh VinSpeed · ngoại hình cuối cùng chưa công bố",
+   "foot": "Bản đồ: Copernicus Sentinel-2 · Overture Maps · © OpenStreetMap"
+  },
+  {
+   "id": "thongso",
+   "vo": [
+    "Mỗi đoàn bảy toa, dài khoảng {200 m|hai trăm mét}, chở chừng {760|bảy trăm sáu mươi} khách.",
+    "Chạy tối đa {350 km/h|ba trăm năm mươi ki lô mét giờ}. Lúc thử trên đường sắt Đức, mẫu này từng đạt {360|ba trăm sáu mươi}.",
+    "Theo Siemens, tàu tốn ít điện hơn đời Velaro trước khoảng {30%|ba mươi phần trăm}."
+   ],
+   "cam": [
+    {
+     "k": "tr",
+     "back": 100,
+     "side": 190,
+     "up": 40,
+     "tb": 100,
+     "ty": -6
+    },
+    {
+     "k": "tr",
+     "at": "end",
+     "back": 70,
+     "side": 150,
+     "up": 26,
+     "tb": 100,
+     "ty": -6
+    }
+   ],
+   "els": [
+    {
+     "t": "title",
+     "lines": [
+      "7 TOA",
+      "*760 KHÁCH*"
+     ],
+     "size": 136,
+     "at": 0.1
+    },
+    {
+     "t": "dim3",
+     "on": "tr",
+     "a": [
+      1.6,
+      6.4,
+      0
+     ],
+     "b": [
+      1.6,
+      6.4,
+      201
+     ],
+     "text": "KHOẢNG 200 M",
+     "dy": -75,
+     "at": 0.4
+    },
+    {
+     "t": "stat",
+     "y": 960,
+     "v": "350",
+     "u": "km/h",
+     "k": "tốc độ tối đa",
+     "at": "s1"
+    },
+    {
+     "t": "stat",
+     "y": 1130,
+     "i": 1,
+     "v": "−30%",
+     "u": "",
+     "k": "điện năng, so với đời Velaro trước",
+     "at": "s2+1"
+    }
+   ],
+   "train": {
+    "from": 37.0,
+    "to": 38.1
+   },
+   "train2": 0,
+   "note": "Mô phỏng 3D theo phối cảnh VinSpeed",
+   "foot": "Bản đồ: Copernicus Sentinel-2 · Overture Maps · © OpenStreetMap",
+   "vis": 2,
+   "capY": 1330
+  },
+  {
+   "id": "ato",
+   "vo": [
+    "Về công nghệ chạy tàu, tuyến dùng tín hiệu {ETCS|i tê xê ét} cấp hai.",
+    "Trung tâm liên tục báo qua sóng vô tuyến: phía trước còn được chạy bao xa. Máy trên tàu tính ra tốc độ an toàn.",
+    "Thêm lớp {ATO|a tê ô}: tàu tự tăng tốc, tự giảm tốc.",
+    "Siemens nói đây sẽ là lần đầu trên thế giới {ATO|a tê ô} chạy trên nền {ETCS|i tê xê ét}, trong một mạng cao tốc quốc gia.",
+    "Nhưng tự động không có nghĩa là không người lái. Chuyện đó chưa thấy công bố."
+   ],
+   "cam": [
+    {
+     "k": "tr",
+     "back": 75,
+     "side": 26,
+     "up": 26,
+     "tb": -140,
+     "ty": 0
+    },
+    {
+     "k": "tr",
+     "at": "end",
+     "back": 60,
+     "side": 16,
+     "up": 20,
+     "tb": -150,
+     "ty": 0
+    }
+   ],
+   "els": [
+    {
+     "t": "title",
+     "script": "Công nghệ",
+     "lines": [
+      "TÀU *TỰ CHẠY?*"
+     ],
+     "size": 136,
+     "at": 0.1
+    },
+    {
+     "t": "auth",
+     "len": 700,
+     "at": "s1"
+    },
+    {
+     "t": "label",
+     "tr": [
+      0,
+      5,
+      30
+     ],
+     "text": "Nhận lệnh qua sóng",
+     "at": "s1+0.6",
+     "dy": -140,
+     "out": "s2"
+    },
+    {
+     "t": "rows",
+     "y": 510,
+     "at": "s2",
+     "out": "s4",
+     "items": [
+      {
+       "c": "g",
+       "h": "ETCS cấp 2",
+       "s": "giữ khoảng cách, giới hạn tốc độ an toàn",
+       "at": "s2"
+      },
+      {
+       "c": "b",
+       "h": "ATO",
+       "s": "tự tăng tốc, tự giảm tốc",
+       "at": "s2+0.6"
+      }
+     ]
+    },
+    {
+     "t": "rows",
+     "y": 510,
+     "at": "s4",
+     "items": [
+      {
+       "c": "o",
+       "h": "Tự động ≠ không người lái",
+       "s": "chưa có công bố về chạy tàu không người lái",
+       "at": "s4+0.2"
+      }
+     ]
+    }
+   ],
+   "train": {
+    "from": 40.2,
+    "to": 42.0
+   },
+   "train2": 0,
+   "note": "Minh họa nguyên lý, không phải giao diện thật",
+   "foot": "Bản đồ: Copernicus Sentinel-2 · Overture Maps · © OpenStreetMap"
+  },
+  {
+   "id": "tuchu",
+   "vo": [
+    "Vậy mình tự chủ tới đâu? Nói thẳng: mới ở bước đầu.",
+    "Phần trong nước lo là vốn, tổng thầu Vinhomes và {SGC|ét gờ xê}, cùng việc đúc dầm ngay trên tuyến.",
+    "Phần công nghệ lõi vẫn của nước ngoài: tàu, tín hiệu, hệ thống điện của Siemens. Máy đào hầm và tư vấn kỹ thuật tổng thể, cũng của Đức.",
+    "Bãi đúc số hai và một phần lao dầm thì có nhà thầu Trung Quốc tham gia, làm thầu phụ cho Central."
+   ],
+   "cam": [
+    {
+     "k": "ride",
+     "km": 29,
+     "back": 260,
+     "side": 110,
+     "up": 85,
+     "ahead": 400
+    },
+    {
+     "k": "ride",
+     "at": "end",
+     "km": 31.6,
+     "back": 260,
+     "side": 110,
+     "up": 85,
+     "ahead": 400,
+     "ease": "lin"
+    }
+   ],
+   "els": [
+    {
+     "t": "rows",
+     "y": 290,
+     "title": "Tự chủ tới đâu?",
+     "at": 0.1,
+     "items": [
+      {
+       "c": "g",
+       "h": "Trong nước",
+       "s": "vốn · tổng thầu Vinhomes – SGC · đúc dầm tại chỗ",
+       "at": "s1"
+      },
+      {
+       "c": "r",
+       "h": "Siemens (Đức)",
+       "s": "đoàn tàu, tín hiệu, điện khí hóa, thông tin",
+       "at": "s2+1.6"
+      },
+      {
+       "c": "r",
+       "h": "Herrenknecht, DB E&C (Đức)",
+       "s": "máy đào hầm TBM · tư vấn kỹ thuật tổng thể",
+       "at": "s2+5"
+      },
+      {
+       "c": "o",
+       "h": "CSCEC (Trung Quốc)",
+       "s": "thầu phụ của Central: bãi đúc số 2, cầu cạn, lao dầm",
+       "at": "s3"
+      }
+     ]
+    }
+   ],
+   "train": {
+    "from": 29.2,
+    "to": 32.2
+   },
+   "train2": 0,
+   "note": "Tổng hợp từ thông tin công bố đến 31/12/2026",
+   "foot": "Bản đồ: Copernicus Sentinel-2 · Overture Maps · © OpenStreetMap",
+   "vis": 4
+  },
+  {
+   "id": "lotrinh",
+   "vo": [
+    "Muốn tự chủ thật thì còn ba việc.",
+    "Một là nhận chuyển giao công nghệ. Thỏa thuận với Siemens đã ký, nhưng tỷ lệ nội địa hóa cụ thể thì chưa ai công bố.",
+    "Hai là tự làm thép ray. VinMetal đã ký mua dây chuyền hơn {700.000|bảy trăm ngàn} tấn mỗi năm, đặt ở Hà Tĩnh. Có kịp dùng cho tuyến này không thì chưa công bố.",
+    "Ba là con người. Thành phố yêu cầu tiếp nhận kỹ thuật, để từng bước tự vận hành, tự bảo dưỡng."
+   ],
+   "cam": [
+    {
+     "k": "tr",
+     "back": -70,
+     "side": 42,
+     "up": 16,
+     "tb": 70,
+     "ty": 0
+    },
+    {
+     "k": "tr",
+     "at": "end",
+     "back": 120,
+     "side": 60,
+     "up": 24,
+     "tb": 90,
+     "ty": 0
+    }
+   ],
+   "els": [
+    {
+     "t": "rows",
+     "y": 290,
+     "title": "Ba việc phải làm",
+     "at": 0.1,
+     "items": [
+      {
+       "c": "b",
+       "h": "1. Chuyển giao công nghệ",
+       "s": "thỏa thuận VinSpeed – Siemens, tháng 12/2025, chưa rõ tỷ lệ nội địa hóa",
+       "at": "s1"
+      },
+      {
+       "c": "b",
+       "h": "2. Thép ray trong nước",
+       "s": "VinMetal Hà Tĩnh, trên 700.000 tấn/năm, mới ký thiết bị tháng 10/2026",
+       "at": "s2"
+      },
+      {
+       "c": "b",
+       "h": "3. Người Việt vận hành",
+       "s": "yêu cầu của UBND TP.HCM ngày 30/10/2026",
+       "at": "s3"
+      }
+     ]
+    }
+   ],
+   "train": {
+    "from": 42.5,
+    "to": 44.4
+   },
+   "train2": 0,
+   "note": "Mô phỏng 3D minh họa",
+   "foot": "Bản đồ: Copernicus Sentinel-2 · Overture Maps · © OpenStreetMap"
+  },
+  {
+   "id": "gacg",
+   "vo": [
+    "Cuối tuyến là ga Cần Giờ, mái vòm dài, có dải đỏ trắng hình chữ V.",
+    "Gần đó là depot rộng {39|ba mươi chín} héc ta và trung tâm điều hành cả tuyến.",
+    "Kế hoạch là tàu chạy từ {6|sáu} giờ sáng tới {23|hai mươi ba} giờ, năm phút một chuyến."
+   ],
+   "cam": [
+    {
+     "k": "map",
+     "km": 51.5,
+     "h": 330,
+     "tilt": 72,
+     "az": 20,
+     "ty": 14
+    },
+    {
+     "k": "map",
+     "at": "s1",
+     "km": 51.5,
+     "h": 340,
+     "tilt": 70,
+     "az": -32,
+     "ty": 12
+    },
+    {
+     "k": "map",
+     "at": "end",
+     "km": 51.8,
+     "h": 760,
+     "tilt": 62,
+     "az": -62,
+     "ty": 0
+    }
+   ],
+   "els": [
+    {
+     "t": "title",
+     "script": "Điểm cuối",
+     "lines": [
+      "GA *CẦN GIỜ*"
+     ],
+     "size": 140,
+     "at": 0.1,
+     "out": "s1"
+    },
+    {
+     "t": "doc",
+     "img": "assets/ga-phoi-canh.jpg",
+     "x": 140,
+     "w": 700,
+     "y": 880,
+     "h": 440,
+     "at": 0.8,
+     "out": "s1-0.1",
+     "rot": -1
+    },
+    {
+     "t": "src",
+     "text": "Phối cảnh: VinSpeed công bố",
+     "mute": 1,
+     "at": 1.2,
+     "out": "s1-0.1",
+     "y": 800
+    },
+    {
+     "t": "stat",
+     "y": 300,
+     "v": "39",
+     "u": "ha",
+     "k": "depot và trung tâm điều hành",
+     "at": "s1+0.8"
+    },
+    {
+     "t": "stat",
+     "y": 490,
+     "i": 1,
+     "v": "5 phút",
+     "u": "",
+     "k": "một chuyến, từ 6 giờ đến 23 giờ (dự kiến)",
+     "at": "s2+1.4"
+    }
+   ],
+   "train": {
+    "from": 51.35,
+    "to": 51.62
+   },
+   "train2": 0,
+   "shadow": 420,
+   "note": "Mô phỏng 3D theo phối cảnh VinSpeed · vị trí ga, depot là tương đối",
+   "foot": "Bản đồ: Copernicus Sentinel-2 · Overture Maps · © OpenStreetMap",
+   "vis": 2,
+   "capY": 1330
+  },
+  {
+   "id": "loiich",
+   "vo": [
+    "Lợi ích dễ thấy nhất là thời gian. Bây giờ ra Cần Giờ, chủ yếu vẫn phải qua phà Bình Khánh.",
+    "Có tàu thì {13|mười ba} phút. Sáng làm ở trung tâm, chiều ra biển là chuyện bình thường.",
+    "Cần Giờ có thêm lực cho du lịch, dịch vụ và việc làm.",
+    "Còn khu Nam thành phố có thêm một trục đi lại, không lo kẹt xe hay chờ phà."
+   ],
+   "cam": [
+    {
+     "k": "map",
+     "c": [
+      106.775,
+      10.668
+     ],
+     "h": 9000,
+     "tilt": 25,
+     "az": 0
+    },
+    {
+     "k": "map",
+     "at": "s1",
+     "c": [
+      106.825,
+      10.52
+     ],
+     "h": 88000,
+     "tilt": 2,
+     "az": 0
+    },
+    {
+     "k": "map",
+     "at": "s2+0.8",
+     "c": [
+      106.91,
+      10.4
+     ],
+     "h": 16000,
+     "tilt": 38,
+     "az": -14
+    },
+    {
+     "k": "map",
+     "at": "end",
+     "c": [
+      106.825,
+      10.52
+     ],
+     "h": 88000,
+     "tilt": 2,
+     "az": 0
+    }
+   ],
+   "els": [
+    {
+     "t": "title",
+     "lines": [
+      "ĐƯỢC GÌ",
+      "*CHO TƯƠNG LAI?*"
+     ],
+     "size": 120,
+     "at": 0.05,
+     "out": "s0+2.3"
+    },
+    {
+     "t": "pin",
+     "geo": [
+      106.771,
+      10.6685
+     ],
+     "at": "s0+2.4",
+     "out": "s1+0.3"
+    },
+    {
+     "t": "label",
+     "geo": [
+      106.771,
+      10.6685
+     ],
+     "text": "Phà Bình Khánh",
+     "s": "w",
+     "at": "s0+2.9",
+     "dy": -190,
+     "out": "s1+0.3"
+    },
+    {
+     "t": "line",
+     "c": "b",
+     "at": "s1",
+     "dur": 2,
+     "w": 0.017
+    },
+    {
+     "t": "count",
+     "to": "13",
+     "unit": "PHÚT",
+     "y": 300,
+     "sub": "dự kiến, Bến Thành – Cần Giờ",
+     "at": "s1+0.3",
+     "out": "s2+0.6"
+    },
+    {
+     "t": "label",
+     "geo": [
+      106.925,
+      10.385
+     ],
+     "text": "Khu đô thị lấn biển",
+     "s": "y",
+     "at": "s2+1.4",
+     "dy": -150,
+     "out": "s3+0.8"
+    },
+    {
+     "t": "title",
+     "lines": [
+      "KHU NAM CÓ",
+      "*TRỤC ĐI MỚI*"
+     ],
+     "size": 116,
+     "at": "s3+0.4"
+    }
+   ],
+   "note": "Hướng tuyến vẽ khái quát",
+   "foot": "Bản đồ: Copernicus Sentinel-2 · Overture Maps · © OpenStreetMap",
+   "high": 1
+  },
+  {
+   "id": "luuy",
+   "vo": [
+    "Còn vài điều phải theo dõi thêm.",
+    "Mốc chở khách ban đầu là {2028|hai không hai tám}, nay dời sang {2029|hai không hai chín}.",
+    "Mặt bằng cũng chưa trọn. Tới ngày {20/12|hai mươi tháng mười hai}, phía Nhà Bè của cầu Soài Rạp vẫn chưa giao đủ.",
+    "Hồ sơ trước ghi {20|hai mươi} phút một chuyến, bản mới ghi năm phút. Giá vé thì chưa thấy công bố."
+   ],
+   "cam": [
+    {
+     "k": "ride",
+     "km": 45,
+     "back": 240,
+     "side": -90,
+     "up": 80,
+     "ahead": 400
+    },
+    {
+     "k": "ride",
+     "at": "end",
+     "km": 47.4,
+     "back": 240,
+     "side": -90,
+     "up": 80,
+     "ahead": 400,
+     "ease": "lin"
+    }
+   ],
+   "els": [
+    {
+     "t": "rows",
+     "y": 290,
+     "title": "Cần theo dõi",
+     "at": 0.1,
+     "items": [
+      {
+       "c": "o",
+       "h": "Tiến độ",
+       "s": "chở khách: 2028 → 2029",
+       "at": "s1"
+      },
+      {
+       "c": "o",
+       "h": "Mặt bằng",
+       "s": "phía Nhà Bè, chỗ cầu Soài Rạp, chưa giao đủ (Báo Xây dựng 20/12)",
+       "at": "s2"
+      },
+      {
+       "c": "o",
+       "h": "Tần suất, giá vé",
+       "s": "20 phút → 5 phút một chuyến; giá vé chưa công bố",
+       "at": "s3"
+      }
+     ]
+    }
+   ],
+   "train": {
+    "from": 45.2,
+    "to": 48
+   },
+   "train2": 0,
+   "note": "Thông tin đến ngày 31/12/2026",
+   "foot": "Bản đồ: Copernicus Sentinel-2 · Overture Maps · © OpenStreetMap",
+   "vis": 4
+  },
+  {
+   "id": "ket",
+   "vo": [
+    "Theo kế hoạch, cuối {2028|hai không hai tám} chạy thử, {2029|hai không hai chín} đón khách.",
+    "{13|Mười ba} phút ra biển, bạn có đi không? Bình luận cho mình biết nhé."
+   ],
+   "cam": [
+    {
+     "k": "tr",
+     "back": -150,
+     "side": 20,
+     "up": 8,
+     "tb": 0,
+     "ty": 3
+    },
+    {
+     "k": "tr",
+     "at": "end",
+     "back": -20,
+     "side": 26,
+     "up": 14,
+     "tb": 60,
+     "ty": 0
+    }
+   ],
+   "els": [
+    {
+     "t": "title",
+     "script": "Hẹn 2029",
+     "lines": [
+      "BẠN CÓ ĐI",
+      "*KHÔNG?*"
+     ],
+     "size": 160,
+     "at": 0.1
+    },
+    {
+     "t": "contact",
+     "at": "s1"
+    }
+   ],
+   "train": {
+    "from": 34.4,
+    "to": 35.1
+   },
+   "train2": 0,
+   "note": "Mô phỏng 3D minh họa · dự kiến theo nhà đầu tư",
+   "foot": "Bản đồ: Copernicus Sentinel-2 · Overture Maps · © OpenStreetMap",
+   "post": 0.9
+  }
+ ],
+ "cover": {
+  "t": 0,
+  "tag": "CẬP NHẬT 31/12/2026",
+  "lines": [
+   "BẾN THÀNH – CẦN GIỜ",
+   "*13 PHÚT*"
+  ],
+  "chips": [
+   "54 km",
+   "350 km/h",
+   "102.430 tỷ"
+  ]
+ }
+}
