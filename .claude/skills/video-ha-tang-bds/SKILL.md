@@ -27,7 +27,7 @@ Mã nguồn ở `bds/` (trong kho mã, hoặc thư mục `bds/` nằm cạnh t�
    `python3 tools/fetch_geo.py episodes/x.geo.json GEO data/<slug>` → `python3 tools/prep_geo.py GEO data/<slug> episodes/x.json episodes/x.geo.json`.
    Đối chiếu chiều dài tuyến in ra với số báo nêu. Đặt `stations[].km` theo giao lộ có thật. Chạy lại `prep_geo.py` khi đổi `props`.
 4. **Xem trước**: `python3 build.py episodes/x.json ../work/<slug>` → `node tools/check_safe.js ../work/<slug>` phải báo "Đạt" → `PREVIEW=3,12,25 ./make.sh episodes/x.json` → `python3 tools/mock_tiktok.py ../work/<slug> OUT.jpg` để nhìn chữ dưới giao diện TikTok. Xem đủ mọi cảnh.
-5. **Render**: `JOBS=4 ./make.sh episodes/x.json` → `output/<slug>.mp4`. Chạy nền: video 4:43 mất khoảng 22 phút với 4 nhân. Ngắt giữa chừng thì chạy lại lệnh cũ là tiếp tục; đổi nội dung thì khung cũ tự bị bỏ.
+5. **Render**: `JOBS=4 ./make.sh episodes/x.json` → `output/<slug>.mp4`. Chạy nền: video 4:43 mất khoảng 22 phút với 4 nhân; tập nhiều cảnh 3D nặng (6 phút, `hsr.js`) mất gần 2 giờ, đặt giới hạn chạy nền 2 giờ. Ngắt giữa chừng thì chạy lại lệnh cũ là tiếp tục; đổi nội dung thì khung cũ tự bị bỏ.
 6. **Kiểm tra bản cuối**: âm lượng khoảng −12 LUFS, đỉnh không quá −1 dB (`ffmpeg -af ebur128=peak=true`); độ sáng trung bình từ 110/255; chạy `mock_tiktok.py` trên tệp mp4.
 7. **Giao**: gửi bản nén khoảng 4,5 Mbps (`-b:v 4500k -maxrate 7000k`, 4:43 ≈ 167 MB) cùng ảnh bìa 9:16 và 4:5. Bản gốc chỉ nằm trên máy tạm, nói rõ cho người dùng. Ghi nguồn vào `<tên>.sources.md`, đánh dấu số liệu chỉ đọc được qua kết quả tìm kiếm.
 
