@@ -1,0 +1,396 @@
+{
+ "slug": "nm-b17-ikimashita",
+ "format": "story",
+ "no": 17,
+ "style": "day",
+ "source": {
+  "book": "Nhập môn",
+  "lesson": 17,
+  "topic": "Kể cho sếp nghe ngày nghỉ đã đi đâu",
+  "kaiwa": "Ở chỗ làm, mọi người hỏi nhau kỳ nghỉ vừa rồi đã làm gì, người được hỏi kể chỗ đã đi, việc đã làm",
+  "pattern": "〜に行きました / V-ました / V-ませんでした"
+ },
+ "answer": {
+  "ja": "〜に行[い]きました。",
+  "romaji": "~ ni ikimashita.",
+  "vi": "Em đã đi … ạ."
+ },
+ "scenes": [
+  {
+   "place": "factory",
+   "helmets": true,
+   "music": "sneaky",
+   "beats": [
+    {
+     "who": "bot",
+     "ja": "温泉[おんせん]に行[い]きます！",
+     "bot": "joy",
+     "botHold": "emoji:♨️",
+     "card": {
+      "tone": "hook",
+      "lines": [
+       "Kể chuyện đi chơi lễ,",
+       "sếp tưởng em {TRỐN VIỆC}??"
+      ]
+     },
+     "sounds": [
+      {
+       "name": "suspense",
+       "delay": 44,
+       "volume": 0.5
+      }
+     ]
+    },
+    {
+     "say": "Mới nói sai một chữ cuối câu, mà sếp hết hồn luôn!",
+     "keep": true,
+     "bot": "front"
+    }
+   ]
+  },
+  {
+   "place": "factory",
+   "partner": "boss",
+   "helmets": true,
+   "label": "Ngày đầu đi làm lại:",
+   "music": "work",
+   "beats": [
+    {
+     "who": "partner",
+     "ja": "お休[やす]み、どうでしたか？",
+     "vi": "Kỳ nghỉ thế nào em?",
+     "partner": "talk",
+     "botHold": null
+    },
+    {
+     "who": "bot",
+     "ja": "温泉[おんせん]に行[い]きます！",
+     "vi": "Em đi suối nước nóng ạ!",
+     "bot": "joy",
+     "partner": "idle"
+    },
+    {
+     "who": "partner",
+     "ja": "え？今[いま]から？仕事[しごと]は？",
+     "vi": "Hả? Đi bây giờ? Còn việc?",
+     "partner": "shock",
+     "bot": "idle"
+    },
+    {
+     "who": "bot",
+     "ja": "はい！楽[たの]しいです！",
+     "vi": "Dạ! Vui lắm ạ!",
+     "bot": "joy",
+     "partner": "idle"
+    },
+    {
+     "pause": 80,
+     "hush": true,
+     "shot": "partner",
+     "partner": "freeze",
+     "bot": "idle",
+     "stamp": {
+      "text": "TRỐN VIỆC HẢ?!",
+      "ok": false
+     },
+     "sounds": [
+      {
+       "name": "gasp"
+      },
+      {
+       "name": "laugh-party",
+       "delay": 28
+      }
+     ]
+    },
+    {
+     "say": "Em nói là sẽ đi, nên sếp tưởng em bỏ việc đi ngay bây giờ!",
+     "bot": "shy",
+     "partner": "idle",
+     "card": {
+      "tone": "bad",
+      "lines": [
+       "{「いきます」} = SẼ ĐI",
+       "「いきました」 = ĐÃ ĐI"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "place": "canteen",
+   "partner": "friend",
+   "label": "Trưa, lại quên lần nữa:",
+   "music": "bouncy",
+   "beats": [
+    {
+     "who": "partner",
+     "ja": "ごはん、食[た]べましたか？",
+     "vi": "Bạn ăn cơm chưa?",
+     "partner": "talk"
+    },
+    {
+     "who": "bot",
+     "ja": "はい、食[た]べます！",
+     "vi": "Dạ, mình ăn!",
+     "bot": "nod",
+     "partner": "idle"
+    },
+    {
+     "who": "partner",
+     "ja": "じゃ、これもどうぞ！",
+     "vi": "Vậy ăn luôn phần này đi!",
+     "partner": "push",
+     "bot": "idle",
+     "table": {
+      "kind": "emoji:🍛",
+      "count": 2
+     }
+    },
+    {
+     "pause": 66,
+     "hush": true,
+     "shot": "bot",
+     "bot": "shock",
+     "partner": "push",
+     "stamp": {
+      "text": "ĂN RỒI MÀ!!",
+      "ok": false
+     },
+     "sounds": [
+      {
+       "name": "drop"
+      },
+      {
+       "name": "laugh-crowd-2",
+       "delay": 20
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "place": "dorm",
+   "music": "bouncy",
+   "beats": [
+    {
+     "say": "Chuyện đã xong rồi thì phải nói thế này:",
+     "bot": "point",
+     "card": {
+      "tone": "good",
+      "answer": true
+     }
+    },
+    {
+     "who": "bot",
+     "ja": "温泉[おんせん]に行[い]きました。",
+     "keep": true,
+     "bot": "offer"
+    },
+    {
+     "say": "Chỉ cần đổi chữ cuối câu, ai cũng hiểu là mình đi về rồi!",
+     "keep": true,
+     "bot": "point"
+    }
+   ]
+  },
+  {
+   "place": "factory",
+   "partner": "boss",
+   "helmets": true,
+   "label": "Chiều, kể lại với sếp:",
+   "music": "work",
+   "beats": [
+    {
+     "who": "bot",
+     "ja": "温泉[おんせん]に行[い]きました！",
+     "vi": "Em đã đi suối nước nóng ạ!",
+     "bot": "talk",
+     "partner": "idle"
+    },
+    {
+     "who": "partner",
+     "ja": "ああ、いいですね！",
+     "vi": "À, thích quá ha!",
+     "partner": "joy",
+     "bot": "joy",
+     "table": {
+      "kind": "emoji:♨️"
+     },
+     "stamp": {
+      "text": "ĐÚNG RỒI!",
+      "ok": true
+     },
+     "sounds": [
+      {
+       "name": "tada",
+       "delay": 20,
+       "volume": 0.5
+      }
+     ]
+    },
+    {
+     "laugh": {
+      "who": "partner",
+      "sound": "laugh-boss"
+     },
+     "keep": true,
+     "bot": "laugh"
+    }
+   ]
+  },
+  {
+   "place": "shop",
+   "partner": "neighbor",
+   "label": "Gặp cô hàng xóm, khoe tiếp:",
+   "music": "calm",
+   "beats": [
+    {
+     "who": "partner",
+     "ja": "温泉[おんせん]、どうでしたか？",
+     "vi": "Suối nước nóng sao em?",
+     "partner": "talk"
+    },
+    {
+     "who": "bot",
+     "ja": "とても楽[たの]しかったです！",
+     "vi": "Vui lắm luôn ạ!",
+     "bot": "joy",
+     "partner": "nod",
+     "sounds": [
+      {
+       "name": "ding"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "place": "sightseeing",
+   "music": "travel",
+   "beats": [
+    {
+     "say": "Kể chuyện ngày nghỉ, bỏ túi ba câu này là đủ!",
+     "bot": "point",
+     "card": {
+      "tone": "good",
+      "lines": [
+       "Ngày nghỉ đã làm gì?"
+      ]
+     }
+    },
+    {
+     "who": "bot",
+     "ja": "映画[えいが]を見[み]ました！",
+     "keep": true,
+     "bot": "offer",
+     "row": {
+      "icon": "🎬",
+      "ja": "映画[えいが]を見[み]ました",
+      "text": "Đã xem phim"
+     }
+    },
+    {
+     "who": "bot",
+     "ja": "買[か]い物[もの]をしました！",
+     "keep": true,
+     "bot": "joy",
+     "row": {
+      "icon": "🛍️",
+      "ja": "買[か]い物[もの]をしました",
+      "text": "Đã đi mua sắm"
+     }
+    },
+    {
+     "who": "bot",
+     "ja": "何[なに]もしませんでした！",
+     "keep": true,
+     "bot": "shy",
+     "row": {
+      "icon": "😴",
+      "ja": "何[なに]もしませんでした",
+      "text": "Chẳng làm gì hết"
+     }
+    }
+   ]
+  },
+  {
+   "place": "office",
+   "partner": "boss",
+   "label": "Cuối ngày, sếp ghé hỏi:",
+   "music": "sneaky",
+   "beats": [
+    {
+     "who": "partner",
+     "ja": "仕事[しごと]、終[お]わりましたか？",
+     "vi": "Việc xong chưa em?",
+     "partner": "talk",
+     "bot": "idle"
+    },
+    {
+     "who": "bot",
+     "ja": "はい！終[お]わりました！",
+     "vi": "Dạ! Xong hết rồi ạ!",
+     "bot": "joy",
+     "partner": "nod"
+    },
+    {
+     "who": "partner",
+     "ja": "じゃ、これは？",
+     "vi": "Vậy chồng này là gì đây?",
+     "partner": "offer",
+     "bot": "idle",
+     "table": {
+      "kind": "paper",
+      "count": 4
+     }
+    },
+    {
+     "pause": 60,
+     "hush": true,
+     "shot": "bot",
+     "bot": "shock",
+     "partner": "offer",
+     "stamp": {
+      "text": "CÒN NGUYÊN KÌA!",
+      "ok": false
+     },
+     "sounds": [
+      {
+       "name": "fail"
+      }
+     ]
+    },
+    {
+     "say": "Nói xong rồi thì phải xong thật nha! Nghỉ lễ bạn đã đi đâu?",
+     "shot": "bot",
+     "bot": "front",
+     "partner": "idle",
+     "card": {
+      "tone": "hook",
+      "lines": [
+       "Nghỉ lễ bạn đã đi đâu?"
+      ],
+      "credit": true
+     }
+    },
+    {
+     "laugh": {
+      "who": "bot",
+      "sound": "laugh-vina"
+     },
+     "keep": true,
+     "shot": "bot",
+     "partner": "idle",
+     "sounds": [
+      {
+       "name": "chuckle-crowd",
+       "delay": 8,
+       "volume": 0.8
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
